@@ -1,0 +1,164 @@
+{
+  "_meta": {
+    "version": "manual-curation-2026-Q2",
+    "scope": "starting XI of top 12 FIFA-ranked teams",
+    "notes": "Scores override the synthesized base when both slugs match. Manually researched from public coverage; not from FBref pairwise feed (pending ingest)."
+  },
+  "brazil": {
+    "source": "manual-curation-2026-Q2",
+    "pairs": [
+      { "a": "vinicius-jr", "b": "rodrygo", "score": 0.92, "note": "Real Madrid front line; pre-set runs, deep telepathy" },
+      { "a": "eder-militao", "b": "danilo", "score": 0.78, "note": "Recurring right-side defensive partnership" },
+      { "a": "marquinhos", "b": "gabriel-magalhaes", "score": 0.75, "note": "Frequent national-team center-back pairing" },
+      { "a": "bruno-guimaraes", "b": "casemiro", "score": 0.74, "note": "Pivot rotation; complementary 6 and 8" },
+      { "a": "vinicius-jr", "b": "lucas-paqueta", "score": 0.81, "note": "Left-channel combinations from Selecao camps" },
+      { "a": "alisson", "b": "marquinhos", "score": 0.72, "note": "Established goalkeeper-CB build-up trigger" },
+      { "a": "raphinha", "b": "vinicius-jr", "score": 0.7, "note": "Front-three rotation under Dorival" },
+      { "a": "gabriel-martinelli", "b": "gabriel-magalhaes", "score": 0.68, "note": "Arsenal left-side overlap pattern" }
+    ]
+  },
+  "france": {
+    "source": "manual-curation-2026-Q2",
+    "pairs": [
+      { "a": "kylian-mbappe", "b": "ousmane-dembele", "score": 0.84, "note": "Long PSG/national duo; high overlap zones" },
+      { "a": "aurelien-tchouameni", "b": "eduardo-camavinga", "score": 0.86, "note": "Madrid pivot; pre-set rotation triggers" },
+      { "a": "william-saliba", "b": "dayot-upamecano", "score": 0.82, "note": "Established national-team CB axis" },
+      { "a": "theo-hernandez", "b": "kylian-mbappe", "score": 0.79, "note": "Left-side underlap on inverted Mbappe runs" },
+      { "a": "jules-kounde", "b": "william-saliba", "score": 0.74, "note": "Right-back to right-center rotational cover" },
+      { "a": "antoine-griezmann", "b": "kylian-mbappe", "score": 0.77, "note": "Veteran link play behind Mbappe" },
+      { "a": "warren-zaire-emery", "b": "ousmane-dembele", "score": 0.7, "note": "PSG right-channel combinations" },
+      { "a": "mike-maignan", "b": "william-saliba", "score": 0.71, "note": "Build-up trigger; Maignan plays through Saliba" }
+    ]
+  },
+  "england": {
+    "source": "manual-curation-2026-Q2",
+    "pairs": [
+      { "a": "jude-bellingham", "b": "phil-foden", "score": 0.83, "note": "Free-eight rotation; complementary pockets" },
+      { "a": "bukayo-saka", "b": "declan-rice", "score": 0.78, "note": "Arsenal right-side partnership scaling up" },
+      { "a": "harry-kane", "b": "jude-bellingham", "score": 0.86, "note": "Drop-and-link axis; Kane's deep release to Bellingham" },
+      { "a": "john-stones", "b": "kyle-walker", "score": 0.8, "note": "Manchester City inverted FB-CB pattern" },
+      { "a": "trent-alexander-arnold", "b": "bukayo-saka", "score": 0.79, "note": "Trent overlap behind Saka's cutback" },
+      { "a": "declan-rice", "b": "jude-bellingham", "score": 0.76, "note": "6-10 split; Rice covers Bellingham's box runs" },
+      { "a": "cole-palmer", "b": "jude-bellingham", "score": 0.7, "note": "Recent rotation pattern under Tuchel" },
+      { "a": "luke-shaw", "b": "harry-kane", "score": 0.65, "note": "Left-channel cross to Kane; long-standing pattern" }
+    ]
+  },
+  "germany": {
+    "source": "manual-curation-2026-Q2",
+    "pairs": [
+      { "a": "jamal-musiala", "b": "florian-wirtz", "score": 0.88, "note": "10-10 rotation; pre-set inside-channel swap" },
+      { "a": "joshua-kimmich", "b": "antonio-rudiger", "score": 0.78, "note": "Build-up axis; Kimmich drops into back line" },
+      { "a": "kai-havertz", "b": "florian-wirtz", "score": 0.79, "note": "False 9 link with Wirtz; Leverkusen-rooted" },
+      { "a": "jonathan-tah", "b": "florian-wirtz", "score": 0.74, "note": "Leverkusen left-side build-up" },
+      { "a": "joshua-kimmich", "b": "jamal-musiala", "score": 0.8, "note": "Bayern partnership; Kimmich feeds Musiala's pockets" },
+      { "a": "antonio-rudiger", "b": "nico-schlotterbeck", "score": 0.73, "note": "Aggressive press-resistant CB pair" },
+      { "a": "leroy-sane", "b": "joshua-kimmich", "score": 0.72, "note": "Right-side outlet to Sane from Kimmich" },
+      { "a": "ilkay-gundogan", "b": "jamal-musiala", "score": 0.66, "note": "Gundogan late runs alongside Musiala dribbles" }
+    ]
+  },
+  "argentina": {
+    "source": "manual-curation-2026-Q2",
+    "pairs": [
+      { "a": "lionel-messi", "b": "angel-di-maria", "score": 0.94, "note": "Generational duo; near-telepathic combinations" },
+      { "a": "lionel-messi", "b": "alexis-mac-allister", "score": 0.83, "note": "Drop-link from Mac Allister to Messi" },
+      { "a": "cristian-romero", "b": "lisandro-martinez", "score": 0.85, "note": "Copa-winning CB axis" },
+      { "a": "rodrigo-de-paul", "b": "lionel-messi", "score": 0.82, "note": "De Paul's protective shuttling for Messi" },
+      { "a": "enzo-fernandez", "b": "alexis-mac-allister", "score": 0.81, "note": "8-6 axis from Copa America 2024" },
+      { "a": "julian-alvarez", "b": "lionel-messi", "score": 0.78, "note": "Alvarez press-and-release for Messi's hold" },
+      { "a": "nahuel-molina", "b": "rodrigo-de-paul", "score": 0.72, "note": "Atletico right-side pre-set" },
+      { "a": "emiliano-martinez", "b": "cristian-romero", "score": 0.74, "note": "Long-pass switch from Dibu to Cuti" }
+    ]
+  },
+  "portugal": {
+    "source": "manual-curation-2026-Q2",
+    "pairs": [
+      { "a": "bernardo-silva", "b": "bruno-fernandes", "score": 0.82, "note": "Established 8-10 rotation under Roberto Martinez" },
+      { "a": "vitinha", "b": "joao-neves", "score": 0.83, "note": "PSG double pivot; pre-trained press resistance" },
+      { "a": "ruben-dias", "b": "antonio-silva", "score": 0.75, "note": "Veteran-prospect CB pairing" },
+      { "a": "nuno-mendes", "b": "rafael-leao", "score": 0.78, "note": "Left flank PSG-AC Milan style overlap" },
+      { "a": "cristiano-ronaldo", "b": "bruno-fernandes", "score": 0.8, "note": "Long-standing service-finish duo" },
+      { "a": "bernardo-silva", "b": "joao-cancelo", "score": 0.72, "note": "City right-side combinations" },
+      { "a": "diogo-jota", "b": "bruno-fernandes", "score": 0.7, "note": "Late-runner pattern from Fernandes" },
+      { "a": "vitinha", "b": "nuno-mendes", "score": 0.71, "note": "PSG vertical channel" }
+    ]
+  },
+  "spain": {
+    "source": "manual-curation-2026-Q2",
+    "pairs": [
+      { "a": "rodri", "b": "pedri", "score": 0.89, "note": "Pivot-creator axis; press-resistant" },
+      { "a": "lamine-yamal", "b": "pedri", "score": 0.86, "note": "Barcelona right-side pre-set" },
+      { "a": "nico-williams", "b": "lamine-yamal", "score": 0.78, "note": "Euro 2024 wide-pair architecture" },
+      { "a": "dani-carvajal", "b": "lamine-yamal", "score": 0.79, "note": "Right-side overlap to Yamal's cutback" },
+      { "a": "aymeric-laporte", "b": "robin-le-normand", "score": 0.74, "note": "Euro 2024 starting CB pair" },
+      { "a": "rodri", "b": "fabian-ruiz", "score": 0.76, "note": "Double pivot rotation under De la Fuente" },
+      { "a": "marc-cucurella", "b": "nico-williams", "score": 0.7, "note": "Left flank overlap pre-set" },
+      { "a": "dani-olmo", "b": "lamine-yamal", "score": 0.69, "note": "Inside-channel rotation right" }
+    ]
+  },
+  "netherlands": {
+    "source": "manual-curation-2026-Q2",
+    "pairs": [
+      { "a": "virgil-van-dijk", "b": "matthijs-de-ligt", "score": 0.82, "note": "Captain-led CB axis" },
+      { "a": "frenkie-de-jong", "b": "tijjani-reijnders", "score": 0.78, "note": "Midfield rotation; deep-build pattern" },
+      { "a": "cody-gakpo", "b": "xavi-simons", "score": 0.79, "note": "Front-three rotation under Koeman" },
+      { "a": "denzel-dumfries", "b": "xavi-simons", "score": 0.72, "note": "Right channel overlap" },
+      { "a": "nathan-ake", "b": "virgil-van-dijk", "score": 0.74, "note": "City-Liverpool veteran pairing" },
+      { "a": "ryan-gravenberch", "b": "frenkie-de-jong", "score": 0.7, "note": "Liverpool-Barcelona midfield blend" },
+      { "a": "memphis-depay", "b": "cody-gakpo", "score": 0.68, "note": "Drop-link partnership up top" },
+      { "a": "jurrien-timber", "b": "virgil-van-dijk", "score": 0.7, "note": "Right CB cover behind VVD" }
+    ]
+  },
+  "belgium": {
+    "source": "manual-curation-2026-Q2",
+    "pairs": [
+      { "a": "kevin-de-bruyne", "b": "jeremy-doku", "score": 0.83, "note": "City right-channel cross to far post" },
+      { "a": "kevin-de-bruyne", "b": "romelu-lukaku", "score": 0.84, "note": "Historic De Bruyne-Lukaku axis" },
+      { "a": "youri-tielemans", "b": "kevin-de-bruyne", "score": 0.72, "note": "Midfield 8-10 rotation" },
+      { "a": "amadou-onana", "b": "youri-tielemans", "score": 0.7, "note": "Villa double pivot" },
+      { "a": "thibaut-courtois", "b": "wout-faes", "score": 0.65, "note": "Goalkeeper-CB build-up after Courtois return" },
+      { "a": "leandro-trossard", "b": "kevin-de-bruyne", "score": 0.7, "note": "Front-third combinations" },
+      { "a": "jeremy-doku", "b": "lois-openda", "score": 0.66, "note": "New front-line pairing under Tedesco" },
+      { "a": "timothy-castagne", "b": "jeremy-doku", "score": 0.62, "note": "Right-side overlap" }
+    ]
+  },
+  "italy": {
+    "source": "manual-curation-2026-Q2",
+    "pairs": [
+      { "a": "alessandro-bastoni", "b": "federico-dimarco", "score": 0.86, "note": "Inter left-side build-up; pre-set diagonal" },
+      { "a": "nicolo-barella", "b": "alessandro-bastoni", "score": 0.78, "note": "Inter midfield-defense link" },
+      { "a": "sandro-tonali", "b": "nicolo-barella", "score": 0.8, "note": "Established 8-8 pair from 2020 cycle" },
+      { "a": "giovanni-di-lorenzo", "b": "alessandro-bastoni", "score": 0.7, "note": "Back-line rotation under Spalletti" },
+      { "a": "riccardo-calafiori", "b": "alessandro-bastoni", "score": 0.75, "note": "Modern left-side CB pair" },
+      { "a": "gianluigi-donnarumma", "b": "alessandro-bastoni", "score": 0.72, "note": "Build-up trigger from Donnarumma" },
+      { "a": "davide-frattesi", "b": "nicolo-barella", "score": 0.7, "note": "Inter late-arriving midfield runners" },
+      { "a": "federico-chiesa", "b": "nicolo-barella", "score": 0.68, "note": "Veteran right-side combination" }
+    ]
+  },
+  "japan": {
+    "source": "manual-curation-2026-Q2",
+    "pairs": [
+      { "a": "takefusa-kubo", "b": "kaoru-mitoma", "score": 0.82, "note": "Wide-pair architecture; inverted wingers" },
+      { "a": "wataru-endo", "b": "ao-tanaka", "score": 0.76, "note": "Double-pivot under Moriyasu" },
+      { "a": "daichi-kamada", "b": "takefusa-kubo", "score": 0.74, "note": "10-7 inside-channel pre-set" },
+      { "a": "ko-itakura", "b": "takehiro-tomiyasu", "score": 0.72, "note": "Veteran CB-RB partnership" },
+      { "a": "hidemasa-morita", "b": "wataru-endo", "score": 0.71, "note": "Sporting-Liverpool midfield blend" },
+      { "a": "ritsu-doan", "b": "takefusa-kubo", "score": 0.7, "note": "Right flank rotation" },
+      { "a": "ayase-ueda", "b": "kaoru-mitoma", "score": 0.66, "note": "Forward-winger combination" },
+      { "a": "hiroki-ito", "b": "ko-itakura", "score": 0.68, "note": "Bundesliga-shaped left CB pair" }
+    ]
+  },
+  "usa": {
+    "source": "manual-curation-2026-Q2",
+    "pairs": [
+      { "a": "christian-pulisic", "b": "weston-mckennie", "score": 0.78, "note": "Long-running national team axis" },
+      { "a": "weston-mckennie", "b": "yunus-musah", "score": 0.74, "note": "Box-to-box midfield rotation" },
+      { "a": "tyler-adams", "b": "weston-mckennie", "score": 0.76, "note": "6-8 pivot; established under Berhalter and successors" },
+      { "a": "antonee-robinson", "b": "christian-pulisic", "score": 0.79, "note": "Left-flank overlap; pre-set cutback pattern" },
+      { "a": "sergino-dest", "b": "christian-pulisic", "score": 0.68, "note": "Right-channel rotation when Pulisic drifts" },
+      { "a": "chris-richards", "b": "antonee-robinson", "score": 0.7, "note": "Left-side defensive cover pair" },
+      { "a": "yunus-musah", "b": "tyler-adams", "score": 0.72, "note": "AC Milan-rooted midfield blend" },
+      { "a": "folarin-balogun", "b": "christian-pulisic", "score": 0.67, "note": "Strike-creator emerging duo" },
+      { "a": "tim-weah", "b": "christian-pulisic", "score": 0.66, "note": "Wide rotation under Pochettino" }
+    ]
+  }
+}

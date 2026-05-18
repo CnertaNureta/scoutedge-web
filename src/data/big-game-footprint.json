@@ -1,0 +1,1587 @@
+{
+  "kylian-mbappe": {
+    "appearances": [
+      {
+        "matchId": "wc2018-r16-arg",
+        "ageAtMatch": 19,
+        "opponentSlug": "argentina",
+        "opponentName": "Argentina",
+        "stage": "r16",
+        "performanceRating": 9.3,
+        "goals": 2,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2018-final-cro",
+        "ageAtMatch": 19,
+        "opponentSlug": "croatia",
+        "opponentName": "Croatia",
+        "stage": "final",
+        "performanceRating": 8.6,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-r16-pol",
+        "ageAtMatch": 23,
+        "opponentSlug": "poland",
+        "opponentName": "Poland",
+        "stage": "r16",
+        "performanceRating": 9.0,
+        "goals": 2,
+        "assists": 1
+      },
+      {
+        "matchId": "wc2022-final-arg",
+        "ageAtMatch": 23,
+        "opponentSlug": "argentina",
+        "opponentName": "Argentina",
+        "stage": "final",
+        "performanceRating": 9.2,
+        "goals": 3,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2020-r16-sui",
+        "ageAtMatch": 22,
+        "opponentSlug": "switzerland",
+        "opponentName": "Switzerland",
+        "stage": "r16",
+        "performanceRating": 6.4,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-semi-esp",
+        "ageAtMatch": 25,
+        "opponentSlug": "spain",
+        "opponentName": "Spain",
+        "stage": "semi",
+        "performanceRating": 6.8,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2022-r16-rma",
+        "ageAtMatch": 23,
+        "opponentSlug": "real-madrid",
+        "opponentName": "Real Madrid",
+        "stage": "r16",
+        "performanceRating": 8.4,
+        "goals": 2,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "jude-bellingham": {
+    "appearances": [
+      {
+        "matchId": "wc2022-groupB-eng-irn",
+        "ageAtMatch": 19,
+        "opponentSlug": "iran",
+        "opponentName": "Iran",
+        "stage": "groupDecider",
+        "performanceRating": 8.4,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-quarter-fra",
+        "ageAtMatch": 19,
+        "opponentSlug": "france",
+        "opponentName": "France",
+        "stage": "quarter",
+        "performanceRating": 7.6,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-r16-svk",
+        "ageAtMatch": 21,
+        "opponentSlug": "slovakia",
+        "opponentName": "Slovakia",
+        "stage": "r16",
+        "performanceRating": 8.5,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-final-esp",
+        "ageAtMatch": 21,
+        "opponentSlug": "spain",
+        "opponentName": "Spain",
+        "stage": "final",
+        "performanceRating": 6.7,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2024-final-dor",
+        "ageAtMatch": 20,
+        "opponentSlug": "borussia-dortmund",
+        "opponentName": "Borussia Dortmund",
+        "stage": "final",
+        "performanceRating": 7.5,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2024-semi-bay",
+        "ageAtMatch": 20,
+        "opponentSlug": "bayern-munich",
+        "opponentName": "Bayern Munich",
+        "stage": "semi",
+        "performanceRating": 7.8,
+        "goals": 0,
+        "assists": 1
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "vinicius-jr": {
+    "appearances": [
+      {
+        "matchId": "ucl2022-final-liv",
+        "ageAtMatch": 21,
+        "opponentSlug": "liverpool",
+        "opponentName": "Liverpool",
+        "stage": "final",
+        "performanceRating": 8.6,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2022-quarter-che",
+        "ageAtMatch": 21,
+        "opponentSlug": "chelsea",
+        "opponentName": "Chelsea",
+        "stage": "quarter",
+        "performanceRating": 8.2,
+        "goals": 1,
+        "assists": 1
+      },
+      {
+        "matchId": "ucl2022-semi-mci",
+        "ageAtMatch": 21,
+        "opponentSlug": "manchester-city",
+        "opponentName": "Manchester City",
+        "stage": "semi",
+        "performanceRating": 7.9,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-r16-kor",
+        "ageAtMatch": 22,
+        "opponentSlug": "south-korea",
+        "opponentName": "South Korea",
+        "stage": "r16",
+        "performanceRating": 8.7,
+        "goals": 1,
+        "assists": 1
+      },
+      {
+        "matchId": "wc2022-quarter-cro",
+        "ageAtMatch": 22,
+        "opponentSlug": "croatia",
+        "opponentName": "Croatia",
+        "stage": "quarter",
+        "performanceRating": 6.5,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2024-final-dor",
+        "ageAtMatch": 23,
+        "opponentSlug": "borussia-dortmund",
+        "opponentName": "Borussia Dortmund",
+        "stage": "final",
+        "performanceRating": 8.1,
+        "goals": 1,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "erling-haaland": {
+    "appearances": [
+      {
+        "matchId": "ucl2023-final-int",
+        "ageAtMatch": 22,
+        "opponentSlug": "inter-milan",
+        "opponentName": "Inter Milan",
+        "stage": "final",
+        "performanceRating": 7.0,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2023-quarter-bay",
+        "ageAtMatch": 22,
+        "opponentSlug": "bayern-munich",
+        "opponentName": "Bayern Munich",
+        "stage": "quarter",
+        "performanceRating": 8.5,
+        "goals": 2,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2023-r16-rbl",
+        "ageAtMatch": 22,
+        "opponentSlug": "rb-leipzig",
+        "opponentName": "RB Leipzig",
+        "stage": "r16",
+        "performanceRating": 9.4,
+        "goals": 5,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2023-semi-rma",
+        "ageAtMatch": 22,
+        "opponentSlug": "real-madrid",
+        "opponentName": "Real Madrid",
+        "stage": "semi",
+        "performanceRating": 7.6,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2024-quarter-rma",
+        "ageAtMatch": 23,
+        "opponentSlug": "real-madrid",
+        "opponentName": "Real Madrid",
+        "stage": "quarter",
+        "performanceRating": 6.4,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "luka-modric": {
+    "appearances": [
+      {
+        "matchId": "wc2018-r16-den",
+        "ageAtMatch": 32,
+        "opponentSlug": "denmark",
+        "opponentName": "Denmark",
+        "stage": "r16",
+        "performanceRating": 7.5,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2018-semi-eng",
+        "ageAtMatch": 32,
+        "opponentSlug": "england",
+        "opponentName": "England",
+        "stage": "semi",
+        "performanceRating": 8.4,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2018-final-fra",
+        "ageAtMatch": 32,
+        "opponentSlug": "france",
+        "opponentName": "France",
+        "stage": "final",
+        "performanceRating": 7.6,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-quarter-bra",
+        "ageAtMatch": 37,
+        "opponentSlug": "brazil",
+        "opponentName": "Brazil",
+        "stage": "quarter",
+        "performanceRating": 8.2,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-semi-arg",
+        "ageAtMatch": 37,
+        "opponentSlug": "argentina",
+        "opponentName": "Argentina",
+        "stage": "semi",
+        "performanceRating": 6.8,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2018-final-liv",
+        "ageAtMatch": 32,
+        "opponentSlug": "liverpool",
+        "opponentName": "Liverpool",
+        "stage": "final",
+        "performanceRating": 7.9,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2022-final-liv",
+        "ageAtMatch": 36,
+        "opponentSlug": "liverpool",
+        "opponentName": "Liverpool",
+        "stage": "final",
+        "performanceRating": 7.5,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "joshua-kimmich": {
+    "appearances": [
+      {
+        "matchId": "wc2018-groupF-kor",
+        "ageAtMatch": 23,
+        "opponentSlug": "south-korea",
+        "opponentName": "South Korea",
+        "stage": "groupDecider",
+        "performanceRating": 6.4,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2020-r16-eng",
+        "ageAtMatch": 26,
+        "opponentSlug": "england",
+        "opponentName": "England",
+        "stage": "r16",
+        "performanceRating": 6.6,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-groupE-jpn",
+        "ageAtMatch": 27,
+        "opponentSlug": "japan",
+        "opponentName": "Japan",
+        "stage": "groupDecider",
+        "performanceRating": 6.5,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-quarter-esp",
+        "ageAtMatch": 29,
+        "opponentSlug": "spain",
+        "opponentName": "Spain",
+        "stage": "quarter",
+        "performanceRating": 6.8,
+        "goals": 0,
+        "assists": 1
+      },
+      {
+        "matchId": "ucl2020-final-psg",
+        "ageAtMatch": 25,
+        "opponentSlug": "psg",
+        "opponentName": "Paris Saint-Germain",
+        "stage": "final",
+        "performanceRating": 7.6,
+        "goals": 0,
+        "assists": 1
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "kevin-de-bruyne": {
+    "appearances": [
+      {
+        "matchId": "wc2018-quarter-bra",
+        "ageAtMatch": 27,
+        "opponentSlug": "brazil",
+        "opponentName": "Brazil",
+        "stage": "quarter",
+        "performanceRating": 8.5,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2018-semi-fra",
+        "ageAtMatch": 27,
+        "opponentSlug": "france",
+        "opponentName": "France",
+        "stage": "semi",
+        "performanceRating": 6.6,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2020-quarter-ita",
+        "ageAtMatch": 30,
+        "opponentSlug": "italy",
+        "opponentName": "Italy",
+        "stage": "quarter",
+        "performanceRating": 6.7,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2021-final-che",
+        "ageAtMatch": 29,
+        "opponentSlug": "chelsea",
+        "opponentName": "Chelsea",
+        "stage": "final",
+        "performanceRating": 5.8,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2023-final-int",
+        "ageAtMatch": 31,
+        "opponentSlug": "inter-milan",
+        "opponentName": "Inter Milan",
+        "stage": "final",
+        "performanceRating": 6.0,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2023-semi-rma",
+        "ageAtMatch": 31,
+        "opponentSlug": "real-madrid",
+        "opponentName": "Real Madrid",
+        "stage": "semi",
+        "performanceRating": 8.4,
+        "goals": 1,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "lionel-messi": {
+    "appearances": [
+      {
+        "matchId": "wc2014-final-ger",
+        "ageAtMatch": 27,
+        "opponentSlug": "germany",
+        "opponentName": "Germany",
+        "stage": "final",
+        "performanceRating": 6.4,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-groupC-sau",
+        "ageAtMatch": 35,
+        "opponentSlug": "saudi-arabia",
+        "opponentName": "Saudi Arabia",
+        "stage": "groupDecider",
+        "performanceRating": 6.5,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-r16-aus",
+        "ageAtMatch": 35,
+        "opponentSlug": "australia",
+        "opponentName": "Australia",
+        "stage": "r16",
+        "performanceRating": 8.7,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-quarter-ned",
+        "ageAtMatch": 35,
+        "opponentSlug": "netherlands",
+        "opponentName": "Netherlands",
+        "stage": "quarter",
+        "performanceRating": 8.5,
+        "goals": 1,
+        "assists": 1
+      },
+      {
+        "matchId": "wc2022-semi-cro",
+        "ageAtMatch": 35,
+        "opponentSlug": "croatia",
+        "opponentName": "Croatia",
+        "stage": "semi",
+        "performanceRating": 9.1,
+        "goals": 1,
+        "assists": 1
+      },
+      {
+        "matchId": "wc2022-final-fra",
+        "ageAtMatch": 35,
+        "opponentSlug": "france",
+        "opponentName": "France",
+        "stage": "final",
+        "performanceRating": 9.0,
+        "goals": 2,
+        "assists": 0
+      },
+      {
+        "matchId": "copa2021-final-bra",
+        "ageAtMatch": 34,
+        "opponentSlug": "brazil",
+        "opponentName": "Brazil",
+        "stage": "final",
+        "performanceRating": 7.8,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "harry-kane": {
+    "appearances": [
+      {
+        "matchId": "wc2018-r16-col",
+        "ageAtMatch": 24,
+        "opponentSlug": "colombia",
+        "opponentName": "Colombia",
+        "stage": "r16",
+        "performanceRating": 7.8,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2018-quarter-swe",
+        "ageAtMatch": 24,
+        "opponentSlug": "sweden",
+        "opponentName": "Sweden",
+        "stage": "quarter",
+        "performanceRating": 7.4,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2018-semi-cro",
+        "ageAtMatch": 24,
+        "opponentSlug": "croatia",
+        "opponentName": "Croatia",
+        "stage": "semi",
+        "performanceRating": 6.5,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2020-final-ita",
+        "ageAtMatch": 27,
+        "opponentSlug": "italy",
+        "opponentName": "Italy",
+        "stage": "final",
+        "performanceRating": 6.6,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-quarter-fra",
+        "ageAtMatch": 29,
+        "opponentSlug": "france",
+        "opponentName": "France",
+        "stage": "quarter",
+        "performanceRating": 6.8,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-final-esp",
+        "ageAtMatch": 30,
+        "opponentSlug": "spain",
+        "opponentName": "Spain",
+        "stage": "final",
+        "performanceRating": 6.0,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "bukayo-saka": {
+    "appearances": [
+      {
+        "matchId": "euro2020-final-ita",
+        "ageAtMatch": 19,
+        "opponentSlug": "italy",
+        "opponentName": "Italy",
+        "stage": "final",
+        "performanceRating": 5.8,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-r16-sen",
+        "ageAtMatch": 21,
+        "opponentSlug": "senegal",
+        "opponentName": "Senegal",
+        "stage": "r16",
+        "performanceRating": 7.4,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-quarter-fra",
+        "ageAtMatch": 21,
+        "opponentSlug": "france",
+        "opponentName": "France",
+        "stage": "quarter",
+        "performanceRating": 7.0,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-quarter-sui",
+        "ageAtMatch": 22,
+        "opponentSlug": "switzerland",
+        "opponentName": "Switzerland",
+        "stage": "quarter",
+        "performanceRating": 7.6,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-final-esp",
+        "ageAtMatch": 22,
+        "opponentSlug": "spain",
+        "opponentName": "Spain",
+        "stage": "final",
+        "performanceRating": 7.0,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "phil-foden": {
+    "appearances": [
+      {
+        "matchId": "euro2020-final-ita",
+        "ageAtMatch": 21,
+        "opponentSlug": "italy",
+        "opponentName": "Italy",
+        "stage": "final",
+        "performanceRating": 6.5,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-r16-sen",
+        "ageAtMatch": 22,
+        "opponentSlug": "senegal",
+        "opponentName": "Senegal",
+        "stage": "r16",
+        "performanceRating": 7.6,
+        "goals": 0,
+        "assists": 1
+      },
+      {
+        "matchId": "euro2024-r16-svk",
+        "ageAtMatch": 24,
+        "opponentSlug": "slovakia",
+        "opponentName": "Slovakia",
+        "stage": "r16",
+        "performanceRating": 6.5,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2023-final-int",
+        "ageAtMatch": 23,
+        "opponentSlug": "inter-milan",
+        "opponentName": "Inter Milan",
+        "stage": "final",
+        "performanceRating": 7.0,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "christian-pulisic": {
+    "appearances": [
+      {
+        "matchId": "wc2022-groupB-eng",
+        "ageAtMatch": 24,
+        "opponentSlug": "england",
+        "opponentName": "England",
+        "stage": "groupDecider",
+        "performanceRating": 7.2,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-groupB-irn",
+        "ageAtMatch": 24,
+        "opponentSlug": "iran",
+        "opponentName": "Iran",
+        "stage": "groupDecider",
+        "performanceRating": 8.2,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-r16-ned",
+        "ageAtMatch": 24,
+        "opponentSlug": "netherlands",
+        "opponentName": "Netherlands",
+        "stage": "r16",
+        "performanceRating": 6.8,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "copa2024-groupC-pan",
+        "ageAtMatch": 25,
+        "opponentSlug": "panama",
+        "opponentName": "Panama",
+        "stage": "groupDecider",
+        "performanceRating": 6.4,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "jamal-musiala": {
+    "appearances": [
+      {
+        "matchId": "euro2020-r16-eng",
+        "ageAtMatch": 18,
+        "opponentSlug": "england",
+        "opponentName": "England",
+        "stage": "r16",
+        "performanceRating": 6.2,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-groupE-jpn",
+        "ageAtMatch": 19,
+        "opponentSlug": "japan",
+        "opponentName": "Japan",
+        "stage": "groupDecider",
+        "performanceRating": 7.4,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-groupE-esp",
+        "ageAtMatch": 19,
+        "opponentSlug": "spain",
+        "opponentName": "Spain",
+        "stage": "groupDecider",
+        "performanceRating": 7.8,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-r16-den",
+        "ageAtMatch": 21,
+        "opponentSlug": "denmark",
+        "opponentName": "Denmark",
+        "stage": "r16",
+        "performanceRating": 8.1,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-quarter-esp",
+        "ageAtMatch": 21,
+        "opponentSlug": "spain",
+        "opponentName": "Spain",
+        "stage": "quarter",
+        "performanceRating": 7.0,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "florian-wirtz": {
+    "appearances": [
+      {
+        "matchId": "euro2024-groupA-sco",
+        "ageAtMatch": 21,
+        "opponentSlug": "scotland",
+        "opponentName": "Scotland",
+        "stage": "groupDecider",
+        "performanceRating": 8.1,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-r16-den",
+        "ageAtMatch": 21,
+        "opponentSlug": "denmark",
+        "opponentName": "Denmark",
+        "stage": "r16",
+        "performanceRating": 7.4,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-quarter-esp",
+        "ageAtMatch": 21,
+        "opponentSlug": "spain",
+        "opponentName": "Spain",
+        "stage": "quarter",
+        "performanceRating": 6.6,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "kim-min-jae": {
+    "appearances": [
+      {
+        "matchId": "wc2022-groupH-por",
+        "ageAtMatch": 26,
+        "opponentSlug": "portugal",
+        "opponentName": "Portugal",
+        "stage": "groupDecider",
+        "performanceRating": 7.6,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-r16-bra",
+        "ageAtMatch": 26,
+        "opponentSlug": "brazil",
+        "opponentName": "Brazil",
+        "stage": "r16",
+        "performanceRating": 5.6,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2024-r16-laz",
+        "ageAtMatch": 27,
+        "opponentSlug": "lazio",
+        "opponentName": "Lazio",
+        "stage": "r16",
+        "performanceRating": 7.2,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "son-heung-min": {
+    "appearances": [
+      {
+        "matchId": "wc2018-groupF-ger",
+        "ageAtMatch": 25,
+        "opponentSlug": "germany",
+        "opponentName": "Germany",
+        "stage": "groupDecider",
+        "performanceRating": 8.2,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-groupH-por",
+        "ageAtMatch": 30,
+        "opponentSlug": "portugal",
+        "opponentName": "Portugal",
+        "stage": "groupDecider",
+        "performanceRating": 7.5,
+        "goals": 0,
+        "assists": 1
+      },
+      {
+        "matchId": "wc2022-r16-bra",
+        "ageAtMatch": 30,
+        "opponentSlug": "brazil",
+        "opponentName": "Brazil",
+        "stage": "r16",
+        "performanceRating": 6.4,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "asiacup2023-semi-jor",
+        "ageAtMatch": 31,
+        "opponentSlug": "jordan",
+        "opponentName": "Jordan",
+        "stage": "semi",
+        "performanceRating": 5.8,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "lamine-yamal": {
+    "appearances": [
+      {
+        "matchId": "euro2024-r16-geo",
+        "ageAtMatch": 16,
+        "opponentSlug": "georgia",
+        "opponentName": "Georgia",
+        "stage": "r16",
+        "performanceRating": 7.8,
+        "goals": 0,
+        "assists": 1
+      },
+      {
+        "matchId": "euro2024-quarter-ger",
+        "ageAtMatch": 16,
+        "opponentSlug": "germany",
+        "opponentName": "Germany",
+        "stage": "quarter",
+        "performanceRating": 8.0,
+        "goals": 0,
+        "assists": 1
+      },
+      {
+        "matchId": "euro2024-semi-fra",
+        "ageAtMatch": 16,
+        "opponentSlug": "france",
+        "opponentName": "France",
+        "stage": "semi",
+        "performanceRating": 8.6,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-final-eng",
+        "ageAtMatch": 17,
+        "opponentSlug": "england",
+        "opponentName": "England",
+        "stage": "final",
+        "performanceRating": 8.2,
+        "goals": 0,
+        "assists": 1
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "dani-olmo": {
+    "appearances": [
+      {
+        "matchId": "euro2020-quarter-sui",
+        "ageAtMatch": 23,
+        "opponentSlug": "switzerland",
+        "opponentName": "Switzerland",
+        "stage": "quarter",
+        "performanceRating": 7.4,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2020-semi-ita",
+        "ageAtMatch": 23,
+        "opponentSlug": "italy",
+        "opponentName": "Italy",
+        "stage": "semi",
+        "performanceRating": 6.8,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-quarter-ger",
+        "ageAtMatch": 26,
+        "opponentSlug": "germany",
+        "opponentName": "Germany",
+        "stage": "quarter",
+        "performanceRating": 8.1,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-semi-fra",
+        "ageAtMatch": 26,
+        "opponentSlug": "france",
+        "opponentName": "France",
+        "stage": "semi",
+        "performanceRating": 8.2,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-final-eng",
+        "ageAtMatch": 26,
+        "opponentSlug": "england",
+        "opponentName": "England",
+        "stage": "final",
+        "performanceRating": 7.6,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "rodri": {
+    "appearances": [
+      {
+        "matchId": "euro2020-semi-ita",
+        "ageAtMatch": 25,
+        "opponentSlug": "italy",
+        "opponentName": "Italy",
+        "stage": "semi",
+        "performanceRating": 6.6,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-quarter-ger",
+        "ageAtMatch": 28,
+        "opponentSlug": "germany",
+        "opponentName": "Germany",
+        "stage": "quarter",
+        "performanceRating": 7.8,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-final-eng",
+        "ageAtMatch": 28,
+        "opponentSlug": "england",
+        "opponentName": "England",
+        "stage": "final",
+        "performanceRating": 8.0,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2023-final-int",
+        "ageAtMatch": 26,
+        "opponentSlug": "inter-milan",
+        "opponentName": "Inter Milan",
+        "stage": "final",
+        "performanceRating": 8.5,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2023-semi-rma",
+        "ageAtMatch": 26,
+        "opponentSlug": "real-madrid",
+        "opponentName": "Real Madrid",
+        "stage": "semi",
+        "performanceRating": 7.6,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "nico-williams": {
+    "appearances": [
+      {
+        "matchId": "euro2024-r16-geo",
+        "ageAtMatch": 21,
+        "opponentSlug": "georgia",
+        "opponentName": "Georgia",
+        "stage": "r16",
+        "performanceRating": 7.8,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-quarter-ger",
+        "ageAtMatch": 21,
+        "opponentSlug": "germany",
+        "opponentName": "Germany",
+        "stage": "quarter",
+        "performanceRating": 7.6,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-final-eng",
+        "ageAtMatch": 22,
+        "opponentSlug": "england",
+        "opponentName": "England",
+        "stage": "final",
+        "performanceRating": 8.3,
+        "goals": 1,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "pedri": {
+    "appearances": [
+      {
+        "matchId": "euro2020-r16-cro",
+        "ageAtMatch": 18,
+        "opponentSlug": "croatia",
+        "opponentName": "Croatia",
+        "stage": "r16",
+        "performanceRating": 8.4,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2020-semi-ita",
+        "ageAtMatch": 18,
+        "opponentSlug": "italy",
+        "opponentName": "Italy",
+        "stage": "semi",
+        "performanceRating": 8.1,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-r16-mar",
+        "ageAtMatch": 19,
+        "opponentSlug": "morocco",
+        "opponentName": "Morocco",
+        "stage": "r16",
+        "performanceRating": 6.4,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-quarter-ger",
+        "ageAtMatch": 21,
+        "opponentSlug": "germany",
+        "opponentName": "Germany",
+        "stage": "quarter",
+        "performanceRating": 6.2,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "rodrygo": {
+    "appearances": [
+      {
+        "matchId": "wc2022-r16-kor",
+        "ageAtMatch": 21,
+        "opponentSlug": "south-korea",
+        "opponentName": "South Korea",
+        "stage": "r16",
+        "performanceRating": 7.0,
+        "goals": 0,
+        "assists": 1
+      },
+      {
+        "matchId": "wc2022-quarter-cro",
+        "ageAtMatch": 21,
+        "opponentSlug": "croatia",
+        "opponentName": "Croatia",
+        "stage": "quarter",
+        "performanceRating": 6.2,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2022-semi-mci",
+        "ageAtMatch": 21,
+        "opponentSlug": "manchester-city",
+        "opponentName": "Manchester City",
+        "stage": "semi",
+        "performanceRating": 8.5,
+        "goals": 2,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2022-final-liv",
+        "ageAtMatch": 21,
+        "opponentSlug": "liverpool",
+        "opponentName": "Liverpool",
+        "stage": "final",
+        "performanceRating": 6.8,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "julian-alvarez": {
+    "appearances": [
+      {
+        "matchId": "wc2022-r16-aus",
+        "ageAtMatch": 22,
+        "opponentSlug": "australia",
+        "opponentName": "Australia",
+        "stage": "r16",
+        "performanceRating": 7.4,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-quarter-ned",
+        "ageAtMatch": 22,
+        "opponentSlug": "netherlands",
+        "opponentName": "Netherlands",
+        "stage": "quarter",
+        "performanceRating": 6.6,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-semi-cro",
+        "ageAtMatch": 22,
+        "opponentSlug": "croatia",
+        "opponentName": "Croatia",
+        "stage": "semi",
+        "performanceRating": 9.2,
+        "goals": 2,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-final-fra",
+        "ageAtMatch": 22,
+        "opponentSlug": "france",
+        "opponentName": "France",
+        "stage": "final",
+        "performanceRating": 7.2,
+        "goals": 0,
+        "assists": 1
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "lautaro-martinez": {
+    "appearances": [
+      {
+        "matchId": "wc2022-final-fra",
+        "ageAtMatch": 25,
+        "opponentSlug": "france",
+        "opponentName": "France",
+        "stage": "final",
+        "performanceRating": 6.4,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "copa2021-final-bra",
+        "ageAtMatch": 23,
+        "opponentSlug": "brazil",
+        "opponentName": "Brazil",
+        "stage": "final",
+        "performanceRating": 7.0,
+        "goals": 0,
+        "assists": 1
+      },
+      {
+        "matchId": "copa2024-final-col",
+        "ageAtMatch": 26,
+        "opponentSlug": "colombia",
+        "opponentName": "Colombia",
+        "stage": "final",
+        "performanceRating": 7.8,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2023-final-mci",
+        "ageAtMatch": 25,
+        "opponentSlug": "manchester-city",
+        "opponentName": "Manchester City",
+        "stage": "final",
+        "performanceRating": 7.0,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "antoine-griezmann": {
+    "appearances": [
+      {
+        "matchId": "wc2018-quarter-uru",
+        "ageAtMatch": 27,
+        "opponentSlug": "uruguay",
+        "opponentName": "Uruguay",
+        "stage": "quarter",
+        "performanceRating": 7.8,
+        "goals": 1,
+        "assists": 1
+      },
+      {
+        "matchId": "wc2018-final-cro",
+        "ageAtMatch": 27,
+        "opponentSlug": "croatia",
+        "opponentName": "Croatia",
+        "stage": "final",
+        "performanceRating": 8.4,
+        "goals": 1,
+        "assists": 1
+      },
+      {
+        "matchId": "euro2020-r16-sui",
+        "ageAtMatch": 30,
+        "opponentSlug": "switzerland",
+        "opponentName": "Switzerland",
+        "stage": "r16",
+        "performanceRating": 7.2,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-semi-mar",
+        "ageAtMatch": 31,
+        "opponentSlug": "morocco",
+        "opponentName": "Morocco",
+        "stage": "semi",
+        "performanceRating": 8.0,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-final-arg",
+        "ageAtMatch": 31,
+        "opponentSlug": "argentina",
+        "opponentName": "Argentina",
+        "stage": "final",
+        "performanceRating": 6.8,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "cristiano-ronaldo": {
+    "appearances": [
+      {
+        "matchId": "wc2018-groupB-esp",
+        "ageAtMatch": 33,
+        "opponentSlug": "spain",
+        "opponentName": "Spain",
+        "stage": "groupDecider",
+        "performanceRating": 9.0,
+        "goals": 3,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2018-r16-uru",
+        "ageAtMatch": 33,
+        "opponentSlug": "uruguay",
+        "opponentName": "Uruguay",
+        "stage": "r16",
+        "performanceRating": 5.8,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-groupH-gha",
+        "ageAtMatch": 37,
+        "opponentSlug": "ghana",
+        "opponentName": "Ghana",
+        "stage": "groupDecider",
+        "performanceRating": 7.0,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-r16-sui",
+        "ageAtMatch": 37,
+        "opponentSlug": "switzerland",
+        "opponentName": "Switzerland",
+        "stage": "r16",
+        "performanceRating": 5.8,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-quarter-mar",
+        "ageAtMatch": 37,
+        "opponentSlug": "morocco",
+        "opponentName": "Morocco",
+        "stage": "quarter",
+        "performanceRating": 5.5,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2016-final-fra",
+        "ageAtMatch": 31,
+        "opponentSlug": "france",
+        "opponentName": "France",
+        "stage": "final",
+        "performanceRating": 6.0,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "achraf-hakimi": {
+    "appearances": [
+      {
+        "matchId": "wc2022-r16-esp",
+        "ageAtMatch": 24,
+        "opponentSlug": "spain",
+        "opponentName": "Spain",
+        "stage": "r16",
+        "performanceRating": 8.6,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-quarter-por",
+        "ageAtMatch": 24,
+        "opponentSlug": "portugal",
+        "opponentName": "Portugal",
+        "stage": "quarter",
+        "performanceRating": 7.6,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-semi-fra",
+        "ageAtMatch": 24,
+        "opponentSlug": "france",
+        "opponentName": "France",
+        "stage": "semi",
+        "performanceRating": 6.8,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2024-quarter-bar",
+        "ageAtMatch": 25,
+        "opponentSlug": "barcelona",
+        "opponentName": "Barcelona",
+        "stage": "quarter",
+        "performanceRating": 8.0,
+        "goals": 1,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "cody-gakpo": {
+    "appearances": [
+      {
+        "matchId": "wc2022-groupA-sen",
+        "ageAtMatch": 23,
+        "opponentSlug": "senegal",
+        "opponentName": "Senegal",
+        "stage": "groupDecider",
+        "performanceRating": 7.6,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-r16-usa",
+        "ageAtMatch": 23,
+        "opponentSlug": "usa",
+        "opponentName": "USA",
+        "stage": "r16",
+        "performanceRating": 7.5,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-quarter-arg",
+        "ageAtMatch": 23,
+        "opponentSlug": "argentina",
+        "opponentName": "Argentina",
+        "stage": "quarter",
+        "performanceRating": 6.8,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "frenkie-de-jong": {
+    "appearances": [
+      {
+        "matchId": "wc2022-groupA-sen",
+        "ageAtMatch": 25,
+        "opponentSlug": "senegal",
+        "opponentName": "Senegal",
+        "stage": "groupDecider",
+        "performanceRating": 7.0,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-r16-usa",
+        "ageAtMatch": 25,
+        "opponentSlug": "usa",
+        "opponentName": "USA",
+        "stage": "r16",
+        "performanceRating": 7.6,
+        "goals": 1,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2022-quarter-arg",
+        "ageAtMatch": 25,
+        "opponentSlug": "argentina",
+        "opponentName": "Argentina",
+        "stage": "quarter",
+        "performanceRating": 6.8,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "thibaut-courtois": {
+    "appearances": [
+      {
+        "matchId": "wc2018-quarter-bra",
+        "ageAtMatch": 26,
+        "opponentSlug": "brazil",
+        "opponentName": "Brazil",
+        "stage": "quarter",
+        "performanceRating": 8.6,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "wc2018-semi-fra",
+        "ageAtMatch": 26,
+        "opponentSlug": "france",
+        "opponentName": "France",
+        "stage": "semi",
+        "performanceRating": 7.0,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "ucl2022-final-liv",
+        "ageAtMatch": 30,
+        "opponentSlug": "liverpool",
+        "opponentName": "Liverpool",
+        "stage": "final",
+        "performanceRating": 9.5,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  },
+  "gianluigi-donnarumma": {
+    "appearances": [
+      {
+        "matchId": "euro2020-semi-esp",
+        "ageAtMatch": 22,
+        "opponentSlug": "spain",
+        "opponentName": "Spain",
+        "stage": "semi",
+        "performanceRating": 8.4,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2020-final-eng",
+        "ageAtMatch": 22,
+        "opponentSlug": "england",
+        "opponentName": "England",
+        "stage": "final",
+        "performanceRating": 9.0,
+        "goals": 0,
+        "assists": 0
+      },
+      {
+        "matchId": "euro2024-r16-sui",
+        "ageAtMatch": 25,
+        "opponentSlug": "switzerland",
+        "opponentName": "Switzerland",
+        "stage": "r16",
+        "performanceRating": 5.6,
+        "goals": 0,
+        "assists": 0
+      }
+    ],
+    "source": "manual-curation-2026-Q2"
+  }
+}

@@ -1,0 +1,252 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    /* Smooth scrolling for anchor links and JS-driven scroll */
+    scroll-behavior: smooth;
+    /* Prevent text size inflation on orientation change (iOS) */
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-on-background font-body antialiased;
+    /* Momentum scrolling on iOS */
+    -webkit-overflow-scrolling: touch;
+    /* Disable tap highlight flash on touch */
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  /* ── Glass panel — green tinted ── */
+  .glass-panel {
+    background: rgba(51, 53, 51, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  /* ── Neon border card — gradient border on dark ── */
+  .neon-border-card {
+    position: relative;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(#121412, #121412) padding-box,
+      linear-gradient(135deg, #a0d494, #78a96e, #e9c400) border-box;
+  }
+
+  /* ── Hero gradients — cinematic ── */
+  .hero-gradient {
+    background: linear-gradient(
+      to bottom,
+      rgba(18, 20, 18, 0.1) 0%,
+      rgba(18, 20, 18, 0.3) 30%,
+      rgba(18, 20, 18, 0.7) 60%,
+      rgba(18, 20, 18, 0.98) 100%
+    );
+  }
+  .hero-gradient-left {
+    background: linear-gradient(
+      to right,
+      rgba(18, 20, 18, 0.85) 0%,
+      rgba(18, 20, 18, 0.5) 40%,
+      transparent 70%
+    );
+  }
+
+  /* ── Page container ── */
+  .page-container {
+    @apply max-w-[1440px] mx-auto px-6;
+  }
+
+  /* ── Mesh gradient background — multi-color glow ── */
+  .mesh-gradient {
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(160, 212, 148, 0.10) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(120, 169, 110, 0.07) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(233, 196, 0, 0.05) 0%, transparent 40%),
+      #121412;
+  }
+
+  /* ── Motion blur layer ── */
+  .motion-blur-layer {
+    background: linear-gradient(
+      135deg,
+      rgba(18, 20, 18, 0.6) 0%,
+      transparent 30%,
+      transparent 70%,
+      rgba(18, 20, 18, 0.4) 100%
+    );
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+  }
+
+  /* ── Scanline overlay — broadcast feel ── */
+  .scanline-overlay {
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+  }
+
+  /* ── Vignette effect ── */
+  .vignette {
+    background: radial-gradient(
+      ellipse at center,
+      transparent 50%,
+      rgba(0, 0, 0, 0.5) 100%
+    );
+  }
+
+  /* ── Grass texture — subtle repeating dot pattern ── */
+  .grass-texture {
+    background-image:
+      radial-gradient(circle, rgba(120, 169, 110, 0.5) 0.5px, transparent 0.5px),
+      radial-gradient(circle, rgba(120, 169, 110, 0.3) 0.5px, transparent 0.5px);
+    background-size: 12px 12px, 20px 20px;
+    background-position: 0 0, 6px 6px;
+  }
+
+  /* ── Glassmorphism hero card ── */
+  .glass-hero-card {
+    background: rgba(30, 32, 30, 0.55);
+    backdrop-filter: blur(24px) saturate(1.4);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  /* ── Neon glow text ── */
+  .neon-text {
+    color: #a0d494;
+    text-shadow:
+      0 0 10px rgba(160, 212, 148, 0.8),
+      0 0 20px rgba(160, 212, 148, 0.5),
+      0 0 40px rgba(160, 212, 148, 0.3);
+  }
+
+  /* ── Gradient text fill ── */
+  .gradient-text {
+    background: linear-gradient(135deg, #bcf0ae, #a0d494);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ── Text stroke — outline style ── */
+  .text-stroke {
+    -webkit-text-stroke: 1px rgba(226, 232, 240, 0.3);
+    color: transparent;
+  }
+
+  /* ── Stadium pitch lines — decorative ── */
+  .pitch-lines {
+    background-image:
+      linear-gradient(rgba(120, 169, 110, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120, 169, 110, 0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* ── Diagonal accent ── */
+  .diagonal-accent {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 85%);
+  }
+
+  /* ── Dashboard form components ── */
+  .btn-primary {
+    @apply bg-primary text-on-primary font-label text-sm font-bold uppercase tracking-wider px-6 py-3 rounded-xl hover:bg-primary-fixed transition-colors disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply bg-transparent border border-outline-variant text-on-surface-variant font-label text-sm font-bold uppercase tracking-wider px-6 py-3 rounded-xl hover:bg-white/[0.04] transition-colors;
+  }
+  .btn-destructive {
+    @apply bg-secondary text-on-secondary font-label text-sm font-bold uppercase tracking-wider px-6 py-3 rounded-xl hover:brightness-110 transition-all disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .input-field {
+    @apply w-full bg-surface-container-low border border-outline-variant rounded-xl px-4 py-3 font-body text-sm text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-colors;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+  .stagger-6 { animation-delay: 0.6s; }
+}
+
+/* ── Safe area insets — notch / Dynamic Island / home bar support ── */
+@layer utilities {
+  .safe-area-inset-top    { padding-top:    env(safe-area-inset-top, 0px); }
+  .safe-area-inset-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .safe-area-inset-left   { padding-left:   env(safe-area-inset-left, 0px); }
+  .safe-area-inset-right  { padding-right:  env(safe-area-inset-right, 0px); }
+
+  /* touch-action helpers — enable precise gesture control */
+  .touch-pan-y  { touch-action: pan-y; }
+  .touch-pan-x  { touch-action: pan-x; }
+  .touch-none   { touch-action: none; }
+  .touch-auto   { touch-action: auto; }
+
+  /* Prevent native overscroll/bounce on carousels and sidebars */
+  .overscroll-none { overscroll-behavior: none; }
+  .overscroll-contain { overscroll-behavior: contain; }
+}
+
+@layer base {
+  /* Prevent native pull-to-refresh on mobile browsers — our custom P2R handles it */
+  body {
+    overscroll-behavior-y: contain;
+  }
+}
+
+/* Focus-visible — prominent ring for keyboard users, invisible for mouse */
+@layer base {
+  :focus-visible {
+    outline: 2px solid #a0d494;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  /* Links and inline elements get a tighter offset */
+  a:focus-visible,
+  button:focus-visible,
+  [role="button"]:focus-visible {
+    outline-offset: 3px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .motion-blur-layer {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .scanline-overlay {
+    display: none;
+  }
+}

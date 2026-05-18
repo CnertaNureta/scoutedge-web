@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+
+# misc
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# env
+.env
+.env.local
+.env.production
+
+# runtime ingest artifacts
+logs/api-football/
+logs/*.log
+.vercel
+supabase/.temp/
+.claude/worktrees/
+test-results/
+logs/migrate-loop-*.log
+logs/migration-*/
+
+# serwist-generated service worker (rebuilt on every `next build`)
+public/sw.js
+public/sw.js.map
+public/swe-worker-*.js
