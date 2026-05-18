@@ -2,6 +2,10 @@
   "name": "worldcapiq-web",
   "version": "0.1.0",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@gitlab.com:zerozone-group1/scoutedge.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -1,0 +1,167 @@
+# =============================================================================
+# GitLab CI/CD pipeline for ScoutEdge
+# Ports .github/workflows/ci.yml + scoutedge_intelligence_cron.yml
+#
+# REQUIRED GitLab CI/CD Variables (Settings → CI/CD → Variables):
+#   Build secrets:
+#     NEXT_PUBLIC_SUPABASE_URL
+#     NEXT_PUBLIC_SUPABASE_ANON_KEY
+#     NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+#   Cron secrets:
+#     ANTHROPIC_API_KEY
+#     API_FOOTBALL_KEY
+#     DATABASE_URL              (= local SUPABASE_DB_URL)
+#     ODDS_API_KEY              (= local THE_ODDS_API_KEY)
+#     SCOUTEDGE_WEEKLY_WEBHOOK  (Slack/Discord webhook — recover from source)
+#
+# REQUIRED Scheduled Pipelines (Settings → CI/CD → Schedules), each sets JOB_NAME:
+#   poly_snapshot      cron: 0 * * * *      JOB_NAME=poly_snapshot
+#   attribution        cron: */30 * * * *   JOB_NAME=attribution
+#   precompute         cron: 0 */6 * * *    JOB_NAME=precompute
+#   weekly_report      cron: 0 23 * * 0     JOB_NAME=weekly_report
+#   backfill_results   cron: 0 3 * * *      JOB_NAME=backfill_results
+#   seed_elo           cron: 0 4 * * *      JOB_NAME=seed_elo
+# =============================================================================
+
+stages:
+  - validate
+  - build
+  - intelligence
+
+default:
+  interruptible: true
+
+# -----------------------------------------------------------------------------
+# CI: Node lint / typecheck / test / build (push + MR, NOT scheduled)
+# -----------------------------------------------------------------------------
+
+.node-base:
+  image: node:24
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+  before_script:
+    - npm ci --cache .npm --prefer-offline
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+lint:
+  extends: .node-base
+  stage: validate
+  script:
+    - npm run lint
+
+typecheck:
+  extends: .node-base
+  stage: validate
+  script:
+    - npm run typecheck
+
+test:
+  extends: .node-base
+  stage: validate
+  script:
+    - npm run test
+
+build:
+  extends: .node-base
+  stage: build
+  needs: [lint, typecheck, test]
+  script:
+    - npm run build
+  variables:
+    NEXT_PUBLIC_SUPABASE_URL: $NEXT_PUBLIC_SUPABASE_URL
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: $NEXT_PUBLIC_SUPABASE_ANON_KEY
+    NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: $NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+  # Vercel handles production build/deploy — this is just a safety gate.
+
+# -----------------------------------------------------------------------------
+# Intelligence cron jobs (scoutedge_intelligence/ — Python 3.11)
+# Triggered only by scheduled pipelines with JOB_NAME variable set
+# -----------------------------------------------------------------------------
+
+.intel-base:
+  image: python:3.11
+  cache:
+    key: pip-3.11
+    paths:
+      - .cache/pip
+  variables:
+    PIP_CACHE_DIR: $CI_PROJECT_DIR/.cache/pip
+    DATABASE_URL: $DATABASE_URL
+    ANTHROPIC_API_KEY: $ANTHROPIC_API_KEY
+    ODDS_API_KEY: $ODDS_API_KEY
+    API_FOOTBALL_KEY: $API_FOOTBALL_KEY
+  before_script:
+    - cd scoutedge_intelligence
+    - pip install -e ".[dev]"
+
+poly_snapshot:
+  extends: .intel-base
+  stage: intelligence
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $JOB_NAME == "poly_snapshot"'
+  script:
+    - python -m scoutedge_intelligence.scripts.poly_snapshot
+
+attribution:
+  extends: .intel-base
+  stage: intelligence
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $JOB_NAME == "attribution"'
+  script:
+    - python -m scoutedge_intelligence.scripts.run_attribution
+
+precompute:
+  extends: .intel-base
+  stage: intelligence
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $JOB_NAME == "precompute"'
+  script:
+    - python -m scoutedge_intelligence.scripts.precompute_predictions
+
+weekly_report:
+  extends: .intel-base
+  stage: intelligence
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $JOB_NAME == "weekly_report"'
+  script:
+    - mkdir -p artifacts/weekly
+    - >
+      python -m scoutedge_intelligence.scripts.weekly_report
+      --output-dir artifacts/weekly
+      --webhook-url "$SCOUTEDGE_WEEKLY_WEBHOOK"
+  artifacts:
+    when: always
+    paths:
+      - scoutedge_intelligence/artifacts/weekly/
+    expire_in: 30 days
+
+backfill_results:
+  extends: .intel-base
+  stage: intelligence
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $JOB_NAME == "backfill_results"'
+  script:
+    # NOTE: confirm flag name with scoutedge_intelligence.scripts.backfill_match_results --help
+    - mkdir -p artifacts/backfill
+    - python -m scoutedge_intelligence.scripts.backfill_match_results
+  artifacts:
+    when: always
+    paths:
+      - scoutedge_intelligence/artifacts/backfill/
+    expire_in: 30 days
+
+seed_elo:
+  extends: .intel-base
+  stage: intelligence
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $JOB_NAME == "seed_elo"'
+  script:
+    - python -m scoutedge_intelligence.scripts.seed_elo
