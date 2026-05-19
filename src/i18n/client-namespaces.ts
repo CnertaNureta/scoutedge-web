@@ -59,6 +59,7 @@ export const CLIENT_NAMESPACES = [
   'predictPage',
   'pricingTiers',
   'schedulePage',
+  'scoutPassDashboard',
   'share',
   'squadDepth',
   'squadRoster',
