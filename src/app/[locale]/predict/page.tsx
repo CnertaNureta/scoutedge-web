@@ -6,6 +6,7 @@ import { Link } from '@/i18n/navigation'
 import { useAuth } from '@/contexts/AuthContext'
 import { useApi } from '@/hooks/useApi'
 import GlassCard from '@/components/ui/GlassCard'
+import MatchAiPanel from '@/components/predict/MatchAiPanel'
 
 interface Match {
   id: string
@@ -262,6 +263,12 @@ export default function PredictPage() {
                   </button>
                 )}
               </div>
+
+              {user?.id && (
+                <div className="mt-4">
+                  <MatchAiPanel matchId={match.id} userId={user.id} />
+                </div>
+              )}
             </GlassCard>
           )
         })}
