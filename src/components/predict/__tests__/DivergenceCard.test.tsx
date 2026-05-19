@@ -322,3 +322,107 @@ describe('DivergenceCard — Polymarket source', () => {
     expect(screen.queryByLabelText(/Poly probabilities/i)).not.toBeInTheDocument()
   })
 })
+
+// ---------------------------------------------------------------------------
+// 9. Challenge panel: Cancel closes form without calling the bridge
+// ---------------------------------------------------------------------------
+
+describe('DivergenceCard — Challenge panel cancel', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  it('clicking Cancel closes the challenge panel and does not POST', async () => {
+    const { postDivergenceFeedback } = await import('@/lib/prediction-bridge')
+
+    render(<DivergenceCard {...defaultProps} initialExpanded={true} />)
+
+    const challengeBtn = screen.getByRole('button', { name: /challenge this prediction/i })
+    await userEvent.click(challengeBtn)
+
+    // Panel open, aria-expanded reflects it
+    expect(challengeBtn).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('region', { name: /submit challenge/i })).toBeInTheDocument()
+
+    const cancelBtn = screen.getByRole('button', { name: /^cancel$/i })
+    await userEvent.click(cancelBtn)
+
+    await waitFor(() => {
+      expect(screen.queryByRole('region', { name: /submit challenge/i })).not.toBeInTheDocument()
+    })
+    expect(challengeBtn).toHaveAttribute('aria-expanded', 'false')
+    expect(postDivergenceFeedback).not.toHaveBeenCalled()
+  })
+})
+
+// ---------------------------------------------------------------------------
+// 10. Challenge panel: valid sum hint surfaces
+// ---------------------------------------------------------------------------
+
+describe('DivergenceCard — Challenge panel sum hint', () => {
+  it('shows the valid-sum hint with ✓ marker when probs total exactly 1.0', async () => {
+    render(<DivergenceCard {...defaultProps} initialExpanded={true} />)
+
+    await userEvent.click(screen.getByRole('button', { name: /challenge this prediction/i }))
+
+    const panel = screen.getByRole('region', { name: /submit challenge/i })
+    await userEvent.type(within(panel).getByLabelText(/home win/i), '0.6')
+    await userEvent.type(within(panel).getByLabelText(/^draw$/i), '0.25')
+    await userEvent.type(within(panel).getByLabelText(/away win/i), '0.15')
+
+    // "Sum: 1.00 ✓" hint visible
+    expect(within(panel).getByText(/Sum: 1\.00 ✓/)).toBeInTheDocument()
+    expect(within(panel).queryByText(/Sum must equal 1\.00/)).not.toBeInTheDocument()
+  })
+})
+
+// ---------------------------------------------------------------------------
+// 11. Best-effort: bridge rejection does not throw out of click handler
+// ---------------------------------------------------------------------------
+
+describe('DivergenceCard — error tolerance', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  it('Agree click still fires onAction("agreed") when postDivergenceFeedback rejects', async () => {
+    const { postDivergenceFeedback } = await import('@/lib/prediction-bridge')
+    vi.mocked(postDivergenceFeedback).mockRejectedValueOnce(new Error('network down'))
+
+    const onAction = vi.fn()
+    render(<DivergenceCard {...defaultProps} initialExpanded={true} onAction={onAction} />)
+
+    const agreeBtn = screen.getByRole('button', { name: /agree with ai/i })
+    await userEvent.click(agreeBtn)
+
+    // onAction still fires — best-effort error swallowing
+    await waitFor(() => {
+      expect(onAction).toHaveBeenCalledWith('agreed')
+    })
+
+    // Component still renders (didn't crash)
+    expect(screen.getByRole('button', { name: /agree with ai/i })).toBeInTheDocument()
+  })
+
+  it('Challenge submit still closes panel + fires onAction("challenged") when POST rejects', async () => {
+    const { postDivergenceFeedback } = await import('@/lib/prediction-bridge')
+    vi.mocked(postDivergenceFeedback).mockRejectedValueOnce(new Error('5xx'))
+
+    const onAction = vi.fn()
+    render(<DivergenceCard {...defaultProps} initialExpanded={true} onAction={onAction} />)
+
+    await userEvent.click(screen.getByRole('button', { name: /challenge this prediction/i }))
+
+    const panel = screen.getByRole('region', { name: /submit challenge/i })
+    await userEvent.type(within(panel).getByLabelText(/home win/i), '0.5')
+    await userEvent.type(within(panel).getByLabelText(/^draw$/i), '0.3')
+    await userEvent.type(within(panel).getByLabelText(/away win/i), '0.2')
+
+    await userEvent.click(screen.getByRole('button', { name: /submit challenge/i }))
+
+    await waitFor(() => {
+      expect(onAction).toHaveBeenCalledWith('challenged')
+      expect(screen.queryByRole('region', { name: /submit challenge/i })).not.toBeInTheDocument()
+    })
+  })
+})
