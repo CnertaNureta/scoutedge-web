@@ -51,6 +51,11 @@ export default function NewsletterSignup({
       }
 
       setSubmitted(true)
+      try {
+        localStorage.setItem('newsletterSubscribed', '1')
+      } catch {
+        /* storage blocked — ignore */
+      }
     } catch {
       setError(t('errorGeneric'))
     } finally {
