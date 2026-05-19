@@ -25,19 +25,27 @@ const SAFETY_KEYS: Record<HostCity['safety']['level'], 'safetyVerySafe' | 'safet
   caution: 'safetyCaution',
 }
 
-export const metadata: Metadata = {
-  title: 'World Cup 2026 Host Cities — Fan Guide to All 16 Venues',
-  description:
-    'Complete fan guide to all 16 World Cup 2026 host cities across the USA, Canada, and Mexico. Hotels, transport, match schedules, and travel tips.',
-  keywords:
-    'World Cup 2026 host cities, World Cup 2026 venues, World Cup 2026 stadiums, World Cup 2026 travel guide',
-  alternates: { canonical: 'https://kickoracle.com/cities' },
-  ...buildOGMeta({
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  return {
     title: 'World Cup 2026 Host Cities — Fan Guide to All 16 Venues',
     description:
-      'Complete fan guide to all 16 World Cup 2026 host cities across the USA, Canada, and Mexico.',
-    url: 'https://kickoracle.com/cities',
-  }),
+      'Complete fan guide to all 16 World Cup 2026 host cities across the USA, Canada, and Mexico. Hotels, transport, match schedules, and travel tips.',
+    keywords:
+      'World Cup 2026 host cities, World Cup 2026 venues, World Cup 2026 stadiums, World Cup 2026 travel guide',
+    alternates: { canonical: 'https://kickoracle.com/cities' },
+    ...buildOGMeta({
+      title: 'World Cup 2026 Host Cities — Fan Guide to All 16 Venues',
+      description:
+        'Complete fan guide to all 16 World Cup 2026 host cities across the USA, Canada, and Mexico.',
+      url: 'https://kickoracle.com/cities',
+      locale,
+    }),
+  }
 }
 
 function SafetyBadge({ level, label }: { level: HostCity['safety']['level']; label: string }) {

@@ -31,21 +31,27 @@ const FAQ_KEYS = [
   { question: 'q6', answer: 'a6' },
 ] as const
 
-const ogData = buildOGMeta({
-  title: 'World Cup 2026 Volunteer Guide — How to Apply',
-  description:
-    'Complete guide to volunteering at the 2026 FIFA World Cup. Requirements, benefits, roles, and how to apply for one of 30,000 volunteer positions across 16 host cities.',
-  url: 'https://kickoracle.com/volunteer',
-})
-
-export const metadata: Metadata = {
-  title: 'World Cup 2026 Volunteer Guide — How to Apply',
-  description:
-    'Complete guide to volunteering at the 2026 FIFA World Cup. Requirements, benefits, roles, and how to apply across 16 host cities.',
-  keywords: 'World Cup 2026 volunteer, FIFA volunteer 2026, volunteer roles, volunteer requirements',
-  alternates: { canonical: 'https://kickoracle.com/volunteer' },
-  robots: { index: false, follow: true },
-  ...ogData,
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  return {
+    title: 'World Cup 2026 Volunteer Guide — How to Apply',
+    description:
+      'Complete guide to volunteering at the 2026 FIFA World Cup. Requirements, benefits, roles, and how to apply across 16 host cities.',
+    keywords: 'World Cup 2026 volunteer, FIFA volunteer 2026, volunteer roles, volunteer requirements',
+    alternates: { canonical: 'https://kickoracle.com/volunteer' },
+    robots: { index: false, follow: true },
+    ...buildOGMeta({
+      title: 'World Cup 2026 Volunteer Guide — How to Apply',
+      description:
+        'Complete guide to volunteering at the 2026 FIFA World Cup. Requirements, benefits, roles, and how to apply for one of 30,000 volunteer positions across 16 host cities.',
+      url: 'https://kickoracle.com/volunteer',
+      locale,
+    }),
+  }
 }
 
 export default async function VolunteerPage() {
