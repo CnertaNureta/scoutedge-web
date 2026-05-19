@@ -1522,19 +1522,19 @@
       "feature3": "Gelişmiş yapay zeka tahminleri",
       "feature4": "Pazar istihbaratı paneli",
       "feature5": "Özel karşılaştırma raporları",
-      "feature6": "Reklamsız",
-      "feature7": "Tahmin oyunu premium"
+      "feature6": "Braket simülatörü",
+      "feature7": "Oyuncu izleme listesi ve uyarıları",
+      "feature8": "Reklamsız",
+      "feature9": "Tahmin oyunu premium"
     },
     "scoutPass": {
       "feature1": "Tournament Pass'in her şeyi",
-      "feature2": "Canlı kazanma olasılığı motoru",
-      "feature3": "Taktik değişim algılaması",
-      "feature4": "Braket simülatörü",
-      "feature5": "Gözlemci seviyesi maç raporları",
-      "feature6": "Oyuncu izleme listesi ve uyarıları",
-      "feature7": "Özel analitik çalışma alanı",
-      "feature8": "Veri dışa aktarma (CSV/PDF)",
-      "feature9": "İçeriğe erken erişim"
+      "feature2": "Canlı Edge motoru — model olasılığı vs bahis oranları",
+      "feature3": "Maç içi taktiksel Edge uyarıları",
+      "feature4": "Telegram ve Webhook ile sinyal gönderimi",
+      "feature5": "Bahis oranı takibi ve ROI geçmişi",
+      "feature6": "Gözlemci seviyesi maç raporları",
+      "feature7": "Veri dışa aktarma (CSV/PDF)"
     }
   },
   "pkBattle": {

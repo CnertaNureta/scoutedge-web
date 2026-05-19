@@ -1522,19 +1522,19 @@
       "feature3": "고급 AI 예측",
       "feature4": "마켓 인텔리전스 대시보드",
       "feature5": "맞춤 비교 리포트",
-      "feature6": "광고 없음",
-      "feature7": "예측 게임 프리미엄"
+      "feature6": "브래킷 시뮬레이터",
+      "feature7": "선수 워치리스트 & 알림",
+      "feature8": "광고 없음",
+      "feature9": "예측 게임 프리미엄"
     },
     "scoutPass": {
       "feature1": "Tournament Pass의 모든 것",
-      "feature2": "라이브 승률 엔진",
-      "feature3": "전술 변화 감지",
-      "feature4": "브래킷 시뮬레이터",
-      "feature5": "스카우트 수준 경기 리포트",
-      "feature6": "선수 워치리스트 & 알림",
-      "feature7": "맞춤 분석 워크스페이스",
-      "feature8": "데이터 내보내기 (CSV/PDF)",
-      "feature9": "콘텐츠 조기 액세스"
+      "feature2": "실시간 Edge 엔진 — 모델 확률 vs 북메이커 배당",
+      "feature3": "경기 중 전술 Edge 알림",
+      "feature4": "Telegram & Webhook 시그널 푸시",
+      "feature5": "북메이커 배당 추적 & ROI 이력",
+      "feature6": "스카우트 수준 경기 리포트",
+      "feature7": "데이터 내보내기 (CSV/PDF)"
     }
   },
   "pkBattle": {

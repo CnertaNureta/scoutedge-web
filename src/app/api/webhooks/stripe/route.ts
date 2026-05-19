@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getStripe, STRIPE_CONFIG, getWebhookSecret } from '@/lib/stripe'
+import { getStripe, getWebhookSecret } from '@/lib/stripe'
 import { getSupabaseAdmin } from '@/lib/supabase-server'
 import { generateApiKey } from '@/lib/api-keys'
 import { API_CANCELLATION_GRACE_DAYS, API_EVENT_EXPIRY_ISO } from '@/lib/api-subscription-types'
@@ -117,80 +117,25 @@ export async function POST(req: NextRequest) {
           break
         }
 
-        const plan = session.metadata?.plan as 'monthly' | 'tournament' | undefined
-
-        if (session.mode === 'subscription' && session.subscription) {
-          const sub = await getStripe().subscriptions.retrieve(
-            session.subscription as string
-          )
-          await upsertSubscription(admin, sub, userId, plan ?? 'monthly')
-        } else if (session.mode === 'payment' && plan === 'tournament') {
-          await admin.from('subscriptions').upsert({
-            id: session.id,
-            user_id: userId,
-            stripe_customer_id: session.customer as string,
-            stripe_price_id: STRIPE_CONFIG.proTournamentPriceId,
-            plan: 'tournament',
-            status: 'active',
-            current_period_start: new Date().toISOString(),
-            current_period_end: API_EVENT_EXPIRY_ISO,
-            cancel_at_period_end: false,
-          })
-          await admin
-            .from('user_profiles')
-            .update({ subscription_tier: 'pro' })
-            .eq('id', userId)
-        }
         break
       }
 
       case 'customer.subscription.updated': {
         const sub = event.data.object as Stripe.Subscription
-        const userId = await getUserIdFromCustomer(admin, sub.customer as string)
 
         const linkedApiKeys = await getApiKeysForSubscription(admin, sub.id)
         if (linkedApiKeys.length > 0) {
           await handleApiSubscriptionUpdate(admin, sub, linkedApiKeys)
-          break
-        }
-
-        if (userId) {
-          await upsertSubscription(admin, sub, userId)
         }
         break
       }
 
       case 'customer.subscription.deleted': {
         const sub = event.data.object as Stripe.Subscription
-        const userId = await getUserIdFromCustomer(admin, sub.customer as string)
 
         const linkedApiKeys = await getApiKeysForSubscription(admin, sub.id)
         if (linkedApiKeys.length > 0) {
           await handleApiSubscriptionCancelled(admin, linkedApiKeys)
-          break
-        }
-
-        await admin
-          .from('subscriptions')
-          .update({
-            status: 'canceled',
-            canceled_at: new Date().toISOString(),
-          })
-          .eq('id', sub.id)
-
-        if (userId) {
-          const { data: activeSubs } = await admin
-            .from('subscriptions')
-            .select('id')
-            .eq('user_id', userId)
-            .in('status', ['active', 'trialing'])
-
-          if (!activeSubs?.length) {
-            await admin
-              .from('user_profiles')
-              .update({ subscription_tier: 'free' })
-              .eq('id', userId)
-          }
         }
         break
       }
@@ -199,12 +144,6 @@ export async function POST(req: NextRequest) {
         const invoice = event.data.object as Stripe.Invoice
         const subId = getSubscriptionIdFromInvoice(invoice)
         if (subId) {
-          await admin
-            .from('subscriptions')
-            .update({ status: 'past_due' })
-            .eq('id', subId)
-
-          // Also throttle linked API keys immediately
           const linkedApiKeys = await getApiKeysForSubscription(admin, subId)
           for (const key of linkedApiKeys) {
             if (key.is_active) {
@@ -233,58 +172,6 @@ function getSubscriptionIdFromInvoice(invoice: Stripe.Invoice): string | null {
   const subscription = invoice.parent?.subscription_details?.subscription
   if (!subscription) return null
   return typeof subscription === 'string' ? subscription : subscription.id
-}
-
-async function upsertSubscription(
-  admin: ReturnType<typeof getSupabaseAdmin>,
-  sub: Stripe.Subscription,
-  userId: string,
-  plan?: string,
-) {
-  const priceId = sub.items.data[0]?.price.id ?? ''
-  const resolvedPlan = plan ??
-    (priceId === STRIPE_CONFIG.proTournamentPriceId ? 'tournament' : 'monthly')
-
-  // Basil API uses start_date instead of current_period_start.
-  // For current_period_end, use cancel_at or billing_cycle_anchor + 1 month.
-  const periodStart = new Date(sub.start_date * 1000).toISOString()
-  const periodEnd = sub.cancel_at
-    ? new Date(sub.cancel_at * 1000).toISOString()
-    : null
-
-  await admin.from('subscriptions').upsert({
-    id: sub.id,
-    user_id: userId,
-    stripe_customer_id: sub.customer as string,
-    stripe_price_id: priceId,
-    plan: resolvedPlan,
-    status: sub.status,
-    current_period_start: periodStart,
-    current_period_end: periodEnd,
-    cancel_at_period_end: sub.cancel_at_period_end,
-  })
-
-  if (['active', 'trialing'].includes(sub.status)) {
-    await admin
-      .from('user_profiles')
-      .update({ subscription_tier: 'pro' })
-      .eq('id', userId)
-  } else {
-    const { data: otherActive } = await admin
-      .from('subscriptions')
-      .select('id')
-      .eq('user_id', userId)
-      .in('status', ['active', 'trialing'])
-      .neq('id', sub.id)
-      .limit(1)
-
-    if (!otherActive?.length) {
-      await admin
-        .from('user_profiles')
-        .update({ subscription_tier: 'free' })
-        .eq('id', userId)
-    }
-  }
 }
 
 async function fulfillBoosterPurchase(
@@ -328,18 +215,6 @@ async function fulfillBoosterPurchase(
     status: 'active',
     expires_at: expiresAt,
   })
-}
-
-async function getUserIdFromCustomer(
-  admin: ReturnType<typeof getSupabaseAdmin>,
-  customerId: string,
-): Promise<string | null> {
-  const { data } = await admin
-    .from('user_profiles')
-    .select('id')
-    .eq('stripe_customer_id', customerId)
-    .single()
-  return data?.id ?? null
 }
 
 interface LinkedApiKey {

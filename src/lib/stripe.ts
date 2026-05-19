@@ -24,9 +24,6 @@ export const STRIPE_CONFIG = {
   scoutPassPriceId: process.env.STRIPE_SCOUT_PASS_PRICE_ID ?? '',
   apiDeveloperPriceId: process.env.STRIPE_API_DEVELOPER_PRICE_ID ?? '',
   apiProfessionalPriceId: process.env.STRIPE_API_PROFESSIONAL_PRICE_ID ?? '',
-  /** @deprecated kept for webhook backward compat with old subscriptions */
-  proMonthlyPriceId: process.env.STRIPE_PRO_MONTHLY_PRICE_ID ?? '',
-  proTournamentPriceId: process.env.STRIPE_PRO_TOURNAMENT_PRICE_ID ?? '',
   apiBasicPriceId: process.env.STRIPE_API_BASIC_PRICE_ID ?? '',
   apiAdvancedPriceId: process.env.STRIPE_API_ADVANCED_PRICE_ID ?? '',
   apiEventPriceId: process.env.STRIPE_API_EVENT_PRICE_ID ?? '',

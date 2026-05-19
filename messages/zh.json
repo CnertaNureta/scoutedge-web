@@ -1179,19 +1179,19 @@
       "feature3": "进阶 AI 预测",
       "feature4": "市场情报看板",
       "feature5": "自定义对比报告",
-      "feature6": "无广告体验",
-      "feature7": "预测游戏高级权益"
+      "feature6": "淘汰赛模拟器",
+      "feature7": "球员关注列表与提醒",
+      "feature8": "无广告体验",
+      "feature9": "预测游戏高级权益"
     },
     "scoutPass": {
       "feature1": "包含赛事通行证全部内容",
-      "feature2": "实时胜率引擎",
-      "feature3": "战术变化侦测",
-      "feature4": "淘汰赛模拟器",
-      "feature5": "球探级比赛报告",
-      "feature6": "球员关注列表与提醒",
-      "feature7": "自定义分析工作区",
-      "feature8": "数据导出（CSV/PDF）",
-      "feature9": "内容抢先访问"
+      "feature2": "实时 Edge 引擎（模型胜率 vs 庄家赔率）",
+      "feature3": "盘中战术 Edge 警报",
+      "feature4": "Telegram / Webhook 实时信号推送",
+      "feature5": "庄家赔率追踪与 ROI 历史",
+      "feature6": "球探级比赛报告",
+      "feature7": "数据导出（CSV/PDF）"
     }
   },
   "volunteerPage": {

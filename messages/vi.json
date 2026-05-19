@@ -1522,19 +1522,19 @@
       "feature3": "Dự đoán AI nâng cao",
       "feature4": "Bảng điều khiển trí tuệ thị trường",
       "feature5": "Báo cáo so sánh tùy chỉnh",
-      "feature6": "Không quảng cáo",
-      "feature7": "Premium trò chơi dự đoán"
+      "feature6": "Mô phỏng nhánh đấu",
+      "feature7": "Danh sách theo dõi & cảnh báo cầu thủ",
+      "feature8": "Không quảng cáo",
+      "feature9": "Premium trò chơi dự đoán"
     },
     "scoutPass": {
       "feature1": "Mọi thứ của Tournament Pass",
-      "feature2": "Engine xác suất thắng trực tiếp",
-      "feature3": "Phát hiện thay đổi chiến thuật",
-      "feature4": "Mô phỏng nhánh đấu",
-      "feature5": "Báo cáo trận đấu cấp tuyển trạch",
-      "feature6": "Danh sách theo dõi & cảnh báo cầu thủ",
-      "feature7": "Không gian phân tích tùy chỉnh",
-      "feature8": "Xuất dữ liệu (CSV/PDF)",
-      "feature9": "Truy cập sớm nội dung"
+      "feature2": "Engine Edge trực tiếp — xác suất mô hình vs kèo nhà cái",
+      "feature3": "Cảnh báo Edge chiến thuật trong trận",
+      "feature4": "Đẩy tín hiệu qua Telegram & Webhook",
+      "feature5": "Theo dõi kèo nhà cái & lịch sử ROI",
+      "feature6": "Báo cáo trận đấu cấp tuyển trạch",
+      "feature7": "Xuất dữ liệu (CSV/PDF)"
     }
   },
   "pkBattle": {

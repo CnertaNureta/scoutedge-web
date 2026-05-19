@@ -1522,19 +1522,19 @@
       "feature3": "Prediksi AI canggih",
       "feature4": "Dasbor intelijen pasar",
       "feature5": "Laporan perbandingan kustom",
-      "feature6": "Bebas iklan",
-      "feature7": "Premium permainan prediksi"
+      "feature6": "Simulator bracket",
+      "feature7": "Daftar pantauan pemain & alert",
+      "feature8": "Bebas iklan",
+      "feature9": "Premium permainan prediksi"
     },
     "scoutPass": {
       "feature1": "Semua dari Tournament Pass",
-      "feature2": "Mesin probabilitas menang langsung",
-      "feature3": "Deteksi pergeseran taktis",
-      "feature4": "Simulator bracket",
-      "feature5": "Laporan pertandingan kelas scout",
-      "feature6": "Daftar pantauan pemain & alert",
-      "feature7": "Workspace analitik kustom",
-      "feature8": "Ekspor data (CSV/PDF)",
-      "feature9": "Akses awal ke konten"
+      "feature2": "Mesin Edge live — probabilitas model vs odds bandar",
+      "feature3": "Alert Edge taktis saat pertandingan berlangsung",
+      "feature4": "Push sinyal Telegram & Webhook",
+      "feature5": "Pelacakan odds bandar & riwayat ROI",
+      "feature6": "Laporan pertandingan kelas scout",
+      "feature7": "Ekspor data (CSV/PDF)"
     }
   },
   "pkBattle": {
