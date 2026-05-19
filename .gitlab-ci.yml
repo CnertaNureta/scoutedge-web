@@ -12,6 +12,7 @@
 #     API_FOOTBALL_KEY
 #     DATABASE_URL              (= local SUPABASE_DB_URL)
 #     ODDS_API_KEY              (= local THE_ODDS_API_KEY)
+#     SUPABASE_SERVICE_ROLE_KEY (weekly_brief upsert)
 #     SCOUTEDGE_WEEKLY_WEBHOOK  (Slack/Discord webhook — recover from source)
 #
 # REQUIRED Scheduled Pipelines (Settings → CI/CD → Schedules), each sets JOB_NAME:
