@@ -43,12 +43,17 @@ interface DispatchBody {
 }
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const UNIQUE_VIOLATION = '23505'
 
 function requireServiceRole(req: NextRequest): boolean {
   const authHeader = req.headers.get('authorization') ?? ''
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!serviceKey) return false
   return safeCompare(authHeader, `Bearer ${serviceKey}`)
+}
+
+function isUniqueViolation(error: { code?: string } | null | undefined): boolean {
+  return error?.code === UNIQUE_VIOLATION
 }
 
 export async function POST(req: NextRequest) {
@@ -69,42 +74,53 @@ export async function POST(req: NextRequest) {
   const loaded = await loadSignal(admin, signalId)
   if (!loaded) return apiError('Signal not found', 404)
   const { signal, match } = loaded
+  if (signal.dispatched_at !== null) {
+    return apiSuccess({
+      telegram_sent: 0,
+      webhook_attempts: 0,
+      already_dispatched: true,
+    })
+  }
 
   // ─── Find eligible subscribers (Scout Pass active + unpaused) ─────────
   const nowIso = new Date().toISOString()
-  const { data: entRows } = await admin
+  const { data: entRows, error: entErr } = await admin
     .from('user_entitlements')
     .select('user_id')
     .eq('entitlement_type', 'scout_pass')
     .gt('valid_until', nowIso)
+  if (entErr) return apiError('Failed to load Scout Pass holders', 500)
 
   const eligibleUserIds = Array.from(
     new Set((entRows ?? []).map((r) => r.user_id as string)),
   )
   if (eligibleUserIds.length === 0) {
-    await admin
+    const { error: markErr } = await admin
       .from('scout_edge_signals')
       .update({ dispatched_at: nowIso })
       .eq('id', signal.id)
+    if (markErr) return apiError('Failed to mark signal dispatched', 500)
     return apiSuccess({ telegram_sent: 0, webhook_attempts: 0 })
   }
 
-  const { data: subsRaw } = await admin
+  const { data: subsRaw, error: subsErr } = await admin
     .from('scout_alert_subscriptions')
     .select('user_id, telegram_chat_id, telegram_paused')
     .in('user_id', eligibleUserIds)
     .eq('telegram_paused', false)
+  if (subsErr) return apiError('Failed to load alert subscriptions', 500)
 
   const telegramSubs = (subsRaw ?? []).filter(
     (s): s is SubscriberRow & { telegram_chat_id: string } =>
       typeof s.telegram_chat_id === 'string' && s.telegram_chat_id.length > 0,
   )
 
-  const { data: webhooksRaw } = await admin
+  const { data: webhooksRaw, error: webhooksErr } = await admin
     .from('scout_webhooks')
     .select('id, user_id, url, hmac_secret, is_active')
     .in('user_id', eligibleUserIds)
     .eq('is_active', true)
+  if (webhooksErr) return apiError('Failed to load webhooks', 500)
   const webhooks = (webhooksRaw ?? []) as WebhookRow[]
 
   // ─── Build payload ────────────────────────────────────────────────────
@@ -118,12 +134,18 @@ export async function POST(req: NextRequest) {
   const telegramTasks = telegramSubs.map(async (sub) => {
     // Insert log row first; we keep the row even if Telegram send fails so
     // ROI counts what we *attempted* to deliver.
-    await admin.from('scout_signal_log').insert({
+    const { error: logErr } = await admin.from('scout_signal_log').insert({
       user_id: sub.user_id,
       signal_id: signal.id,
       channel: 'telegram',
       captured_odds: signal.best_odds,
     })
+    if (logErr) {
+      if (isUniqueViolation(logErr)) {
+        return { ok: false, skipped: true, error: 'duplicate signal log' }
+      }
+      return { ok: false, error: 'failed to log telegram signal' }
+    }
     if (!botToken) return { ok: false, error: 'TELEGRAM_BOT_TOKEN unset' }
     return sendTelegramMessage(sub.telegram_chat_id, telegramText, botToken)
   })
@@ -136,36 +158,43 @@ export async function POST(req: NextRequest) {
     userWebhookGroups.set(w.user_id, list)
   }
 
-  const webhookTasks: Promise<unknown>[] = []
+  const webhookTasks: Promise<{ attempts: number; skipped: boolean }>[] = []
   for (const [userId, userWebhooks] of userWebhookGroups) {
     webhookTasks.push(
-      Promise.resolve(
-        admin.from('scout_signal_log').insert({
+      (async () => {
+        const { error: logErr } = await admin.from('scout_signal_log').insert({
           user_id: userId,
           signal_id: signal.id,
           channel: 'webhook',
           captured_odds: signal.best_odds,
-        }),
-      ),
+        })
+        if (logErr) {
+          if (isUniqueViolation(logErr)) {
+            return { attempts: 0, skipped: true }
+          }
+          throw new Error('failed to log webhook signal')
+        }
+
+        const attempts = await Promise.all(
+          userWebhooks.map(async (wh) => {
+            const attempt = await postWebhook(wh, rawBody, signal.id)
+            await admin.from('scout_webhook_delivery_log').insert({
+              webhook_id: attempt.webhookId,
+              signal_id: attempt.signalId,
+              attempt: 1,
+              http_status: attempt.httpStatus,
+              error_msg: attempt.errorMsg,
+              delivered: attempt.delivered,
+            })
+            return attempt
+          }),
+        )
+        return { attempts: attempts.length, skipped: false }
+      })(),
     )
-    for (const wh of userWebhooks) {
-      webhookTasks.push(
-        postWebhook(wh, rawBody, signal.id).then(async (attempt) => {
-          await admin.from('scout_webhook_delivery_log').insert({
-            webhook_id: attempt.webhookId,
-            signal_id: attempt.signalId,
-            attempt: 1,
-            http_status: attempt.httpStatus,
-            error_msg: attempt.errorMsg,
-            delivered: attempt.delivered,
-          })
-          return attempt
-        }),
-      )
-    }
   }
 
-  const [tgResults] = await Promise.all([
+  const [tgResults, whResults] = await Promise.all([
     Promise.allSettled(telegramTasks),
     Promise.allSettled(webhookTasks),
   ])
@@ -173,12 +202,17 @@ export async function POST(req: NextRequest) {
   const telegramSent = tgResults.filter(
     (r) => r.status === 'fulfilled' && (r.value as { ok: boolean }).ok,
   ).length
-  const webhookAttempts = webhooks.length
+  const webhookAttempts = whResults.reduce(
+    (count, result) =>
+      result.status === 'fulfilled' ? count + result.value.attempts : count,
+    0,
+  )
 
-  await admin
+  const { error: markErr } = await admin
     .from('scout_edge_signals')
     .update({ dispatched_at: dispatchedAt })
     .eq('id', signal.id)
+  if (markErr) return apiError('Failed to mark signal dispatched', 500)
 
   return apiSuccess({
     telegram_sent: telegramSent,
