@@ -7,7 +7,7 @@ import Badge from '@/components/ui/Badge'
 import SectionHeader from '@/components/ui/SectionHeader'
 import { buildOGMeta, breadcrumbJsonLd, faqPageJsonLd, jsonLdGraph } from '@/lib/og-utils'
 import FaqSection from '@/components/ui/FaqSection'
-import { TRAVEL_FAQS } from '@/data/faq-content'
+import { getTravelFaqs } from '@/data/faq-content'
 
 export const revalidate = 86400
 
@@ -34,8 +34,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 }
 
-export default async function TravelPage() {
+export default async function TravelPage({ params }: Props) {
+  const { locale } = await params
   const t = await getTranslations('travelPage')
+  const travelFaqs = getTravelFaqs(locale)
 
   const quickFacts = [
     { label: t('facts.hostCountries'), value: '3', detail: t('facts.hostCountriesDetail') },
@@ -110,7 +112,7 @@ export default async function TravelPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLdGraph([breadcrumbs, faqPageJsonLd(TRAVEL_FAQS)])),
+          __html: JSON.stringify(jsonLdGraph([breadcrumbs, faqPageJsonLd(travelFaqs)])),
         }}
       />
 
@@ -248,7 +250,7 @@ export default async function TravelPage() {
         </div>
       </section>
 
-      <FaqSection items={TRAVEL_FAQS} heading="Travel Planning — FAQ" />
+      <FaqSection items={travelFaqs} heading="Travel Planning — FAQ" />
 
       {/* ── CTA ────────────────────────────────────────────── */}
       <section className="max-w-[1440px] mx-auto px-6 pb-20">
