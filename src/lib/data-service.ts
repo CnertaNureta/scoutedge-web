@@ -16,6 +16,7 @@ import worldCupHistoryData from '@/data/world-cup-history.json'
 import venuesData from '@/data/venues.json'
 import timezoneData from '@/data/timezone-adjustments.json'
 import { mergePlayerWithIntel } from '@/lib/player-intel-service'
+import { getModelEdgeOverride } from '@/data/model-edge-overrides'
 
 export function getAllTeams(): Team[] {
   return TEAMS
@@ -166,9 +167,24 @@ export function getMarketIntel(teamSlug: string): MarketIntelData | undefined {
 
   // Signal an edge when our chemistry model diverges meaningfully from market consensus.
   let modelEdge: MarketIntelData['modelEdge'] = null
-  const ourProb = Math.min(40, Math.max(0.5, (team.chemistry / 100) * (50 / Math.max(rank, 1))))
+  const heuristicProb = Math.min(40, Math.max(0.5, (team.chemistry / 100) * (50 / Math.max(rank, 1))))
   const marketProb = impliedProbability
-  const edge = ourProb - marketProb
+  const heuristicEdge = heuristicProb - marketProb
+
+  // Decide which probability source to use. Heuristic wins when it already
+  // produces a meaningful signal; otherwise fall back to a curated override
+  // for the top WC2026 contenders so MarketModelSpread renders something
+  // useful instead of an empty state. Non-override teams keep legacy behavior.
+  let ourProb = heuristicProb
+  let edge = heuristicEdge
+  if (Math.abs(heuristicEdge) <= 1.5) {
+    const override = getModelEdgeOverride(teamSlug)
+    if (override) {
+      ourProb = override.ourProbability * 100
+      edge = ourProb - marketProb
+    }
+  }
+
   if (Math.abs(edge) > 1.5) {
     const bestIdx = tournamentPrices.reduce((best, o, i) => o.decimalOdds > tournamentPrices[best].decimalOdds ? i : best, 0)
     modelEdge = {
