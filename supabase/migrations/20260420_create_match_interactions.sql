@@ -7,7 +7,7 @@
 
 CREATE TABLE IF NOT EXISTS match_comments (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    match_id BIGINT NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
+    match_id UUID NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
     user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
     display_name TEXT NOT NULL DEFAULT '',
     avatar_url TEXT,
@@ -43,7 +43,7 @@ CREATE TYPE reaction_type AS ENUM (
 
 CREATE TABLE IF NOT EXISTS match_reactions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    match_id BIGINT NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
+    match_id UUID NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
     user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
     reaction reaction_type NOT NULL,
     minute INT,
@@ -67,7 +67,7 @@ GROUP BY match_id, minute, reaction;
 
 CREATE TABLE IF NOT EXISTS match_polls (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    match_id BIGINT NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
+    match_id UUID NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
     created_by UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
     question TEXT NOT NULL CHECK (char_length(question) BETWEEN 5 AND 200),
     poll_type TEXT NOT NULL DEFAULT 'single_choice' CHECK (poll_type IN ('single_choice', 'multiple_choice')),
@@ -102,7 +102,7 @@ CREATE TABLE IF NOT EXISTS user_poll_votes (
 -- === Match Presence (viewer tracking) ===
 
 CREATE TABLE IF NOT EXISTS match_presence (
-    match_id BIGINT NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
+    match_id UUID NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
     user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
     last_seen_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     PRIMARY KEY (match_id, user_id)
@@ -224,7 +224,7 @@ CREATE TRIGGER trg_increment_poll_vote
     FOR EACH ROW EXECUTE FUNCTION increment_poll_vote();
 
 -- Active viewer count for a match
-CREATE OR REPLACE FUNCTION get_match_viewer_count(p_match_id BIGINT)
+CREATE OR REPLACE FUNCTION get_match_viewer_count(p_match_id UUID)
 RETURNS INT AS $$
     SELECT COUNT(*)::INT
     FROM match_presence
