@@ -2128,7 +2128,7 @@
   },
   "marketModelSpread": {
     "title": "盘口 vs 模型偏离",
-    "subtitle": "博彩共识与我方概率的对照",
+    "subtitle": "盘口共识与我方概率的对照",
     "marketLabel": "盘口 %",
     "modelLabel": "模型 %",
     "edgeLabel": "价差",
