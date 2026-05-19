@@ -14,6 +14,10 @@ on:
     - cron: '0 3 * * *'
     # seed_elo: daily at 04:00 UTC
     - cron: '0 4 * * *'
+    # telegram_bot: every 5 h. Each run is a long-poller that exits ~5h50m
+    # later (well inside GitHub Actions' 6 h job cap). concurrency replaces
+    # any straggler from the previous slot.
+    - cron: '0 */5 * * *'
   workflow_dispatch:
     inputs:
       job:
@@ -29,6 +33,9 @@ on:
           - backfill_results
           - backfill_then_seed
           - seed_elo
+          - detect_signals
+          - settle_signals
+          - telegram_bot
       backfill_since:
         description: Optional YYYY-MM-DD lower bound for backfill jobs (blank = rolling 14 days)
         required: false
@@ -275,6 +282,99 @@ jobs:
         run: python -m scoutedge_intelligence.scripts.seed_elo --since 2018-01-01
 
   # ---------------------------------------------------------------------------
+  # Every 30 min: Detect pre-match edge signals and POST them to /api/scout/dispatch.
+  # Shares the */30 schedule with `attribution`; the if-guard below scopes
+  # only that scheduled trigger to this job.
+  # ---------------------------------------------------------------------------
+  detect_signals:
+    name: Detect Edge Signals (every 30 min)
+    runs-on: ubuntu-latest
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.job == 'detect_signals') ||
+      (github.event_name == 'schedule' && startsWith(github.event.schedule, '*/30'))
+    concurrency:
+      group: scoutedge_intelligence_detect_signals
+      cancel-in-progress: true
+    env:
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      NEXT_PUBLIC_APP_URL: ${{ secrets.NEXT_PUBLIC_APP_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Run detect_edge_signals
+        run: python -m scoutedge_intelligence.scripts.detect_edge_signals
+
+  # ---------------------------------------------------------------------------
+  # Hourly: Settle outcome_correct on every scout_signal_log row whose match
+  # has finished. Shares the `0 * * * *` schedule with poly_snapshot; the
+  # if-guard scopes that schedule cleanly to two jobs.
+  # ---------------------------------------------------------------------------
+  settle_signals:
+    name: Settle Scout Signals (hourly)
+    runs-on: ubuntu-latest
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.job == 'settle_signals') ||
+      (github.event_name == 'schedule' && github.event.schedule == '0 * * * *')
+    concurrency:
+      group: scoutedge_intelligence_settle_signals
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Run settle_signals
+        run: python -m scoutedge_intelligence.scripts.settle_signals
+
+  # ---------------------------------------------------------------------------
+  # Every 5 h: long-poll Telegram bot. The polling loop runs for ~5h50m and
+  # exits cleanly (SIGTERM handler in telegram_bot.py); the next 5h slot
+  # restarts it. cancel-in-progress=true ensures the previous slot is
+  # replaced if the runner overshoots, keeping at most one poller alive.
+  # `timeout-minutes` stays below the 6 h GitHub Actions cap with margin.
+  # ---------------------------------------------------------------------------
+  telegram_bot:
+    name: Telegram Bot Poller (every 5 h)
+    runs-on: ubuntu-latest
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.job == 'telegram_bot') ||
+      (github.event_name == 'schedule' && startsWith(github.event.schedule, '0 */5'))
+    timeout-minutes: 350
+    concurrency:
+      group: scoutedge_intelligence_telegram_bot
+      cancel-in-progress: true
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+      UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Run telegram_bot (polling)
+        # The bot self-exits on SIGTERM at job-timeout; concurrency replaces
+        # this run when the next scheduled tick fires.
+        run: timeout 20700 python -m scoutedge_intelligence.bot.telegram_bot || true
+
+  # ---------------------------------------------------------------------------
   # Notify on cron failure: opens (or comments on) a GitHub issue when any
   # *scheduled* cron job fails. Manual workflow_dispatch failures are not
   # alerted — the operator triggering them is already watching.
@@ -292,6 +392,9 @@ jobs:
       - backfill_results
       - seed-elo
       - seed-elo-after-backfill
+      - detect_signals
+      - settle_signals
+      - telegram_bot
     if: ${{ always() && github.event_name == 'schedule' }}
     permissions:
       issues: write
