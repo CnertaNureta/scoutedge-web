@@ -19,25 +19,49 @@
  */
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = path.resolve(__dirname, '..')
 const BLOG_DIR = path.join(REPO_ROOT, 'src/content/blog')
-const MODEL = process.env.BRIEFING_MODEL ?? 'claude-sonnet-4-6'
-const KICKOFF = new Date(process.env.KICKOFF_DATE ?? '2026-06-11T00:00:00Z')
+const MODEL = normalizeEnvValue(process.env.BRIEFING_MODEL) ?? 'claude-sonnet-4-6'
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 
-function todayIsoUtc() {
-  return process.env.BRIEFING_DATE ?? new Date().toISOString().slice(0, 10)
+function normalizeEnvValue(value) {
+  const trimmed = value?.trim()
+  return trimmed ? trimmed : undefined
 }
 
-function daysUntil(dateIso, target) {
+function isValidIsoDate(dateIso) {
+  if (!ISO_DATE_RE.test(dateIso)) return false
+  const parsed = new Date(`${dateIso}T00:00:00Z`)
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === dateIso
+}
+
+export function resolveBriefingDate(value = process.env.BRIEFING_DATE, now = new Date()) {
+  const dateIso = normalizeEnvValue(value) ?? now.toISOString().slice(0, 10)
+  if (!isValidIsoDate(dateIso)) {
+    throw new Error(`Invalid BRIEFING_DATE "${dateIso}". Expected YYYY-MM-DD.`)
+  }
+  return dateIso
+}
+
+export function resolveKickoffDate(value = process.env.KICKOFF_DATE) {
+  const normalized = normalizeEnvValue(value) ?? '2026-06-11'
+  const dateIso = normalized.length === 10 ? normalized : normalized.slice(0, 10)
+  if (!isValidIsoDate(dateIso)) {
+    throw new Error(`Invalid KICKOFF_DATE "${normalized}". Expected YYYY-MM-DD or ISO date.`)
+  }
+  return new Date(`${dateIso}T00:00:00Z`)
+}
+
+export function daysUntil(dateIso, target) {
   const a = new Date(`${dateIso}T00:00:00Z`).getTime()
   const b = target.getTime()
   return Math.round((b - a) / 86400000)
 }
 
-function ymdToHuman(dateIso) {
+export function ymdToHuman(dateIso) {
   const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
   const [y, m, d] = dateIso.split('-').map(Number)
   return `${months[m - 1]} ${d}, ${y}`
@@ -63,7 +87,7 @@ async function recentBriefingContext() {
   }
 }
 
-function buildPrompt({ dateIso, days, recent }) {
+export function buildPrompt({ dateIso, days, kickoff, recent }) {
   const recentBlock = recent
     .map((r) => `- ${r.date}: ${r.title}\n  ${r.description}`)
     .join('\n')
@@ -106,7 +130,7 @@ Recent briefings to avoid duplicating angles from:
 ${recentBlock || '(none)'}
 
 Today's anchor facts you can lean on:
-- Kickoff: ${KICKOFF.toISOString().slice(0, 10)} (${days} days away).
+- Kickoff: ${kickoff.toISOString().slice(0, 10)} (${days} days away).
 - It is currently the pre-tournament window; squads are being announced and friendlies are ongoing.
 - ScoutEdge intelligence modules track: Chemistry Index, ELO, Pressure Index, BigGameFootprint, model-vs-market edge.
 
@@ -145,20 +169,44 @@ async function callClaude(prompt) {
   return text
 }
 
-function validateFrontmatter(mdx, dateIso) {
-  if (!mdx.startsWith('---\n')) return 'missing opening ---'
-  const end = mdx.indexOf('\n---', 4)
-  if (end < 0) return 'missing closing ---'
-  const block = mdx.slice(4, end)
-  const required = ['title:', 'description:', 'date:', 'slug:', 'contentType:']
+function fieldMatches(block, field, expected) {
+  const escapedExpected = expected.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const pattern = new RegExp(`^${field}:\\s*["']?${escapedExpected}["']?\\s*$`, 'm')
+  return pattern.test(block)
+}
+
+export function validateFrontmatter(mdx, dateIso) {
+  const match = mdx.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)
+  if (!match) return 'missing YAML frontmatter delimiters'
+  const block = match[1]
+  const required = [
+    'title:',
+    'description:',
+    'keywords:',
+    'date:',
+    'lastUpdated:',
+    'author:',
+    'slug:',
+    'category:',
+    'contentType:',
+    'relatedTeamIds:',
+  ]
   for (const k of required) if (!block.includes(k)) return `missing field ${k}`
-  if (!block.includes(`"${dateIso}"`)) return 'date does not match target date'
+  if (!fieldMatches(block, 'date', dateIso)) return 'date does not match target date'
+  if (!fieldMatches(block, 'lastUpdated', dateIso)) return 'lastUpdated does not match target date'
+  if (!fieldMatches(block, 'slug', `world-cup-2026-briefing-${dateIso}`)) {
+    return 'slug does not match target date'
+  }
+  if (!fieldMatches(block, 'contentType', 'daily_briefing')) {
+    return 'contentType must be daily_briefing'
+  }
   return null
 }
 
 async function main() {
-  const dateIso = todayIsoUtc()
-  const days = daysUntil(dateIso, KICKOFF)
+  const dateIso = resolveBriefingDate()
+  const kickoff = resolveKickoffDate()
+  const days = daysUntil(dateIso, kickoff)
   const outPath = path.join(BLOG_DIR, `world-cup-2026-briefing-${dateIso}.md`)
 
   try {
@@ -170,7 +218,7 @@ async function main() {
   }
 
   const recent = await recentBriefingContext()
-  const prompt = buildPrompt({ dateIso, days, recent })
+  const prompt = buildPrompt({ dateIso, days, kickoff, recent })
   const mdx = await callClaude(prompt)
   const err = validateFrontmatter(mdx, dateIso)
   if (err) {
@@ -179,11 +227,15 @@ async function main() {
     process.exit(4)
   }
 
-  await fs.writeFile(outPath, mdx, 'utf8')
+  await fs.writeFile(outPath, `${mdx.trimEnd()}\n`, 'utf8')
   console.log(`Wrote ${outPath} (${mdx.length} bytes)`)
 }
 
-main().catch((e) => {
-  console.error('Briefing generation crashed:', e)
-  process.exit(1)
-})
+const isDirectRun = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
+
+if (isDirectRun) {
+  main().catch((e) => {
+    console.error('Briefing generation crashed:', e)
+    process.exit(1)
+  })
+}
