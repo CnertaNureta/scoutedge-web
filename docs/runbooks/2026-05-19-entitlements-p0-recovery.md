@@ -62,7 +62,7 @@ node --env-file=.env.local scripts/audit-entitlements.mjs
 - `user_entitlements` table — the actual v4 paywall storage
 - 6 indexes (`idx_subscriptions_user/_status`, `idx_entitlements_user/_user_type/_scope/_checkout`)
 - `compute_subscription_tier()` + `sync_subscription_tier` SECURITY DEFINER functions
-- `sync_subscription_tier_on_entitlement_change` trigger
+- `entitlement_tier_sync` trigger
 - RLS policies (`subscriptions_select_own`, `entitlements_select_own`)
 - `user_profiles_tier_valid` CHECK constraint expanded from `{free, pro}` to `{free, match_pass, team_pass, tournament_pass, scout_pass, pro}`
 
@@ -72,7 +72,7 @@ Service-role INSERT into `user_entitlements` succeeded; `valid_until` defaulted 
 
 ## Phase 2 (pending)
 
-15 LOCAL_ONLY migrations remain unapplied. Categorize before pushing:
+14 LOCAL_ONLY migrations remain unapplied. Categorize before pushing:
 
 **Truly missing tables (apply directly via psql, single-file)**:
 - `20260414_create_fan_cards.sql` → `user_fan_cards`, `user_earned_badges`
