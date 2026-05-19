@@ -40,7 +40,10 @@ for (const route of PUBLIC_ROUTES) {
     expect(response?.status(), `${route.path} returned non-2xx`).toBeLessThan(400);
 
     // 等到 DOM 静下来（暗示 hydration 完成）
-    await page.waitForLoadState('networkidle');
+    // domcontentloaded is the right gate: Next.js SSR delivers <main>/<h1>
+    // in the initial HTML. Unsplash hero images keep the network busy long
+    // after meaningful content is on screen (blocked in setupMocks anyway).
+    await page.waitForLoadState('domcontentloaded');
 
     // 没有 console error
     // ⚠️ 如果某些 lib（比如 Sentry）正常情况下也 log error，在这里 filter 掉
