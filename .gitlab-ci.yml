@@ -12,6 +12,7 @@
 #     API_FOOTBALL_KEY
 #     DATABASE_URL              (= local SUPABASE_DB_URL)
 #     ODDS_API_KEY              (= local THE_ODDS_API_KEY)
+#     SUPABASE_SERVICE_ROLE_KEY (weekly_brief upsert)
 #     SCOUTEDGE_WEEKLY_WEBHOOK  (Slack/Discord webhook — recover from source)
 #
 # REQUIRED Scheduled Pipelines (Settings → CI/CD → Schedules), each sets JOB_NAME:
@@ -22,6 +23,7 @@
 #   backfill_results   cron: 0 3 * * *      JOB_NAME=backfill_results
 #   seed_elo           cron: 0 4 * * *      JOB_NAME=seed_elo
 #   daily_briefing     cron: 0 5 * * *      JOB_NAME=daily_briefing
+#   weekly_brief       cron: 0 13 * * 1     JOB_NAME=weekly_brief
 # =============================================================================
 
 stages:
@@ -206,4 +208,38 @@ daily_briefing:
     when: on_failure
     paths:
       - src/content/blog/world-cup-2026-briefing-*.md
+    expire_in: 7 days
+
+# -----------------------------------------------------------------------------
+# Weekly Press Box Brief generator (Node 22 — runs scripts/generate-weekly-brief.mjs)
+# Schedule Mon 13:00 UTC; writes to Supabase team_weekly_brief (no git mutation).
+# Node 22 required — script imports .ts source via --experimental-strip-types.
+# Requires:
+#   ANTHROPIC_API_KEY            CI/CD variable
+#   NEXT_PUBLIC_SUPABASE_URL     existing build secret, reused here
+#   SUPABASE_SERVICE_ROLE_KEY    Supabase service-role for upsert
+# -----------------------------------------------------------------------------
+
+weekly_brief:
+  image: node:22
+  stage: intelligence
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $JOB_NAME == "weekly_brief"'
+  variables:
+    ANTHROPIC_API_KEY: $ANTHROPIC_API_KEY
+    NEXT_PUBLIC_SUPABASE_URL: $NEXT_PUBLIC_SUPABASE_URL
+    SUPABASE_SERVICE_ROLE_KEY: $SUPABASE_SERVICE_ROLE_KEY
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+  script:
+    - npm ci --cache .npm --prefer-offline
+    - npm run generate:weekly-brief
+  artifacts:
+    when: on_failure
+    paths:
+      - reports/team-weekly-brief-*.json
     expire_in: 7 days
