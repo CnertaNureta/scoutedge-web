@@ -22,7 +22,7 @@ test.describe.skip('Live score updates', () => {
   test('live indicator 在进行中的比赛上显示', async ({ page }) => {
     await setupMocks(page);
     await page.goto('/matches/match-002'); // 已 mock 为 live
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     await expect(page.getByTestId(TEST_IDS.liveIndicator)).toBeVisible();
 
@@ -35,7 +35,7 @@ test.describe.skip('Live score updates', () => {
   test('score timestamp 在更新（说明 channel 在工作）', async ({ page }) => {
     await setupMocks(page);
     await page.goto('/matches/match-002');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     const tsBefore = await page
       .getByTestId(TEST_IDS.scoreUpdateTimestamp)
@@ -77,7 +77,7 @@ test.describe.skip('Polymarket odds polling', () => {
     });
 
     await page.goto('/odds');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     const callsAfterLoad = pmCalls;
 

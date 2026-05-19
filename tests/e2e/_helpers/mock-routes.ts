@@ -22,6 +22,11 @@ const USE_REAL = process.env.USE_REAL_BACKEND === '1';
 export async function setupMocks(page: Page) {
   if (USE_REAL) return; // 跳过所有 mock
 
+  // Block Unsplash CDN: hero/player images trickle in slowly and never
+  // settle network-idle. Tests don't assert on image bytes, only on DOM
+  // structure. Aborting here keeps domcontentloaded / load reliable.
+  await page.route('**/images.unsplash.com/**', (route) => route.abort());
+
   await page.route('**/api/leaderboard/global**', async (route) => {
     return route.fulfill({
       json: {

@@ -21,7 +21,7 @@ test.describe('Match detail page', () => {
     // match-001 is the 1st fixture in src/data/match-fixtures.ts
     // (Mexico vs South Africa, Group A, Match Day 1).
     await page.goto('/en/matches/live/match-001');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     // 队名可见
     await expect(page.getByTestId(TEST_IDS.matchHomeTeam)).toContainText(/mexico/i);
@@ -39,7 +39,7 @@ test.describe('Match detail page', () => {
 
   test('live match: 显示比分和 live 指示器', async ({ page }) => {
     await page.goto('/en/matches/live/match-002');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     // match-score 总是渲染（默认 0:0 for pre-match）. 检查 element 可见即可.
     await expect(page.getByTestId(TEST_IDS.matchScore)).toBeVisible();
@@ -51,7 +51,7 @@ test.describe('Match detail page', () => {
 
   test('finished match: 显示最终比分', async ({ page }) => {
     await page.goto('/en/matches/live/match-003');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     // 跟 live-match 同理: 静态 fixtures 没有 completed 状态。只验证基础元素渲染。
     await expect(page.getByTestId(TEST_IDS.matchScore)).toBeVisible();
