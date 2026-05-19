@@ -6,6 +6,8 @@ import { useEffect, useState } from 'react'
 const ChatWidget = dynamic(() => import('@/components/chat/ChatWidget'), { ssr: false })
 const UpsellBanner = dynamic(() => import('@/components/monetization/UpsellBanner'), { ssr: false })
 const InstallBanner = dynamic(() => import('@/components/pwa/InstallBanner'), { ssr: false })
+const ExitIntentPopup = dynamic(() => import('@/components/monetization/ExitIntentPopup'), { ssr: false })
+const PushOptInBanner = dynamic(() => import('@/components/pwa/PushOptInBanner'), { ssr: false })
 
 const IDLE_TIMEOUT_MS = 2500
 
@@ -43,6 +45,8 @@ export default function ClientRuntimeWidgets() {
         <>
           <ChatWidget />
           <UpsellBanner />
+          <ExitIntentPopup />
+          <PushOptInBanner />
         </>
       ) : null}
     </>
