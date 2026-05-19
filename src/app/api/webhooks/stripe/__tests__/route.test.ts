@@ -10,10 +10,6 @@ vi.mock('@/lib/stripe', () => ({
     subscriptions: { retrieve: mockSubscriptionsRetrieve },
   }),
   getWebhookSecret: () => 'whsec_test_secret',
-  STRIPE_CONFIG: {
-    proMonthlyPriceId: 'price_monthly',
-    proTournamentPriceId: 'price_tournament',
-  },
 }))
 
 const mockGenerateApiKey = vi.fn()
@@ -358,7 +354,7 @@ describe('Stripe webhook handler', () => {
       )
     })
 
-    it('downgrades user to free when no active subscriptions remain', async () => {
+    it('is a no-op when no API keys are linked to the subscription', async () => {
       const sub = {
         id: 'sub_del2',
         customer: 'cus_2',
@@ -369,28 +365,17 @@ describe('Stripe webhook handler', () => {
         makeEvent('customer.subscription.deleted', sub),
       )
 
-      // No linked API keys
       const apiKeysChain = mockAdmin._getChain('api_keys')
       apiKeysChain.eq = vi.fn().mockResolvedValue({ data: [], error: null })
 
-      // getUserIdFromCustomer
-      const profilesChain = mockAdmin._getChain('user_profiles')
-      profilesChain.single = vi.fn()
-        .mockResolvedValueOnce({ data: { id: 'user-2' }, error: null })
-
-      // Check active subs returns empty
-      const subsChain = mockAdmin._getChain('subscriptions')
-      const originalSubsEq = subsChain.eq
-      subsChain.in = vi.fn().mockResolvedValue({ data: [], error: null })
-      subsChain.eq = vi.fn().mockReturnValue(subsChain)
-
       const res = await POST(makeWebhookRequest())
       expect(res.status).toBe(200)
+      expect(apiKeysChain.update).not.toHaveBeenCalled()
     })
   })
 
   describe('invoice.payment_failed', () => {
-    it('marks subscription past_due and throttles linked API keys', async () => {
+    it('throttles linked API keys', async () => {
       const invoice = {
         id: 'in_1',
         parent: {
@@ -403,9 +388,6 @@ describe('Stripe webhook handler', () => {
       mockConstructEvent.mockReturnValue(
         makeEvent('invoice.payment_failed', invoice),
       )
-
-      const subsChain = mockAdmin._getChain('subscriptions')
-      subsChain.eq = vi.fn().mockReturnValue(subsChain)
 
       const apiKeysChain = mockAdmin._getChain('api_keys')
       let eqCallCount = 0
@@ -423,10 +405,6 @@ describe('Stripe webhook handler', () => {
       const res = await POST(makeWebhookRequest())
       expect(res.status).toBe(200)
 
-      // Verify subscription marked past_due
-      expect(subsChain.update).toHaveBeenCalledWith({ status: 'past_due' })
-
-      // Verify API key throttled
       expect(apiKeysChain.update).toHaveBeenCalledWith({
         rate_limit_per_minute: 10,
         rate_limit_per_month: 100,
