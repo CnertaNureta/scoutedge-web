@@ -43,6 +43,10 @@ export default function PushOptInBanner() {
     return () => clearTimeout(timer)
   }, [isSupported, permission, isSubscribed, pathname])
 
+  useEffect(() => {
+    if (isSubscribed) setVisible(false)
+  }, [isSubscribed])
+
   function dismiss() {
     try {
       localStorage.setItem(
@@ -57,7 +61,6 @@ export default function PushOptInBanner() {
 
   async function handleEnable() {
     await subscribe({ match_reminder: true, daily_brief: true, breaking_news: true })
-    setVisible(false)
   }
 
   if (!visible) return null

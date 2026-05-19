@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import NewsletterSignup from './NewsletterSignup'
 
@@ -40,9 +40,15 @@ export default function ExitIntentPopup() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [armed, setArmed] = useState(false)
+  const dismissedRef = useRef(false)
+  const shownRef = useRef(false)
 
   useEffect(() => {
     if (typeof window === 'undefined') return
+    setOpen(false)
+    setArmed(false)
+    dismissedRef.current = false
+    shownRef.current = false
     if (shouldSuppress(pathname)) return
     if (wasDismissedRecently()) return
     if (isAlreadySubscribed()) return
@@ -60,6 +66,9 @@ export default function ExitIntentPopup() {
     let idleTimer: ReturnType<typeof setTimeout> | undefined
 
     const trigger = (reason: 'mouseleave' | 'idle' | 'scrollup') => {
+      if (shownRef.current || dismissedRef.current) return
+      if (wasDismissedRecently() || isAlreadySubscribed()) return
+      shownRef.current = true
       setOpen(true)
       window.dispatchEvent(new CustomEvent('exit-intent:shown', { detail: { reason } }))
     }
@@ -100,12 +109,14 @@ export default function ExitIntentPopup() {
   }, [armed])
 
   function dismiss() {
+    dismissedRef.current = true
     try {
       localStorage.setItem(STORAGE_KEY, String(Date.now()))
     } catch {
       /* storage blocked — accept the dismissal in-memory only */
     }
     setOpen(false)
+    setArmed(false)
   }
 
   useEffect(() => {
