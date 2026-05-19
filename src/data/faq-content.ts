@@ -14,15 +14,22 @@
  *     final 2026-07-19 (MetLife Stadium, NJ), 48 teams, 104 matches,
  *     16 host cities, 3 host countries (USA, Canada, Mexico).
  *
- * TODO i18n: English only in this pass. The 18 other locales currently fall
- * back to English. Human translators should localize these strings via the
- * `faq.<hub>.q<n>` namespace in src/i18n/messages/<locale>.json.
+ * i18n: English source-of-truth defined here. Per-locale translations live
+ * under `src/data/faq-content/<locale>.ts` and are routed via the
+ * `getHomepageFaqs(locale)` family of helpers below. Unknown locales fall
+ * back to English. JSON-LD output is localized so non-English Google indexes
+ * surface translated FAQ rich results.
  */
+
+import type { Locale } from '@/i18n/routing'
+import { TRANSLATED_FAQ_GROUPS } from './faq-content/translations'
 
 export interface FaqEntry {
   question: string
   answer: string
 }
+
+export type FaqHub = 'homepage' | 'predictions' | 'teams' | 'cities' | 'travel' | 'about'
 
 export const HOMEPAGE_FAQS: FaqEntry[] = [
   {
@@ -176,3 +183,40 @@ export const ABOUT_FAQS: FaqEntry[] = [
       'Reach the KickOracle team at hello@kickoracle.com for editorial questions, press, partnerships, or feedback on World Cup 2026 coverage. Newsletter subscribers also receive direct-reply support.',
   },
 ]
+
+/** English source-of-truth grouped for locale lookup. */
+const ENGLISH_FAQ_GROUPS: Record<FaqHub, FaqEntry[]> = {
+  homepage: HOMEPAGE_FAQS,
+  predictions: PREDICTIONS_FAQS,
+  teams: TEAMS_FAQS,
+  cities: CITIES_FAQS,
+  travel: TRAVEL_FAQS,
+  about: ABOUT_FAQS,
+}
+
+/**
+ * Return localized FAQ entries for a given hub. Falls back to English when
+ * the locale has no translation entry or the entry shape is corrupt.
+ */
+export function getFaqs(hub: FaqHub, locale: string | undefined): FaqEntry[] {
+  const englishEntries = ENGLISH_FAQ_GROUPS[hub]
+  if (!locale || locale === 'en') return englishEntries
+
+  const localeGroups = TRANSLATED_FAQ_GROUPS[locale as Locale]
+  if (!localeGroups) return englishEntries
+
+  const localized = localeGroups[hub]
+  if (!localized || localized.length !== englishEntries.length) {
+    return englishEntries
+  }
+  return localized
+}
+
+export const getHomepageFaqs = (locale: string | undefined): FaqEntry[] =>
+  getFaqs('homepage', locale)
+export const getPredictionsFaqs = (locale: string | undefined): FaqEntry[] =>
+  getFaqs('predictions', locale)
+export const getTeamsFaqs = (locale: string | undefined): FaqEntry[] => getFaqs('teams', locale)
+export const getCitiesFaqs = (locale: string | undefined): FaqEntry[] => getFaqs('cities', locale)
+export const getTravelFaqs = (locale: string | undefined): FaqEntry[] => getFaqs('travel', locale)
+export const getAboutFaqs = (locale: string | undefined): FaqEntry[] => getFaqs('about', locale)

@@ -12,7 +12,7 @@ import {
 } from '@/lib/og-utils'
 import { routing } from '@/i18n/routing'
 import { LOCALE_CONFIGS } from '@/i18n/locales'
-import { HOMEPAGE_FAQS } from '@/data/faq-content'
+import { getHomepageFaqs } from '@/data/faq-content'
 import FaqSection from '@/components/ui/FaqSection'
 import '@/components/home-magazine/home-magazine.css'
 
@@ -54,6 +54,7 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale)
 
   const data = await getMagazineHomeData()
+  const homepageFaqs = getHomepageFaqs(locale)
 
   return (
     <>
@@ -61,7 +62,7 @@ export default async function HomePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            jsonLdGraph([softwareApplicationJsonLd(), faqPageJsonLd(HOMEPAGE_FAQS)])
+            jsonLdGraph([softwareApplicationJsonLd(), faqPageJsonLd(homepageFaqs)])
           ),
         }}
       />
@@ -89,7 +90,7 @@ export default async function HomePage({ params }: Props) {
         leaderboardTotalUsers={data.leaderboardTotalUsers}
         newsletterSlot={<NewsletterSignup variant="banner" source="homepage" />}
       />
-      <FaqSection items={HOMEPAGE_FAQS} heading="World Cup 2026 — Frequently Asked" />
+      <FaqSection items={homepageFaqs} heading="World Cup 2026 — Frequently Asked" />
     </>
   )
 }
