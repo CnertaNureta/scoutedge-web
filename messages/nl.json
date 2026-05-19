@@ -1522,19 +1522,19 @@
       "feature3": "Geavanceerde AI-voorspellingen",
       "feature4": "Marktintelligentie-dashboard",
       "feature5": "Aangepaste vergelijkingsrapporten",
-      "feature6": "Reclamevrij",
-      "feature7": "Premium voorspellingsspel"
+      "feature6": "Bracket-simulator",
+      "feature7": "Spelerwatchlist & alerts",
+      "feature8": "Reclamevrij",
+      "feature9": "Premium voorspellingsspel"
     },
     "scoutPass": {
       "feature1": "Alles van Tournament Pass",
-      "feature2": "Live winkans-engine",
-      "feature3": "Tactische verschuivingsdetectie",
-      "feature4": "Bracket-simulator",
-      "feature5": "Match-rapporten op scout-niveau",
-      "feature6": "Spelerwatchlist & alerts",
-      "feature7": "Aangepaste analytics-werkruimte",
-      "feature8": "Data-export (CSV/PDF)",
-      "feature9": "Vroege toegang tot content"
+      "feature2": "Live Edge-engine — modelkans vs bookmakerquotering",
+      "feature3": "Tactische Edge-alerts tijdens de wedstrijd",
+      "feature4": "Signal-push via Telegram & Webhook",
+      "feature5": "Bookmakerquotering-tracking & ROI-historie",
+      "feature6": "Match-rapporten op scout-niveau",
+      "feature7": "Data-export (CSV/PDF)"
     }
   },
   "pkBattle": {

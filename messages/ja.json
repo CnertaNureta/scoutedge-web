@@ -1522,19 +1522,19 @@
       "feature3": "高度なAI予測",
       "feature4": "市場インテリジェンスダッシュボード",
       "feature5": "カスタム比較レポート",
-      "feature6": "広告なし",
-      "feature7": "予測ゲームプレミアム"
+      "feature6": "ブラケットシミュレーター",
+      "feature7": "選手ウォッチリストとアラート",
+      "feature8": "広告なし",
+      "feature9": "予測ゲームプレミアム"
     },
     "scoutPass": {
       "feature1": "Tournament Passのすべて",
-      "feature2": "ライブ勝率エンジン",
-      "feature3": "戦術変更検出",
-      "feature4": "ブラケットシミュレーター",
-      "feature5": "スカウトレベルの試合レポート",
-      "feature6": "選手ウォッチリストとアラート",
-      "feature7": "カスタム分析ワークスペース",
-      "feature8": "データエクスポート (CSV/PDF)",
-      "feature9": "コンテンツへの早期アクセス"
+      "feature2": "ライブEdgeエンジン — モデル勝率 vs ブックメーカーオッズ",
+      "feature3": "試合中の戦術Edgeアラート",
+      "feature4": "Telegram・Webhookでのシグナル配信",
+      "feature5": "ブックメーカーオッズ追跡とROI履歴",
+      "feature6": "スカウトレベルの試合レポート",
+      "feature7": "データエクスポート (CSV/PDF)"
     }
   },
   "pkBattle": {

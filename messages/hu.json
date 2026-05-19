@@ -1522,19 +1522,19 @@
       "feature3": "Fejlett MI-tippek",
       "feature4": "Piac-intelligencia műszerfal",
       "feature5": "Egyedi összehasonlító jelentések",
-      "feature6": "Reklámmentes",
-      "feature7": "Tippjáték prémium"
+      "feature6": "Tabló-szimulátor",
+      "feature7": "Játékos figyelőlista és értesítések",
+      "feature8": "Reklámmentes",
+      "feature9": "Tippjáték prémium"
     },
     "scoutPass": {
       "feature1": "Minden a Tournament Pass-ből",
-      "feature2": "Élő győzelmi valószínűség motor",
-      "feature3": "Taktikai változás észlelés",
-      "feature4": "Tabló-szimulátor",
-      "feature5": "Felfedező szintű mérkőzés-jelentések",
-      "feature6": "Játékos figyelőlista és értesítések",
-      "feature7": "Egyedi analitikai munkaterület",
-      "feature8": "Adat-export (CSV/PDF)",
-      "feature9": "Korai hozzáférés a tartalomhoz"
+      "feature2": "Élő Edge motor — modell valószínűség vs fogadóirodai oddsok",
+      "feature3": "Élő taktikai Edge riasztások",
+      "feature4": "Telegram és Webhook szignál-push",
+      "feature5": "Fogadóirodai odds-követés és ROI-előzmények",
+      "feature6": "Felfedező szintű mérkőzés-jelentések",
+      "feature7": "Adat-export (CSV/PDF)"
     }
   },
   "pkBattle": {

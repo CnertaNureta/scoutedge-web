@@ -1522,19 +1522,19 @@
       "feature3": "Erweiterte KI-Vorhersagen",
       "feature4": "Marktintelligenz-Dashboard",
       "feature5": "Individuelle Vergleichsberichte",
-      "feature6": "Werbefrei",
-      "feature7": "Premium beim Tippspiel"
+      "feature6": "Bracket-Simulator",
+      "feature7": "Spieler-Watchlist & Alerts",
+      "feature8": "Werbefrei",
+      "feature9": "Premium beim Tippspiel"
     },
     "scoutPass": {
       "feature1": "Alles aus dem Tournament Pass",
-      "feature2": "Live-Siegwahrscheinlichkeits-Engine",
-      "feature3": "Taktik-Wechsel-Erkennung",
-      "feature4": "Bracket-Simulator",
-      "feature5": "Match-Berichte auf Scout-Niveau",
-      "feature6": "Spieler-Watchlist & Alerts",
-      "feature7": "Eigener Analytics-Workspace",
-      "feature8": "Datenexport (CSV/PDF)",
-      "feature9": "Früher Zugang zu Inhalten"
+      "feature2": "Live-Edge-Engine — Modellwahrscheinlichkeit vs. Buchmacherquoten",
+      "feature3": "Taktische Edge-Alerts live im Spiel",
+      "feature4": "Signal-Push via Telegram & Webhook",
+      "feature5": "Buchmacherquoten-Tracking & ROI-Verlauf",
+      "feature6": "Match-Berichte auf Scout-Niveau",
+      "feature7": "Datenexport (CSV/PDF)"
     }
   },
   "pkBattle": {

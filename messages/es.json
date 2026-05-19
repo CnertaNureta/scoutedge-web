@@ -1522,19 +1522,19 @@
       "feature3": "Predicciones IA avanzadas",
       "feature4": "Panel de inteligencia de mercado",
       "feature5": "Informes de comparación a medida",
-      "feature6": "Sin anuncios",
-      "feature7": "Premium del juego de predicciones"
+      "feature6": "Simulador de bracket",
+      "feature7": "Listas y alertas de jugadores",
+      "feature8": "Sin anuncios",
+      "feature9": "Premium del juego de predicciones"
     },
     "scoutPass": {
       "feature1": "Todo lo del Tournament Pass",
-      "feature2": "Motor de probabilidad en directo",
-      "feature3": "Detección de cambios tácticos",
-      "feature4": "Simulador de bracket",
-      "feature5": "Informes de partido nivel scout",
-      "feature6": "Listas y alertas de jugadores",
-      "feature7": "Espacio analítico personalizado",
-      "feature8": "Exportación de datos (CSV/PDF)",
-      "feature9": "Acceso anticipado al contenido"
+      "feature2": "Motor Edge en vivo — probabilidad del modelo vs cuotas de la casa",
+      "feature3": "Alertas tácticas Edge en juego",
+      "feature4": "Envío de señales por Telegram y Webhook",
+      "feature5": "Seguimiento de cuotas e historial de ROI",
+      "feature6": "Informes de partido nivel scout",
+      "feature7": "Exportación de datos (CSV/PDF)"
     }
   },
   "pkBattle": {

@@ -1489,19 +1489,19 @@
       "feature3": "Advanced AI predictions",
       "feature4": "Market intelligence dashboard",
       "feature5": "Custom comparison reports",
-      "feature6": "Ad-free experience",
-      "feature7": "Prediction game premium"
+      "feature6": "Bracket simulator",
+      "feature7": "Player watchlist & alerts",
+      "feature8": "Ad-free experience",
+      "feature9": "Prediction game premium"
     },
     "scoutPass": {
       "feature1": "Everything in Tournament Pass",
-      "feature2": "Live win probability engine",
-      "feature3": "Tactical shift detection",
-      "feature4": "Bracket simulator",
-      "feature5": "Scout-grade match reports",
-      "feature6": "Player watchlist & alerts",
-      "feature7": "Custom analytics workspace",
-      "feature8": "Data export (CSV/PDF)",
-      "feature9": "Early access to content"
+      "feature2": "Live edge engine — model probability vs bookmaker odds",
+      "feature3": "In-play tactical edge alerts",
+      "feature4": "Telegram & webhook signal push",
+      "feature5": "Bookmaker odds tracking & ROI history",
+      "feature6": "Scout-grade match reports",
+      "feature7": "Data export (CSV/PDF)"
     }
   },
   "volunteerPage": {

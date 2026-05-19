@@ -37,6 +37,8 @@ const RETAIL_TIERS: TierDef[] = [
       'tournamentPass.feature5',
       'tournamentPass.feature6',
       'tournamentPass.feature7',
+      'tournamentPass.feature8',
+      'tournamentPass.feature9',
     ],
   },
 ]
@@ -52,8 +54,6 @@ const PRO_TIER: TierDef = {
     'scoutPass.feature5',
     'scoutPass.feature6',
     'scoutPass.feature7',
-    'scoutPass.feature8',
-    'scoutPass.feature9',
   ],
 }
 
@@ -237,9 +237,9 @@ function ProfessionalPanel({
             </div>
             <p className="text-on-surface-variant text-xs mb-4 leading-relaxed">{proT('teamLicenseDesc')}</p>
             <ul className="flex-1 space-y-2 mb-5 text-sm text-on-surface-variant">
+              <FeatureLine label={t('scoutPass.feature5')} />
+              <FeatureLine label={t('scoutPass.feature6')} />
               <FeatureLine label={t('scoutPass.feature7')} />
-              <FeatureLine label={t('scoutPass.feature8')} />
-              <FeatureLine label={t('scoutPass.feature9')} />
             </ul>
             <a
               href="mailto:hello@kickoracle.com?subject=Team%20License"

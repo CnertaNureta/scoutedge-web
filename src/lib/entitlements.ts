@@ -109,7 +109,7 @@ export const PASS_PRICES: Record<EntitlementType, { amount: number; label: strin
   match_pass: { amount: 299, label: 'Match Pass', description: 'Live stats, AI model edge, odds tracking & signals for one match' },
   team_pass: { amount: 499, label: 'Team Pass', description: 'Complete intel for one team' },
   tournament_pass: { amount: 3999, label: 'Tournament Pass', description: 'All matches, all teams, full tournament' },
-  scout_pass: { amount: 19900, label: 'Scout Pass', description: 'Professional-grade real-time analytics' },
+  scout_pass: { amount: 19900, label: 'Scout Pass', description: 'Live edge engine, in-play alerts, and odds-tracking ROI for serious bettors' },
 }
 
 export interface EntitlementWithAmount extends Entitlement {
