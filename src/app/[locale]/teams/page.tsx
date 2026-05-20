@@ -4,7 +4,7 @@ import { canonicalForLocale, breadcrumbJsonLd, itemListJsonLd, jsonLdGraph, faqP
 import { buildAlternates } from '@/lib/seo/build-alternates'
 import { getTeamsPageData } from '@/lib/site-data'
 import { Link } from '@/i18n/navigation'
-import { TEAMS_FAQS } from '@/data/faq-content'
+import { getTeamsFaqs } from '@/data/faq-content'
 import FaqSection from '@/components/ui/FaqSection'
 
 export const revalidate = 300
@@ -57,7 +57,8 @@ export default async function TeamsPage({ params }: Props) {
     }
   )
 
-  const jsonLd = jsonLdGraph([collectionLd, breadcrumbs, teamsList, faqPageJsonLd(TEAMS_FAQS)])
+  const teamsFaqs = getTeamsFaqs(locale)
+  const jsonLd = jsonLdGraph([collectionLd, breadcrumbs, teamsList, faqPageJsonLd(teamsFaqs)])
 
   return (
     <>
@@ -155,7 +156,7 @@ export default async function TeamsPage({ params }: Props) {
         </div>
       </section>
 
-      <FaqSection items={TEAMS_FAQS} heading="World Cup 2026 Teams — FAQ" />
+      <FaqSection items={teamsFaqs} heading="World Cup 2026 Teams — FAQ" />
     </>
   )
 }

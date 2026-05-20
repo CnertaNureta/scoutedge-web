@@ -8,7 +8,7 @@ import GlassCard from '@/components/ui/GlassCard'
 import Badge from '@/components/ui/Badge'
 import SectionHeader from '@/components/ui/SectionHeader'
 import FaqSection from '@/components/ui/FaqSection'
-import { CITIES_FAQS } from '@/data/faq-content'
+import { getCitiesFaqs } from '@/data/faq-content'
 
 export const revalidate = 3600
 
@@ -139,7 +139,10 @@ function CityCard({
   )
 }
 
-export default async function CitiesPage() {
+type CitiesPageProps = { params: Promise<{ locale: string }> }
+
+export default async function CitiesPage({ params }: CitiesPageProps) {
+  const { locale } = await params
   const t = await getTranslations('citiesPage')
   const allCities = getAllCities()
   const venues = getAllVenues()
@@ -175,7 +178,8 @@ export default async function CitiesPage() {
     }
   )
 
-  const jsonLd = jsonLdGraph([breadcrumbs, citiesList, faqPageJsonLd(CITIES_FAQS)])
+  const citiesFaqs = getCitiesFaqs(locale)
+  const jsonLd = jsonLdGraph([breadcrumbs, citiesList, faqPageJsonLd(citiesFaqs)])
 
   return (
     <>
@@ -240,7 +244,7 @@ export default async function CitiesPage() {
         )
       })}
 
-      <FaqSection items={CITIES_FAQS} heading="Host Cities — FAQ" />
+      <FaqSection items={citiesFaqs} heading="Host Cities — FAQ" />
 
       {/* Bottom CTAs */}
       <section className="max-w-[1440px] mx-auto px-6 pb-20 text-center">

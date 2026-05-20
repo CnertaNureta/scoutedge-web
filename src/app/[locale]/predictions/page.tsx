@@ -7,7 +7,7 @@ import Badge from '@/components/ui/Badge'
 import HeroRegistrationCta from '@/components/ui/HeroRegistrationCta'
 import { buildOGMeta, breadcrumbJsonLd, canonicalForLocale, itemListJsonLd, jsonLdGraph, faqPageJsonLd } from '@/lib/og-utils'
 import Paywall from '@/components/monetization/Paywall'
-import { PREDICTIONS_FAQS } from '@/data/faq-content'
+import { getPredictionsFaqs } from '@/data/faq-content'
 import FaqSection from '@/components/ui/FaqSection'
 import type { Team } from '@/lib/types'
 
@@ -153,7 +153,8 @@ export default async function PredictionsPage({ params }: Props) {
     }
   )
 
-  const graph = jsonLdGraph([webPageLd, breadcrumbs, contendersList, faqPageJsonLd(PREDICTIONS_FAQS)])
+  const predictionsFaqs = getPredictionsFaqs(locale)
+  const graph = jsonLdGraph([webPageLd, breadcrumbs, contendersList, faqPageJsonLd(predictionsFaqs)])
 
   return (
     <>
@@ -296,7 +297,7 @@ export default async function PredictionsPage({ params }: Props) {
         </GlassCard>
       </section>
 
-      <FaqSection items={PREDICTIONS_FAQS} heading="Prediction Model — FAQ" />
+      <FaqSection items={predictionsFaqs} heading="Prediction Model — FAQ" />
 
       {/* Methodology */}
       <section className="max-w-[1440px] mx-auto px-6 pb-20">

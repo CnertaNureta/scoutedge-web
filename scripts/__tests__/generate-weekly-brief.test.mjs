@@ -3,6 +3,7 @@ import {
   buildUserPrompt,
   parseBulletsJson,
   computeManualBullets,
+  getIsoWeekLabel,
   TARGET_TEAMS,
 } from '../generate-weekly-brief.mjs'
 
@@ -153,5 +154,16 @@ describe('TARGET_TEAMS', () => {
 
   it('has no duplicates', () => {
     expect(new Set(TARGET_TEAMS).size).toBe(TARGET_TEAMS.length)
+  })
+})
+
+describe('getIsoWeekLabel', () => {
+  it('uses the actual UTC ISO week for scheduled runs', () => {
+    expect(getIsoWeekLabel(new Date('2026-05-19T13:00:00Z'))).toBe('2026-W21')
+  })
+
+  it('handles ISO week-year boundaries', () => {
+    expect(getIsoWeekLabel(new Date('2024-12-30T00:00:00Z'))).toBe('2025-W01')
+    expect(getIsoWeekLabel(new Date('2027-01-01T00:00:00Z'))).toBe('2026-W53')
   })
 })

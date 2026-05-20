@@ -22,7 +22,7 @@ test.describe('Power Rankings', () => {
     const errors = collectConsoleErrors(page);
 
     await page.goto('/en/power-rankings');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     // Page uses static `getAllTeams()` (48 teams), not Supabase mock. It groups
     // teams into tier tables, so there are 48 rows across all tiers.
@@ -41,7 +41,7 @@ test.describe('Power Rankings', () => {
   // 没有 client-side sort button。等 UI 加上 sort button 再启用。
   test.skip('点击 sort 按钮反转顺序', async ({ page }) => {
     await page.goto('/en/power-rankings');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     const firstRowBefore = await page
       .getByTestId(TEST_IDS.powerRankingsRow)
@@ -70,7 +70,7 @@ test.describe.skip('Odds table (Polymarket)', () => {
     const errors = collectConsoleErrors(page);
 
     await page.goto('/en/predictions');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     const rows = page.getByTestId(TEST_IDS.oddsRow);
     await expect(rows).toHaveCount(3); // home_win / draw / away_win
@@ -87,7 +87,7 @@ test.describe.skip('Odds table (Polymarket)', () => {
 
   test('刷新按钮触发新请求', async ({ page }) => {
     await page.goto('/en/predictions');
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('domcontentloaded');
 
     let polymarketCalls = 0;
     page.on('request', (req) => {

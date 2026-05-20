@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { useAuth } from '@/contexts/AuthContext'
 import GlassCard from '@/components/ui/GlassCard'
+import DuelPanel from '@/components/predict/DuelPanel'
 
 interface LeaderboardEntry {
   user_id: string
@@ -51,6 +52,12 @@ export default function LeaderboardPage() {
           {t('makePredictions')}
         </Link>
       </div>
+
+      {user?.id && (
+        <div className="mb-8">
+          <DuelPanel userId={user.id} />
+        </div>
+      )}
 
       {loading && (
         <GlassCard className="p-6">

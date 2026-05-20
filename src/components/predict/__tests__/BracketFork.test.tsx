@@ -2,7 +2,11 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { BracketFork } from '../BracketFork'
-import type { BaseBracketResponse, BracketForkResponse } from '@/lib/prediction-bridge'
+import {
+  BridgeError,
+  type BaseBracketResponse,
+  type BracketForkResponse,
+} from '@/lib/prediction-bridge'
 
 // ---------------------------------------------------------------------------
 // Mock prediction-bridge
@@ -372,6 +376,255 @@ describe('BracketFork — loading state', () => {
 
     await waitFor(() => {
       expect(screen.getByLabelText('Group A')).toBeInTheDocument()
+    })
+  })
+})
+
+// ---------------------------------------------------------------------------
+// 9. Interaction coverage: override badge, save payload shape, picker on
+//    downstream rounds, in-flight idempotency, BridgeError surfacing, share
+//    clipboard fallback, parent-fork chain, load error.
+// ---------------------------------------------------------------------------
+
+describe('BracketFork — override badge in header', () => {
+  it('renders the override count badge after the first override and updates the count', async () => {
+    const user = userEvent.setup()
+    render(<BracketFork userId="user-1" base={BASE} />)
+
+    // No badge before any override
+    expect(screen.queryByLabelText(/overrides active/i)).not.toBeInTheDocument()
+
+    await user.click(screen.getByLabelText('Fork from here: USA vs Argentina'))
+    await user.click(screen.getByTestId('pick-r16:0-away'))
+
+    await waitFor(() => {
+      expect(screen.getByLabelText('1 overrides active')).toHaveTextContent('1 override')
+    })
+
+    // A second override bumps the count
+    await user.click(screen.getByLabelText('Fork from here: France vs Spain'))
+    await user.click(screen.getByTestId('pick-r16:2-away'))
+
+    await waitFor(() => {
+      expect(screen.getByLabelText('2 overrides active')).toHaveTextContent('2 overrides')
+    })
+  })
+})
+
+describe('BracketFork — save payload shape', () => {
+  it('sends derived rounds snapshot (r16/qf/sf/final winners) and forked_at_match_id', async () => {
+    const user = userEvent.setup()
+    render(<BracketFork userId="user-1" base={BASE} />)
+
+    await user.click(screen.getByLabelText('Fork from here: USA vs Argentina'))
+    await user.click(screen.getByTestId('pick-r16:0-away'))
+
+    await user.click(screen.getByRole('button', { name: /save your bracket fork/i }))
+
+    await waitFor(() => {
+      expect(mockPostBracketFork).toHaveBeenCalledTimes(1)
+    })
+
+    const callArg = mockPostBracketFork.mock.calls[0][0]
+    // user_id and parent_fork_id (null on first save)
+    expect(callArg.user_id).toBe('user-1')
+    expect(callArg.parent_fork_id).toBeNull()
+    // forked_at_match_id is null after the picker closes on pick
+    expect(callArg.forked_at_match_id).toBeNull()
+
+    const rounds = callArg.bracket_data.rounds
+    expect(rounds.r16).toHaveLength(8)
+    expect(rounds.qf).toHaveLength(4)
+    expect(rounds.sf).toHaveLength(2)
+    // R16 slot 0 winner reflects the override
+    expect(rounds.r16[0]).toMatchObject({ path: 'r16:0', winner: 'Argentina' })
+    // Final slot exists with a winner field
+    expect(rounds.final).toMatchObject({ path: 'final:0' })
+    expect(typeof rounds.final.winner).toBe('string')
+  })
+})
+
+describe('BracketFork — picker on downstream rounds', () => {
+  it('opens a picker on a QF slot and applies the override', async () => {
+    const user = userEvent.setup()
+    render(<BracketFork userId="user-1" base={BASE} />)
+
+    // Default QF[0] = USA vs Brazil (r16:0=USA, r16:1=Brazil)
+    const qfGroup = screen.getByLabelText('Quarter-finals')
+    const qfForkBtn = within(qfGroup).getByLabelText('Fork from here: USA vs Brazil')
+    await user.click(qfForkBtn)
+
+    const picker = screen.getByLabelText('Pick winner for USA vs Brazil')
+    expect(picker).toBeInTheDocument()
+
+    await user.click(screen.getByTestId('pick-qf:0-away'))
+
+    await waitFor(() => {
+      const winners = screen.getAllByLabelText('Predicted winner: Brazil')
+      // At least one Brazil winner with override class (qf:0 itself)
+      const overridden = winners.find((el) =>
+        el.classList.contains('bf-slot-winner--override'),
+      )
+      expect(overridden).toBeDefined()
+    })
+  })
+
+  it('toggling the same fork button twice closes the picker', async () => {
+    const user = userEvent.setup()
+    render(<BracketFork userId="user-1" base={BASE} />)
+
+    const forkBtn = screen.getByLabelText('Fork from here: USA vs Argentina')
+    await user.click(forkBtn)
+    expect(screen.getByLabelText('Pick winner for USA vs Argentina')).toBeInTheDocument()
+
+    await user.click(forkBtn)
+    expect(screen.queryByLabelText('Pick winner for USA vs Argentina')).not.toBeInTheDocument()
+  })
+})
+
+describe('BracketFork — in-flight save idempotency', () => {
+  it('does not fire a second postBracketFork while one is in flight', async () => {
+    let resolveSave: (value: BracketForkResponse) => void = () => {}
+    mockPostBracketFork.mockImplementation(
+      () =>
+        new Promise<BracketForkResponse>((resolve) => {
+          resolveSave = resolve
+        }),
+    )
+
+    const user = userEvent.setup()
+    render(<BracketFork userId="user-1" base={BASE} />)
+
+    await user.click(screen.getByLabelText('Fork from here: USA vs Argentina'))
+    await user.click(screen.getByTestId('pick-r16:0-away'))
+
+    const saveBtn = screen.getByRole('button', { name: /save your bracket fork/i })
+    await user.click(saveBtn)
+
+    // Button is now busy & disabled — a second click must be a no-op
+    await waitFor(() => {
+      expect(saveBtn).toBeDisabled()
+      expect(saveBtn).toHaveAttribute('aria-busy', 'true')
+    })
+
+    await user.click(saveBtn)
+    await user.click(saveBtn)
+
+    expect(mockPostBracketFork).toHaveBeenCalledTimes(1)
+
+    // Resolve so the test cleans up cleanly
+    resolveSave({
+      id: 'fork-late',
+      user_id: 'user-1',
+      share_url: '/bracket/fork-late',
+    } satisfies BracketForkResponse)
+    await waitFor(() => {
+      expect(saveBtn).not.toBeDisabled()
+    })
+  })
+})
+
+describe('BracketFork — BridgeError surfacing', () => {
+  it('surfaces the message from a retryable BridgeError(500, true)', async () => {
+    mockPostBracketFork.mockRejectedValue(
+      new BridgeError('Upstream server is busy', 500, true),
+    )
+
+    const user = userEvent.setup()
+    render(<BracketFork userId="user-1" base={BASE} />)
+
+    await user.click(screen.getByLabelText('Fork from here: USA vs Argentina'))
+    await user.click(screen.getByTestId('pick-r16:0-away'))
+    await user.click(screen.getByRole('button', { name: /save your bracket fork/i }))
+
+    await waitFor(() => {
+      const alert = screen.getByRole('alert')
+      expect(alert).toHaveTextContent(/Upstream server is busy/i)
+    })
+  })
+
+  it('shows the load-error alert when getBaseBracket rejects', async () => {
+    mockGetBaseBracket.mockRejectedValue(new Error('Cannot reach bracket service'))
+
+    render(<BracketFork userId="user-1" />)
+
+    await waitFor(() => {
+      const alert = screen.getByRole('alert')
+      expect(alert).toHaveTextContent(/Cannot reach bracket service/i)
+    })
+    // The tree should not render in this state
+    expect(screen.queryByLabelText('Group A')).not.toBeInTheDocument()
+  })
+})
+
+describe('BracketFork — share clipboard fallback', () => {
+  it('writes the resolved share URL to navigator.clipboard when navigator.share is unavailable', async () => {
+    // Remove any pre-existing navigator.share so the clipboard branch is taken.
+    delete (global.navigator as { share?: unknown }).share
+
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(global.navigator, 'clipboard', {
+      configurable: true,
+      writable: true,
+      value: { writeText },
+    })
+
+    const fork: BracketForkResponse = {
+      id: 'fork-share',
+      user_id: 'user-1',
+      share_url: '/bracket/fork-share',
+    }
+    render(<BracketFork userId="user-1" base={BASE} initialFork={fork} />)
+
+    // fireEvent (instead of userEvent.click) keeps user-event's own clipboard
+    // polyfill from shadowing the stub we just installed.
+    const { fireEvent } = await import('@testing-library/react')
+    fireEvent.click(screen.getByRole('button', { name: /share your bracket fork/i }))
+
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledTimes(1)
+    })
+    const url = writeText.mock.calls[0][0] as string
+    // Resolved to an absolute URL using window.location.origin
+    expect(url).toMatch(/^https?:\/\/[^/]+\/bracket\/fork-share$/)
+  })
+})
+
+describe('BracketFork — parent-fork chain on save', () => {
+  it('passes the previous fork id as parent_fork_id when saving again after an initial fork', async () => {
+    const user = userEvent.setup()
+    const fork: BracketForkResponse = {
+      id: 'fork-parent',
+      user_id: 'user-1',
+      share_url: '/bracket/fork-parent',
+      bracket_data: {
+        overrides: { 'r16:0': 'Argentina' },
+        base_version: 'base-001',
+      },
+    }
+    render(<BracketFork userId="user-1" base={BASE} initialFork={fork} />)
+
+    // Add another override on top of the hydrated fork
+    await waitFor(() => {
+      // initialFork hydration completes — the existing override is visible
+      const winners = screen.getAllByLabelText('Predicted winner: Argentina')
+      expect(winners.length).toBeGreaterThanOrEqual(1)
+    })
+
+    await user.click(screen.getByLabelText('Fork from here: France vs Spain'))
+    await user.click(screen.getByTestId('pick-r16:2-away'))
+
+    await user.click(screen.getByRole('button', { name: /save your bracket fork/i }))
+
+    await waitFor(() => {
+      expect(mockPostBracketFork).toHaveBeenCalledTimes(1)
+    })
+
+    const callArg = mockPostBracketFork.mock.calls[0][0]
+    expect(callArg.parent_fork_id).toBe('fork-parent')
+    expect(callArg.bracket_data.overrides).toMatchObject({
+      'r16:0': 'Argentina',
+      'r16:2': 'Spain',
     })
   })
 })

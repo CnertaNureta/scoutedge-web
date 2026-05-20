@@ -33,7 +33,7 @@ import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
-const ISO_WEEK = '2026-W22'
+const ISO_WEEK = process.env.WEEKLY_BRIEF_ISO_WEEK || getIsoWeekLabel()
 const MODEL = 'claude-haiku-4-5-20251001'
 const MAX_TOKENS = 600
 const RATE_LIMIT_MS = 1000
@@ -62,6 +62,18 @@ Avoid clichés (no "all eyes on", no "make-or-break"). Prefer concrete reads
 over hype. Output strict JSON — nothing outside the JSON object.`
 
 // ── Pure helpers (exported for tests) ────────────────────────────────────
+
+export function getIsoWeekLabel(input = new Date()) {
+  const date = new Date(Date.UTC(input.getUTCFullYear(), input.getUTCMonth(), input.getUTCDate()))
+  const day = date.getUTCDay() || 7
+  date.setUTCDate(date.getUTCDate() + 4 - day)
+
+  const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1))
+  const dayOfYear = Math.floor((date.getTime() - yearStart.getTime()) / 86_400_000) + 1
+  const week = Math.ceil(dayOfYear / 7)
+
+  return `${date.getUTCFullYear()}-W${String(week).padStart(2, '0')}`
+}
 
 /**
  * Assemble the user prompt for a single team. Pure so tests can assert the
@@ -362,4 +374,4 @@ if (isDirectRun) {
   })
 }
 
-export const _internal = { ISO_WEEK, MODEL, SYSTEM_PROMPT, hashPrompt }
+export const _internal = { ISO_WEEK, MODEL, SYSTEM_PROMPT, hashPrompt, getIsoWeekLabel }
