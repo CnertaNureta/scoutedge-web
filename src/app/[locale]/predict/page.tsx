@@ -50,17 +50,22 @@ export default function PredictPage() {
       const res = await fetch('/api/predictions/context')
       const ctx = await res.json()
 
-      if (ctx.matches) {
+      if (Array.isArray(ctx.matches)) {
         setMatches(ctx.matches.filter((m: Match) => m.match_status === 'scheduled'))
       }
 
       if (isAuthenticated) {
-        const predData = await apiFetch('/api/predictions/my')
-        const predMap = new Map<string, UserPrediction>()
-        for (const p of predData.predictions) {
-          predMap.set(p.match_id, p)
+        try {
+          const predData = await apiFetch('/api/predictions/my')
+          const predMap = new Map<string, UserPrediction>()
+          const userPredictions = Array.isArray(predData.predictions) ? predData.predictions : []
+          for (const p of userPredictions) {
+            predMap.set(p.match_id, p)
+          }
+          setPredictions(predMap)
+        } catch {
+          setPredictions(new Map())
         }
-        setPredictions(predMap)
       }
     } catch {
       // fall through
