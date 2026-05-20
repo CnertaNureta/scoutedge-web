@@ -1,11 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
 
+export const dynamic = 'force-dynamic'
+export const maxDuration = 30
+
 interface RouteContext {
   params: Promise<{ path?: string[] }>
 }
 
 const DEFAULT_UPSTREAM_BASE_URL = 'https://scoutedge-intelligence.fly.dev/api'
 const BODYLESS_METHODS = new Set(['GET', 'HEAD'])
+const MAX_BODYLESS_ATTEMPTS = 2
+const RETRY_DELAY_MS = 500
 
 function getUpstreamBaseUrl(): string {
   const configured =
@@ -30,23 +35,64 @@ function getForwardHeaders(req: NextRequest): Headers {
   return headers
 }
 
+function delay(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms))
+}
+
+function shouldRetryUpstream(req: NextRequest, response: Response, attempt: number): boolean {
+  return (
+    BODYLESS_METHODS.has(req.method) &&
+    attempt < MAX_BODYLESS_ATTEMPTS &&
+    response.status >= 500
+  )
+}
+
+async function fetchUpstreamWithRetry(
+  req: NextRequest,
+  upstreamUrl: URL,
+): Promise<{ response: Response; attempts: number }> {
+  const maxAttempts = BODYLESS_METHODS.has(req.method) ? MAX_BODYLESS_ATTEMPTS : 1
+  const body = BODYLESS_METHODS.has(req.method) ? undefined : await req.arrayBuffer()
+  let lastError: unknown
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      const response = await fetch(upstreamUrl, {
+        method: req.method,
+        headers: getForwardHeaders(req),
+        body,
+        cache: 'no-store',
+      })
+
+      if (!shouldRetryUpstream(req, response, attempt)) {
+        return { response, attempts: attempt }
+      }
+
+      await response.arrayBuffer().catch(() => undefined)
+      await delay(RETRY_DELAY_MS)
+    } catch (error) {
+      lastError = error
+      if (attempt >= maxAttempts) break
+      await delay(RETRY_DELAY_MS)
+    }
+  }
+
+  throw lastError instanceof Error ? lastError : new Error('Unknown upstream error')
+}
+
 async function proxyScoutEdgeRequest(req: NextRequest, context: RouteContext): Promise<NextResponse> {
   const { path = [] } = await context.params
   const upstreamUrl = new URL(`${getUpstreamBaseUrl()}/${path.map(encodeURIComponent).join('/')}`)
   upstreamUrl.search = new URL(req.url).search
 
   try {
-    const upstreamResponse = await fetch(upstreamUrl, {
-      method: req.method,
-      headers: getForwardHeaders(req),
-      body: BODYLESS_METHODS.has(req.method) ? undefined : await req.arrayBuffer(),
-      cache: 'no-store',
-    })
+    const { response: upstreamResponse, attempts } = await fetchUpstreamWithRetry(req, upstreamUrl)
 
     const responseHeaders = new Headers()
     const contentType = upstreamResponse.headers.get('content-type')
     if (contentType) responseHeaders.set('content-type', contentType)
     responseHeaders.set('cache-control', 'no-store')
+    responseHeaders.set('x-scoutedge-upstream-attempts', String(attempts))
 
     return new NextResponse(upstreamResponse.body, {
       status: upstreamResponse.status,
