@@ -48,10 +48,11 @@ create index if not exists prediction_markets_status_idx
   on prediction_markets (status)
   where status = 'open';
 
+drop trigger if exists prediction_markets_set_updated_at on prediction_markets;
 create trigger prediction_markets_set_updated_at
   before update on prediction_markets
   for each row
-  execute function update_updated_at_column();
+  execute function update_updated_at();
 
 comment on table prediction_markets is
   'Per-match live prediction markets (poll-style questions). Voted on via match_predictions; aggregated counts denormalized into votes jsonb for fast read.';
@@ -84,6 +85,65 @@ create index if not exists match_predictions_user_id_idx
 comment on table match_predictions is
   'One row per (user, prediction_market) vote. Distinct from user_match_predictions (final-result league predictions).';
 
+create or replace function refresh_prediction_market_vote_counts(p_market_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  update prediction_markets
+  set
+    total_votes = (
+      select count(*)::integer
+      from match_predictions
+      where market_id = p_market_id
+    ),
+    votes = coalesce(
+      (
+        select jsonb_object_agg(option_id, option_votes)
+        from (
+          select option_id, count(*)::integer as option_votes
+          from match_predictions
+          where market_id = p_market_id
+          group by option_id
+        ) counts
+      ),
+      '{}'::jsonb
+    )
+  where id = p_market_id;
+end;
+$$;
+
+create or replace function refresh_prediction_market_votes()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if tg_op in ('UPDATE', 'DELETE') then
+    perform refresh_prediction_market_vote_counts(old.market_id);
+  end if;
+
+  if tg_op in ('INSERT', 'UPDATE') then
+    perform refresh_prediction_market_vote_counts(new.market_id);
+  end if;
+
+  if tg_op = 'DELETE' then
+    return old;
+  end if;
+
+  return new;
+end;
+$$;
+
+drop trigger if exists match_predictions_refresh_market_votes on match_predictions;
+create trigger match_predictions_refresh_market_votes
+  after insert or update or delete on match_predictions
+  for each row
+  execute function refresh_prediction_market_votes();
+
 -- ------------------------------------------------------------
 -- prediction_leaderboard (per-match scoring snapshot)
 -- ------------------------------------------------------------
@@ -107,10 +167,11 @@ create table if not exists prediction_leaderboard (
 create index if not exists prediction_leaderboard_match_points_idx
   on prediction_leaderboard (match_id, points desc);
 
+drop trigger if exists prediction_leaderboard_set_updated_at on prediction_leaderboard;
 create trigger prediction_leaderboard_set_updated_at
   before update on prediction_leaderboard
   for each row
-  execute function update_updated_at_column();
+  execute function update_updated_at();
 
 comment on table prediction_leaderboard is
   'Denormalized per-match leaderboard snapshot. Recomputed by score_match_predictions(match_id) after each market resolution.';
