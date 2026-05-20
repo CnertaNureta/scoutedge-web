@@ -7,6 +7,7 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useApi } from '@/hooks/useApi'
 import GlassCard from '@/components/ui/GlassCard'
 import MatchAiPanel from '@/components/predict/MatchAiPanel'
+import NextLink from 'next/link'
 
 interface Match {
   id: string
@@ -134,9 +135,9 @@ export default function PredictPage() {
         <GlassCard className="p-8 text-center">
           <h1 className="font-display text-3xl text-primary mb-3">{t('heading')}</h1>
           <p className="text-on-surface-variant mb-6">{t('authMessage')}</p>
-          <Link href="/auth/login" className="px-6 py-3 rounded-xl bg-primary text-on-primary font-bold hover:brightness-110 transition-all">
+          <NextLink href="/auth/login" className="px-6 py-3 rounded-xl bg-primary text-on-primary font-bold hover:brightness-110 transition-all">
             {t('signIn')}
-          </Link>
+          </NextLink>
         </GlassCard>
       </div>
     )

@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react'
 import { Link } from '@/i18n/navigation'
 import { useAuth } from '@/contexts/AuthContext'
 import { useTranslations } from 'next-intl'
+import NextLink from 'next/link'
 
 export default function AuthButton() {
   const { user, loading, signOut } = useAuth()
@@ -27,12 +28,12 @@ export default function AuthButton() {
 
   if (!user) {
     return (
-      <Link
+      <NextLink
         href="/auth/login"
         className="px-4 py-2 rounded-xl bg-primary text-on-primary font-label font-bold text-sm tracking-tight hover:brightness-110 active:scale-[0.98] transition-all"
       >
         {t('signIn')}
-      </Link>
+      </NextLink>
     )
   }
 

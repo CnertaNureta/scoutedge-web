@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation'
 import { Logo, PhotoPlaceholder, Stat, TEAMS } from './visual-system'
 import { HeroLiveCard } from './HeroLiveCard'
 import { HeroLiveTicker } from './HeroLiveTicker'
+import NextLink from 'next/link'
 
 const MASTHEAD_NAV: Array<{ label: string; href: string }> = [
   { label: 'Predict', href: '/predictions' },
@@ -219,13 +220,13 @@ export function HeroA({
             >
               EN · ZH
             </span>
-            <Link
+            <NextLink
               href="/auth/login"
               className="ko-btn ko-btn-primary"
               style={{ padding: '8px 16px', fontSize: 10 }}
             >
               Sign In
-            </Link>
+            </NextLink>
           </div>
         </header>
       )}

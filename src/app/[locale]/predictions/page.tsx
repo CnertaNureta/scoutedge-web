@@ -10,6 +10,7 @@ import Paywall from '@/components/monetization/Paywall'
 import { getPredictionsFaqs } from '@/data/faq-content'
 import FaqSection from '@/components/ui/FaqSection'
 import type { Team } from '@/lib/types'
+import NextLink from 'next/link'
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -287,12 +288,12 @@ export default async function PredictionsPage({ params }: Props) {
             >
               {t('premiumButton')}
             </Link>
-            <Link
+            <NextLink
               href="/auth/register"
               className="border border-white/20 text-on-surface font-label font-semibold uppercase tracking-widest text-sm px-8 py-4 rounded-full hover:bg-white/[0.06] transition-colors min-h-[48px] flex items-center justify-center"
             >
               {t('startFree')}
-            </Link>
+            </NextLink>
           </div>
         </GlassCard>
       </section>

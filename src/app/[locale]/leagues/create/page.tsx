@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl'
 import { useAuth } from '@/contexts/AuthContext'
 import { useApi } from '@/hooks/useApi'
 import GlassCard from '@/components/ui/GlassCard'
+import NextLink from 'next/link'
 
 export default function CreateLeaguePage() {
   const t = useTranslations('leaguesCreatePage')
@@ -25,7 +26,7 @@ export default function CreateLeaguePage() {
       <div className="max-w-lg mx-auto px-4 py-12">
         <GlassCard className="p-8 text-center">
           <p className="text-on-surface-variant mb-4">{t('signInRequired')}</p>
-          <Link href="/auth/login" className="text-primary font-bold hover:underline">{t('signIn')}</Link>
+          <NextLink href="/auth/login" className="text-primary font-bold hover:underline">{t('signIn')}</NextLink>
         </GlassCard>
       </div>
     )

@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import { useAuth } from '@/contexts/AuthContext'
 import { useApi } from '@/hooks/useApi'
 import GlassCard from '@/components/ui/GlassCard'
+import NextLink from 'next/link'
 
 interface League {
   id: string
@@ -73,18 +74,18 @@ export default function LeaguesPage() {
             {t('joinDescription')}
           </p>
           <div className="flex gap-4 justify-center">
-            <Link
+            <NextLink
               href="/auth/login"
               className="px-6 py-3 rounded-xl bg-primary text-on-primary font-bold hover:brightness-110 transition-all"
             >
               {t('signIn')}
-            </Link>
-            <Link
+            </NextLink>
+            <NextLink
               href="/auth/register"
               className="px-6 py-3 rounded-xl border border-white/[0.08] text-on-surface font-bold hover:bg-white/[0.04] transition-all"
             >
               {t('createAccount')}
-            </Link>
+            </NextLink>
           </div>
         </GlassCard>
       )}

@@ -7,6 +7,7 @@ import { getLiveTeamDetails } from '@/lib/live-data-service'
 import { getTeamColors } from '@/lib/team-colors'
 import ChemistryBar from '@/components/ui/ChemistryBar'
 import Badge from '@/components/ui/Badge'
+import NextLink from 'next/link'
 
 interface TeamHeroProps {
   team: Team
@@ -109,12 +110,12 @@ export default async function TeamHero({ team }: TeamHeroProps) {
           {/* Registration CTA — above fold */}
           <div className="mt-6 flex flex-col sm:flex-row items-start sm:items-center gap-3">
             <p className="font-label text-sm text-on-surface-variant">{t('ctaTagline')}</p>
-            <Link
+            <NextLink
               href="/auth/register"
               className="shrink-0 bg-primary text-on-primary font-label text-sm font-bold uppercase tracking-widest px-6 py-3 rounded-full hover:opacity-90 active:scale-95 transition-all min-h-[44px] flex items-center"
             >
               {t('ctaButton')}
-            </Link>
+            </NextLink>
           </div>
         </div>
       </div>
