@@ -22,6 +22,13 @@ vi.mock('@/lib/api-subscription-types', () => ({
   API_EVENT_EXPIRY_ISO: '2026-07-20T23:59:59Z',
 }))
 
+vi.mock('@/lib/entitlements/pricing', () => ({
+  PASS_SKUS: {
+    match_pass: { id: 'match_pass', seats: 1, billingPeriod: 'one_time' },
+  },
+  getDurationMs: () => 48 * 60 * 60 * 1000,
+}))
+
 type ChainMethods = Record<string, ReturnType<typeof vi.fn>>
 
 function createMockAdmin() {
@@ -211,7 +218,112 @@ describe('Stripe webhook handler', () => {
     })
   })
 
+  describe('checkout.session.completed — pass_purchase fail-loud', () => {
+    const passSession = {
+      id: 'cs_pass_1',
+      mode: 'payment',
+      payment_intent: 'pi_pass_1',
+      amount_total: 299,
+      metadata: {
+        type: 'pass_purchase',
+        pass_type: 'match_pass',
+        supabase_user_id: 'user-1',
+        scope: 'match-vs-foo',
+        sku_id: 'match_pass',
+      },
+    }
+
+    it('returns 500 and logs [STRIPE_WEBHOOK_CRITICAL] when entitlements insert errors', async () => {
+      mockConstructEvent.mockReturnValue(
+        makeEvent('checkout.session.completed', passSession),
+      )
+
+      // Idempotency check returns no existing row
+      const entitlementsChain = mockAdmin._getChain('user_entitlements')
+      entitlementsChain.maybeSingle.mockResolvedValue({ data: null, error: null })
+      // INSERT silently fails with a PGRST-style error (the original P0 symptom)
+      entitlementsChain.insert.mockResolvedValue({
+        data: null,
+        error: { code: 'PGRST205', message: "Could not find the table 'public.user_entitlements'" },
+      })
+
+      const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+      const res = await POST(makeWebhookRequest())
+      expect(res.status).toBe(500)
+      const json = await res.json()
+      expect(json.error).toBe('Handler failed')
+
+      // Critical tag must appear in logs for alerting
+      const criticalLog = errSpy.mock.calls.find((call) =>
+        String(call[0]).includes('[STRIPE_WEBHOOK_CRITICAL]'),
+      )
+      expect(criticalLog).toBeDefined()
+      expect(String(criticalLog?.[0])).toContain('fulfillPassPurchase.insert_entitlement')
+      expect(String(criticalLog?.[0])).toContain('PGRST205')
+
+      errSpy.mockRestore()
+    })
+
+    it('succeeds (200) on happy path', async () => {
+      mockConstructEvent.mockReturnValue(
+        makeEvent('checkout.session.completed', passSession),
+      )
+
+      const entitlementsChain = mockAdmin._getChain('user_entitlements')
+      entitlementsChain.maybeSingle.mockResolvedValue({ data: null, error: null })
+      entitlementsChain.insert.mockResolvedValue({ data: null, error: null })
+
+      const res = await POST(makeWebhookRequest())
+      expect(res.status).toBe(200)
+      expect(entitlementsChain.insert).toHaveBeenCalled()
+    })
+  })
+
   describe('checkout.session.completed — booster purchase', () => {
+    it('returns 500 and logs [STRIPE_WEBHOOK_CRITICAL] when store_orders insert errors', async () => {
+      const boosterSession = {
+        id: 'cs_booster_fail',
+        mode: 'payment',
+        payment_intent: 'pi_booster_fail',
+        metadata: {
+          type: 'booster_purchase',
+          store_item_id: 'item-1',
+          supabase_user_id: 'user-1',
+        },
+      }
+
+      mockConstructEvent.mockReturnValue(
+        makeEvent('checkout.session.completed', boosterSession),
+      )
+
+      // Idempotency: no existing order
+      mockAdmin._getChain('store_orders').maybeSingle.mockResolvedValue({ data: null, error: null })
+      // Lookup store_items returns a valid item
+      mockAdmin._getChain('store_items').maybeSingle.mockResolvedValue({
+        data: { id: 'item-1', name: 'Booster Pack', metadata: {} },
+        error: null,
+      })
+      // store_orders insert errors
+      mockAdmin._getChain('store_orders').single.mockResolvedValue({
+        data: null,
+        error: { code: '23503', message: 'foreign key violation on user_id' },
+      })
+
+      const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+      const res = await POST(makeWebhookRequest())
+      expect(res.status).toBe(500)
+
+      const criticalLog = errSpy.mock.calls.find((call) =>
+        String(call[0]).includes('[STRIPE_WEBHOOK_CRITICAL]'),
+      )
+      expect(criticalLog).toBeDefined()
+      expect(String(criticalLog?.[0])).toContain('fulfillBoosterPurchase.insert_order')
+
+      errSpy.mockRestore()
+    })
+
     it('skips fulfillment when order already exists (idempotency)', async () => {
       const boosterSession = {
         id: 'cs_booster_1',
