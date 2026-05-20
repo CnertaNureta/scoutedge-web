@@ -25,6 +25,16 @@ async function checkTable(name) {
   }
 }
 
+async function checkRpc(name, params) {
+  const { error } = await supabase.rpc(name, params)
+  if (error) {
+    console.log(`  ❌ ${name}(): ${error.code} ${error.message}`)
+    allOk = false
+  } else {
+    console.log(`  ✅ ${name}(): callable`)
+  }
+}
+
 console.log('=== v4 paywall tables ===')
 await checkTable('user_entitlements')
 await checkTable('subscriptions')
@@ -41,6 +51,10 @@ await checkTable('match_polls')
 await checkTable('poll_options')
 await checkTable('user_poll_votes')
 await checkTable('match_presence')
+await checkTable('match_reaction_counts')
+await checkRpc('get_match_viewer_count', {
+  p_match_id: '00000000-0000-0000-0000-000000000000',
+})
 
 console.log('\n=== Team weekly brief (20260516) ===')
 await checkTable('team_weekly_brief')

@@ -119,7 +119,7 @@ All 15 LOCAL_ONLY migrations are now reflected in `supabase_migrations.schema_mi
 - 6 applied for real (Phase 1: entitlements; Batch 1: fan_cards, match_interactions, team_weekly_brief, seed; Batch 2: fix_user_profiles_rls)
 - 9 ledger-repaired (effects were already present from the ghost bootstrap)
 
-`scripts/audit-entitlements.mjs` extended to cover all Phase 2 tables + the `public_profiles` view; should be wired into CI / pre-launch checks.
+`scripts/audit-entitlements.mjs` extended to cover all Phase 2 tables, the `match_reaction_counts` view, the `get_match_viewer_count(UUID)` RPC, and the `public_profiles` view; should be wired into CI / pre-launch checks.
 
 ## Lessons
 
@@ -134,5 +134,5 @@ All 15 LOCAL_ONLY migrations are now reflected in `supabase_migrations.schema_mi
 - Phase 1 migration: [`supabase/migrations/20260421_create_entitlements.sql`](../../supabase/migrations/20260421_create_entitlements.sql)
 - Batch 1 BIGINT→UUID fix: MR `fix/match-interactions-uuid-fk` on [`supabase/migrations/20260420_create_match_interactions.sql`](../../supabase/migrations/20260420_create_match_interactions.sql)
 - Batch 2 security fix: [`supabase/migrations/20260427_fix_user_profiles_rls.sql`](../../supabase/migrations/20260427_fix_user_profiles_rls.sql)
-- Audit script: [`scripts/audit-entitlements.mjs`](../../scripts/audit-entitlements.mjs) (extended to cover all Phase 2 tables + `public_profiles` view)
+- Audit script: [`scripts/audit-entitlements.mjs`](../../scripts/audit-entitlements.mjs) (extended to cover all Phase 2 tables, `match_reaction_counts`, `get_match_viewer_count(UUID)`, and `public_profiles`)
 - Legacy code removed: commit `2d2ecb4 chore(billing): remove legacy free/pro subscription model`
