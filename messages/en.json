@@ -834,7 +834,8 @@
     "premiumBadge": "Premium",
     "signUpToUnlock": "Sign up to unlock",
     "tournamentPassUpsell": "or get <link>Tournament Pass</link> for all content",
-    "scoutPassUpsell": "Want real-time analytics? <link>See Scout Pass</link>",
+    "seasonPassUpsell": "or get <link>Season Pass</link> for unlimited matches",
+    "scoutPassUpsell": "Want live edge alerts & ROI tracking? <link>See Scout Pass</link>",
     "unlockButton": "Unlock — ${amount}",
     "headlineMatch": "Unlock Live Match Data",
     "headlineTeam": "Unlock Complete Team Intel",
@@ -1470,6 +1471,8 @@
       "csvSample": "Download CSV sample"
     },
     "matchPass": {
+      "label": "Match Pass",
+      "tagline": "Single-match unlock — AI edge, signals, odds.",
       "feature1": "Full AI pre-match analysis",
       "feature2": "Tactical matchup breakdown",
       "feature3": "Squad depth & fitness report",
@@ -1477,6 +1480,8 @@
       "feature5": "48-hour access window"
     },
     "teamPass": {
+      "label": "Team Pass",
+      "tagline": "One team, full coverage. (Legacy — replaced by Season Pass.)",
       "feature1": "Complete tactical DNA profile",
       "feature2": "All player reports for squad",
       "feature3": "All match passes for that team",
@@ -1484,6 +1489,8 @@
       "feature5": "Valid through tournament end"
     },
     "tournamentPass": {
+      "label": "Tournament Pass",
+      "tagline": "Full tournament — all 48 teams through 2026-07-25.",
       "feature1": "Everything for all 48 teams",
       "feature2": "Full daily briefing & alerts",
       "feature3": "Advanced AI predictions",
@@ -1494,14 +1501,56 @@
       "feature8": "Ad-free experience",
       "feature9": "Prediction game premium"
     },
+    "seasonPass": {
+      "label": "Season Pass",
+      "tagline": "All matches, all leagues, year-round. Cancel anytime.",
+      "feature1": "All matches & teams across covered leagues",
+      "feature2": "Daily briefing, alerts & bracket simulator",
+      "feature3": "ROI tracker on every signal",
+      "feature4": "Telegram & email match alerts",
+      "feature5": "Annual saves ~31% vs monthly"
+    },
     "scoutPass": {
-      "feature1": "Everything in Tournament Pass",
+      "label": "Scout Pass",
+      "tagline": "Live edge engine for serious bettors.",
+      "feature1": "Everything in Season Pass",
       "feature2": "Live edge engine — model probability vs bookmaker odds",
       "feature3": "In-play tactical edge alerts",
       "feature4": "Telegram & webhook signal push",
       "feature5": "Bookmaker odds tracking & ROI history",
       "feature6": "Scout-grade match reports",
       "feature7": "Data export (CSV/PDF)"
+    },
+    "scoutPassSolo": {
+      "label": "Scout Pass Solo",
+      "tagline": "Single-seat scout for individual operators.",
+      "seatBadge": "Solo · 1 seat"
+    },
+    "scoutPassStudio": {
+      "label": "Scout Pass Studio",
+      "tagline": "3-seat workspace for small tipster shops & analyst pods.",
+      "seatBadge": "Studio · 3 seats"
+    },
+    "scoutPassSyndicate": {
+      "label": "Scout Pass Syndicate",
+      "tagline": "10-seat license for newsrooms & betting desks.",
+      "seatBadge": "Syndicate · 10 seats"
+    },
+    "seats": "{count, plural, =1 {1 seat} other {# seats}}",
+    "billingToggle": {
+      "monthly": "Monthly",
+      "annual": "Annual",
+      "savePct": "Save {pct}%"
+    },
+    "billingPeriod": {
+      "oneTime": "one-time",
+      "monthly": "/ month",
+      "annual": "/ year",
+      "equivPerMonth": "≈ ${price}/mo"
+    },
+    "deprecated": {
+      "tournamentPassNote": "Tournament Pass sales end 2026-07-26. Existing holders honored to 2026-07-25.",
+      "teamPassNote": "Team Pass is no longer sold. Existing holders honored to natural expiry."
     }
   },
   "volunteerPage": {
@@ -2750,6 +2799,81 @@
       "rotationRisk": "Rotation risk is the quiet story — {coach} has trusted {signalPlayer} too long not to start.",
       "finishingSignal": "{topScorer} is the finishing signal: when chances land for them, the result usually follows.",
       "tempo": "Tempo holds the verdict — when {team} dictate the first 20, they tend to dictate the night."
+    }
+  },
+  "scoutPassDashboard": {
+    "heading": "Scout Pass",
+    "subheading": "Live edge engine, in-play alerts, and odds-tracking ROI",
+    "signInRequiredHeading": "Sign in to access Scout Pass",
+    "signInRequiredDescription": "Your Scout Pass dashboard is gated behind your account.",
+    "signInButton": "Sign in",
+    "upsellHeading": "Scout Pass required",
+    "upsellDescription": "This dashboard is exclusive to Scout Pass members. Unlock the edge engine, in-play alerts, Telegram and webhook signal push, and odds-tracking ROI.",
+    "upsellCta": "Unlock Scout Pass",
+    "tabSignals": "Signals",
+    "tabRoi": "ROI",
+    "tabAlertSettings": "Alert Settings",
+    "loading": "Loading…",
+    "errorGeneric": "Something went wrong. Try refreshing.",
+    "signals": {
+      "headerMatch": "Match",
+      "headerOutcome": "Outcome",
+      "headerModel": "Model",
+      "headerBookmaker": "Bookmaker",
+      "headerEdge": "Edge",
+      "headerOdds": "Odds",
+      "headerSeverity": "Severity",
+      "headerStatus": "Status",
+      "headerDispatched": "Dispatched",
+      "statusWin": "Won",
+      "statusLoss": "Lost",
+      "statusPending": "Pending",
+      "severityCritical": "Critical",
+      "severityHigh": "High",
+      "severityMedium": "Medium",
+      "emptyTitle": "No signals yet",
+      "emptyBody": "The first edge will appear here when the model detects one."
+    },
+    "roi": {
+      "hitRate": "Hit Rate",
+      "hitRateDenominator": "{wins} of {total} settled",
+      "avgEdge": "Avg Edge",
+      "hypotheticalRoi": "Hypothetical ROI",
+      "totalSignals": "Total Signals",
+      "settledLabel": "settled",
+      "caveat": "Hypothetical ROI assumes 1 unit per signal. Past performance does not guarantee future results.",
+      "emptyTitle": "No signals settled yet",
+      "emptyBody": "Your ROI dashboard fills in once the first signals settle after matches finish."
+    },
+    "settings": {
+      "webhooksHeading": "Webhooks",
+      "webhooksDescription": "Up to 3 active endpoints. Each delivery is HMAC-SHA256 signed via the x-scout-signature header.",
+      "webhooksEmpty": "No webhooks registered yet.",
+      "webhookActive": "Active",
+      "webhookInactive": "Inactive",
+      "webhookDelete": "Delete",
+      "webhookUrlLabel": "Webhook URL",
+      "webhookUrlPlaceholder": "https://example.com/scout",
+      "webhookLabelLabel": "Label (optional)",
+      "webhookLabelPlaceholder": "My alerting endpoint",
+      "webhookAddButton": "Add webhook",
+      "webhookAddSubmitting": "Saving…",
+      "webhookCreatedHeading": "Save your signing secret now",
+      "webhookCreatedWarning": "This secret is shown ONCE. Store it securely — we cannot recover it for you.",
+      "webhookCreatedConfirm": "I have saved this secret",
+      "webhookHmacLabel": "HMAC secret",
+      "telegramHeading": "Telegram",
+      "telegramDescription": "Receive signal alerts as DMs.",
+      "telegramLinked": "Linked",
+      "telegramUnlink": "Unlink",
+      "telegramLinkCta": "Link Telegram",
+      "telegramLinking": "Generating token…",
+      "telegramStep1": "Open Telegram and message {botUsername}",
+      "telegramStep2": "Send the command:",
+      "telegramTokenExpiry": "Token expires in {seconds} seconds.",
+      "telegramRefresh": "I have linked my account",
+      "telegramCopyToken": "Copy command",
+      "telegramCopied": "Copied"
     }
   }
 }

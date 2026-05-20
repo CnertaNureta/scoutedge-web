@@ -4,6 +4,8 @@ import { useTranslations } from 'next-intl'
 import { useAuth } from '@/contexts/AuthContext'
 import { useEntitlements } from '@/hooks/useEntitlements'
 import { PASS_PRICES, type EntitlementType } from '@/lib/entitlements'
+import { pricingLadder } from '@/lib/pricing-config'
+import SeasonLadder from './SeasonLadder'
 import { Link } from '@/i18n/navigation'
 
 interface TierDef {
@@ -58,6 +60,13 @@ const PRO_TIER: TierDef = {
 }
 
 export default function PricingTiers() {
+  if (pricingLadder() === 'season') {
+    return <SeasonLadder />
+  }
+  return <TournamentLadder />
+}
+
+function TournamentLadder() {
   const t = useTranslations('pricingTiers')
   const { user, session } = useAuth()
   const { tier, entitlements } = useEntitlements()

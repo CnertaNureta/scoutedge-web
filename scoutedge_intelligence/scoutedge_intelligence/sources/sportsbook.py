@@ -93,11 +93,13 @@ class SportsbookClient:
         Parameters
         ----------
         match_id:
-            The Odds API event id for the match.
-            TODO: If callers hold a different id (e.g. internal DB id),
-            a resolution step must map it to an Odds API event id before
-            calling this method. No id-resolution logic is included here
-            because the spec does not define the mapping algorithm.
+            The Odds API event id for the match. **Resolved 2026-05-19**
+            (Scout Pass Edge MVP spec §10.7): ``matches.source_match_id``
+            IS the Odds API event id. Callers holding an internal Supabase
+            ``matches.id`` UUID must resolve it via
+            ``SELECT source_match_id FROM matches WHERE id = :id`` and
+            pass the result here. See ``scripts/detect_edge_signals.py``
+            for the canonical resolution pattern.
 
         Returns
         -------

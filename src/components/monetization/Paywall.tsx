@@ -99,19 +99,16 @@ export default function Paywall({
           </Link>
         )}
 
-        {target !== 'tournament_pass' && target !== 'scout_pass' && (
+        {target !== 'scout_pass' && (
           <p className="text-on-surface-variant/60 text-xs mt-3">
-            {t.rich('tournamentPassUpsell', {
-              link: (chunks) => <Link href="/pricing" className="text-primary hover:underline">{chunks}</Link>,
-            })}
-          </p>
-        )}
-
-        {target === 'tournament_pass' && (
-          <p className="text-on-surface-variant/60 text-xs mt-3">
-            {t.rich('scoutPassUpsell', {
-              link: (chunks) => <Link href="/pricing" className="text-primary hover:underline">{chunks}</Link>,
-            })}
+            {t.rich(
+              target === 'season_pass' || target === 'tournament_pass'
+                ? 'scoutPassUpsell'
+                : 'seasonPassUpsell',
+              {
+                link: (chunks) => <Link href="/pricing" className="text-primary hover:underline">{chunks}</Link>,
+              },
+            )}
           </p>
         )}
       </div>

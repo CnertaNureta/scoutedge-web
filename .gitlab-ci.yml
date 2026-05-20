@@ -23,6 +23,10 @@
 #   backfill_results   cron: 0 3 * * *      JOB_NAME=backfill_results
 #   seed_elo           cron: 0 4 * * *      JOB_NAME=seed_elo
 #   daily_briefing     cron: 0 5 * * *      JOB_NAME=daily_briefing
+#   pricing_migration_v2  cron: 0 0 26 7 *  JOB_NAME=pricing_migration_v2
+#                      (one-shot at 2026-07-26 00:00 UTC; idempotent so safe to re-run.
+#                       Set MIGRATION_APPLY=true on the schedule to actually write,
+#                       or leave unset for a dry-run report.)
 #   weekly_brief       cron: 0 13 * * 1     JOB_NAME=weekly_brief
 # =============================================================================
 
@@ -168,6 +172,62 @@ seed_elo:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $JOB_NAME == "seed_elo"'
   script:
     - python -m scoutedge_intelligence.scripts.seed_elo
+
+# -----------------------------------------------------------------------------
+# Pricing v2 migration — one-shot at 2026-07-26 00:00 UTC.
+# Issues 30%-off Season Pass Annual coupons to active Tournament Pass holders,
+# grandfathers one-time Scout Pass buyers into Solo Annual entitlement rows,
+# and reports Team Pass holders for the marketing team.
+#
+# Idempotent: re-running is safe. `migration_offers` has UNIQUE(user_id, offer_type),
+# grandfathered Scout rows are deduped on (user_id, billing_period='annual', auto_renew=false).
+#
+# Required CI/CD variables (Settings → CI/CD → Variables):
+#   NEXT_PUBLIC_SUPABASE_URL
+#   SUPABASE_SERVICE_ROLE_KEY               masked + protected
+#   STRIPE_SECRET_KEY                       masked + protected (Live key)
+#   STRIPE_SEASON_ANNUAL_30PCT_COUPON_ID    Coupon ID created in Stripe Dashboard
+#
+# Per-schedule variable (set on the Schedule, not as a project variable):
+#   MIGRATION_APPLY=true                    flip to actually write. Omit/leave empty for dry-run.
+# -----------------------------------------------------------------------------
+
+pricing_migration_v2:
+  image: node:24
+  stage: intelligence
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $JOB_NAME == "pricing_migration_v2"'
+  variables:
+    NEXT_PUBLIC_SUPABASE_URL: $NEXT_PUBLIC_SUPABASE_URL
+    SUPABASE_SERVICE_ROLE_KEY: $SUPABASE_SERVICE_ROLE_KEY
+    STRIPE_SECRET_KEY: $STRIPE_SECRET_KEY
+    STRIPE_SEASON_ANNUAL_30PCT_COUPON_ID: $STRIPE_SEASON_ANNUAL_30PCT_COUPON_ID
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+  before_script:
+    # Install only @supabase/supabase-js + stripe (the script's runtime deps).
+    # Avoid full `npm ci` to keep the cron job fast.
+    - npm ci --cache .npm --prefer-offline --omit=dev
+  script:
+    - |
+      set -e
+      if [ "$MIGRATION_APPLY" = "true" ]; then
+        echo "→ APPLY mode (will write to DB + Stripe)"
+        node scripts/migrate-pricing-v2.mjs --apply | tee artifacts/migrate-pricing-v2.log
+      else
+        echo "→ DRY-RUN mode (set MIGRATION_APPLY=true on the schedule to write)"
+        mkdir -p artifacts
+        node scripts/migrate-pricing-v2.mjs | tee artifacts/migrate-pricing-v2.log
+      fi
+  artifacts:
+    when: always
+    paths:
+      - artifacts/migrate-pricing-v2.log
+    expire_in: 90 days
 
 # -----------------------------------------------------------------------------
 # Daily briefing generator (Node 20 — runs scripts/generate-daily-briefing.mjs)
