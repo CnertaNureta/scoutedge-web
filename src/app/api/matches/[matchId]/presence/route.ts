@@ -2,14 +2,18 @@ import { NextRequest, NextResponse } from 'next/server'
 import { withAuth } from '@/lib/api-auth'
 import { getSupabaseAdmin, getSupabaseForUser } from '@/lib/supabase-server'
 
-export async function GET(req: NextRequest) {
+function getMatchId(req: NextRequest): string {
   const url = new URL(req.url)
-  const matchId = url.pathname.split('/')[3]
+  return url.pathname.split('/')[3]
+}
+
+export async function GET(req: NextRequest) {
+  const matchId = getMatchId(req)
 
   const supabase = getSupabaseAdmin()
 
   const { data, error } = await supabase.rpc('get_match_viewer_count', {
-    p_match_id: Number(matchId),
+    p_match_id: matchId,
   })
 
   if (error) {
@@ -20,15 +24,14 @@ export async function GET(req: NextRequest) {
 }
 
 export const POST = withAuth(async (req: NextRequest, user, accessToken) => {
-  const url = new URL(req.url)
-  const matchId = url.pathname.split('/')[3]
+  const matchId = getMatchId(req)
 
   const supabase = getSupabaseForUser(accessToken)
 
   const { error } = await supabase
     .from('match_presence')
     .upsert(
-      { match_id: Number(matchId), user_id: user.id, last_seen_at: new Date().toISOString() },
+      { match_id: matchId, user_id: user.id, last_seen_at: new Date().toISOString() },
       { onConflict: 'match_id,user_id' },
     )
 
