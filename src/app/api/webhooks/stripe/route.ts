@@ -3,6 +3,7 @@ import { getStripe, getWebhookSecret } from '@/lib/stripe'
 import { getSupabaseAdmin } from '@/lib/supabase-server'
 import { generateApiKey } from '@/lib/api-keys'
 import { API_CANCELLATION_GRACE_DAYS, API_EVENT_EXPIRY_ISO } from '@/lib/api-subscription-types'
+import { PASS_SKUS, getDurationMs, type PassSkuId } from '@/lib/entitlements/pricing'
 import type { ApiTier } from '@/lib/api-v1/middleware'
 import type Stripe from 'stripe'
 
@@ -39,71 +40,25 @@ export async function POST(req: NextRequest) {
 
         if (!userId) break
 
-        // B2B API subscription checkout
         if (session.metadata?.type === 'api_subscription') {
-          // Idempotency: skip if already fulfilled for this checkout session
-          const { data: existingKey } = await admin
-            .from('api_keys')
-            .select('id')
-            .eq('stripe_checkout_session_id', session.id)
-            .maybeSingle()
-
-          if (existingKey) break
-
-          const apiTier = session.metadata.api_tier as ApiTier
-          const keyName = session.metadata.api_key_name ?? `${apiTier} Key`
-
-          const subscriptionId = session.mode === 'subscription'
-            ? (session.subscription as string)
-            : undefined
-
-          const expiresAt = session.mode === 'payment'
-            ? API_EVENT_EXPIRY_ISO
-            : undefined
-
-          await generateApiKey(userId, apiTier, keyName, {
-            stripeSubscriptionId: subscriptionId,
-            stripeCheckoutSessionId: session.id,
-            expiresAt,
-          })
+          await fulfillApiSubscription(admin, session, userId)
           break
         }
 
-        // v4 pass purchase (match, team, tournament, scout)
         if (session.metadata?.type === 'pass_purchase') {
-          const passType = session.metadata.pass_type
-          const scope = session.metadata.scope || null
-          const paymentIntentId = session.payment_intent as string
-
-          if (passType && paymentIntentId) {
-            const { data: existing } = await admin
-              .from('user_entitlements')
-              .select('id')
-              .eq('stripe_checkout_session_id', session.id)
-              .maybeSingle()
-
-            if (!existing) {
-              await admin.from('user_entitlements').insert({
-                user_id: userId,
-                entitlement_type: passType,
-                scope,
-                stripe_checkout_session_id: session.id,
-                stripe_payment_intent_id: paymentIntentId,
-                amount_paid_cents: session.amount_total ?? 0,
-                valid_from: new Date().toISOString(),
-                valid_until: '2026-07-25T23:59:59Z',
-              })
-            }
-          }
+          await fulfillPassPurchase(admin, session, userId)
           break
         }
 
-        // Booster pack purchase (one-time payment, non-subscription)
+        if (session.metadata?.type === 'pass_subscription') {
+          await fulfillPassSubscription(admin, session, userId)
+          break
+        }
+
         if (session.metadata?.type === 'booster_purchase') {
           const storeItemId = session.metadata.store_item_id
           const paymentIntentId = session.payment_intent as string
           if (storeItemId && paymentIntentId) {
-            // Idempotency: skip if already fulfilled for this payment intent
             const { data: existingOrder } = await admin
               .from('store_orders')
               .select('id')
@@ -120,12 +75,25 @@ export async function POST(req: NextRequest) {
         break
       }
 
+      case 'invoice.payment_succeeded': {
+        const invoice = event.data.object as Stripe.Invoice
+        const subId = getSubscriptionIdFromInvoice(invoice)
+        if (!subId) break
+        await extendEntitlementsForSubscription(admin, subId)
+        break
+      }
+
       case 'customer.subscription.updated': {
         const sub = event.data.object as Stripe.Subscription
 
         const linkedApiKeys = await getApiKeysForSubscription(admin, sub.id)
         if (linkedApiKeys.length > 0) {
           await handleApiSubscriptionUpdate(admin, sub, linkedApiKeys)
+        }
+
+        const linkedEntitlements = await getEntitlementsForSubscription(admin, sub.id)
+        if (linkedEntitlements.length > 0) {
+          await handlePassSubscriptionUpdate(admin, sub, linkedEntitlements)
         }
         break
       }
@@ -136,6 +104,11 @@ export async function POST(req: NextRequest) {
         const linkedApiKeys = await getApiKeysForSubscription(admin, sub.id)
         if (linkedApiKeys.length > 0) {
           await handleApiSubscriptionCancelled(admin, linkedApiKeys)
+        }
+
+        const linkedEntitlements = await getEntitlementsForSubscription(admin, sub.id)
+        if (linkedEntitlements.length > 0) {
+          await handlePassSubscriptionCancelled(admin, linkedEntitlements)
         }
         break
       }
@@ -168,10 +141,246 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({ received: true })
 }
 
+// ============================================================================
+// Pass purchase / subscription fulfillment
+// ============================================================================
+
+async function fulfillPassPurchase(
+  admin: ReturnType<typeof getSupabaseAdmin>,
+  session: Stripe.Checkout.Session,
+  userId: string,
+) {
+  const passType = session.metadata?.pass_type
+  const scope = session.metadata?.scope || null
+  const skuId = (session.metadata?.sku_id as PassSkuId | undefined) ?? null
+  const paymentIntentId = session.payment_intent as string
+
+  if (!passType || !paymentIntentId) return
+
+  const { data: existing } = await admin
+    .from('user_entitlements')
+    .select('id')
+    .eq('stripe_checkout_session_id', session.id)
+    .maybeSingle()
+
+  if (existing) return
+
+  const sku = skuId ? PASS_SKUS[skuId] : null
+  const validUntil = sku
+    ? new Date(Date.now() + getDurationMs(sku)).toISOString()
+    : passDefaultValidUntil(passType)
+
+  await admin.from('user_entitlements').insert({
+    user_id: userId,
+    entitlement_type: passType,
+    scope,
+    stripe_checkout_session_id: session.id,
+    stripe_payment_intent_id: paymentIntentId,
+    amount_paid_cents: session.amount_total ?? 0,
+    valid_from: new Date().toISOString(),
+    valid_until: validUntil,
+    billing_period: 'one_time',
+    max_seats: sku?.seats ?? 1,
+  })
+}
+
+async function fulfillPassSubscription(
+  admin: ReturnType<typeof getSupabaseAdmin>,
+  session: Stripe.Checkout.Session,
+  userId: string,
+) {
+  const passType = session.metadata?.pass_type
+  const skuId = session.metadata?.sku_id as PassSkuId | undefined
+  const billingPeriod = session.metadata?.billing_period
+  const maxSeats = parseInt(session.metadata?.max_seats ?? '1', 10) || 1
+  const subscriptionId = typeof session.subscription === 'string'
+    ? session.subscription
+    : session.subscription?.id
+
+  if (!passType || !skuId || !subscriptionId) return
+
+  // Idempotency: by checkout session
+  const { data: existing } = await admin
+    .from('user_entitlements')
+    .select('id')
+    .eq('stripe_checkout_session_id', session.id)
+    .maybeSingle()
+  if (existing) return
+
+  const sku = PASS_SKUS[skuId]
+  if (!sku) return
+
+  // Pull subscription to get current_period_end
+  let currentPeriodEnd: string | null = null
+  let stripePriceId: string | null = null
+  try {
+    const sub = await getStripe().subscriptions.retrieve(subscriptionId)
+    currentPeriodEnd = new Date((sub.items.data[0]?.current_period_end ?? sub.billing_cycle_anchor) * 1000).toISOString()
+    stripePriceId = sub.items.data[0]?.price.id ?? null
+  } catch (err) {
+    console.error('Failed to retrieve subscription for fulfillment:', err)
+    currentPeriodEnd = new Date(Date.now() + getDurationMs(sku)).toISOString()
+  }
+
+  const validUntil = currentPeriodEnd ?? new Date(Date.now() + getDurationMs(sku)).toISOString()
+
+  await admin.from('user_entitlements').insert({
+    user_id: userId,
+    entitlement_type: passType,
+    scope: null,
+    stripe_checkout_session_id: session.id,
+    stripe_subscription_id: subscriptionId,
+    stripe_price_id: stripePriceId,
+    amount_paid_cents: session.amount_total ?? 0,
+    valid_from: new Date().toISOString(),
+    valid_until: validUntil,
+    billing_period: billingPeriod ?? sku.billingPeriod,
+    max_seats: maxSeats,
+    auto_renew: true,
+    current_period_end: currentPeriodEnd,
+  })
+}
+
+async function fulfillApiSubscription(
+  admin: ReturnType<typeof getSupabaseAdmin>,
+  session: Stripe.Checkout.Session,
+  userId: string,
+) {
+  const { data: existingKey } = await admin
+    .from('api_keys')
+    .select('id')
+    .eq('stripe_checkout_session_id', session.id)
+    .maybeSingle()
+
+  if (existingKey) return
+
+  const apiTier = session.metadata!.api_tier as ApiTier
+  const keyName = session.metadata!.api_key_name ?? `${apiTier} Key`
+
+  const subscriptionId = session.mode === 'subscription'
+    ? (session.subscription as string)
+    : undefined
+
+  const expiresAt = session.mode === 'payment'
+    ? API_EVENT_EXPIRY_ISO
+    : undefined
+
+  await generateApiKey(userId, apiTier, keyName, {
+    stripeSubscriptionId: subscriptionId,
+    stripeCheckoutSessionId: session.id,
+    expiresAt,
+  })
+}
+
+// ============================================================================
+// Renewal + cancellation handlers (subscription-mode passes)
+// ============================================================================
+
+async function extendEntitlementsForSubscription(
+  admin: ReturnType<typeof getSupabaseAdmin>,
+  subscriptionId: string,
+) {
+  const entitlements = await getEntitlementsForSubscription(admin, subscriptionId)
+  if (entitlements.length === 0) return
+
+  let periodEndIso: string | null = null
+  try {
+    const sub = await getStripe().subscriptions.retrieve(subscriptionId)
+    const periodEndSec = sub.items.data[0]?.current_period_end
+    if (periodEndSec) periodEndIso = new Date(periodEndSec * 1000).toISOString()
+  } catch (err) {
+    console.error('Failed to retrieve subscription on renewal:', err)
+    return
+  }
+  if (!periodEndIso) return
+
+  for (const e of entitlements) {
+    await admin
+      .from('user_entitlements')
+      .update({
+        valid_until: periodEndIso,
+        current_period_end: periodEndIso,
+        canceled_at: null,
+      })
+      .eq('id', e.id)
+  }
+}
+
+async function handlePassSubscriptionUpdate(
+  admin: ReturnType<typeof getSupabaseAdmin>,
+  sub: Stripe.Subscription,
+  entitlements: LinkedEntitlement[],
+) {
+  const isActive = ['active', 'trialing'].includes(sub.status)
+  const isTerminal = ['unpaid', 'incomplete_expired', 'canceled'].includes(sub.status)
+  const periodEnd = sub.items.data[0]?.current_period_end
+  const periodEndIso = periodEnd ? new Date(periodEnd * 1000).toISOString() : null
+
+  for (const e of entitlements) {
+    if (isActive) {
+      await admin
+        .from('user_entitlements')
+        .update({
+          canceled_at: null,
+          auto_renew: !sub.cancel_at_period_end,
+          ...(periodEndIso ? { current_period_end: periodEndIso, valid_until: periodEndIso } : {}),
+        })
+        .eq('id', e.id)
+    } else if (isTerminal) {
+      await admin
+        .from('user_entitlements')
+        .update({
+          canceled_at: new Date().toISOString(),
+          auto_renew: false,
+        })
+        .eq('id', e.id)
+    }
+  }
+}
+
+async function handlePassSubscriptionCancelled(
+  admin: ReturnType<typeof getSupabaseAdmin>,
+  entitlements: LinkedEntitlement[],
+) {
+  // Apply the API_CANCELLATION_GRACE_DAYS pattern: don't shrink valid_until below grace floor.
+  const graceExpiry = new Date(
+    Date.now() + API_CANCELLATION_GRACE_DAYS * 24 * 60 * 60 * 1000,
+  ).toISOString()
+
+  for (const e of entitlements) {
+    const newValidUntil = e.valid_until > graceExpiry ? e.valid_until : graceExpiry
+    await admin
+      .from('user_entitlements')
+      .update({
+        canceled_at: new Date().toISOString(),
+        auto_renew: false,
+        valid_until: newValidUntil,
+      })
+      .eq('id', e.id)
+  }
+}
+
+// ============================================================================
+// Helpers
+// ============================================================================
+
 function getSubscriptionIdFromInvoice(invoice: Stripe.Invoice): string | null {
   const subscription = invoice.parent?.subscription_details?.subscription
   if (!subscription) return null
   return typeof subscription === 'string' ? subscription : subscription.id
+}
+
+function passDefaultValidUntil(passType: string): string {
+  // Fallback when sku_id is missing on legacy webhooks. Uses entitlement_type to pick a sane SKU.
+  const fallbackById: Record<string, PassSkuId> = {
+    match_pass: 'match_pass',
+    team_pass: 'team_pass',
+    tournament_pass: 'tournament_pass',
+    scout_pass: 'scout_pass_solo_annual',
+    season_pass: 'season_pass_monthly',
+  }
+  const sku = PASS_SKUS[fallbackById[passType]] ?? PASS_SKUS.match_pass
+  return new Date(Date.now() + getDurationMs(sku)).toISOString()
 }
 
 async function fulfillBoosterPurchase(
@@ -224,6 +433,14 @@ interface LinkedApiKey {
   is_active: boolean
 }
 
+interface LinkedEntitlement {
+  id: string
+  user_id: string
+  entitlement_type: string
+  valid_until: string
+  canceled_at: string | null
+}
+
 async function getApiKeysForSubscription(
   admin: ReturnType<typeof getSupabaseAdmin>,
   subscriptionId: string,
@@ -234,6 +451,18 @@ async function getApiKeysForSubscription(
     .eq('stripe_subscription_id', subscriptionId)
 
   return (data ?? []) as LinkedApiKey[]
+}
+
+async function getEntitlementsForSubscription(
+  admin: ReturnType<typeof getSupabaseAdmin>,
+  subscriptionId: string,
+): Promise<LinkedEntitlement[]> {
+  const { data } = await admin
+    .from('user_entitlements')
+    .select('id, user_id, entitlement_type, valid_until, canceled_at')
+    .eq('stripe_subscription_id', subscriptionId)
+
+  return (data ?? []) as LinkedEntitlement[]
 }
 
 const TIER_RATE_LIMITS: Record<string, { perMin: number; perMonth: number }> = {

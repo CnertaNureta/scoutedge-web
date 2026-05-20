@@ -49,6 +49,28 @@ fi
 pass "Unit tests"
 
 # ───────────────────────────────────────────────
+# Gate 3b: CN compliance — `博彩` must never appear in user-visible CN copy
+# ───────────────────────────────────────────────
+step "Compliance: banned-term grep (zh.json)"
+if grep -n "博彩" messages/zh.json >/dev/null 2>&1; then
+  grep -n "博彩" messages/zh.json
+  fail "Banned term 博彩 found in messages/zh.json"
+fi
+pass "No banned term in CN copy"
+
+# ───────────────────────────────────────────────
+# Gate 3c: Pricing v2 — every SKU Price ID must resolve in Stripe.
+# Skipped when STRIPE_SECRET_KEY is unset (e.g. CI without Stripe credentials).
+# ───────────────────────────────────────────────
+step "Stripe price-id check (pricing v2)"
+if [ -n "${STRIPE_SECRET_KEY:-}" ]; then
+  node scripts/check-stripe-prices.mjs || fail "Stripe price-id check failed"
+  pass "Stripe prices verified"
+else
+  echo "  (STRIPE_SECRET_KEY not set, skipping — set it before promoting to prod)"
+fi
+
+# ───────────────────────────────────────────────
 # Gate 4: Production build
 # 这一步抓 server/client component 边界错误、env 缺失、import 周期
 # ───────────────────────────────────────────────

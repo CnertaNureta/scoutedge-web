@@ -849,8 +849,9 @@
   "paywall": {
     "premiumBadge": "高级版",
     "signUpToUnlock": "注册以解锁",
-    "tournamentPassUpsell": "或获取<link>锦标赛通行证</link>解锁全部内容",
-    "scoutPassUpsell": "想要实时分析？<link>查看球探通行证</link>",
+    "tournamentPassUpsell": "或获取<link>赛事通行证</link>解锁全部内容",
+    "seasonPassUpsell": "或开通<link>赛季通行证</link>，全部比赛畅享",
+    "scoutPassUpsell": "想要实时 Edge 警报与 ROI 追踪？<link>查看侦察通行证</link>",
     "unlockButton": "解锁 — ${amount}",
     "headlineMatch": "解锁实时比赛数据",
     "headlineTeam": "解锁完整球队情报",
@@ -1160,6 +1161,8 @@
     "badgeBestValue": "超值之选",
     "badgeForProfessionals": "面向专业人士",
     "matchPass": {
+      "label": "单场通行证",
+      "tagline": "单场解锁——AI Edge、信号、盘口。",
       "feature1": "完整的赛前 AI 分析",
       "feature2": "战术对位拆解",
       "feature3": "阵容深度与体能报告",
@@ -1167,6 +1170,8 @@
       "feature5": "48 小时访问窗口"
     },
     "teamPass": {
+      "label": "球队通行证",
+      "tagline": "单队全覆盖。（已下线——由赛季通行证替代。）",
       "feature1": "完整战术 DNA 档案",
       "feature2": "全队球员报告",
       "feature3": "该球队全部比赛通行证",
@@ -1174,6 +1179,8 @@
       "feature5": "赛事结束前一直有效"
     },
     "tournamentPass": {
+      "label": "赛事通行证",
+      "tagline": "完整赛事——全部 48 支球队，截至 2026-07-25。",
       "feature1": "覆盖全部 48 支球队",
       "feature2": "完整每日简报与提醒",
       "feature3": "进阶 AI 预测",
@@ -1184,14 +1191,56 @@
       "feature8": "无广告体验",
       "feature9": "预测游戏高级权益"
     },
+    "seasonPass": {
+      "label": "赛季通行证",
+      "tagline": "全部比赛、全部联赛、全年覆盖。随时可取消。",
+      "feature1": "覆盖联赛内全部比赛与球队",
+      "feature2": "每日简报、提醒与淘汰赛模拟器",
+      "feature3": "每条信号都附带 ROI 追踪",
+      "feature4": "Telegram 与邮件比赛提醒",
+      "feature5": "年付节省约 31%（对比月付）"
+    },
     "scoutPass": {
-      "feature1": "包含赛事通行证全部内容",
+      "label": "侦察通行证",
+      "tagline": "面向 serious bettors 的实时 Edge 引擎。",
+      "feature1": "包含赛季通行证全部内容",
       "feature2": "实时 Edge 引擎（模型胜率 vs 庄家赔率）",
       "feature3": "盘中战术 Edge 警报",
       "feature4": "Telegram / Webhook 实时信号推送",
       "feature5": "庄家赔率追踪与 ROI 历史",
-      "feature6": "球探级比赛报告",
+      "feature6": "侦察级比赛报告",
       "feature7": "数据导出（CSV/PDF）"
+    },
+    "scoutPassSolo": {
+      "label": "侦察通行证 · 单座",
+      "tagline": "面向个人玩家的单席位 Scout。",
+      "seatBadge": "单座 · 1 席"
+    },
+    "scoutPassStudio": {
+      "label": "侦察通行证 · 工作室",
+      "tagline": "3 席位工作室，适合小型 tipster 与分析小组。",
+      "seatBadge": "工作室 · 3 席"
+    },
+    "scoutPassSyndicate": {
+      "label": "侦察通行证 · 联盟",
+      "tagline": "10 席位授权，面向编辑室与盘口工作台。",
+      "seatBadge": "联盟 · 10 席"
+    },
+    "seats": "{count, plural, =1 {1 席} other {# 席}}",
+    "billingToggle": {
+      "monthly": "月付",
+      "annual": "年付",
+      "savePct": "省 {pct}%"
+    },
+    "billingPeriod": {
+      "oneTime": "一次性",
+      "monthly": "/ 月",
+      "annual": "/ 年",
+      "equivPerMonth": "≈ ${price}/月"
+    },
+    "deprecated": {
+      "tournamentPassNote": "赛事通行证销售将于 2026-07-26 结束。已购用户使用至 2026-07-25。",
+      "teamPassNote": "球队通行证已下线。已购用户使用至自然到期。"
     }
   },
   "volunteerPage": {
