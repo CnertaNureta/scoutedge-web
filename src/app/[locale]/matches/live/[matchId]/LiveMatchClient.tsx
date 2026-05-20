@@ -1,12 +1,13 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useLocale } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { useMatchLive } from '@/hooks/useMatchLive'
 import { usePredictions } from '@/hooks/usePredictions'
 import { useMatchStats } from '@/hooks/useMatchStats'
 import { useEntitlements } from '@/hooks/useEntitlements'
+import { useAuth } from '@/contexts/AuthContext'
 import {
   LiveMatchHeader,
   PredictionVoting,
@@ -20,21 +21,38 @@ import OddsTracker from '@/components/odds/OddsTracker'
 import Paywall from '@/components/monetization/Paywall'
 import GlassCard from '@/components/ui/GlassCard'
 import Badge from '@/components/ui/Badge'
+import { RemixSliders } from '@/components/predict/RemixSliders'
+import { DuelCard } from '@/components/predict/DuelCard'
+import { DivergenceCard } from '@/components/predict/DivergenceCard'
+import {
+  BridgeError,
+  getMatchPrediction,
+  type FullPrediction,
+} from '@/lib/prediction-bridge'
 
 interface LiveMatchClientProps {
   matchId: string
+  predictionMatchId: string | null
   fixture: MatchFixture
   homeTeam: Team
   awayTeam: Team
 }
 
+type PredictionLabState =
+  | { kind: 'idle' }
+  | { kind: 'loading' }
+  | { kind: 'ready'; prediction: FullPrediction }
+  | { kind: 'unavailable' }
+
 export default function LiveMatchClient({
   matchId,
+  predictionMatchId,
   fixture,
   homeTeam,
   awayTeam,
 }: LiveMatchClientProps) {
   const locale = useLocale()
+  const dataMatchId = predictionMatchId ?? matchId
   const { state: matchState, connectionStatus, lastUpdatedAt } = useMatchLive(matchId, {
     status: 'not_started',
     homeScore: 0,
@@ -49,7 +67,7 @@ export default function LiveMatchClient({
     leaderboard,
     submitPrediction,
     isSubmitting,
-  } = usePredictions(matchId)
+  } = usePredictions(dataMatchId)
 
   const { hasAccess } = useEntitlements()
   const hasPremium = hasAccess('match', matchId)
@@ -117,6 +135,11 @@ export default function LiveMatchClient({
                 isSubmitting={isSubmitting}
               />
             </section>
+
+            <MatchPredictionLab
+              predictionMatchId={predictionMatchId}
+              kickoffUtc={fixture.kickoffUtc}
+            />
 
             <section>
               <div className="flex items-center gap-2 mb-3 px-1">
@@ -195,5 +218,89 @@ export default function LiveMatchClient({
         </div>
       </div>
     </div>
+  )
+}
+
+function MatchPredictionLab({
+  predictionMatchId,
+  kickoffUtc,
+}: {
+  predictionMatchId: string | null
+  kickoffUtc: string
+}) {
+  const { user, loading } = useAuth()
+  const [state, setState] = useState<PredictionLabState>({ kind: 'idle' })
+
+  useEffect(() => {
+    if (loading || !user?.id || !predictionMatchId) {
+      setState({ kind: 'idle' })
+      return
+    }
+
+    let cancelled = false
+    setState({ kind: 'loading' })
+
+    ;(async () => {
+      try {
+        const prediction = await getMatchPrediction(predictionMatchId)
+        if (!cancelled) setState({ kind: 'ready', prediction })
+      } catch (error) {
+        if (cancelled) return
+        if (error instanceof BridgeError && (error.status === 404 || error.retryable)) {
+          setState({ kind: 'unavailable' })
+          return
+        }
+        setState({ kind: 'unavailable' })
+      }
+    })()
+
+    return () => {
+      cancelled = true
+    }
+  }, [loading, predictionMatchId, user?.id])
+
+  if (!user?.id || !predictionMatchId || state.kind === 'idle' || state.kind === 'unavailable') {
+    return null
+  }
+
+  if (state.kind === 'loading') {
+    return (
+      <section data-testid="match-ai-lab" aria-label="AI prediction lab">
+        <h2 className="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-3 px-1">
+          AI Prediction Lab
+        </h2>
+        <div
+          role="status"
+          aria-label="Loading match AI prediction"
+          className="h-24 rounded-2xl border border-white/[0.06] bg-white/[0.02] animate-pulse"
+        />
+      </section>
+    )
+  }
+
+  return (
+    <section data-testid="match-ai-lab" aria-label="AI prediction lab" className="space-y-4">
+      <h2 className="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant px-1">
+        AI Prediction Lab
+      </h2>
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+        <RemixSliders
+          matchId={predictionMatchId}
+          basePrediction={state.prediction}
+          debounceMs={500}
+        />
+        <DuelCard
+          matchId={predictionMatchId}
+          userId={user.id}
+          aiPrediction={state.prediction}
+          kickoffUtc={kickoffUtc}
+        />
+      </div>
+      <DivergenceCard
+        matchId={predictionMatchId}
+        userId={user.id}
+        prediction={state.prediction}
+      />
+    </section>
   )
 }
