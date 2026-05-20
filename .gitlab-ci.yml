@@ -14,6 +14,10 @@
 #     ODDS_API_KEY              (= local THE_ODDS_API_KEY)
 #     SUPABASE_SERVICE_ROLE_KEY (weekly_brief upsert)
 #     SCOUTEDGE_WEEKLY_WEBHOOK  (Slack/Discord webhook — recover from source)
+#     TELEGRAM_BOT_TOKEN        (Scout Pass Telegram alerts)
+#     UPSTASH_REDIS_REST_URL    (Scout Pass Telegram link tokens)
+#     UPSTASH_REDIS_REST_TOKEN  (Scout Pass Telegram link tokens)
+#     NEXT_PUBLIC_APP_URL       (Scout Pass dispatch URL)
 #
 # REQUIRED Scheduled Pipelines (Settings → CI/CD → Schedules), each sets JOB_NAME:
 #   poly_snapshot      cron: 0 * * * *      JOB_NAME=poly_snapshot
@@ -28,6 +32,9 @@
 #                       Set MIGRATION_APPLY=true on the schedule to actually write,
 #                       or leave unset for a dry-run report.)
 #   weekly_brief       cron: 0 13 * * 1     JOB_NAME=weekly_brief
+#   detect_edge_signals cron: */30 * * * *   JOB_NAME=detect_edge_signals
+#   settle_signals      cron: 0 * * * *      JOB_NAME=settle_signals
+#   telegram_bot        cron: 0 */5 * * *    JOB_NAME=telegram_bot
 # =============================================================================
 
 stages:
@@ -172,6 +179,47 @@ seed_elo:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $JOB_NAME == "seed_elo"'
   script:
     - python -m scoutedge_intelligence.scripts.seed_elo
+
+detect_edge_signals:
+  extends: .intel-base
+  stage: intelligence
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $JOB_NAME == "detect_edge_signals"'
+  variables:
+    SUPABASE_SERVICE_ROLE_KEY: $SUPABASE_SERVICE_ROLE_KEY
+    NEXT_PUBLIC_APP_URL: $NEXT_PUBLIC_APP_URL
+  script:
+    - python -m scoutedge_intelligence.scripts.detect_edge_signals
+
+settle_signals:
+  extends: .intel-base
+  stage: intelligence
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $JOB_NAME == "settle_signals"'
+  script:
+    - python -m scoutedge_intelligence.scripts.settle_signals
+
+telegram_bot:
+  extends: .intel-base
+  stage: intelligence
+  timeout: 5h 55m
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $JOB_NAME == "telegram_bot"'
+  variables:
+    TELEGRAM_BOT_TOKEN: $TELEGRAM_BOT_TOKEN
+    UPSTASH_REDIS_REST_URL: $UPSTASH_REDIS_REST_URL
+    UPSTASH_REDIS_REST_TOKEN: $UPSTASH_REDIS_REST_TOKEN
+  script:
+    - |
+      set +e
+      timeout 20700 python -m scoutedge_intelligence.bot.telegram_bot
+      status=$?
+      set -e
+      if [ "$status" -eq 124 ]; then
+        echo "telegram_bot polling window complete"
+        exit 0
+      fi
+      exit "$status"
 
 # -----------------------------------------------------------------------------
 # Pricing v2 migration — one-shot at 2026-07-26 00:00 UTC.
