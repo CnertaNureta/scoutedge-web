@@ -245,11 +245,6 @@ pricing_migration_v2:
   stage: intelligence
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $JOB_NAME == "pricing_migration_v2"'
-  variables:
-    NEXT_PUBLIC_SUPABASE_URL: $NEXT_PUBLIC_SUPABASE_URL
-    SUPABASE_SERVICE_ROLE_KEY: $SUPABASE_SERVICE_ROLE_KEY
-    STRIPE_SECRET_KEY: $STRIPE_SECRET_KEY
-    STRIPE_SEASON_ANNUAL_30PCT_COUPON_ID: $STRIPE_SEASON_ANNUAL_30PCT_COUPON_ID
   cache:
     key:
       files:
