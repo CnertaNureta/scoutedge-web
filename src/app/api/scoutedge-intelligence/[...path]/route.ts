@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 
 export const dynamic = 'force-dynamic'
-export const maxDuration = 30
+export const maxDuration = 60
 
 interface RouteContext {
   params: Promise<{ path?: string[] }>
@@ -9,7 +9,7 @@ interface RouteContext {
 
 const DEFAULT_UPSTREAM_BASE_URL = 'https://scoutedge-intelligence.fly.dev/api'
 const BODYLESS_METHODS = new Set(['GET', 'HEAD'])
-const MAX_BODYLESS_ATTEMPTS = 2
+const MAX_BODYLESS_ATTEMPTS = 3
 const RETRY_DELAY_MS = 500
 
 function getUpstreamBaseUrl(): string {
@@ -44,6 +44,20 @@ function shouldRetryUpstream(req: NextRequest, response: Response, attempt: numb
     BODYLESS_METHODS.has(req.method) &&
     attempt < MAX_BODYLESS_ATTEMPTS &&
     response.status >= 500
+  )
+}
+
+function isCacheableMatchPrediction(
+  req: NextRequest,
+  path: string[],
+  response: Response,
+): boolean {
+  return (
+    req.method === 'GET' &&
+    response.ok &&
+    path.length === 3 &&
+    path[0] === 'predict' &&
+    path[1] === 'match'
   )
 }
 
@@ -91,7 +105,12 @@ async function proxyScoutEdgeRequest(req: NextRequest, context: RouteContext): P
     const responseHeaders = new Headers()
     const contentType = upstreamResponse.headers.get('content-type')
     if (contentType) responseHeaders.set('content-type', contentType)
-    responseHeaders.set('cache-control', 'no-store')
+    responseHeaders.set(
+      'cache-control',
+      isCacheableMatchPrediction(req, path, upstreamResponse)
+        ? 'public, s-maxage=300, stale-while-revalidate=3600, stale-if-error=3600'
+        : 'no-store',
+    )
     responseHeaders.set('x-scoutedge-upstream-attempts', String(attempts))
 
     return new NextResponse(upstreamResponse.body, {
