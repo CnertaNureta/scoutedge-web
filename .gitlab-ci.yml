@@ -258,8 +258,9 @@ pricing_migration_v2:
       - .npm/
   before_script:
     # Install only @supabase/supabase-js + stripe (the script's runtime deps).
-    # Avoid full `npm ci` to keep the cron job fast.
-    - npm ci --cache .npm --prefer-offline --omit=dev
+    # Avoid full `npm ci` to keep the cron job fast. `--ignore-scripts` skips
+    # the package-level prepare hook because husky is a dev dependency.
+    - npm ci --cache .npm --prefer-offline --omit=dev --ignore-scripts
   script:
     - |
       set -e
