@@ -125,6 +125,30 @@ fi
 pass "All components ✅"
 
 # ───────────────────────────────────────────────
+# Gate 7: Paywall / Phase 2 prod schema audit
+# Skipped if Supabase creds aren't configured (e.g. CI without prod secrets).
+# Fails loudly when creds ARE set but the audit can't reach a critical table.
+# This catches the kind of schema drift that caused the 2026-05-19 P0
+# (see docs/runbooks/2026-05-19-entitlements-p0-recovery.md).
+# ───────────────────────────────────────────────
+step "Paywall schema audit"
+if [ ! -f scripts/audit-entitlements.mjs ]; then
+  echo "  (audit script missing — skipping)"
+elif [ ! -f .env.local ] && [ -z "${NEXT_PUBLIC_SUPABASE_URL:-}" ]; then
+  echo "  (no .env.local and NEXT_PUBLIC_SUPABASE_URL unset — skipping)"
+  echo "  set NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY to enable in CI"
+else
+  if [ -f .env.local ]; then
+    node --env-file=.env.local scripts/audit-entitlements.mjs \
+      || fail "Paywall audit failed — schema drift in prod"
+  else
+    node scripts/audit-entitlements.mjs \
+      || fail "Paywall audit failed — schema drift in prod"
+  fi
+fi
+pass "Paywall schema audit"
+
+# ───────────────────────────────────────────────
 # 全过了
 # ───────────────────────────────────────────────
 ELAPSED=$(($(date +%s) - START_TS))

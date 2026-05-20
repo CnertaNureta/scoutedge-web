@@ -10,6 +10,27 @@ import type Stripe from 'stripe'
 // Disable body parsing — Stripe needs the raw body for signature verification
 export const dynamic = 'force-dynamic'
 
+// Tag for log alerting on post-payment fulfillment failures.
+// supabase-js returns { data, error } and never throws — code that ignores
+// `error` silently swallows things like PGRST205, FK violations, RLS rejects.
+// Wrap every critical post-payment DB call with `assertOk` so we fail loudly
+// (throws → outer catch → 500 → Stripe retries → log alert fires).
+const CRITICAL_TAG = '[STRIPE_WEBHOOK_CRITICAL]'
+
+function assertOk<T>(
+  result: { data: T; error: { code?: string; message: string } | null },
+  ctx: { op: string; sessionId?: string; userId?: string; [k: string]: unknown },
+): T {
+  if (result.error) {
+    console.error(
+      `${CRITICAL_TAG} ${ctx.op} failed: ${result.error.message} ` +
+      `(code=${result.error.code ?? 'unknown'}) context=${JSON.stringify(ctx)}`,
+    )
+    throw new Error(`${ctx.op}: ${result.error.message}`)
+  }
+  return result.data
+}
+
 export async function POST(req: NextRequest) {
   const body = await req.text()
   const signature = req.headers.get('stripe-signature')
@@ -59,11 +80,14 @@ export async function POST(req: NextRequest) {
           const storeItemId = session.metadata.store_item_id
           const paymentIntentId = session.payment_intent as string
           if (storeItemId && paymentIntentId) {
-            const { data: existingOrder } = await admin
-              .from('store_orders')
-              .select('id')
-              .eq('stripe_payment_intent_id', paymentIntentId)
-              .maybeSingle()
+            const existingOrder = assertOk(
+              await admin
+                .from('store_orders')
+                .select('id')
+                .eq('stripe_payment_intent_id', paymentIntentId)
+                .maybeSingle(),
+              { op: 'booster_purchase.idempotency_check', sessionId: session.id, userId, storeItemId },
+            )
 
             if (!existingOrder) {
               await fulfillBoosterPurchase(admin, userId, storeItemId, paymentIntentId)
@@ -157,12 +181,16 @@ async function fulfillPassPurchase(
 
   if (!passType || !paymentIntentId) return
 
-  const { data: existing } = await admin
-    .from('user_entitlements')
-    .select('id')
-    .eq('stripe_checkout_session_id', session.id)
-    .maybeSingle()
+  const ctx = { op: 'fulfillPassPurchase', sessionId: session.id, userId, passType, scope }
 
+  const existing = assertOk(
+    await admin
+      .from('user_entitlements')
+      .select('id')
+      .eq('stripe_checkout_session_id', session.id)
+      .maybeSingle(),
+    { ...ctx, op: 'fulfillPassPurchase.idempotency_check' },
+  )
   if (existing) return
 
   const sku = skuId ? PASS_SKUS[skuId] : null
@@ -170,18 +198,21 @@ async function fulfillPassPurchase(
     ? new Date(Date.now() + getDurationMs(sku)).toISOString()
     : passDefaultValidUntil(passType)
 
-  await admin.from('user_entitlements').insert({
-    user_id: userId,
-    entitlement_type: passType,
-    scope,
-    stripe_checkout_session_id: session.id,
-    stripe_payment_intent_id: paymentIntentId,
-    amount_paid_cents: session.amount_total ?? 0,
-    valid_from: new Date().toISOString(),
-    valid_until: validUntil,
-    billing_period: 'one_time',
-    max_seats: sku?.seats ?? 1,
-  })
+  assertOk(
+    await admin.from('user_entitlements').insert({
+      user_id: userId,
+      entitlement_type: passType,
+      scope,
+      stripe_checkout_session_id: session.id,
+      stripe_payment_intent_id: paymentIntentId,
+      amount_paid_cents: session.amount_total ?? 0,
+      valid_from: new Date().toISOString(),
+      valid_until: validUntil,
+      billing_period: 'one_time',
+      max_seats: sku?.seats ?? 1,
+    }),
+    { ...ctx, op: 'fulfillPassPurchase.insert_entitlement', amount: session.amount_total },
+  )
 }
 
 async function fulfillPassSubscription(
@@ -199,12 +230,16 @@ async function fulfillPassSubscription(
 
   if (!passType || !skuId || !subscriptionId) return
 
-  // Idempotency: by checkout session
-  const { data: existing } = await admin
-    .from('user_entitlements')
-    .select('id')
-    .eq('stripe_checkout_session_id', session.id)
-    .maybeSingle()
+  const ctx = { op: 'fulfillPassSubscription', sessionId: session.id, userId, passType, subscriptionId }
+
+  const existing = assertOk(
+    await admin
+      .from('user_entitlements')
+      .select('id')
+      .eq('stripe_checkout_session_id', session.id)
+      .maybeSingle(),
+    { ...ctx, op: 'fulfillPassSubscription.idempotency_check' },
+  )
   if (existing) return
 
   const sku = PASS_SKUS[skuId]
@@ -224,21 +259,24 @@ async function fulfillPassSubscription(
 
   const validUntil = currentPeriodEnd ?? new Date(Date.now() + getDurationMs(sku)).toISOString()
 
-  await admin.from('user_entitlements').insert({
-    user_id: userId,
-    entitlement_type: passType,
-    scope: null,
-    stripe_checkout_session_id: session.id,
-    stripe_subscription_id: subscriptionId,
-    stripe_price_id: stripePriceId,
-    amount_paid_cents: session.amount_total ?? 0,
-    valid_from: new Date().toISOString(),
-    valid_until: validUntil,
-    billing_period: billingPeriod ?? sku.billingPeriod,
-    max_seats: maxSeats,
-    auto_renew: true,
-    current_period_end: currentPeriodEnd,
-  })
+  assertOk(
+    await admin.from('user_entitlements').insert({
+      user_id: userId,
+      entitlement_type: passType,
+      scope: null,
+      stripe_checkout_session_id: session.id,
+      stripe_subscription_id: subscriptionId,
+      stripe_price_id: stripePriceId,
+      amount_paid_cents: session.amount_total ?? 0,
+      valid_from: new Date().toISOString(),
+      valid_until: validUntil,
+      billing_period: billingPeriod ?? sku.billingPeriod,
+      max_seats: maxSeats,
+      auto_renew: true,
+      current_period_end: currentPeriodEnd,
+    }),
+    { ...ctx, op: 'fulfillPassSubscription.insert_entitlement', amount: session.amount_total },
+  )
 }
 
 async function fulfillApiSubscription(
@@ -389,20 +427,30 @@ async function fulfillBoosterPurchase(
   storeItemId: string,
   paymentIntentId: string,
 ) {
-  const { data: item } = await admin
+  const ctx = { op: 'fulfillBoosterPurchase', userId, storeItemId, paymentIntentId }
+
+  // store_items SELECT — missing item is a config issue, not a fulfillment failure;
+  // log but don't throw (Stripe retry won't help). PGRST error is real and should throw.
+  const lookup = await admin
     .from('store_items')
     .select('id, name, metadata')
     .eq('id', storeItemId)
-    .single()
-
-  if (!item) return
+    .maybeSingle()
+  if (lookup.error) {
+    assertOk(lookup, { ...ctx, op: 'fulfillBoosterPurchase.lookup_item' })
+  }
+  const item = lookup.data
+  if (!item) {
+    console.error(`${CRITICAL_TAG} fulfillBoosterPurchase: store_item not found context=${JSON.stringify(ctx)}`)
+    return
+  }
 
   const durationHours = (item.metadata as Record<string, unknown>)?.duration_hours as number | undefined
   const expiresAt = durationHours
     ? new Date(Date.now() + durationHours * 60 * 60 * 1000).toISOString()
     : null
 
-  const { data: order } = await admin
+  const orderResult = await admin
     .from('store_orders')
     .insert({
       user_id: userId,
@@ -414,16 +462,23 @@ async function fulfillBoosterPurchase(
     })
     .select('id')
     .single()
+  assertOk(orderResult, { ...ctx, op: 'fulfillBoosterPurchase.insert_order' })
+  const order = orderResult.data
+  if (!order) {
+    console.error(`${CRITICAL_TAG} fulfillBoosterPurchase.insert_order returned null row context=${JSON.stringify(ctx)}`)
+    throw new Error('fulfillBoosterPurchase.insert_order: unexpected null row')
+  }
 
-  if (!order) return
-
-  await admin.from('user_inventory').insert({
-    user_id: userId,
-    item_id: storeItemId,
-    order_id: order.id,
-    status: 'active',
-    expires_at: expiresAt,
-  })
+  assertOk(
+    await admin.from('user_inventory').insert({
+      user_id: userId,
+      item_id: storeItemId,
+      order_id: order.id,
+      status: 'active',
+      expires_at: expiresAt,
+    }),
+    { ...ctx, op: 'fulfillBoosterPurchase.insert_inventory', orderId: order.id },
+  )
 }
 
 interface LinkedApiKey {
