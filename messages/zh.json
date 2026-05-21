@@ -2495,7 +2495,62 @@
       "telegramTokenExpiry": "令牌将在 {seconds} 秒后过期。",
       "telegramRefresh": "我已完成绑定",
       "telegramCopyToken": "复制命令",
-      "telegramCopied": "已复制"
+      "telegramCopied": "已复制",
+      "manageSeatsLink": "管理席位"
+    }
+  },
+  "seatManagement": {
+    "heading": "管理席位",
+    "subheading": "邀请队友加入你的 Scout Pass 套餐，每个席位享有与持有者相同的功能。",
+    "backToDashboard": "返回 Scout Pass",
+    "manageSeatsLink": "管理席位",
+    "emptyState": "当前账户没有可管理的席位。",
+    "upsellHeading": "席位共享仅限工作室与联盟套餐",
+    "upsellDescription": "升级到 Scout Pass 工作室（3 个席位）或联盟（10 个席位），与团队共享访问权限。",
+    "upsellCta": "查看套餐",
+    "seatsUsedOf": "已使用 {used}/{total} 个席位",
+    "emailLabel": "队友邮箱",
+    "emailPlaceholder": "teammate@example.com",
+    "inviteButton": "邀请",
+    "inviting": "邀请中…",
+    "revokeButton": "撤销",
+    "revoking": "撤销中…",
+    "allSeatsAssigned": "席位已满，请先撤销一个再邀请新成员。",
+    "noSeatsYet": "暂无邀请。",
+    "noEmail": "（待填写）",
+    "inviteUrlLabel": "将此链接发给你的队友（邮件投递即将上线）：",
+    "assignedHeading": "你已接受的席位",
+    "tiers": {
+      "scout_pass": "Scout Pass"
+    },
+    "status": {
+      "invited": "已邀请",
+      "active": "已激活",
+      "revoked": "已撤销"
+    },
+    "errors": {
+      "generic": "操作失败，请稍后再试。",
+      "Cannot invite yourself": "无法邀请自己的邮箱。",
+      "Valid email required": "请输入有效的邮箱地址。",
+      "This email is already invited": "该邮箱已在席位列表中。",
+      "All seats are already assigned": "席位已满，请先撤销一个。",
+      "Entitlement expired": "该套餐已过期。",
+      "Forbidden": "你不是该席位的持有者。"
+    },
+    "accept": {
+      "checking": "正在验证邀请…",
+      "successHeading": "已加入！",
+      "successDescription": "正在跳转到 Scout Pass 控制台。",
+      "errorHeading": "无法接受此邀请",
+      "goToScoutPass": "前往 Scout Pass",
+      "errors": {
+        "generic": "操作失败，请联系邀请人重新发送链接。",
+        "invalid_invite": "邀请链接无效。",
+        "invite_not_found": "未找到此邀请——可能已被撤销。",
+        "invite_not_pending": "此邀请已被使用或撤销。",
+        "invite_belongs_to_other_user": "此邀请属于其他账户。",
+        "email_mismatch": "请使用收到邀请的邮箱登录。"
+      }
     }
   }
 }

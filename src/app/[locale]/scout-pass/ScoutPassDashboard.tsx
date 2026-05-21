@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { useAuth } from '@/contexts/AuthContext'
 import { useEntitlements } from '@/hooks/useEntitlements'
+import type { Entitlement } from '@/lib/entitlements'
 import GlassCard from '@/components/ui/GlassCard'
 import SignalsTab from '@/components/scout-pass/SignalsTab'
 import RoiTab from '@/components/scout-pass/RoiTab'
@@ -23,7 +24,10 @@ export default function ScoutPassDashboard({ locale }: Props) {
   const t = useTranslations('scoutPassDashboard')
   const router = useRouter()
   const { user, loading: authLoading } = useAuth()
-  const { tier, loading: entLoading } = useEntitlements()
+  const { tier, entitlements, loading: entLoading } = useEntitlements()
+  const hasMultiSeatPlan = entitlements.some(
+    (e: Entitlement) => !e.shared_via_seat && (e.max_seats ?? 1) > 1,
+  )
   const [activeTab, setActiveTab] = useState<Tab>('signals')
 
   useEffect(() => {
@@ -101,12 +105,25 @@ export default function ScoutPassDashboard({ locale }: Props) {
             Scout Pass · Active
           </span>
         </div>
-        <h1 className="font-headline text-3xl md:text-4xl font-bold text-on-surface tracking-tight">
-          {t('heading')}
-        </h1>
-        <p className="text-on-surface-variant text-sm md:text-base mt-2 max-w-2xl">
-          {t('subheading')}
-        </p>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="font-headline text-3xl md:text-4xl font-bold text-on-surface tracking-tight">
+              {t('heading')}
+            </h1>
+            <p className="text-on-surface-variant text-sm md:text-base mt-2 max-w-2xl">
+              {t('subheading')}
+            </p>
+          </div>
+          {hasMultiSeatPlan && (
+            <Link
+              href="/scout-pass/seats"
+              data-testid="scout-pass-manage-seats-link"
+              className="px-4 py-2 rounded-full border border-white/[0.08] bg-white/[0.04] text-on-surface font-label text-xs font-bold uppercase tracking-widest hover:bg-white/[0.08] transition"
+            >
+              {t('manageSeatsLink')}
+            </Link>
+          )}
+        </div>
       </header>
 
       <div
