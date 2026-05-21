@@ -72,7 +72,12 @@ export async function GET(req: NextRequest) {
     const rawCoupon = promo.promotion?.coupon
     const coupon =
       rawCoupon && typeof rawCoupon !== 'string' ? rawCoupon : null
-    const percentOff = coupon?.percent_off ?? 0
+
+    if (!promo.active || !coupon?.valid || typeof coupon.percent_off !== 'number') {
+      return NextResponse.json({ offer: null })
+    }
+
+    const percentOff = coupon.percent_off
     const couponId = coupon?.id ?? ''
 
     const payload: ActiveOfferPayload = {

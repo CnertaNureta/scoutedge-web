@@ -55,6 +55,7 @@ export default function MigrationOfferBanner() {
   useEffect(() => {
     if (!accessToken) {
       setOffer(null)
+      setDismissed(false)
       return
     }
 
@@ -65,13 +66,15 @@ export default function MigrationOfferBanner() {
       .then((r) => (r.ok ? r.json() : { offer: null }))
       .then((data: ApiResponse) => {
         if (cancelled) return
-        setOffer(data.offer ?? null)
-        if (data.offer && isDismissed(data.offer.code)) {
-          setDismissed(true)
-        }
+        const nextOffer = data.offer ?? null
+        setOffer(nextOffer)
+        setDismissed(nextOffer ? isDismissed(nextOffer.code) : false)
       })
       .catch(() => {
-        if (!cancelled) setOffer(null)
+        if (!cancelled) {
+          setOffer(null)
+          setDismissed(false)
+        }
       })
 
     return () => {
