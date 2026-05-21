@@ -25,6 +25,7 @@ export interface Entitlement {
   max_seats?: number
   stripe_subscription_id?: string | null
   canceled_at?: string | null
+  shared_via_seat?: boolean
 }
 
 export interface EntitlementWithAmount extends Entitlement {

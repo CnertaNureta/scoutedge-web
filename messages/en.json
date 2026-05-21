@@ -2873,7 +2873,64 @@
       "telegramTokenExpiry": "Token expires in {seconds} seconds.",
       "telegramRefresh": "I have linked my account",
       "telegramCopyToken": "Copy command",
-      "telegramCopied": "Copied"
+      "telegramCopied": "Copied",
+      "manageSeatsLink": "Manage seats"
+    }
+  },
+  "seatManagement": {
+    "heading": "Manage seats",
+    "subheading": "Invite teammates to your Scout Pass plan. Each seat unlocks the same features as the owner.",
+    "backToDashboard": "Back to Scout Pass",
+    "manageSeatsLink": "Manage seats",
+    "emptyState": "You have no seats to manage on this account.",
+    "upsellHeading": "Seat sharing is a Studio and Syndicate feature",
+    "upsellDescription": "Upgrade to Scout Pass Studio (3 seats) or Syndicate (10 seats) to share access with your team.",
+    "upsellCta": "View plans",
+    "seatsUsedOf": "{used} of {total} seats used",
+    "emailLabel": "Teammate email",
+    "emailPlaceholder": "teammate@example.com",
+    "inviteButton": "Invite",
+    "inviting": "Inviting…",
+    "revokeButton": "Revoke",
+    "revoking": "Revoking…",
+    "allSeatsAssigned": "All seats on this plan are assigned. Revoke one to invite someone else.",
+    "noSeatsYet": "No seats invited yet.",
+    "noEmail": "(pending)",
+    "inviteUrlLabel": "Share this link with your teammate (email delivery is coming soon):",
+    "assignedHeading": "Seats assigned to you",
+    "tiers": {
+      "scout_pass": "Scout Pass"
+    },
+    "status": {
+      "invited": "Invited",
+      "active": "Active",
+      "revoked": "Revoked"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "Cannot invite yourself": "You cannot invite your own email.",
+      "Valid email required": "Enter a valid email address.",
+      "This email is already invited": "That email is already on your seat list.",
+      "All seats are already assigned": "All seats are assigned — revoke one first.",
+      "Entitlement expired": "This plan has expired.",
+      "Forbidden": "You do not own this seat."
+    },
+    "accept": {
+      "checking": "Checking your invite…",
+      "successHeading": "You're in!",
+      "successDescription": "Redirecting you to the Scout Pass dashboard.",
+      "errorHeading": "We couldn't accept this invite",
+      "goToScoutPass": "Go to Scout Pass",
+      "errors": {
+        "generic": "Something went wrong. Ask the inviter to send a fresh link.",
+        "invalid_invite": "This invite link is invalid.",
+        "invite_not_found": "We couldn't find this invite — it may have been revoked.",
+        "invite_not_pending": "This invite was already used or revoked.",
+        "entitlement_expired": "This shared plan has expired. Ask the owner to send a new invite after renewing.",
+        "invite_belongs_to_other_user": "This invite is for a different account.",
+        "email_mismatch": "Sign in with the email this invite was sent to.",
+        "seat_limit_exceeded": "This shared plan is already at its seat limit."
+      }
     }
   },
   "migrationOffer": {
