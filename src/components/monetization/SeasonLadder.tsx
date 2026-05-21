@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useEntitlements } from '@/hooks/useEntitlements'
 import { Link } from '@/i18n/navigation'
 import { PASS_SKUS, type PassSku, type PassSkuId } from '@/lib/entitlements/pricing'
+import NextLink from 'next/link'
 
 type ScoutTier = 'solo' | 'studio' | 'syndicate'
 type BillingChoice = 'monthly' | 'annual'
@@ -338,14 +339,14 @@ function CheckoutAction({
   }
 
   return (
-    <Link
+    <NextLink
       href="/auth/register"
       className={`block w-full text-center py-3 rounded-full font-label text-xs font-bold uppercase tracking-widest transition-opacity hover:opacity-90 ${
         highlight ? 'bg-primary text-on-primary' : 'bg-white/[0.08] text-on-surface border border-white/[0.12] hover:bg-white/[0.12]'
       }`}
     >
       {t('signUp')}
-    </Link>
+    </NextLink>
   )
 }
 

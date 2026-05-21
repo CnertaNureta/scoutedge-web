@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useRef } from 'react'
-import { Link } from '@/i18n/navigation'
 import QuizApp from './QuizApp'
 import NextLink from 'next/link'
 
