@@ -103,6 +103,8 @@ function loadEnvLocal() {
     const m = line.match(/^([A-Z0-9_]+)=(.*)$/)
     if (!m) continue
     const [, k, v] = m
-    if (!process.env[k]) process.env[k] = v.replace(/^["']|["']$/g, '')
+    if (process.env[k]) continue
+    // Strip inline ` # comment`, surrounding quotes, then trim.
+    process.env[k] = v.replace(/\s+#.*$/, '').replace(/^["']|["']$/g, '').trim()
   }
 }

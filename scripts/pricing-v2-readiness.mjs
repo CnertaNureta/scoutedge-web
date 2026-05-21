@@ -95,6 +95,19 @@ if (blockers.length > 0) {
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY)
 const stripe = new Stripe(STRIPE_KEY, { apiVersion: '2026-03-25.dahlia' })
 
+// Distinguish transient Stripe failures (429, 5xx, network) from genuine misconfig.
+// Transient → warning; missing/inactive → blocker.
+function isTransientStripeError(err) {
+  const status = err?.statusCode ?? err?.raw?.statusCode
+  if (status === 429) return true
+  if (typeof status === 'number' && status >= 500 && status < 600) return true
+  if (err?.type === 'StripeConnectionError') return true
+  if (err?.code === 'ETIMEDOUT' || err?.code === 'ECONNRESET' || err?.code === 'ENOTFOUND') return true
+  return false
+}
+
+const transientErrors = []
+
 log('§ 1. Config\n')
 log(`  ✓ Supabase URL: ${SUPABASE_URL.replace(/https:\/\/([^.]+).*/, 'https://$1.supabase.co')}`)
 log(`  ✓ Stripe key: ${STRIPE_KEY.slice(0, 8)}… (${STRIPE_KEY.startsWith('sk_live_') ? 'LIVE' : 'TEST'})`)
@@ -120,11 +133,19 @@ for (const envVar of REQUIRED_PRICE_ENVS) {
       log(`  ✓ ${envVar.padEnd(48)} ${id} ${amount.padStart(8)} / ${interval}`)
     }
   } catch (err) {
-    report.config.prices.missing.push(envVar)
-    log(`  ✗ ${envVar.padEnd(48)} ${id} ${err.message}`)
+    if (isTransientStripeError(err)) {
+      transientErrors.push(`${envVar}: Stripe ${err.statusCode ?? err.code ?? 'transient'}`)
+      log(`  ⚠ ${envVar.padEnd(48)} ${id} TRANSIENT (${err.statusCode ?? err.code ?? '?'}) — retry`)
+    } else {
+      report.config.prices.missing.push(envVar)
+      log(`  ✗ ${envVar.padEnd(48)} ${id} ${err.message}`)
+    }
   }
 }
 
+if (transientErrors.length > 0) {
+  warnings.push(`${transientErrors.length} Stripe API call(s) returned transient errors — retry before concluding misconfigured`)
+}
 if (report.config.prices.missing.length > 0) {
   blockers.push(`${report.config.prices.missing.length} required Price ID(s) missing or unreadable`)
 }
@@ -154,8 +175,13 @@ if (!COUPON_ID) {
       log(`  ✓ ${COUPON_ID}  ${coupon.percent_off}% off, duration=${coupon.duration}, redeemed=${coupon.times_redeemed}`)
     }
   } catch (err) {
-    blockers.push(`Coupon ${COUPON_ID} unreadable: ${err.message}`)
-    log(`  ✗ ${COUPON_ID}  ${err.message}`)
+    if (isTransientStripeError(err)) {
+      transientErrors.push(`coupon: Stripe ${err.statusCode ?? err.code ?? 'transient'}`)
+      log(`  ⚠ ${COUPON_ID}  TRANSIENT (${err.statusCode ?? err.code ?? '?'}) — retry`)
+    } else {
+      blockers.push(`Coupon ${COUPON_ID} unreadable: ${err.message}`)
+      log(`  ✗ ${COUPON_ID}  ${err.message}`)
+    }
   }
 }
 
@@ -194,83 +220,112 @@ if (offersCheck.error) {
 }
 
 // ─── 5. Cohort sizing ────────────────────────────────────────────────────
+// Supabase JS truncates `.select()` at 1000 rows by default. For accurate
+// cohort sizing we use `{ count: 'exact' }` to get the true population count
+// and `.range(0, MAX_ROWS - 1)` for the rows we actually iterate.
+// If the true count exceeds MAX_ROWS, we warn and report what we have.
+const MAX_ROWS = 10000
 log('\n§ 5. Cohort sizing (active entitlements right now)\n')
 const nowIso = new Date().toISOString()
+
+function flagTruncation(cohortName, count, rowsLen) {
+  if (typeof count === 'number' && count > rowsLen) {
+    warnings.push(`${cohortName}: true count ${count} exceeds sample ${rowsLen} — revenue/expiry stats are based on first ${rowsLen} rows only`)
+  }
+}
 
 // 5a. Tournament Pass
 const tp = await supabase
   .from('user_entitlements')
-  .select('user_id, amount_paid_cents, valid_until')
+  .select('user_id, amount_paid_cents, valid_until', { count: 'exact' })
   .eq('entitlement_type', 'tournament_pass')
   .gt('valid_until', nowIso)
+  .range(0, MAX_ROWS - 1)
 
 if (tp.error) {
   warnings.push(`Tournament Pass query failed: ${tp.error.message}`)
 } else {
   const rows = tp.data ?? []
+  const trueCount = tp.count ?? rows.length
+  flagTruncation('tournament_pass', trueCount, rows.length)
   const revenue = rows.reduce((s, r) => s + (r.amount_paid_cents ?? 0), 0)
   const expiries = rows.map(r => r.valid_until).sort()
   report.cohorts.tournament_pass = {
-    count: rows.length,
+    count: trueCount,
     revenue_cents: revenue,
     soonest_expiry: expiries[0] ?? null,
     latest_expiry: expiries[expiries.length - 1] ?? null,
   }
-  log(`  Tournament Pass holders:        ${String(rows.length).padStart(6)}   revenue: $${(revenue / 100).toFixed(2)}`)
-  if (rows.length > 0) {
+  log(`  Tournament Pass holders:        ${String(trueCount).padStart(6)}   revenue: $${(revenue / 100).toFixed(2)}`)
+  if (trueCount > 0) {
     log(`    → will receive 30%-off Season Annual coupon (valid 14 days)`)
-    log(`    → expiries: ${expiries[0]} … ${expiries[expiries.length - 1]}`)
+    log(`    → expiries (sample): ${expiries[0]} … ${expiries[expiries.length - 1]}`)
   }
 }
 
-// 5b. One-time Scout Pass
-const scout = await supabase
+// 5b. One-time Scout Pass — push filter to DB to match migrate-pricing-v2.mjs exactly
+const scoutOneTime = await supabase
   .from('user_entitlements')
-  .select('user_id, amount_paid_cents, valid_until, billing_period, auto_renew')
+  .select('user_id, amount_paid_cents, valid_until', { count: 'exact' })
   .eq('entitlement_type', 'scout_pass')
   .gt('valid_until', nowIso)
+  .or('billing_period.is.null,billing_period.eq.one_time')
+  .range(0, MAX_ROWS - 1)
 
-if (scout.error) {
-  warnings.push(`Scout Pass query failed: ${scout.error.message}`)
+if (scoutOneTime.error) {
+  warnings.push(`Scout Pass (one-time) query failed: ${scoutOneTime.error.message}`)
 } else {
-  const all = scout.data ?? []
-  // One-time = billing_period IS NULL or 'one_time' (subscription rows are excluded from grandfathering)
-  const oneTime = all.filter(r => !r.billing_period || r.billing_period === 'one_time')
-  const subs = all.filter(r => r.billing_period === 'monthly' || r.billing_period === 'annual')
-  const revenue = oneTime.reduce((s, r) => s + (r.amount_paid_cents ?? 0), 0)
-  const expiries = oneTime.map(r => r.valid_until).sort()
+  const rows = scoutOneTime.data ?? []
+  const trueCount = scoutOneTime.count ?? rows.length
+  flagTruncation('one_time_scout_pass', trueCount, rows.length)
+  const revenue = rows.reduce((s, r) => s + (r.amount_paid_cents ?? 0), 0)
+  const expiries = rows.map(r => r.valid_until).sort()
   report.cohorts.one_time_scout_pass = {
-    count: oneTime.length,
+    count: trueCount,
     revenue_cents: revenue,
     soonest_expiry: expiries[0] ?? null,
     latest_expiry: expiries[expiries.length - 1] ?? null,
   }
-  report.v2_state.scout_pass_subscriptions_active = subs.length
-  log(`  One-time Scout Pass holders:    ${String(oneTime.length).padStart(6)}   revenue: $${(revenue / 100).toFixed(2)}`)
-  if (oneTime.length > 0) {
+  log(`  One-time Scout Pass holders:    ${String(trueCount).padStart(6)}   revenue: $${(revenue / 100).toFixed(2)}`)
+  if (trueCount > 0) {
     log(`    → will be grandfathered as Scout Pass Solo Annual (+365d from original expiry)`)
   }
-  if (subs.length > 0) {
-    log(`  Scout Pass subscription rows:   ${String(subs.length).padStart(6)}   (already on v2 — left alone)`)
+}
+
+// 5b'. Scout Pass subscription rows (informational — already on v2, left alone)
+const scoutSubs = await supabase
+  .from('user_entitlements')
+  .select('id', { count: 'exact', head: true })
+  .eq('entitlement_type', 'scout_pass')
+  .gt('valid_until', nowIso)
+  .in('billing_period', ['monthly', 'annual'])
+
+if (!scoutSubs.error) {
+  report.v2_state.scout_pass_subscriptions_active = scoutSubs.count ?? 0
+  if ((scoutSubs.count ?? 0) > 0) {
+    log(`  Scout Pass subscription rows:   ${String(scoutSubs.count).padStart(6)}   (already on v2 — left alone)`)
   }
 }
 
 // 5c. Team Pass
 const team = await supabase
   .from('user_entitlements')
-  .select('user_id, amount_paid_cents')
+  .select('user_id, amount_paid_cents', { count: 'exact' })
   .eq('entitlement_type', 'team_pass')
   .gt('valid_until', nowIso)
+  .range(0, MAX_ROWS - 1)
 
 if (team.error) {
   warnings.push(`Team Pass query failed: ${team.error.message}`)
 } else {
   const rows = team.data ?? []
+  const trueCount = team.count ?? rows.length
+  flagTruncation('team_pass', trueCount, rows.length)
   const revenue = rows.reduce((s, r) => s + (r.amount_paid_cents ?? 0), 0)
   const uniqueUsers = new Set(rows.map(r => r.user_id)).size
-  report.cohorts.team_pass = { count: rows.length, unique_users: uniqueUsers, revenue_cents: revenue }
-  log(`  Team Pass holders:              ${String(rows.length).padStart(6)} rows / ${String(uniqueUsers).padStart(4)} unique users   revenue: $${(revenue / 100).toFixed(2)}`)
-  if (rows.length > 0) {
+  report.cohorts.team_pass = { count: trueCount, unique_users: uniqueUsers, revenue_cents: revenue }
+  log(`  Team Pass holders:              ${String(trueCount).padStart(6)} rows / ${String(uniqueUsers).padStart(4)} unique users (sample)   revenue: $${(revenue / 100).toFixed(2)}`)
+  if (trueCount > 0) {
     log(`    → ops action: send 30-day-free Season Pass coupon via marketing platform`)
   }
 }
@@ -278,15 +333,18 @@ if (team.error) {
 // 5d. Match Pass (informational)
 const match = await supabase
   .from('user_entitlements')
-  .select('id, amount_paid_cents')
+  .select('id, amount_paid_cents', { count: 'exact' })
   .eq('entitlement_type', 'match_pass')
   .gt('valid_until', nowIso)
+  .range(0, MAX_ROWS - 1)
 
 if (!match.error) {
   const rows = match.data ?? []
+  const trueCount = match.count ?? rows.length
+  flagTruncation('match_pass', trueCount, rows.length)
   const revenue = rows.reduce((s, r) => s + (r.amount_paid_cents ?? 0), 0)
-  report.cohorts.match_pass = { count: rows.length, revenue_cents: revenue }
-  log(`  Match Pass (active 48h windows):${String(rows.length).padStart(6)}   revenue: $${(revenue / 100).toFixed(2)}   (no migration — let them expire)`)
+  report.cohorts.match_pass = { count: trueCount, revenue_cents: revenue }
+  log(`  Match Pass (active 48h windows):${String(trueCount).padStart(6)}   revenue: $${(revenue / 100).toFixed(2)}   (no migration — let them expire)`)
 }
 
 // ─── 6. v2 state (was migration already run?) ────────────────────────────
@@ -323,9 +381,13 @@ if (report.schema.migration_offers) {
   log(`  grandfathered Scout rows:       ${grandfathered.count ?? 0}`)
 }
 
-const alreadyRan = report.v2_state.migration_offers_issued > 0 || report.v2_state.grandfathered_scout_rows > 0
+// `migration_offers` rows are only written by `--apply` (dry-run skips the insert),
+// so this is the reliable signal. Grandfathered Scout rows are NOT used here:
+// any user who legitimately bought scout_pass_solo_annual and disabled auto_renew
+// would create a false positive.
+const alreadyRan = report.v2_state.migration_offers_issued > 0
 if (alreadyRan) {
-  warnings.push('Migration appears to have run already — re-running --apply is idempotent but may surprise you')
+  warnings.push('Migration appears to have run already (migration_offers populated) — re-running --apply is idempotent but may surprise you')
 }
 
 // ─── 7. Summary ──────────────────────────────────────────────────────────
@@ -375,6 +437,10 @@ function loadEnvLocal() {
     const m = line.match(/^([A-Z0-9_]+)=(.*)$/)
     if (!m) continue
     const [, k, v] = m
-    if (!process.env[k]) process.env[k] = v.replace(/^["']|["']$/g, '')
+    if (process.env[k]) continue
+    // Strip inline ` # comment`, then surrounding quotes, then trim whitespace.
+    // Without this, `KEY=value  # comment` silently sets KEY to `value  # comment`
+    // and every downstream API call fails with a baffling auth error.
+    process.env[k] = v.replace(/\s+#.*$/, '').replace(/^["']|["']$/g, '').trim()
   }
 }
