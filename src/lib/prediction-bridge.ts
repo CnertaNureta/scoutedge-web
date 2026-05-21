@@ -172,10 +172,7 @@ export interface BridgeConfig {
 }
 
 let _config: BridgeConfig = {
-  baseUrl:
-    typeof process !== 'undefined' && process.env.NEXT_PUBLIC_SCOUTEDGE_API_URL
-      ? process.env.NEXT_PUBLIC_SCOUTEDGE_API_URL
-      : '/api',
+  baseUrl: '/api/scoutedge-intelligence',
 }
 
 export const DEFAULT_BRIDGE_CONFIG: BridgeConfig = _config

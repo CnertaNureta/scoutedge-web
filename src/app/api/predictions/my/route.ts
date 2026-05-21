@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withAuth } from '@/lib/api-auth'
-import { getSupabaseForUser } from '@/lib/supabase-server'
+import { getSupabaseAdmin } from '@/lib/supabase-server'
 
-export const GET = withAuth(async (req: NextRequest, user, token) => {
-  const supabase = getSupabaseForUser(token)
+export const GET = withAuth(async (req: NextRequest, user) => {
+  const supabase = getSupabaseAdmin()
   const url = new URL(req.url)
   const matchId = url.searchParams.get('match_id')
 

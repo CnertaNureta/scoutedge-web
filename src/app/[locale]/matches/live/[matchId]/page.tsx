@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { MATCH_FIXTURES } from '@/data/match-fixtures'
 import { getMatchesBoardData } from '@/lib/site-data'
 import { sportsEventJsonLd, breadcrumbJsonLd, jsonLdGraph, canonicalForLocale } from '@/lib/og-utils'
+import { getSupabaseAdmin } from '@/lib/supabase-server'
 import LiveMatchClient from './LiveMatchClient'
 
 interface PageProps {
@@ -30,6 +31,46 @@ function resolveFixture(matchId: string): (typeof MATCH_FIXTURES)[number] | unde
     if (idx >= 0 && idx < MATCH_FIXTURES.length) return MATCH_FIXTURES[idx]
   }
   return undefined
+}
+
+type PredictionMatchLookupRow = {
+  id: string
+  home_team: { slug: string | null } | Array<{ slug: string | null }> | null
+  away_team: { slug: string | null } | Array<{ slug: string | null }> | null
+}
+
+function firstRelation<T>(relation: T | T[] | null): T | null {
+  return Array.isArray(relation) ? relation[0] ?? null : relation
+}
+
+async function resolvePredictionMatchId(
+  fixture: (typeof MATCH_FIXTURES)[number],
+): Promise<string | null> {
+  try {
+    const { data, error } = await getSupabaseAdmin()
+      .from('matches')
+      .select(`
+        id,
+        home_team:teams!home_team_id(slug),
+        away_team:teams!away_team_id(slug)
+      `)
+      .eq('kickoff_utc', fixture.kickoffUtc)
+
+    if (error) {
+      return null
+    }
+
+    const rows = (data ?? []) as PredictionMatchLookupRow[]
+    const match = rows.find((row) => {
+      const home = firstRelation(row.home_team)
+      const away = firstRelation(row.away_team)
+      return home?.slug === fixture.homeTeamSlug && away?.slug === fixture.awayTeamSlug
+    })
+
+    return match?.id ?? null
+  } catch (error) {
+    return null
+  }
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -76,6 +117,7 @@ export default async function LiveMatchPage({ params }: PageProps) {
   ])
 
   const graph = jsonLdGraph([eventJsonLd, breadcrumbs])
+  const predictionMatchId = await resolvePredictionMatchId(fixture)
 
   return (
     <>
@@ -85,6 +127,7 @@ export default async function LiveMatchPage({ params }: PageProps) {
       />
       <LiveMatchClient
         matchId={matchId}
+        predictionMatchId={predictionMatchId}
         fixture={fixture}
         homeTeam={homeTeam}
         awayTeam={awayTeam}

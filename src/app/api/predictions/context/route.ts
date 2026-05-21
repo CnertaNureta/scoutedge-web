@@ -3,7 +3,71 @@ import { MATCH_CONTEXT_MODEL_VERSION } from '@/lib/prediction-context'
 import type { PredictionContextRecord } from '@/lib/prediction-context'
 import { getPredictionContextByMatchId, getPredictionContextByTeamPair, getPredictionContexts } from '@/lib/data-service'
 import { withOptionalAuth, checkEntitlement } from '@/lib/api-auth'
+import { getSupabaseAdmin } from '@/lib/supabase-server'
 import type { User } from '@supabase/supabase-js'
+
+type TeamSummary = {
+  slug: string | null
+  name: string | null
+  flag?: string | null
+}
+
+type PredictionMatchRow = {
+  id: string
+  round: string
+  group_code: string | null
+  home_team: TeamSummary | TeamSummary[] | null
+  away_team: TeamSummary | TeamSummary[] | null
+  home_placeholder_slug: string | null
+  away_placeholder_slug: string | null
+  kickoff_utc: string
+  match_status: string
+}
+
+function firstRelation<T>(relation: T | T[] | null): T | null {
+  return Array.isArray(relation) ? relation[0] ?? null : relation
+}
+
+function serializeTeam(team: TeamSummary | TeamSummary[] | null): TeamSummary | null {
+  const resolved = firstRelation(team)
+  if (!resolved?.slug || !resolved.name) return null
+
+  return {
+    slug: resolved.slug,
+    name: resolved.name,
+    flag: '',
+  }
+}
+
+async function getUpcomingPredictionMatches() {
+  const { data, error } = await getSupabaseAdmin()
+    .from('matches')
+    .select(`
+      id, round, group_code, home_placeholder_slug, away_placeholder_slug, kickoff_utc, match_status,
+      home_team:teams!home_team_id(slug, name),
+      away_team:teams!away_team_id(slug, name)
+    `)
+    .eq('match_status', 'scheduled')
+    .gt('kickoff_utc', new Date().toISOString())
+    .order('kickoff_utc', { ascending: true })
+    .limit(64)
+
+  if (error) {
+    throw error
+  }
+
+  return ((data ?? []) as PredictionMatchRow[]).map((match) => ({
+    id: match.id,
+    round: match.round,
+    group_code: match.group_code,
+    home_team: serializeTeam(match.home_team),
+    away_team: serializeTeam(match.away_team),
+    home_placeholder_slug: match.home_placeholder_slug,
+    away_placeholder_slug: match.away_placeholder_slug,
+    kickoff_utc: match.kickoff_utc,
+    match_status: match.match_status,
+  }))
+}
 
 function redactContext(record: PredictionContextRecord): Record<string, unknown> {
   const ctx = record.match_context
@@ -84,10 +148,12 @@ export const GET = withOptionalAuth(async (request: NextRequest, user: User | nu
 
   const premium = await hasPremiumAccess(user)
   const items = getPredictionContexts()
+  const matches = await getUpcomingPredictionMatches()
 
   return NextResponse.json({
     model_version: MATCH_CONTEXT_MODEL_VERSION,
     total: items.length,
     items: premium ? items : items.map(redactContext),
+    matches,
   })
 })
