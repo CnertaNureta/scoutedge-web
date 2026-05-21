@@ -2875,5 +2875,14 @@
       "telegramCopyToken": "Copy command",
       "telegramCopied": "Copied"
     }
+  },
+  "migrationOffer": {
+    "headline": "Your Season Pass upgrade coupon",
+    "body": "{percentOff}% off Season Pass Annual — valid for {expiresIn, plural, one {# day} other {# days}}.",
+    "codeLabel": "Promo code",
+    "copyButton": "Copy",
+    "copiedTooltip": "Copied",
+    "ctaButton": "Apply at checkout →",
+    "dismissButton": "Dismiss"
   }
 }
