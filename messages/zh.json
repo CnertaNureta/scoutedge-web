@@ -2497,5 +2497,14 @@
       "telegramCopyToken": "复制命令",
       "telegramCopied": "已复制"
     }
+  },
+  "migrationOffer": {
+    "headline": "你的赛季通行证升级优惠码",
+    "body": "{percentOff}% 立减——赛季通行证年付，{expiresIn, plural, other {# 天}}内有效。",
+    "codeLabel": "优惠码",
+    "copyButton": "复制",
+    "copiedTooltip": "已复制",
+    "ctaButton": "前往结算页使用 →",
+    "dismissButton": "暂不使用"
   }
 }

@@ -5,6 +5,10 @@ import { useEffect, useState } from 'react'
 
 const ChatWidget = dynamic(() => import('@/components/chat/ChatWidget'), { ssr: false })
 const UpsellBanner = dynamic(() => import('@/components/monetization/UpsellBanner'), { ssr: false })
+const MigrationOfferBanner = dynamic(
+  () => import('@/components/monetization/MigrationOfferBanner'),
+  { ssr: false },
+)
 const InstallBanner = dynamic(() => import('@/components/pwa/InstallBanner'), { ssr: false })
 const ExitIntentPopup = dynamic(() => import('@/components/monetization/ExitIntentPopup'), { ssr: false })
 const PushOptInBanner = dynamic(() => import('@/components/pwa/PushOptInBanner'), { ssr: false })
@@ -44,6 +48,7 @@ export default function ClientRuntimeWidgets() {
       {ready ? (
         <>
           <ChatWidget />
+          <MigrationOfferBanner />
           <UpsellBanner />
           <ExitIntentPopup />
           <PushOptInBanner />

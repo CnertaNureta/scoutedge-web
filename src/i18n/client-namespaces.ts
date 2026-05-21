@@ -28,6 +28,7 @@ export const CLIENT_NAMESPACES = [
   'newsletter',
   'trustStrip',
   'articleSubscribe',
+  'migrationOffer',
   // Magazine homepage modules — every section uses useTranslations('magazine.*')
   'magazine',
   // Page-scoped client components
