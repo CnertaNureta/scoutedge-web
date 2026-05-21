@@ -7,6 +7,7 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useApi } from '@/hooks/useApi'
 import GlassCard from '@/components/ui/GlassCard'
 import type { PointBalance, PointTransaction, CheckinResult, TRANSACTION_LABELS as TxLabels } from '@/lib/points-types'
+import NextLink from 'next/link'
 
 const TRANSACTION_LABELS: typeof TxLabels = {
   prediction_correct: 'Correct Prediction',
@@ -93,9 +94,9 @@ export default function PointsPage() {
         <GlassCard className="p-8 text-center">
           <h2 className="font-headline text-xl text-on-surface mb-3">{t('authHeading')}</h2>
           <p className="text-on-surface-variant mb-6">{t('authDescription')}</p>
-          <Link href="/auth/login" className="px-6 py-3 rounded-xl bg-primary text-on-primary font-bold hover:brightness-110 transition-all inline-block">
+          <NextLink href="/auth/login" className="px-6 py-3 rounded-xl bg-primary text-on-primary font-bold hover:brightness-110 transition-all inline-block">
             {t('signIn')}
-          </Link>
+          </NextLink>
         </GlassCard>
       </div>
     )

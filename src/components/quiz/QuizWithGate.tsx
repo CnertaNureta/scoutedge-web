@@ -1,8 +1,8 @@
 'use client'
 
 import { useState, useRef } from 'react'
-import { Link } from '@/i18n/navigation'
 import QuizApp from './QuizApp'
+import NextLink from 'next/link'
 
 const GATE_STORAGE_KEY = 'scoutedge-quiz-gate-dismissed'
 const GATE_AFTER_QUESTION = 3
@@ -23,12 +23,12 @@ function RegistrationGate({ onDismiss }: { onDismiss: () => void }) {
         </div>
 
         <div className="space-y-3">
-          <Link
+          <NextLink
             href="/auth/register"
             className="block w-full bg-primary text-on-primary font-label font-bold uppercase tracking-widest text-sm px-6 py-4 rounded-full text-center hover:opacity-90 active:scale-95 transition-all"
           >
             Create Free Account
-          </Link>
+          </NextLink>
           <button
             onClick={onDismiss}
             className="block w-full text-on-surface-variant font-label text-sm py-3 hover:text-on-surface transition-colors"

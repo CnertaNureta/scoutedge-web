@@ -6,6 +6,7 @@ import { useEntitlements } from '@/hooks/useEntitlements'
 import { PASS_PRICES, type ContentType, type EntitlementType } from '@/lib/entitlements'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
+import NextLink from 'next/link'
 
 interface PaywallProps {
   children: React.ReactNode
@@ -91,12 +92,12 @@ export default function Paywall({
         {user ? (
           <PassPurchaseButton passType={target} scope={scope} />
         ) : (
-          <Link
+          <NextLink
             href="/auth/register"
             className="inline-flex items-center justify-center gap-2 bg-primary text-on-primary font-label text-xs font-bold uppercase tracking-widest px-6 py-3 rounded-full hover:opacity-90 transition-opacity"
           >
             {t('signUpToUnlock')}
-          </Link>
+          </NextLink>
         )}
 
         {target !== 'scout_pass' && (

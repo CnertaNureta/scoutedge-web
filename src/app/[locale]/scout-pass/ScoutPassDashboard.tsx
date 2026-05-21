@@ -11,6 +11,7 @@ import GlassCard from '@/components/ui/GlassCard'
 import SignalsTab from '@/components/scout-pass/SignalsTab'
 import RoiTab from '@/components/scout-pass/RoiTab'
 import AlertSettingsTab from '@/components/scout-pass/AlertSettingsTab'
+import NextLink from 'next/link'
 
 interface Props {
   locale: string
@@ -61,12 +62,12 @@ export default function ScoutPassDashboard({ locale }: Props) {
           <p className="text-on-surface-variant mb-6">
             {t('signInRequiredDescription')}
           </p>
-          <Link
+          <NextLink
             href="/auth/login?next=/scout-pass"
             className="inline-block px-6 py-3 rounded-full bg-primary text-on-primary font-label text-xs font-bold uppercase tracking-widest hover:brightness-110 transition-all"
           >
             {t('signInButton')}
-          </Link>
+          </NextLink>
         </GlassCard>
       </main>
     )

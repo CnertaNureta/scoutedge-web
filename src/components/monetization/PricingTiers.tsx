@@ -7,6 +7,7 @@ import { PASS_PRICES, type EntitlementType } from '@/lib/entitlements'
 import { pricingLadder } from '@/lib/pricing-config'
 import SeasonLadder from './SeasonLadder'
 import { Link } from '@/i18n/navigation'
+import NextLink from 'next/link'
 
 interface TierDef {
   type: EntitlementType
@@ -227,12 +228,12 @@ function ProfessionalPanel({
                 {t('getPass', { label: pass.label })}
               </button>
             ) : (
-              <Link
+              <NextLink
                 href="/auth/register"
                 className="block w-full text-center py-3 rounded-full font-label text-xs font-bold uppercase tracking-widest bg-tertiary text-on-tertiary hover:opacity-90"
               >
                 {t('signUp')}
-              </Link>
+              </NextLink>
             )}
           </div>
 
@@ -365,7 +366,7 @@ function TierCard({
           {t('getPass', { label: pass.label })}
         </button>
       ) : (
-        <Link
+        <NextLink
           href="/auth/register"
           className={`block w-full text-center py-3 rounded-full font-label text-xs font-bold uppercase tracking-widest transition-opacity hover:opacity-90 ${
             tier.highlight
@@ -374,7 +375,7 @@ function TierCard({
           }`}
         >
           {t('signUp')}
-        </Link>
+        </NextLink>
       )}
     </div>
   )
