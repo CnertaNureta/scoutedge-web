@@ -71,3 +71,7 @@ tmux attach -t migrate
 - 用户说"X 不要出现" → 只 grep 并替换 X，不连带替换语义相邻词
 - 替换前先 `grep -rn "<词>" messages src docs tests` 报数，让用户确认 scope
 - 替换词优先选**项目里已存在的同义术语**（如 `盘口` 在 `marketModelSpread.title` 里已用，所以是天然首选）
+
+## Engineering lessons
+
+写新代码 / 新脚本前，先扫一遍 [`learning.md`](./learning.md) — 里面是这个项目踩过坑总结的「必须遵守」（webhook fail-loud、Supabase 1000 行截断、日期门控、ops 脚本约定等）。每条都钉了具体文件作为模板。
