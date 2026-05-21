@@ -2548,8 +2548,10 @@
         "invalid_invite": "邀请链接无效。",
         "invite_not_found": "未找到此邀请——可能已被撤销。",
         "invite_not_pending": "此邀请已被使用或撤销。",
+        "entitlement_expired": "这个共享套餐已过期。请让持有人续费后重新发送邀请。",
         "invite_belongs_to_other_user": "此邀请属于其他账户。",
-        "email_mismatch": "请使用收到邀请的邮箱登录。"
+        "email_mismatch": "请使用收到邀请的邮箱登录。",
+        "seat_limit_exceeded": "这个共享套餐的席位已经用满。"
       }
     }
   }

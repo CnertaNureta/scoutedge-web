@@ -97,6 +97,7 @@ export async function GET(req: NextRequest) {
     .select('id, entitlement_id, invited_email, assigned_user_id, status, created_at, activated_at, user_entitlements!inner(entitlement_type, valid_until)')
     .eq('assigned_user_id', user.id)
     .eq('status', 'active')
+    .gt('user_entitlements.valid_until', nowIso)
 
   if (assignedErr) {
     console.error('Assigned seats fetch error:', assignedErr)

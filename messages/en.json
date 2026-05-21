@@ -2926,8 +2926,10 @@
         "invalid_invite": "This invite link is invalid.",
         "invite_not_found": "We couldn't find this invite — it may have been revoked.",
         "invite_not_pending": "This invite was already used or revoked.",
+        "entitlement_expired": "This shared plan has expired. Ask the owner to send a new invite after renewing.",
         "invite_belongs_to_other_user": "This invite is for a different account.",
-        "email_mismatch": "Sign in with the email this invite was sent to."
+        "email_mismatch": "Sign in with the email this invite was sent to.",
+        "seat_limit_exceeded": "This shared plan is already at its seat limit."
       }
     }
   }

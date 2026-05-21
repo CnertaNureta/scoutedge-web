@@ -21,8 +21,10 @@ const ERROR_STATUS: Record<string, number> = {
   not_authenticated: 401,
   invite_not_found: 404,
   invite_not_pending: 410,
+  entitlement_expired: 410,
   invite_belongs_to_other_user: 403,
   email_mismatch: 403,
+  seat_limit_exceeded: 409,
 }
 
 export async function POST(
