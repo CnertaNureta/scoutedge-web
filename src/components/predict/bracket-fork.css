@@ -5,13 +5,13 @@
    ============================================================ */
 
 .bf-root {
-  --bf-color-bg: oklch(98% 0.005 250);
-  --bf-color-surface: oklch(100% 0 0);
-  --bf-color-border: oklch(88% 0.01 250);
-  --bf-color-accent: oklch(52% 0.21 250);
-  --bf-color-accent-soft: oklch(92% 0.06 250);
-  --bf-color-text: oklch(18% 0 0);
-  --bf-color-text-muted: oklch(52% 0 0);
+  --bf-color-bg: rgba(18, 20, 18, 0.72);
+  --bf-color-surface: rgba(255, 255, 255, 0.045);
+  --bf-color-border: rgba(255, 255, 255, 0.11);
+  --bf-color-accent: #a0d494;
+  --bf-color-accent-soft: rgba(160, 212, 148, 0.14);
+  --bf-color-text: rgba(255, 255, 255, 0.92);
+  --bf-color-text-muted: rgba(255, 255, 255, 0.56);
   --bf-color-stale: oklch(72% 0.15 50);
   --bf-color-override: oklch(62% 0.19 145);
   --bf-color-error-bg: oklch(96% 0.05 20);
@@ -32,7 +32,9 @@
   font-family: inherit;
   color: var(--bf-color-text);
   background: var(--bf-color-bg);
+  border: 1px solid var(--bf-color-border);
   border-radius: var(--bf-radius);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
   padding: 20px;
   overflow-x: auto;
 }

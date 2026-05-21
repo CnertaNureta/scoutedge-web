@@ -192,7 +192,7 @@ export default async function PredictionsPage({ params }: Props) {
             <Link href="/bracket" className="px-6 py-3 rounded-xl bg-surface-container-high border border-white/10 font-label text-sm font-semibold text-on-surface hover:bg-surface-container-highest hover:border-white/20 transition-all">
               {t('bracketPredictor')}
             </Link>
-            <Link href="/odds" className="px-6 py-3 rounded-xl bg-surface-container-high border border-white/10 font-label text-sm font-semibold text-on-surface hover:bg-surface-container-highest hover:border-white/20 transition-all">
+            <Link href="/predict" className="px-6 py-3 rounded-xl bg-surface-container-high border border-white/10 font-label text-sm font-semibold text-on-surface hover:bg-surface-container-highest hover:border-white/20 transition-all">
               {t('oddsComparison')}
             </Link>
           </div>

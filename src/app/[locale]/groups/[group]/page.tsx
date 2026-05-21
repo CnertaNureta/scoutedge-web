@@ -17,34 +17,35 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return getAllGroups().map((g) => ({ group: g }))
+  return getAllGroups().map((g) => ({ group: g.toLowerCase() }))
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, group } = await params
-  const teams = getTeamsByGroup(group)
+  const groupKey = group.toUpperCase()
+  const teams = getTeamsByGroup(groupKey)
   if (teams.length === 0) return { title: 'Group Not Found' }
 
   const teamNames = teams.map((t) => t.name).join(', ')
-  const seo = GROUP_SEO_META[group.toUpperCase()]
+  const seo = GROUP_SEO_META[groupKey]
   const seoTitle = seo?.title?.replace(/ \| KickOracle$/, '') ?? null
 
   return {
-    title: seoTitle ?? `Group ${group} Analysis — World Cup 2026 | ${teamNames}`,
-    description: seo?.description ?? `In-depth AI analysis of World Cup 2026 Group ${group}: ${teamNames}. Squad chemistry, FIFA rankings, tactical profiles, and prediction breakdowns.`,
-    keywords: `World Cup 2026 Group ${group}, ${teamNames} World Cup 2026, Group ${group} analysis, World Cup 2026 predictions`,
+    title: seoTitle ?? `Group ${groupKey} Analysis — World Cup 2026 | ${teamNames}`,
+    description: seo?.description ?? `In-depth AI analysis of World Cup 2026 Group ${groupKey}: ${teamNames}. Squad chemistry, FIFA rankings, tactical profiles, and prediction breakdowns.`,
+    keywords: `World Cup 2026 Group ${groupKey}, ${teamNames} World Cup 2026, Group ${groupKey} analysis, World Cup 2026 predictions`,
     openGraph: {
-      title: seo?.ogTitle ?? `World Cup 2026 Group ${group} — AI Analysis & Predictions`,
-      description: `Group ${group}: ${teamNames}. AI-powered squad analysis, chemistry indexes, and match predictions.`,
+      title: seo?.ogTitle ?? `World Cup 2026 Group ${groupKey} — AI Analysis & Predictions`,
+      description: `Group ${groupKey}: ${teamNames}. AI-powered squad analysis, chemistry indexes, and match predictions.`,
       type: 'article',
       locale: OG_LOCALES[locale] ?? 'en_US',
     },
     twitter: {
       card: 'summary_large_image',
-      title: `World Cup 2026 Group ${group} | KickOracle`,
-      description: `AI analysis of Group ${group}: ${teamNames}.`,
+      title: `World Cup 2026 Group ${groupKey} | KickOracle`,
+      description: `AI analysis of Group ${groupKey}: ${teamNames}.`,
     },
-    alternates: { canonical: canonicalForLocale(locale, `/groups/${group}`) },
+    alternates: { canonical: canonicalForLocale(locale, `/groups/${groupKey.toLowerCase()}`) },
   }
 }
 
@@ -104,21 +105,22 @@ function getCompetitivenessLabel(avgRanking: number): string {
 
 export default async function GroupPage({ params }: PageProps) {
   const { locale, group } = await params
-  const teams = getTeamsByGroup(group)
+  const groupKey = group.toUpperCase()
+  const teams = getTeamsByGroup(groupKey)
   if (teams.length === 0) notFound()
 
   const allGroups = getAllGroups()
-  const stats = getGroupStats(group)
+  const stats = getGroupStats(groupKey)
   const competitiveness = getCompetitivenessLabel(stats.avgRanking)
 
   const sortedTeams = [...teams].sort((a, b) => a.fifaRanking - b.fifaRanking)
-  const fixtures = getFixturesByGroup(group)
+  const fixtures = getFixturesByGroup(groupKey)
 
   const collectionLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `World Cup 2026 Group ${group}`,
-    description: `Analysis of Group ${group} in the 2026 FIFA World Cup featuring ${teams.map((t) => t.name).join(', ')}`,
+    name: `World Cup 2026 Group ${groupKey}`,
+    description: `Analysis of Group ${groupKey} in the 2026 FIFA World Cup featuring ${teams.map((t) => t.name).join(', ')}`,
     numberOfItems: teams.length,
     hasPart: teams.map((t) => ({
       '@type': 'SportsTeam',
@@ -130,7 +132,7 @@ export default async function GroupPage({ params }: PageProps) {
   const breadcrumbs = breadcrumbJsonLd([
     { name: 'Home', url: canonicalForLocale(locale, '/') },
     { name: 'Groups', url: canonicalForLocale(locale, '/groups') },
-    { name: `Group ${group}`, url: canonicalForLocale(locale, `/groups/${group}`) },
+    { name: `Group ${groupKey}`, url: canonicalForLocale(locale, `/groups/${groupKey.toLowerCase()}`) },
   ])
 
   const jsonLd = jsonLdGraph([collectionLd, breadcrumbs])
@@ -152,7 +154,7 @@ export default async function GroupPage({ params }: PageProps) {
           </li>
           <li className="text-outline-variant" aria-hidden="true">&rarr;</li>
           <li>
-            <span className="text-on-surface" aria-current="page">Group {group}</span>
+            <span className="text-on-surface" aria-current="page">Group {groupKey}</span>
           </li>
         </ol>
       </nav>
@@ -165,7 +167,7 @@ export default async function GroupPage({ params }: PageProps) {
         <div className="max-w-[1440px] mx-auto text-center relative">
           <Badge variant="primary" size="md">World Cup 2026</Badge>
           <h1 className="font-headline text-6xl md:text-8xl font-black tracking-tighter uppercase mt-4 mb-2">
-            Group <span className="text-primary">{group}</span>
+            Group <span className="text-primary">{groupKey}</span>
           </h1>
           <p className="text-on-surface-variant text-lg max-w-2xl mx-auto mb-8">
             {teams.map((t) => `${t.flag} ${t.name}`).join('  ·  ')}
@@ -358,9 +360,9 @@ export default async function GroupPage({ params }: PageProps) {
         </h2>
         <GlassCard className="p-8 md:p-12">
           <div className="prose prose-invert prose-lg max-w-none">
-            <h3>Group {group} Overview</h3>
+            <h3>Group {groupKey} Overview</h3>
             <p>
-              Group {group} features {teams.map((t) => t.name).join(', ')} in what is rated as a{' '}
+              Group {groupKey} features {teams.map((t) => t.name).join(', ')} in what is rated as a{' '}
               <strong>{competitiveness.toLowerCase()}</strong> group. The favorite by FIFA ranking is{' '}
               <strong>{stats.topRanked.flag} {stats.topRanked.name}</strong> (#{stats.topRanked.fifaRanking}),
               but our AI chemistry analysis reveals a more nuanced picture.
@@ -423,7 +425,7 @@ export default async function GroupPage({ params }: PageProps) {
       {/* Group Analysis Article */}
       {(() => {
         try {
-          const articlePath = path.join(process.cwd(), 'src/content/groups', `group-${group.toLowerCase()}-world-cup-2026-analysis.md`)
+          const articlePath = path.join(process.cwd(), 'src/content/groups', `group-${groupKey.toLowerCase()}-world-cup-2026-analysis.md`)
           const raw = fs.readFileSync(articlePath, 'utf8')
           const bodyStart = raw.indexOf('---', raw.indexOf('---') + 3) + 3
           const body = raw.slice(bodyStart).trim()
@@ -433,7 +435,7 @@ export default async function GroupPage({ params }: PageProps) {
           return (
             <section className="max-w-[1440px] mx-auto px-6 mb-16">
               <h2 className="font-headline text-2xl font-bold uppercase tracking-tight mb-6">
-                Group {group} Deep Analysis
+                Group {groupKey} Deep Analysis
               </h2>
               <GlassCard className="p-8 md:p-12">
                 <div className="space-y-4">
@@ -454,13 +456,13 @@ export default async function GroupPage({ params }: PageProps) {
         </h2>
         <div className="flex flex-wrap gap-2">
           {allGroups
-            .filter((g) => g !== group)
+            .filter((g) => g !== groupKey)
             .map((g) => {
               const groupTeams = getTeamsByGroup(g)
               return (
                 <Link
                   key={g}
-                  href={`/groups/${g}`}
+                  href={`/groups/${g.toLowerCase()}`}
                   className="bg-surface-container hover:bg-surface-container-high border border-outline-variant/10 hover:border-outline-variant/30 rounded-lg px-4 py-3 transition-all duration-300 hover:-translate-y-0.5"
                 >
                   <span className="font-headline text-sm font-bold uppercase tracking-tight">Group {g}</span>

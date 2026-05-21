@@ -9,6 +9,7 @@ import { buildOGMeta, breadcrumbJsonLd, canonicalForLocale } from '@/lib/og-util
 import { buildAlternates } from '@/lib/seo/build-alternates'
 import { KNOCKOUT_FIXTURES, KNOCKOUT_ROUNDS, getKnockoutTeamLabel } from '@/data/knockout-fixtures'
 import type { MatchFixture } from '@/lib/types'
+import BracketForkPanel from './BracketForkPanel'
 
 export const revalidate = 3600
 
@@ -435,6 +436,14 @@ export default async function BracketPage({ params }: Props) {
       {/* ── Stats Bar ── */}
       <section className="max-w-[1440px] mx-auto px-6">
         <BracketStats />
+      </section>
+
+      {/* Interactive Bracket Fork */}
+      <section className="max-w-[1440px] mx-auto px-6 pb-16">
+        <SectionHeader className="mb-8" accentColor="#a0d494">
+          Interactive Fork
+        </SectionHeader>
+        <BracketForkPanel />
       </section>
 
       {/* ── Bracket Visualization ── */}
