@@ -6,6 +6,7 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useApi } from '@/hooks/useApi'
 import GlassCard from '@/components/ui/GlassCard'
 import MatchAiPanel from '@/components/predict/MatchAiPanel'
+import type { FullPrediction } from '@/lib/prediction-bridge'
 import NextLink from 'next/link'
 
 interface Match {
@@ -44,14 +45,18 @@ export default function PredictPage() {
   const [forms, setForms] = useState<Map<string, PredictionForm>>(new Map())
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState<string | null>(null)
+  const [aiPredictions, setAiPredictions] = useState<Map<string, FullPrediction | null>>(new Map())
+  const [aiPrefetchInFlight, setAiPrefetchInFlight] = useState(false)
 
   const loadData = useCallback(async () => {
     try {
       const res = await fetch('/api/predictions/context')
       const ctx = await res.json()
 
+      let scheduledMatches: Match[] = []
       if (Array.isArray(ctx.matches)) {
-        setMatches(ctx.matches.filter((m: Match) => m.match_status === 'scheduled'))
+        scheduledMatches = ctx.matches.filter((m: Match) => m.match_status === 'scheduled')
+        setMatches(scheduledMatches)
       }
 
       if (isAuthenticated) {
@@ -65,6 +70,27 @@ export default function PredictPage() {
           setPredictions(predMap)
         } catch {
           setPredictions(new Map())
+        }
+
+        // Server-side batch prefetch of AI predictions so each MatchAiPanel
+        // skips its own client→fly.io fetch. One round-trip instead of N.
+        if (scheduledMatches.length > 0) {
+          setAiPrefetchInFlight(true)
+          const qs = scheduledMatches
+            .map((m) => `id=${encodeURIComponent(m.id)}`)
+            .join('&')
+          fetch(`/api/predictions/ai-batch?${qs}`)
+            .then((r) => (r.ok ? r.json() : { predictions: {} }))
+            .then((data) => {
+              const map = new Map<string, FullPrediction | null>(
+                Object.entries(data.predictions ?? {}),
+              )
+              setAiPredictions(map)
+            })
+            .catch(() => {
+              // Leave map empty — MatchAiPanel falls back to its self-fetch path
+            })
+            .finally(() => setAiPrefetchInFlight(false))
         }
       }
     } catch {
@@ -271,7 +297,14 @@ export default function PredictPage() {
 
               {user?.id && (
                 <div className="mt-4">
-                  <MatchAiPanel matchId={match.id} userId={user.id} />
+                  <MatchAiPanel
+                    matchId={match.id}
+                    userId={user.id}
+                    prediction={
+                      aiPredictions.has(match.id) ? aiPredictions.get(match.id) : undefined
+                    }
+                    prefetchInFlight={aiPrefetchInFlight && !aiPredictions.has(match.id)}
+                  />
                 </div>
               )}
             </GlassCard>
