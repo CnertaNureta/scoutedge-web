@@ -1,6 +1,6 @@
 'use client'
 
-import { Link } from '@/i18n/navigation'
+import Link from 'next/link'
 import { useAuth } from '@/contexts/AuthContext'
 import GlassCard from '@/components/ui/GlassCard'
 import { BracketFork } from '@/components/predict/BracketFork'
