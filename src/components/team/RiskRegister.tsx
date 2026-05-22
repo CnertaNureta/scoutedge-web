@@ -150,7 +150,7 @@ export default async function RiskRegister({ team, players }: RiskRegisterProps)
 
   const now = new Date()
   const isoWeek = getISOWeek(now)
-  const dossierId = `SCT-${team.slug.toUpperCase().slice(0, 3)}-T5-W${isoWeek}-2026`
+  const dossierId = `KO-${team.slug.toUpperCase().slice(0, 3)}-T5-W${isoWeek}-2026`
 
   const lastUpdatedAt = result.lastUpdatedAt || now.toISOString()
 

@@ -25,7 +25,7 @@ export default async function CoachPressureProfile({
   const t = await getTranslations('coachPressure')
 
   const breakdown = computeCoachPressure(coach)
-  const dossierId = `SCT-${teamSlug.toUpperCase().slice(0, 3)}-T7-COACH-PRESSURE-2026`
+  const dossierId = `KO-${teamSlug.toUpperCase().slice(0, 3)}-T7-COACH-PRESSURE-2026`
 
   if (!breakdown.hasProfile) {
     return (

@@ -38,7 +38,7 @@ export default async function ClimateTravelImpact({
   const venues = getAllVenues()
   const breakdown = computeClimateTravel(team, fixtures, venues, players)
 
-  const dossierId = `SCT-${team.slug.toUpperCase().slice(0, 3)}-T8-CLIMATE-TRAVEL-2026`
+  const dossierId = `KO-${team.slug.toUpperCase().slice(0, 3)}-T8-CLIMATE-TRAVEL-2026`
 
   const worstRow =
     breakdown.fixtures.find((f) => f.fixtureId === breakdown.worstFixtureId) ??

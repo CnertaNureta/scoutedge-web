@@ -118,7 +118,7 @@ export default async function PressBoxBrief({
   }
 
   const weekNum = String(breakdown.weekLabel.match(/WK(\d+)/)?.[1] ?? '')
-  const dossierId = `SCT-${team.slug.toUpperCase().slice(0, 3)}-T10-PRESS-BOX-WK${weekNum}-2026`
+  const dossierId = `KO-${team.slug.toUpperCase().slice(0, 3)}-T10-PRESS-BOX-WK${weekNum}-2026`
 
   // When using stored bullets, surface signal/source counts derived from the
   // brief itself rather than the stub's template-pool counts.

@@ -20,7 +20,7 @@ function buildDossierId(teamSlug: string, playerSlug: string): string {
     .toUpperCase()
     .slice(0, 8)
     .replace(/[^A-Z0-9]/g, '')
-  return `SCT-${teamPart}-PRESSURE-INDEX-${playerPart}-2026`
+  return `KO-${teamPart}-PRESSURE-INDEX-${playerPart}-2026`
 }
 
 function tierColor(tier: PressureTier): string {

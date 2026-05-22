@@ -282,7 +282,7 @@ export default async function ScoutEdgeScoreModule({
 
   const now = new Date()
   const isoWeek = getISOWeek(now)
-  const dossierId = `SCT-${team.slug.toUpperCase().slice(0, 3)}-T1-W${isoWeek}-2026`
+  const dossierId = `KO-${team.slug.toUpperCase().slice(0, 3)}-T1-W${isoWeek}-2026`
 
   const { signalCount, sourceCount } = aggregateTeamSignals(players)
 

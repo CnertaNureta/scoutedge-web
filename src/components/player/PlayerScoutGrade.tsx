@@ -136,7 +136,7 @@ function buildDossierId(teamSlug: string, playerSlug: string): string {
     .toUpperCase()
     .slice(0, 8)
     .replace(/[^A-Z0-9]/g, '')
-  return `SCT-${teamPart}-P1-${playerPart}-2026`
+  return `KO-${teamPart}-P1-${playerPart}-2026`
 }
 
 function tierBadgeVariant(tier: PlayerScoutGradeTier): 'primary' | 'tertiary' | 'secondary' | 'outline' {

@@ -46,7 +46,7 @@ export default async function AgePeakWindow({
   const t = await getTranslations('agePeak')
 
   const breakdown = computeAgePeak(players)
-  const dossierId = `SCT-${team.slug.toUpperCase().slice(0, 3)}-T9-AGE-PEAK-2026`
+  const dossierId = `KO-${team.slug.toUpperCase().slice(0, 3)}-T9-AGE-PEAK-2026`
   const lastUpdatedAt = new Date().toISOString()
   const accentColor = BRAND.primary
 

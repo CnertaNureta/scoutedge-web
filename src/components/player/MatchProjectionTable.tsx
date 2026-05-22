@@ -25,7 +25,7 @@ function buildDossierId(teamSlug: string, playerSlug: string): string {
     .toUpperCase()
     .slice(0, 8)
     .replace(/[^A-Z0-9]/g, '')
-  return `SCT-${teamPart}-P6-${playerPart}-MATCH-PROJECTION-2026`
+  return `KO-${teamPart}-P6-${playerPart}-MATCH-PROJECTION-2026`
 }
 
 interface ProjectionRowProps {

@@ -49,7 +49,7 @@ function formatScore(score: number): string {
 export default async function ChemistryWeb({ team, players }: ChemistryWebProps) {
   const t = await getTranslations('chemistryWeb')
   const breakdown = computeChemistryWeb(team, players)
-  const dossierId = `SCT-${team.slug.toUpperCase().slice(0, 3)}-CHEMISTRY-WEB-2026`
+  const dossierId = `KO-${team.slug.toUpperCase().slice(0, 3)}-CHEMISTRY-WEB-2026`
 
   if (breakdown.nodes.length === 0) {
     return (

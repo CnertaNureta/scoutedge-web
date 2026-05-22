@@ -169,7 +169,7 @@ function renderMatchImage(data: OgMatchMetadata): React.ReactElement {
           letterSpacing: '0.06em',
         }}
       >
-        scoutedge.app
+        kickoracle.com
       </div>
     </div>
   )
@@ -268,7 +268,7 @@ function renderBracketImage(data: BracketOgMetadata): React.ReactElement {
           letterSpacing: '0.06em',
         }}
       >
-        scoutedge.app
+        kickoracle.com
       </div>
     </div>
   )
@@ -391,7 +391,7 @@ function renderSlayerImage(data: SlayerOgMetadata): React.ReactElement {
           letterSpacing: '0.06em',
         }}
       >
-        scoutedge.app
+        kickoracle.com
       </div>
     </div>
   )
@@ -422,7 +422,7 @@ function renderFallbackImage(): React.ReactElement {
           letterSpacing: '-0.02em',
         }}
       >
-        ScoutEdge
+        KickOracle
       </div>
     </div>
   )
