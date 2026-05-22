@@ -28,7 +28,6 @@ export async function generateMetadata({ params }: HotelPageProps): Promise<Meta
   return {
     title,
     description,
-    keywords: `${city.name} hotels World Cup 2026, ${city.name} accommodation, where to stay ${city.name}, ${city.name} World Cup hotels, ${city.name} budget hotels`,
     alternates,
     ...buildOGMeta({ title, description, url: alternates.canonical, locale }),
   }
@@ -344,17 +343,11 @@ export default async function CityHotelsPage({ params }: HotelPageProps) {
                   Compare prices across hundreds of hotels in {city.name}. Prices shown are estimated averages
                   and will vary based on dates and availability.
                 </p>
-                <a
-                  href="#"
-                  data-affiliate="hotel-search"
-                  data-city={slug}
-                  className="inline-block bg-primary text-on-primary px-10 py-3.5 rounded-xl font-label font-bold uppercase tracking-widest text-sm hover:scale-[1.02] transition-transform"
-                >
-                  Search Hotels in {city.name}
-                </a>
-                <p className="text-on-surface-variant text-xs mt-4">
-                  Average nightly rate: <span className="font-mono text-on-surface">${city.accommodation.avgNightlyUsd}</span> &middot;
-                  Prices expected to surge during match weeks
+                <p className="text-on-surface-variant text-sm mb-2 font-label font-semibold uppercase tracking-widest">
+                  Average nightly rate: <span className="font-mono text-primary">${city.accommodation.avgNightlyUsd}</span>
+                </p>
+                <p className="text-on-surface-variant text-xs">
+                  Prices expected to surge during match weeks. Book early through your preferred travel platform.
                 </p>
               </GlassCard>
             </div>
@@ -394,14 +387,6 @@ export default async function CityHotelsPage({ params }: HotelPageProps) {
               } />
 
               <div className="mt-6 space-y-3">
-                <a
-                  href="#"
-                  data-affiliate="hotel-search"
-                  data-city={slug}
-                  className="block w-full text-center bg-primary text-on-primary py-2.5 rounded-xl font-label font-bold uppercase tracking-widest text-sm hover:scale-[1.02] transition-transform"
-                >
-                  Search Hotels
-                </a>
                 <Link
                   href={`/cities/${slug}`}
                   className="block w-full text-center border border-primary/30 text-primary py-2.5 rounded-xl font-label font-semibold uppercase tracking-widest text-sm hover:bg-primary/10 transition-colors"
@@ -440,14 +425,12 @@ export default async function CityHotelsPage({ params }: HotelPageProps) {
             } />
 
             <div className="mt-6">
-              <a
-                href="#"
-                data-affiliate="hotel-search"
-                data-city={slug}
-                className="block w-full text-center bg-primary text-on-primary py-2.5 rounded-xl font-label font-bold uppercase tracking-widest text-sm hover:scale-[1.02] transition-transform"
+              <Link
+                href={`/cities/${slug}`}
+                className="block w-full text-center border border-primary/30 text-primary py-2.5 rounded-xl font-label font-semibold uppercase tracking-widest text-sm hover:bg-primary/10 transition-colors"
               >
-                Search Hotels
-              </a>
+                City Guide
+              </Link>
             </div>
           </GlassCard>
         </div>

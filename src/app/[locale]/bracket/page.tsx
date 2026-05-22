@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import GlassCard from '@/components/ui/GlassCard'
 import Badge from '@/components/ui/Badge'
@@ -21,8 +22,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t('heading'),
     description: t('description'),
-    keywords:
-      'World Cup 2026 bracket, World Cup 2026 knockout stage, World Cup bracket 2026, tournament bracket, World Cup 2026 draw, Round of 32',
     alternates: buildAlternates(locale, '/bracket'),
     ...buildOGMeta({
       title: t('heading'),
@@ -355,6 +354,67 @@ function RoadToFinal() {
   )
 }
 
+/* ───────── Narrative Intro ───────── */
+
+function BracketIntro() {
+  const t = useTranslations('bracketPage')
+
+  const readingGuide: { term: string; body: string }[] = [
+    { term: t('introGuide1Term'), body: t('introGuide1Body') },
+    { term: t('introGuide2Term'), body: t('introGuide2Body') },
+    { term: t('introGuide3Term'), body: t('introGuide3Body') },
+  ]
+
+  return (
+    <section className="max-w-[1100px] mx-auto px-6 pb-14" aria-labelledby="bracket-intro-heading">
+      <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12 items-start">
+        {/* Narrative column */}
+        <div>
+          <h2
+            id="bracket-intro-heading"
+            className="font-headline text-2xl md:text-3xl uppercase tracking-wide text-on-surface mb-5"
+          >
+            {t('introHeading')}
+          </h2>
+          <div className="space-y-4 font-body text-base leading-relaxed text-on-surface-variant">
+            <p>{t('introParagraph1')}</p>
+            <p>{t('introParagraph2')}</p>
+            <p>{t('introParagraph3')}</p>
+          </div>
+          <Link
+            href="/accuracy"
+            className="inline-flex items-center gap-1.5 mt-6 font-label text-xs font-bold uppercase tracking-widest text-primary hover:underline"
+          >
+            {t('introAccuracyLink')} &rarr;
+          </Link>
+        </div>
+
+        {/* Reading-guide column */}
+        <GlassCard className="p-6 md:p-7">
+          <span className="font-label text-[10px] font-bold uppercase tracking-[0.2em] text-tertiary">
+            {t('introGuideKicker')}
+          </span>
+          <h3 className="font-headline text-lg uppercase tracking-wide text-on-surface mt-1 mb-5">
+            {t('introGuideHeading')}
+          </h3>
+          <dl className="space-y-4">
+            {readingGuide.map((row) => (
+              <div key={row.term} className="border-l-2 border-primary/30 pl-4">
+                <dt className="font-label text-xs font-bold uppercase tracking-widest text-on-surface">
+                  {row.term}
+                </dt>
+                <dd className="font-body text-sm leading-relaxed text-on-surface-variant mt-1">
+                  {row.body}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </GlassCard>
+      </div>
+    </section>
+  )
+}
+
 /* ───────── Page ───────── */
 
 export default async function BracketPage({ params }: Props) {
@@ -391,9 +451,16 @@ export default async function BracketPage({ params }: Props) {
           </span>
 
           <h1 className="font-headline text-[clamp(2.5rem,8vw,7rem)] leading-[0.9] tracking-wide uppercase mb-4">
-            <span className="block text-on-surface">{t('heading')}</span>
-            <span className="block gradient-text">{t('knockoutBracket')}</span>
+            <span className="block text-on-surface">{t('headingLineOne')}</span>{' '}
+            <span className="block gradient-text">{t('headingLineTwo')}</span>
           </h1>
+
+          <p
+            className="font-label text-xs font-semibold tracking-[0.25em] uppercase text-on-surface-variant/70 mb-4"
+            aria-hidden="true"
+          >
+            {t('knockoutBracket')}
+          </p>
 
           <p className="font-body text-lg text-on-surface-variant max-w-2xl mx-auto mb-8">
             {t('description')}
@@ -437,6 +504,9 @@ export default async function BracketPage({ params }: Props) {
       <section className="max-w-[1440px] mx-auto px-6">
         <BracketStats />
       </section>
+
+      {/* ── Narrative Intro ── */}
+      <BracketIntro />
 
       {/* Interactive Bracket Fork */}
       <section className="max-w-[1440px] mx-auto px-6 pb-16">

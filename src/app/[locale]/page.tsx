@@ -10,8 +10,7 @@ import {
   faqPageJsonLd,
   jsonLdGraph,
 } from '@/lib/og-utils'
-import { routing } from '@/i18n/routing'
-import { LOCALE_CONFIGS } from '@/i18n/locales'
+import { buildAlternates } from '@/lib/seo/build-alternates'
 import { getHomepageFaqs } from '@/data/faq-content'
 import FaqSection from '@/components/ui/FaqSection'
 import '@/components/home-magazine/home-magazine.css'
@@ -24,22 +23,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'meta' })
 
-  const languages: Record<string, string> = {
-    'x-default': canonicalForLocale(routing.defaultLocale, '/'),
-  }
-  for (const loc of routing.locales) {
-    languages[LOCALE_CONFIGS[loc].hreflang] = canonicalForLocale(loc, '/')
-  }
-
   return {
     title: t('title'),
     description: t('description'),
-    keywords:
-      'World Cup 2026, World Cup predictions, World Cup intelligence, football analysis, team chemistry, player reports, World Cup 2026 schedule',
-    alternates: {
-      canonical: canonicalForLocale(locale, '/'),
-      languages,
-    },
+    // canonical + 19 hreflang alternates + x-default
+    alternates: buildAlternates(locale, '/'),
     ...buildOGMeta({
       title: t('title'),
       description: t('description'),

@@ -21,8 +21,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: 'World Cup 2026 Travel Guide — Visa, Budget & Planning',
     description:
       'Plan your trip to the 2026 World Cup. Visa requirements, budget calculator, city guides, and travel tips for USA, Canada, and Mexico.',
-    keywords:
-      'World Cup 2026 travel, World Cup 2026 visa, World Cup 2026 budget, World Cup 2026 trip planner, World Cup 2026 hotels',
     alternates,
     ...buildOGMeta({
       title: 'World Cup 2026 Travel Guide — Visa, Budget & Planning',
@@ -185,17 +183,9 @@ export default async function TravelPage({ params }: Props) {
               <span className="text-3xl">📱</span>
               <h3 className="font-headline text-xl uppercase tracking-tight">{t('esimTitle')}</h3>
             </div>
-            <p className="text-on-surface-variant text-sm leading-relaxed mb-5">
+            <p className="text-on-surface-variant text-sm leading-relaxed">
               {t('esimDescription')}
             </p>
-            <a
-              href="#"
-              data-affiliate="esim"
-              data-placement="travel-hub"
-              className="inline-flex items-center gap-2 bg-primary/15 text-primary px-5 py-2.5 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-primary/25 transition-colors"
-            >
-              {t('esimCta')}
-            </a>
           </GlassCard>
 
           {/* Hotels */}
@@ -207,14 +197,12 @@ export default async function TravelPage({ params }: Props) {
             <p className="text-on-surface-variant text-sm leading-relaxed mb-5">
               {t('hotelsDescription')}
             </p>
-            <a
-              href="#"
-              data-affiliate="hotels"
-              data-placement="travel-hub"
+            <Link
+              href="/cities"
               className="inline-flex items-center gap-2 bg-primary/15 text-primary px-5 py-2.5 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-primary/25 transition-colors"
             >
               {t('hotelsCta')}
-            </a>
+            </Link>
           </GlassCard>
         </div>
       </section>

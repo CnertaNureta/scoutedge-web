@@ -7,8 +7,8 @@ import GlassCard from '@/components/ui/GlassCard'
 import Badge from '@/components/ui/Badge'
 import ChemistryBar from '@/components/ui/ChemistryBar'
 import type { Team } from '@/lib/types'
-import { OG_LOCALES } from '@/lib/og-utils'
-import { computePowerScore } from '@/lib/power-rankings-stub'
+import { OG_LOCALES, articleJsonLd, canonicalForLocale } from '@/lib/og-utils'
+import { computePowerScore, rankTeamsByPowerScore } from '@/lib/power-rankings-stub'
 
 type Props = { params: Promise<{ locale: string }> }
 
@@ -111,35 +111,34 @@ export default async function PowerRankingsPage({ params }: Props) {
   setRequestLocale(locale)
   const t = await getTranslations('powerRankingsPage')
   const teams = getAllTeams()
-  const rankedTeams: RankedTeam[] = teams
-    .map((team) => ({
-      ...team,
-      powerScore: computePowerScore(team),
-      rank: 0,
-    }))
-    .sort((a, b) => b.powerScore - a.powerScore)
-    .map((team, i) => ({ ...team, rank: i + 1 }))
+  // Canonical ranking — shared with the homepage Top Contenders rail and
+  // `/predictions` so all three surfaces agree on ordering and #1.
+  const rankedTeams: RankedTeam[] = rankTeamsByPowerScore(teams).map((team, i) => ({
+    ...team,
+    powerScore: computePowerScore(team),
+    rank: i + 1,
+  }))
 
   const tiers = groupIntoTiers(rankedTeams, t)
 
-  const lastUpdated = new Date().toLocaleDateString(locale, {
+  // Single timestamp used for both the machine-readable <time> element and the
+  // Article JSON-LD `dateModified` so the page advertises a consistent
+  // freshness signal.
+  const updatedAt = new Date()
+  const updatedAtIso = updatedAt.toISOString()
+  const lastUpdated = updatedAt.toLocaleDateString(locale, {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
   })
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
+  const jsonLd = articleJsonLd({
     headline: 'World Cup 2026 Power Rankings',
-    description: 'AI-powered ranking of all 48 World Cup 2026 teams',
-    datePublished: new Date().toISOString(),
-    publisher: {
-      '@type': 'Organization',
-      name: 'KickOracle',
-      url: 'https://kickoracle.com',
-    },
-  }
+    description: 'AI-powered ranking of all 48 World Cup 2026 teams.',
+    url: canonicalForLocale(locale, '/power-rankings'),
+    datePublished: updatedAtIso,
+    dateModified: updatedAtIso,
+  })
 
   return (
     <>
@@ -162,9 +161,12 @@ export default async function PowerRankingsPage({ params }: Props) {
           <p className="text-on-surface-variant text-lg max-w-2xl mx-auto mb-4">
             {t('description')}
           </p>
-          <p className="font-label text-xs text-on-surface-variant uppercase tracking-widest">
+          <time
+            dateTime={updatedAtIso}
+            className="block font-label text-xs text-on-surface-variant uppercase tracking-widest"
+          >
             {t('lastUpdated', { date: lastUpdated })}
-          </p>
+          </time>
         </div>
       </section>
 

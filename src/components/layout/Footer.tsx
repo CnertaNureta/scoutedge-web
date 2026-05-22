@@ -58,6 +58,7 @@ export default function Footer() {
           <div>
             <h6 className="font-label font-bold text-sm uppercase tracking-widest text-primary mb-6">{t('aboutHeading')}</h6>
             <ul className="space-y-4 text-on-surface-variant">
+              <li><Link href="/methodology" className="hover:text-on-surface transition-colors">{t('methodology')}</Link></li>
               <li><Link href="/developers" className="hover:text-on-surface transition-colors">{t('apiAccess')}</Link></li>
               <li><Link href="/pricing" className="hover:text-on-surface transition-colors">{t('pricing')}</Link></li>
               <li><Link href="/privacy-policy" className="hover:text-on-surface transition-colors">{t('privacyPolicy')}</Link></li>

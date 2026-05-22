@@ -64,7 +64,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    keywords: `${player.name} World Cup 2026 news, ${player.name} stats, ${teamName} squad`,
     alternates: team ? alternates : { canonical },
     ...buildOGMeta({ title: brandedTitle, description, url: canonical, locale, type: 'profile' }),
   }

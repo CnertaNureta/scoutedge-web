@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { getAllTeamsForRouting, getTeamPageData } from '@/lib/site-data'
-import { getTeamHeroImage } from '@/lib/unsplash'
 import { buildOGMeta, jsonLdGraph, breadcrumbJsonLd, canonicalForLocale, faqPageJsonLd } from '@/lib/og-utils'
 import { buildAlternates } from '@/lib/seo/build-alternates'
 import { getFixturesByTeam, getAllTeams } from '@/lib/data-service'
@@ -40,6 +39,13 @@ interface PageProps {
 
 export const revalidate = 300
 
+/**
+ * Branded fallback OG image (1200×630). Resolved against the layout's
+ * `metadataBase`, so a root-relative path becomes an absolute URL.
+ * Used instead of generic stock photography for team social cards.
+ */
+const TEAM_OG_IMAGE = '/og-default.png'
+
 export async function generateStaticParams() {
   const teams = await getAllTeamsForRouting()
   return teams.map((team) => ({ slug: team.slug }))
@@ -54,23 +60,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const seoTitle = seoMeta?.title?.replace(/ \| KickOracle$/, '') ?? null
   const title = seoTitle ?? `${team.name} World Cup 2026 — Squad, Analysis & Predictions`
   const description = seoMeta?.description ?? `AI-powered analysis of ${team.name}'s World Cup 2026 squad. ${team.name} is in Group ${team.group}, ranked #${team.fifaRanking} by FIFA. Full roster, match schedule, chemistry index, and win probability predictions.`
-  const image = getTeamHeroImage(slug)
-  const alternates = buildAlternates(locale, `/teams/${slug}`)
-  const url = alternates.canonical
 
   return {
     title,
     description,
-    keywords: `${team.name} World Cup 2026, ${team.name} squad, ${team.name} World Cup roster, World Cup 2026 Group ${team.group}`,
+    alternates: buildAlternates(locale, `/teams/${slug}`),
     ...buildOGMeta({
       title: `${team.name} — World Cup 2026 AI Analysis`,
       description: `Deep-dive into ${team.name}'s World Cup 2026 campaign. AI-powered predictions and player intelligence.`,
-      url,
+      url: canonicalForLocale(locale, `/teams/${slug}`),
       locale,
       type: 'article',
-      image,
+      image: TEAM_OG_IMAGE,
     }),
-    alternates,
   }
 }
 
@@ -98,7 +100,7 @@ export default async function TeamPage({ params }: PageProps) {
     alternateName: `${team.name} national football team`,
     url: teamUrl,
     sport: 'Association Football',
-    image: getTeamHeroImage(slug),
+    image: `https://kickoracle.com${TEAM_OG_IMAGE}`,
     coach: { '@type': 'Person', name: team.coachName },
     memberOf: [
       { '@type': 'SportsOrganization', name: 'FIFA' },

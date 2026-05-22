@@ -147,7 +147,7 @@ export function NextMatchModule({ fixture }: NextMatchModuleProps = {}) {
               noCaption
               className="no-caption"
               src="/images/kick-oracle/next-match-bra.jpg"
-              alt="Brazil player in attacking action"
+              alt={`${m.homeName} — ${m.homeName} vs ${m.awayName}, ${m.round}`}
               style={{ position: 'relative' }}
             >
               <div
@@ -164,7 +164,7 @@ export function NextMatchModule({ fixture }: NextMatchModuleProps = {}) {
               noCaption
               className="no-caption"
               src="/images/kick-oracle/next-match-arg.jpg"
-              alt="Argentina player in attacking action"
+              alt={`${m.awayName} — ${m.homeName} vs ${m.awayName}, ${m.round}`}
               style={{ position: 'relative' }}
             >
               <div

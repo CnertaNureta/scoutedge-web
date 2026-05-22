@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server'
 import { getAllCities, getCitiesByCountry, type HostCity } from '@/data/cities-data'
 import { getAllVenues } from '@/lib/data-service'
 import { buildOGMeta, breadcrumbJsonLd, itemListJsonLd, jsonLdGraph, faqPageJsonLd } from '@/lib/og-utils'
+import { buildAlternates } from '@/lib/seo/build-alternates'
 import GlassCard from '@/components/ui/GlassCard'
 import Badge from '@/components/ui/Badge'
 import SectionHeader from '@/components/ui/SectionHeader'
@@ -25,26 +26,20 @@ const SAFETY_KEYS: Record<HostCity['safety']['level'], 'safetyVerySafe' | 'safet
   caution: 'safetyCaution',
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+type CitiesPageProps = { params: Promise<{ locale: string }> }
+
+export async function generateMetadata({ params }: CitiesPageProps): Promise<Metadata> {
   const { locale } = await params
+  const title = 'World Cup 2026 Host Cities — Fan Guide to All 16 Venues'
+  const description =
+    'Complete fan guide to all 16 World Cup 2026 host cities across the USA, Canada, and Mexico. Hotels, transport, match schedules, and travel tips.'
+  const alternates = buildAlternates(locale, '/cities')
+
   return {
-    title: 'World Cup 2026 Host Cities — Fan Guide to All 16 Venues',
-    description:
-      'Complete fan guide to all 16 World Cup 2026 host cities across the USA, Canada, and Mexico. Hotels, transport, match schedules, and travel tips.',
-    keywords:
-      'World Cup 2026 host cities, World Cup 2026 venues, World Cup 2026 stadiums, World Cup 2026 travel guide',
-    alternates: { canonical: 'https://kickoracle.com/cities' },
-    ...buildOGMeta({
-      title: 'World Cup 2026 Host Cities — Fan Guide to All 16 Venues',
-      description:
-        'Complete fan guide to all 16 World Cup 2026 host cities across the USA, Canada, and Mexico.',
-      url: 'https://kickoracle.com/cities',
-      locale,
-    }),
+    title,
+    description,
+    alternates,
+    ...buildOGMeta({ title, description, url: alternates.canonical, locale }),
   }
 }
 
@@ -138,8 +133,6 @@ function CityCard({
     </Link>
   )
 }
-
-type CitiesPageProps = { params: Promise<{ locale: string }> }
 
 export default async function CitiesPage({ params }: CitiesPageProps) {
   const { locale } = await params

@@ -114,7 +114,7 @@ export function TopContendersModule({
             noCaption
             className="no-caption"
             src="/images/kick-oracle/contenders-1-bra.jpg"
-            alt="Brazil national team during the anthem"
+            alt={`${hero.team.name} national team — World Cup 2026 power ranking #1`}
             style={{ height: 280, position: 'relative' }}
           >
             <div

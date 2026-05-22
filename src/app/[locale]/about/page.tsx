@@ -5,11 +5,13 @@ import { Link } from '@/i18n/navigation'
 import {
   buildOGMeta,
   canonical,
+  canonicalForLocale,
   personJsonLd,
   breadcrumbJsonLd,
   jsonLdGraph,
   faqPageJsonLd,
 } from '@/lib/og-utils'
+import { buildAlternates } from '@/lib/seo/build-alternates'
 import NewsletterSignup from '@/components/monetization/NewsletterSignup'
 import FaqSection from '@/components/ui/FaqSection'
 import { getAboutFaqs } from '@/data/faq-content'
@@ -19,12 +21,12 @@ type Props = { params: Promise<{ locale: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'aboutPage' })
-  const url = canonical(`/${locale}/about`)
+  const url = canonicalForLocale(locale, '/about')
 
   return {
     title: t('metaTitle'),
     description: t('metaDescription'),
-    alternates: { canonical: url },
+    alternates: buildAlternates(locale, '/about'),
     ...buildOGMeta({
       title: t('metaTitle'),
       description: t('metaDescription'),

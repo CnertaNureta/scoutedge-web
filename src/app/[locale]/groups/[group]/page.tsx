@@ -11,6 +11,7 @@ import GlassCard from '@/components/ui/GlassCard'
 import Badge from '@/components/ui/Badge'
 import ChemistryBar from '@/components/ui/ChemistryBar'
 import { OG_LOCALES, canonicalForLocale, breadcrumbJsonLd, jsonLdGraph } from '@/lib/og-utils'
+import { buildAlternates } from '@/lib/seo/build-alternates'
 
 interface PageProps {
   params: Promise<{ locale: string; group: string }>
@@ -33,19 +34,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: seoTitle ?? `Group ${groupKey} Analysis — World Cup 2026 | ${teamNames}`,
     description: seo?.description ?? `In-depth AI analysis of World Cup 2026 Group ${groupKey}: ${teamNames}. Squad chemistry, FIFA rankings, tactical profiles, and prediction breakdowns.`,
-    keywords: `World Cup 2026 Group ${groupKey}, ${teamNames} World Cup 2026, Group ${groupKey} analysis, World Cup 2026 predictions`,
     openGraph: {
       title: seo?.ogTitle ?? `World Cup 2026 Group ${groupKey} — AI Analysis & Predictions`,
       description: `Group ${groupKey}: ${teamNames}. AI-powered squad analysis, chemistry indexes, and match predictions.`,
       type: 'article',
       locale: OG_LOCALES[locale] ?? 'en_US',
+      url: canonicalForLocale(locale, `/groups/${group}`),
+      siteName: 'KickOracle',
     },
     twitter: {
       card: 'summary_large_image',
       title: `World Cup 2026 Group ${groupKey} | KickOracle`,
       description: `AI analysis of Group ${groupKey}: ${teamNames}.`,
     },
-    alternates: { canonical: canonicalForLocale(locale, `/groups/${groupKey.toLowerCase()}`) },
+    alternates: buildAlternates(locale, `/groups/${groupKey.toLowerCase()}`),
   }
 }
 

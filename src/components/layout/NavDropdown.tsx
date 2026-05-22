@@ -8,13 +8,18 @@ interface DropdownItem {
   href: string
 }
 
+interface NavDropdownProps {
+  label: string
+  items: DropdownItem[]
+  /** When provided, the label text becomes a navigable link to this route. */
+  href?: string
+}
+
 export default function NavDropdown({
   label,
   items,
-}: {
-  label: string
-  items: DropdownItem[]
-}) {
+  href,
+}: NavDropdownProps) {
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -57,6 +62,9 @@ export default function NavDropdown({
 
   useEffect(() => () => clearCloseTimer(), [])
 
+  const labelClassName =
+    'font-headline font-bold tracking-tight text-on-surface-variant hover:text-primary transition-colors'
+
   return (
     <div
       ref={containerRef}
@@ -67,30 +75,39 @@ export default function NavDropdown({
       }}
       onMouseLeave={scheduleClose}
     >
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        className="font-headline font-bold tracking-tight text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1"
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-controls={menuId}
-      >
-        {label}
-        <svg
-          className={`w-3.5 h-3.5 opacity-50 transition-all ${open ? 'rotate-180 opacity-100' : ''}`}
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          aria-hidden="true"
+      <div className="flex items-center gap-1">
+        {href ? (
+          <Link href={href} className={labelClassName}>
+            {label}
+          </Link>
+        ) : (
+          <span className={labelClassName}>{label}</span>
+        )}
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="text-on-surface-variant hover:text-primary transition-colors p-0.5 -ml-0.5"
+          aria-haspopup="menu"
+          aria-expanded={open}
+          aria-controls={menuId}
+          aria-label={`${label} submenu`}
         >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M19 9l-7 7-7-7"
-          />
-        </svg>
-      </button>
+          <svg
+            className={`w-3.5 h-3.5 opacity-50 transition-all ${open ? 'rotate-180 opacity-100' : ''}`}
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M19 9l-7 7-7-7"
+            />
+          </svg>
+        </button>
+      </div>
       {open && (
         <div
           id={menuId}

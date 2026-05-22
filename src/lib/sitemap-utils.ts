@@ -65,6 +65,7 @@ const HUB_PATHS: SitemapPath[] = [
   { path: '/compare', changeFrequency: 'weekly', priority: 0.6 },
   { path: '/schedule/converter', changeFrequency: 'monthly', priority: 0.55 },
   { path: '/about', changeFrequency: 'monthly', priority: 0.5 },
+  { path: '/methodology', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/pricing', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/developers', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/docs/api', changeFrequency: 'monthly', priority: 0.5 },
