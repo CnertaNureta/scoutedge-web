@@ -58,7 +58,7 @@ describe('CoachPressureProfile', () => {
       </NextIntlClientProvider>,
     )
     expect(
-      screen.getByText('SCT-BRA-T7-COACH-PRESSURE-2026'),
+      screen.getByText('KO-BRA-T7-COACH-PRESSURE-2026'),
     ).toBeInTheDocument()
   })
 

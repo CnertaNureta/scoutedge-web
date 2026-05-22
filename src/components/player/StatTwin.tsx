@@ -33,7 +33,7 @@ interface StatTwinProps {
 const COMPARABLE_PALETTE = ['#e2e8f0', '#94a3b8', '#64748b'] as const
 
 /**
- * Build a dossier id consistent with P1 (`SCT-{TEAM3}-P1-{PLAYER8}-2026`)
+ * Build a dossier id consistent with P1 (`KO-{TEAM3}-P1-{PLAYER8}-2026`)
  * but namespaced with `-STAT-TWIN-`.
  */
 function buildDossierId(teamSlug: string, playerSlug: string): string {
@@ -42,7 +42,7 @@ function buildDossierId(teamSlug: string, playerSlug: string): string {
     .toUpperCase()
     .replace(/[^A-Z0-9]/g, '')
     .slice(0, 8)
-  return `SCT-${teamPart}-P3-${playerPart}-STAT-TWIN-2026`
+  return `KO-${teamPart}-P3-${playerPart}-STAT-TWIN-2026`
 }
 
 /** Map a similarity percent to a 0-99 stat scale offset relative to the player. */

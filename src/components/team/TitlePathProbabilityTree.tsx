@@ -58,7 +58,7 @@ export default async function TitlePathProbabilityTree({
 
   const now = new Date()
   const isoWeek = getISOWeek(now)
-  const dossierId = `SCT-${team.slug.toUpperCase().slice(0, 3)}-T2-W${isoWeek}-2026`
+  const dossierId = `KO-${team.slug.toUpperCase().slice(0, 3)}-T2-W${isoWeek}-2026`
   const sourceCount = marketIntel?.tournamentPrices
     ? new Set(marketIntel.tournamentPrices.map((p) => p.source)).size ||
       DEFAULT_SOURCE_COUNT

@@ -110,7 +110,7 @@ function buildDossierId(teamSlug: string, playerSlug: string): string {
     .toUpperCase()
     .slice(0, 8)
     .replace(/[^A-Z0-9]/g, '')
-  return `SCT-${teamPart}-P2-${playerPart}-2026`
+  return `KO-${teamPart}-P2-${playerPart}-2026`
 }
 
 interface ProbabilityRowProps {

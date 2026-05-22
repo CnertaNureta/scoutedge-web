@@ -97,7 +97,7 @@ export default function PlayerPortraitPlaceholder({
   const colors = getTeamColors(team.slug)
   const monogram = getMonogram(player.name)
   const teamStamp = getTeamStamp(team.slug)
-  const archiveStamp = `SCT-${teamStamp}-PORTRAIT-PENDING-2026`
+  const archiveStamp = `KO-${teamStamp}-PORTRAIT-PENDING-2026`
 
   return (
     <div

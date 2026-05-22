@@ -100,7 +100,7 @@ export default async function MarketModelSpread({
 
   const now = new Date()
   const isoWeek = getISOWeek(now)
-  const dossierId = `SCT-${team.slug.toUpperCase().slice(0, 3)}-T6-W${isoWeek}-2026`
+  const dossierId = `KO-${team.slug.toUpperCase().slice(0, 3)}-T6-W${isoWeek}-2026`
 
   const signalCount = marketIntel.tournamentPrices.length
   const sourceCount =

@@ -564,7 +564,7 @@ export function BracketFork({
     if (!savedFork) return
     const shareUrl = toAbsoluteShareUrl(buildForkShareUrl(savedFork))
     const shareData = {
-      title: 'My WC2026 Bracket Fork — ScoutEdge',
+      title: 'My WC2026 Bracket Fork — KickOracle',
       url: shareUrl,
     }
 

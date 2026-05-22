@@ -83,9 +83,9 @@ describe('PlayerPortraitPlaceholder', () => {
     expect(screen.getByText('France')).toBeInTheDocument()
   })
 
-  it('renders the archive stamp with SCT- prefix, uppercase team slug prefix, and PORTRAIT-PENDING-2026', () => {
+  it('renders the archive stamp with KO- prefix, uppercase team slug prefix, and PORTRAIT-PENDING-2026', () => {
     renderPlaceholder({ team: makeTeam({ slug: 'france' }) })
-    const stamp = screen.getByText(/SCT-FRA-PORTRAIT-PENDING-2026/)
+    const stamp = screen.getByText(/KO-FRA-PORTRAIT-PENDING-2026/)
     expect(stamp).toBeInTheDocument()
   })
 
@@ -94,7 +94,7 @@ describe('PlayerPortraitPlaceholder', () => {
       player: makePlayer({ teamSlug: 'south-korea' }),
       team: makeTeam({ slug: 'south-korea', name: 'South Korea' }),
     })
-    expect(screen.getByText(/SCT-SOU-PORTRAIT-PENDING-2026/)).toBeInTheDocument()
+    expect(screen.getByText(/KO-SOU-PORTRAIT-PENDING-2026/)).toBeInTheDocument()
   })
 
   it('localizes placeholder status copy and position labels', () => {
