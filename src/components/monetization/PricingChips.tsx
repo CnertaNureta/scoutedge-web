@@ -50,18 +50,15 @@ export default function PricingChips() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-3">
       {user && session ? (
-        <button
-          type="button"
+        <NextLink
+          href="/matches"
           data-testid="pricing-chip-match-pass"
-          onClick={() => {
-            void handleMatchPassCheckout()
-          }}
           className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.04] px-4 py-2 text-xs text-on-surface hover:bg-white/[0.08] transition-colors"
         >
           <span aria-hidden="true">⚡</span>
           {matchLabel}
           <span aria-hidden="true">→</span>
-        </button>
+        </NextLink>
       ) : (
         <NextLink
           href="/auth/register"

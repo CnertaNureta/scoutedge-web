@@ -9,8 +9,11 @@
  * Above the cards in both modes: monthly/annual billing toggle.
  * Inside the Scout Team card in both modes: 3 / 10 seat picker.
  */
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { setupMocks, collectConsoleErrors } from './_helpers/mock-routes'
+
+const FAKE_USER_ID = '00000000-0000-0000-0000-0000000000aa'
+const FAKE_ACCESS_TOKEN = 'fake-access-token'
 
 test.describe('/pricing — Season ladder (post-cutover)', () => {
   test('renders Season + Scout Solo + Scout Team cards with billing toggle', async ({ page }) => {
@@ -70,6 +73,71 @@ test.describe('/pricing — Season ladder (post-cutover)', () => {
     await expect(teamCard.getByText('Scout Pass Studio', { exact: false })).toBeVisible()
   })
 })
+
+test('authenticated match-pass chip routes to /matches', async ({ page }) => {
+  await setupMocks(page)
+  await seedFakeSession(page)
+  await mockSupabaseUser(page)
+
+  let checkoutCalled = false
+  await page.route('**/api/checkout', async (route) => {
+    checkoutCalled = true
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ url: 'https://stub.example/checkout', sessionId: 'cs_test_stub' }),
+    })
+  })
+
+  await page.goto('/en/pricing?ladder=season')
+  await page.waitForLoadState('networkidle')
+
+  await Promise.all([
+    page.waitForURL(/\/matches/),
+    page.getByTestId('pricing-chip-match-pass').click(),
+  ])
+
+  expect(checkoutCalled).toBe(false)
+})
+
+async function seedFakeSession(page: Page) {
+  await page.addInitScript(
+    ({ token, userId }) => {
+      const session = {
+        access_token: token,
+        refresh_token: 'fake-refresh-token',
+        token_type: 'bearer',
+        expires_in: 3600,
+        expires_at: Math.floor(Date.now() / 1000) + 3600,
+        user: {
+          id: userId,
+          email: 'buyer@example.com',
+          aud: 'authenticated',
+          role: 'authenticated',
+        },
+      }
+      try {
+        window.localStorage.setItem('sb-test-auth-token', JSON.stringify(session))
+      } catch {
+        // ignore
+      }
+    },
+    { token: FAKE_ACCESS_TOKEN, userId: FAKE_USER_ID },
+  )
+}
+
+async function mockSupabaseUser(page: Page) {
+  await page.route('**/auth/v1/user**', async (route) => {
+    return route.fulfill({
+      json: {
+        id: FAKE_USER_ID,
+        email: 'buyer@example.com',
+        aud: 'authenticated',
+        role: 'authenticated',
+      },
+    })
+  })
+}
 
 test.describe('/pricing — Tournament ladder (pre-cutover)', () => {
   test('renders Tournament + Scout Solo + Scout Team; billing toggle still present', async ({ page }) => {
