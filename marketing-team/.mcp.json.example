@@ -1,0 +1,12 @@
+{
+  "$comment": "Copy to .mcp.json and add a real key to enable image generation for the social-creative skill. .mcp.json is gitignored. After creating it, restart Claude Code and run /mcp to confirm the server is connected.",
+  "mcpServers": {
+    "nano-banana": {
+      "command": "npx",
+      "args": ["-y", "@google/nano-banana-mcp"],
+      "env": {
+        "GEMINI_API_KEY": "REPLACE_WITH_YOUR_GEMINI_API_KEY"
+      }
+    }
+  }
+}

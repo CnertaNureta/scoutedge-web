@@ -1,0 +1,11 @@
+# Real MCP config — holds an API key, never commit
+.mcp.json
+
+# Generated working output — keep the folder structure, ignore the artifacts
+output/**
+!output/**/
+!output/README.md
+!output/**/.gitkeep
+
+# OS noise
+.DS_Store

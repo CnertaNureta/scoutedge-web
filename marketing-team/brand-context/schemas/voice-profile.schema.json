@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kickoracle/voice-profile.schema.json",
+  "title": "KickOracle Voice Profile",
+  "description": "Validates the machine-readable JSON block inside brand-context/voice-profile.md.",
+  "type": "object",
+  "required": ["brand", "voice", "person", "banned_terms", "claims_rule", "compliance"],
+  "additionalProperties": false,
+  "properties": {
+    "brand": { "type": "string", "const": "KickOracle" },
+    "voice": { "type": "string", "minLength": 10 },
+    "person": { "type": "string", "enum": ["first", "second", "third"] },
+    "sentence_length": { "type": "string", "enum": ["short", "medium", "long", "varied"] },
+    "reading_level": { "type": "string" },
+    "emoji_policy": { "type": "string" },
+    "exclamation_marks": { "type": "boolean" },
+    "sign_off_email": { "type": "string" },
+    "banned_terms": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "contains": { "const": "博彩" }
+    },
+    "claims_rule": { "type": "string" },
+    "compliance": { "type": "string" }
+  }
+}
