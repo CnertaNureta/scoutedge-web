@@ -17,6 +17,22 @@ interface MatchAiPanelProps {
    * requests on first paint.
    */
   lazy?: boolean
+  /**
+   * Server-side prefetched prediction. When supplied, the panel renders
+   * directly from this value and does NOT trigger its own client fetch.
+   *   `null`     → server confirmed the match is not in the ML database;
+   *                hide the panel completely.
+   *   FullPrediction → render DivergenceCard immediately.
+   * Omit the prop to use the legacy self-driven lazy-fetch path.
+   */
+  prediction?: FullPrediction | null
+  /**
+   * Parent's batch prefetch is in flight. The panel shows a loading skeleton
+   * and does NOT trigger its own client fetch. When the parent finishes,
+   * it should pass `prediction` (or omit `prefetchInFlight`) to flip the
+   * panel into ready/unavailable state.
+   */
+  prefetchInFlight?: boolean
 }
 
 type State =
@@ -31,7 +47,49 @@ export default function MatchAiPanel({
   matchId,
   userId,
   lazy = true,
+  prediction,
+  prefetchInFlight = false,
 }: MatchAiPanelProps) {
+  // Controlled-by-parent path: when the page-level batch prefetch is the
+  // source of truth, skip every state machine + effect below. This is what
+  // /predict uses to avoid 64 client→fly.io requests on first paint.
+  if (prediction === null) return null
+  if (prediction !== undefined) {
+    return (
+      <div data-testid={`match-ai-panel-${matchId}`}>
+        <DivergenceCard
+          matchId={matchId}
+          prediction={prediction}
+          userId={userId}
+        />
+      </div>
+    )
+  }
+  if (prefetchInFlight) {
+    return (
+      <div
+        data-testid={`match-ai-panel-${matchId}`}
+        role="status"
+        aria-label="Loading AI prediction"
+        className="rounded-xl border border-white/[0.06] bg-white/[0.02] animate-pulse"
+        style={{ height: SKELETON_HEIGHT }}
+      />
+    )
+  }
+  return (
+    <SelfDrivenPanel matchId={matchId} userId={userId} lazy={lazy} />
+  )
+}
+
+function SelfDrivenPanel({
+  matchId,
+  userId,
+  lazy,
+}: {
+  matchId: string
+  userId: string
+  lazy: boolean
+}) {
   const [state, setState] = useState<State>(lazy ? { kind: 'idle' } : { kind: 'loading' })
   const rootRef = useRef<HTMLDivElement | null>(null)
   const fetchStartedRef = useRef(false)

@@ -33,7 +33,39 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-describe('MatchAiPanel', () => {
+describe('MatchAiPanel — server-prefetched (controlled) mode', () => {
+  it('renders DivergenceCard immediately when prediction prop is supplied', () => {
+    render(
+      <MatchAiPanel
+        matchId="match-001"
+        userId="user-1"
+        prediction={BASE_PREDICTION}
+      />,
+    )
+    expect(screen.getByText('Three sources agree')).toBeInTheDocument()
+    expect(getPredSpy).not.toHaveBeenCalled()
+  })
+
+  it('returns null when prediction prop is null', () => {
+    const { container } = render(
+      <MatchAiPanel matchId="match-001" userId="user-1" prediction={null} />,
+    )
+    expect(container.firstChild).toBeNull()
+    expect(getPredSpy).not.toHaveBeenCalled()
+  })
+
+  it('renders skeleton while prefetchInFlight=true without calling the bridge', () => {
+    render(
+      <MatchAiPanel matchId="match-001" userId="user-1" prefetchInFlight />,
+    )
+    expect(
+      screen.getByRole('status', { name: /loading ai prediction/i }),
+    ).toBeInTheDocument()
+    expect(getPredSpy).not.toHaveBeenCalled()
+  })
+})
+
+describe('MatchAiPanel — self-driven (legacy) mode', () => {
   it('renders DivergenceCard once the prediction resolves (eager mode)', async () => {
     getPredSpy.mockResolvedValue(BASE_PREDICTION)
 
