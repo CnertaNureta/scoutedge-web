@@ -1,12 +1,16 @@
 /**
  * tests/e2e/pricing.spec.ts
  *
- * 验证 /pricing 页按方案 A 重排后的功能列表渲染：
- *   - Tournament Pass 新增了从 Scout 下放的两项（Bracket simulator + Player watchlist）
- *   - Scout Pass 砍掉了 9→7 项，并出现 4 个新承诺（Edge engine / In-play alerts / Telegram / Odds ROI）
- *   - Team License 面板正确指向新的 scoutPass.feature5/6/7
+ * Validates the 3-card pricing layout (CRO refactor — replaces the legacy
+ * 4-card retail grid + Pro panel that surfaced up to 9 SKUs).
  *
- * 跨三个常见断点截图，方便人工核查布局。
+ * Pre-cutover ladder (default before 2026-07-26) renders:
+ *   Card 1: Tournament Pass · $39.99 one-time
+ *   Card 2: Scout Pass Solo · monthly/annual switchable (recommended)
+ *   Card 3: Scout Pass for Teams · 3/10 seat picker (default Annual = $849)
+ *
+ * Above the cards: global monthly/annual billing toggle + Match Pass chip.
+ * Below the cards: #compare anchor + enterprise CTA.
  */
 import { test, expect } from '@playwright/test';
 import { setupMocks, collectConsoleErrors } from './_helpers/mock-routes';
@@ -17,7 +21,7 @@ const BREAKPOINTS = [
   { width: 1440, height: 900, label: 'desktop' },
 ];
 
-test.describe('/pricing — Plan A repackaging', () => {
+test.describe('/pricing — 3-card layout', () => {
   test('page loads with no console errors', async ({ page }) => {
     await setupMocks(page);
     const errors = collectConsoleErrors(page);
@@ -32,63 +36,68 @@ test.describe('/pricing — Plan A repackaging', () => {
     await expect(page.locator('main, [role="main"], h1').first()).toBeVisible();
   });
 
-  test('Tournament Pass shows downgraded features (Bracket simulator + Player watchlist)', async ({ page }) => {
+  test('renders exactly three main pricing cards (pre-cutover)', async ({ page }) => {
     await setupMocks(page);
-    await page.goto('/en/pricing');
+    await page.goto('/en/pricing?ladder=tournament');
     await page.waitForLoadState('networkidle');
 
-    // 这两项原本是 Scout Pass 专属，方案 A 下放到 Tournament
-    await expect(page.getByText('Bracket simulator', { exact: false }).first()).toBeVisible();
-    await expect(page.getByText('Player watchlist & alerts', { exact: false }).first()).toBeVisible();
-
-    // 原 Tournament 的尾部两项要保留
-    await expect(page.getByText('Ad-free experience', { exact: false }).first()).toBeVisible();
-    await expect(page.getByText('Prediction game premium', { exact: false }).first()).toBeVisible();
+    await expect(page.getByTestId('pricing-card-tournament')).toBeVisible();
+    await expect(page.getByTestId('pricing-card-scout-solo')).toBeVisible();
+    await expect(page.getByTestId('pricing-card-scout-team')).toBeVisible();
+    // Season card should NOT render pre-cutover
+    await expect(page.getByTestId('pricing-card-season')).toHaveCount(0);
   });
 
-  test('Scout Pass shows new edge/tipster features', async ({ page }) => {
+  test('global billing toggle and match-pass chip are present above cards', async ({ page }) => {
     await setupMocks(page);
-    await page.goto('/en/pricing');
+    await page.goto('/en/pricing?ladder=tournament');
     await page.waitForLoadState('networkidle');
 
-    // 方案 A 的 4 个新承诺
-    await expect(page.getByText(/Live edge engine/i).first()).toBeVisible();
-    await expect(page.getByText(/In-play tactical edge alerts/i).first()).toBeVisible();
-    await expect(page.getByText(/Telegram.*webhook signal push/i).first()).toBeVisible();
-    await expect(page.getByText(/Bookmaker odds tracking.*ROI/i).first()).toBeVisible();
-
-    // 保留的两项
-    await expect(page.getByText('Scout-grade match reports', { exact: false }).first()).toBeVisible();
-    await expect(page.getByText('Data export (CSV/PDF)', { exact: false }).first()).toBeVisible();
+    await expect(page.getByTestId('pricing-billing-toggle')).toBeVisible();
+    await expect(page.getByTestId('billing-toggle-monthly')).toBeVisible();
+    await expect(page.getByTestId('billing-toggle-annual')).toBeVisible();
+    await expect(page.getByTestId('pricing-chip-match-pass')).toBeVisible();
   });
 
-  test('Scout Pass does NOT show removed features', async ({ page }) => {
+  test('comparison anchor and enterprise CTA render below the cards', async ({ page }) => {
     await setupMocks(page);
-    await page.goto('/en/pricing');
+    await page.goto('/en/pricing?ladder=tournament');
     await page.waitForLoadState('networkidle');
 
-    // 这两项已经下放到 Tournament，不应该再出现"两次" — 但在 Tournament 卡片里仍会出现一次
-    // 所以只断言 Scout Pass 卡片范围内不出现。Scout 卡片由 badgeForProfessionals 标签锚定。
-    const scoutCard = page.locator('section, div', { has: page.getByText(/For professionals/i) }).first();
+    await expect(page.locator('#compare')).toBeVisible();
+    const enterprise = page.getByTestId('pricing-enterprise-cta');
+    await expect(enterprise).toBeVisible();
+    // next-intl Link prefixes the active locale (e.g. /en/contact?...).
+    await expect(enterprise).toHaveAttribute('href', /\/contact\?topic=scout-enterprise$/);
+  });
 
-    // 这些被砍掉的功能不应在 Scout 卡片内出现
-    await expect(scoutCard.getByText('Custom analytics workspace', { exact: false })).toHaveCount(0);
-    await expect(scoutCard.getByText('Early access to content', { exact: false })).toHaveCount(0);
+  test('Scout Pass Solo card lists the live edge / signal / odds-ROI promises', async ({ page }) => {
+    await setupMocks(page);
+    await page.goto('/en/pricing?ladder=tournament');
+    await page.waitForLoadState('networkidle');
+
+    const scoutCard = page.getByTestId('pricing-card-scout-solo');
+    await expect(scoutCard.getByText(/Live edge engine/i)).toBeVisible();
+    await expect(scoutCard.getByText(/In-play tactical edge alerts/i)).toBeVisible();
+    await expect(scoutCard.getByText(/Telegram.*webhook signal push/i)).toBeVisible();
+    await expect(scoutCard.getByText(/Bookmaker odds tracking.*ROI/i)).toBeVisible();
+    await expect(scoutCard.getByText('Scout-grade match reports', { exact: false })).toBeVisible();
+    await expect(scoutCard.getByText('Data export (CSV/PDF)', { exact: false })).toBeVisible();
   });
 
   for (const bp of BREAKPOINTS) {
     test(`renders cleanly at ${bp.label} (${bp.width}x${bp.height})`, async ({ page }) => {
       await setupMocks(page);
       await page.setViewportSize({ width: bp.width, height: bp.height });
-      await page.goto('/en/pricing');
+      await page.goto('/en/pricing?ladder=tournament');
       await page.waitForLoadState('networkidle');
 
-      // 限定在 <main> 内（navbar 也有 $39.99 文本但在 mobile 被 hidden）
+      // Tournament Pass hero price + Scout Solo annual default ($349)
+      // + Scout Team annual default ($849, 3 seats × Studio annual).
       const main = page.locator('main');
-      await expect(main.getByText('$2.99').first()).toBeVisible();
-      await expect(main.getByText('$4.99').first()).toBeVisible();
       await expect(main.getByText('$39.99').first()).toBeVisible();
-      await expect(main.getByText('$199').first()).toBeVisible();
+      await expect(main.getByText('$349').first()).toBeVisible();
+      await expect(main.getByText('$849').first()).toBeVisible();
 
       await page.screenshot({
         path: `test-results/pricing-${bp.label}.png`,

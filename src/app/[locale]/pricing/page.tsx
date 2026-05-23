@@ -14,6 +14,18 @@ import {
 import { buildAlternates } from '@/lib/seo/build-alternates'
 import { PASS_PRICES } from '@/lib/entitlements'
 
+/**
+ * ISR with a 60-second window so the 2026-07-26 00:00 UTC `pricingLadder()`
+ * flip propagates to users without manual CDN purge. `PricingTiers` is a
+ * Client Component that seeds its initial state from `pricingLadder()` during
+ * SSR, so the rendered HTML embeds the ladder choice. Without revalidate,
+ * Next.js defaults to indefinite static caching and the post-cutover Season
+ * Pass layout would not appear until the next deploy.
+ *
+ * See docs/runbooks/2026-07-26-pricing-v2-cutover.md for the cutover plan.
+ */
+export const revalidate = 60
+
 type Props = { params: Promise<{ locale: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

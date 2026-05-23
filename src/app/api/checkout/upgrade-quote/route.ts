@@ -1,8 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSupabaseAdmin, getSupabaseForUser } from '@/lib/supabase-server'
 import { computeUpgradeCredit, type EntitlementWithAmount, type EntitlementType } from '@/lib/entitlements'
+import { PASS_SKUS, isSkuActive, type PassSkuId } from '@/lib/entitlements/pricing'
 
 const UPGRADE_TARGETS = new Set<string>(['tournament_pass', 'scout_pass'])
+
+// Mirror /api/checkout/upgrade — legacy `target` is an EntitlementType, not a SKU id.
+// `scout_pass` resolves to the annual Solo SKU as the closest v2 equivalent.
+const UPGRADE_TARGET_TO_SKU: Record<'tournament_pass' | 'scout_pass', PassSkuId> = {
+  tournament_pass: 'tournament_pass',
+  scout_pass: 'scout_pass_solo_annual',
+}
 
 export async function GET(req: NextRequest) {
   try {
@@ -22,6 +30,15 @@ export async function GET(req: NextRequest) {
     const targetPass = req.nextUrl.searchParams.get('target')
     if (!targetPass || !UPGRADE_TARGETS.has(targetPass)) {
       return NextResponse.json({ error: 'Invalid target pass' }, { status: 400 })
+    }
+
+    const skuId = UPGRADE_TARGET_TO_SKU[targetPass as 'tournament_pass' | 'scout_pass']
+    const sku = PASS_SKUS[skuId]
+    if (!sku || !isSkuActive(sku)) {
+      return NextResponse.json(
+        { error: 'SKU no longer available for purchase' },
+        { status: 410 },
+      )
     }
 
     const admin = getSupabaseAdmin()

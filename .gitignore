@@ -29,3 +29,6 @@ logs/migration-*/
 public/sw.js
 public/sw.js.map
 public/swe-worker-*.js
+
+# dev-time screenshot / diagnostic artifacts (local-only, not versioned)
+artifacts/

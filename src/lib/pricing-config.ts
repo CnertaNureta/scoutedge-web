@@ -34,6 +34,10 @@ export function ladderSkus(ladder: PricingLadder = pricingLadder()): PassSku[] {
       'tournament_pass',
       'scout_pass_solo_monthly',
       'scout_pass_solo_annual',
+      'scout_pass_studio_monthly',
+      'scout_pass_studio_annual',
+      'scout_pass_syndicate_monthly',
+      'scout_pass_syndicate_annual',
     ])
   }
   return ladderIds([

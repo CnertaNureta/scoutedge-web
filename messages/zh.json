@@ -1160,6 +1160,131 @@
     "perTeam": "每支球队",
     "badgeBestValue": "超值之选",
     "badgeForProfessionals": "面向专业人士",
+    "badgeHero": "赛事通行证",
+    "perSeat": "${price}/席",
+    "seatPickerLabel": "选择席位数",
+    "tournamentAnchor": "$39.99 = 14 张单场通行证",
+    "tournamentSavings": "对比单场购买可省 $271",
+    "tournamentPaybackHint": "第 3 个比赛日即回本",
+    "chips": {
+      "matchPass": "只看一场？${price} 单场通行证 · 48 小时解锁",
+      "weekendPass": "周末通行证"
+    },
+    "compare": {
+      "heading": "套餐对比",
+      "subheading": "每一档的权益，一目了然。",
+      "placeholder": "详细功能对比表即将上线。如需即时对比，欢迎联系销售。",
+      "footnote": "所有 Scout Pass 档位均包含相同的 edge 引擎、信号推送和公开 ROI ledger 访问权限。容量、自动化与团队协作能力随档位提升。所有支付经 Stripe 处理，可随时在账户中取消。",
+      "a11yCaption": "各定价档位的功能对比",
+      "columns": {
+        "feature": "功能",
+        "tournament": "Tournament Pass",
+        "tournamentPrice": "{price} 一次性 · 60 天",
+        "season": "Season Pass",
+        "seasonPrice": "{monthly}/月 · {annual}/年",
+        "scoutSolo": "Scout Pass Solo",
+        "scoutSoloPrice": "{monthly}/月 · {annual}/年 · 1 席",
+        "teamStudio": "Scout for Teams · Studio",
+        "teamStudioPrice": "{monthly}/月 · {annual}/年 · 3 席",
+        "teamSyndicate": "Scout for Teams · Syndicate",
+        "teamSyndicatePrice": "{monthly}/月 · {annual}/年 · 10 席"
+      },
+      "sections": {
+        "coverage": "内容与覆盖",
+        "edgeEngine": "实时 edge 引擎",
+        "signalDelivery": "信号推送",
+        "roiTracking": "ROI 追踪",
+        "scale": "团队与扩展",
+        "support": "支持"
+      },
+      "rows": {
+        "matchAnalysis": "赛前 + 赛后分析",
+        "teamProfiles": "球队档案与状态指标",
+        "dailyBriefing": "每日简报邮件",
+        "editorial": "深度文章与编辑评论",
+        "duration": "访问周期",
+        "modelVsBookmaker": "模型概率 vs 14 家庄家共识（≥3pp 价差识别）",
+        "bestPrice14Books": "跨 14 家庄家的最优赔率聚合",
+        "inPlayAlerts": "盘中战术提醒（红牌 / 点球 / 首球）",
+        "bracketSimulator": "赛程模拟器（蒙特卡洛）",
+        "scoutReportPlayerIntel": "Scout 球探报告 + 球员情报",
+        "telegramWebhook": "Telegram + Webhook 信号推送",
+        "slackDiscord": "Slack / Discord 原生集成",
+        "filterPresets": "已保存的筛选 preset",
+        "apiRateLimit": "API 速率上限",
+        "personalRoi": "个人 ROI ledger",
+        "publicRoi": "公开 KickOracle ROI ledger 访问",
+        "roiExport": "ROI 导出与分享",
+        "seats": "包含席位数",
+        "historicalBackfill": "历史数据回溯",
+        "autoBetWebhook": "跟单 webhook 接口",
+        "emailSupport": "支持响应"
+      },
+      "notes": {
+        "scoutOnly": "仅限 Scout Pass",
+        "syndicateOnly": "仅限 Syndicate 档位 · 需用户自接券商 endpoint"
+      },
+      "values": {
+        "included": "包含",
+        "notIncluded": "不包含",
+        "duration": {
+          "tournament": "60 天，覆盖小组赛至决赛",
+          "subscription": "持续订阅，按月或按年",
+          "season": "持续订阅，按月或按年"
+        },
+        "inPlay": {
+          "solo": "标准阈值",
+          "studio": "可按盘口自定义阈值",
+          "syndicate": "最多同时监控 16 个盘口"
+        },
+        "bracket": {
+          "solo": "每场单次模拟",
+          "studio": "1,000 次蒙特卡洛 + 导出",
+          "syndicate": "1,000 次 + API 触发批量"
+        },
+        "channels": {
+          "solo": "1 个 Telegram + 1 个 webhook URL",
+          "studio": "3 个独立 channel + 1 个共享",
+          "syndicate": "无限 channel + fan-out 分发"
+        },
+        "presets": {
+          "solo": "3 个已保存筛选",
+          "studio": "每席 15 个 · 用户间独立",
+          "syndicate": "无限 + 团队共享 preset 库"
+        },
+        "rate": {
+          "solo": "60 次/分钟",
+          "studio": "300 次/分钟",
+          "syndicate": "1,500 次/分钟 + 突发额度"
+        },
+        "export": {
+          "solo": "仅查看（无导出）",
+          "studio": "CSV 导出 + 嵌入（带 KickOracle 水印）",
+          "syndicate": "白标导出 + 可换 logo 的 iframe"
+        },
+        "seats": {
+          "one": "1 席",
+          "three": "3 席",
+          "ten": "10 席"
+        },
+        "backfill": {
+          "tournament": "当前赛事窗口",
+          "season": "当前赛季",
+          "studio": "2 个赛季",
+          "syndicate": "5 个赛季 + 自定义查询"
+        },
+        "support": {
+          "entry": "邮件 48 小时回复",
+          "solo": "邮件 48 小时回复",
+          "studio": "邮件 24 小时 + 月度 office hours",
+          "syndicate": "专属 Slack + 模型 changelog 提前 7 天 brief"
+        }
+      }
+    },
+    "enterprise": {
+      "cta": "需要 20+ 席位 / 跟单 API / 白标？联系销售",
+      "subtitle": "支持定制合同、对公开票、SLA 与定制集成。"
+    },
     "matchPass": {
       "label": "单场通行证",
       "tagline": "单场解锁——AI Edge、信号、盘口。",

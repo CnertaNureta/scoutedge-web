@@ -2,8 +2,18 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getStripe, PASS_PRICE_MAP, type PassType } from '@/lib/stripe'
 import { getSupabaseAdmin, getSupabaseForUser } from '@/lib/supabase-server'
 import { computeUpgradeCredit, type EntitlementWithAmount } from '@/lib/entitlements'
+import { PASS_SKUS, isSkuActive, type PassSkuId } from '@/lib/entitlements/pricing'
 
 const UPGRADE_TARGETS = new Set<string>(['tournament_pass', 'scout_pass'])
+
+// Legacy `targetPass` values are EntitlementType strings, not full SKU ids.
+// Map them to the concrete v2 SKU we charge for so we can run the active-SKU gate.
+// `scout_pass` legacy upgrades resolve to the annual Solo SKU (matches /api/checkout
+// route's legacy mapping at line ~57).
+const UPGRADE_TARGET_TO_SKU: Record<'tournament_pass' | 'scout_pass', PassSkuId> = {
+  tournament_pass: 'tournament_pass',
+  scout_pass: 'scout_pass_solo_annual',
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -27,6 +37,15 @@ export async function POST(req: NextRequest) {
     }
 
     const passType = targetPass as PassType
+    const skuId = UPGRADE_TARGET_TO_SKU[passType as 'tournament_pass' | 'scout_pass']
+    const sku = PASS_SKUS[skuId]
+    if (!sku || !isSkuActive(sku)) {
+      return NextResponse.json(
+        { error: 'SKU no longer available for purchase' },
+        { status: 410 },
+      )
+    }
+
     const priceId = PASS_PRICE_MAP[passType]
     if (!priceId) {
       return NextResponse.json({ error: 'Price not configured' }, { status: 500 })

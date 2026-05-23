@@ -1463,9 +1463,131 @@
     "perTeam": "Per team",
     "badgeBestValue": "Most Popular",
     "badgeForProfessionals": "For Professionals",
+    "badgeHero": "Tournament Pass",
+    "perSeat": "${price}/seat",
+    "seatPickerLabel": "Choose seat count",
     "tournamentAnchor": "$39.99 = 14 Match Passes",
     "tournamentSavings": "Save $271 vs buying matches individually",
     "tournamentPaybackHint": "Pays for itself by Matchday 3",
+    "chips": {
+      "matchPass": "Just one match? ${price} Match Pass · 48-hour unlock",
+      "weekendPass": "Weekend Pass"
+    },
+    "compare": {
+      "heading": "Compare plans",
+      "subheading": "What's included in each tier — at a glance.",
+      "placeholder": "Detailed feature comparison coming soon. Reach out to sales for a side-by-side breakdown today.",
+      "footnote": "All Scout Pass tiers include the same edge engine, signal push, and public ROI ledger access. Capacity, automation, and team features scale with tier. Stripe handles all payments; cancel anytime in your account.",
+      "a11yCaption": "Feature comparison across pricing tiers",
+      "columns": {
+        "feature": "Feature",
+        "tournament": "Tournament Pass",
+        "tournamentPrice": "{price} one-time · 60 days",
+        "season": "Season Pass",
+        "seasonPrice": "{monthly}/mo · {annual}/yr",
+        "scoutSolo": "Scout Pass Solo",
+        "scoutSoloPrice": "{monthly}/mo · {annual}/yr · 1 seat",
+        "teamStudio": "Scout for Teams · Studio",
+        "teamStudioPrice": "{monthly}/mo · {annual}/yr · 3 seats",
+        "teamSyndicate": "Scout for Teams · Syndicate",
+        "teamSyndicatePrice": "{monthly}/mo · {annual}/yr · 10 seats"
+      },
+      "sections": {
+        "coverage": "Content & coverage",
+        "edgeEngine": "Real-time edge engine",
+        "signalDelivery": "Signal delivery",
+        "roiTracking": "ROI tracking",
+        "scale": "Team & scale",
+        "support": "Support"
+      },
+      "rows": {
+        "matchAnalysis": "Pre-match & post-match analysis",
+        "teamProfiles": "Team profiles & form indicators",
+        "dailyBriefing": "Daily briefing email",
+        "editorial": "Articles & editorial commentary",
+        "duration": "Access period",
+        "modelVsBookmaker": "Model probability vs 14-book consensus (≥3pp gap detection)",
+        "bestPrice14Books": "Best-price aggregation across 14 bookmakers",
+        "inPlayAlerts": "In-play tactical alerts (red card / penalty / first goal)",
+        "bracketSimulator": "Bracket simulator (Monte Carlo)",
+        "scoutReportPlayerIntel": "Scout reports + player intel",
+        "telegramWebhook": "Telegram + webhook signal push",
+        "slackDiscord": "Slack / Discord native integration",
+        "filterPresets": "Saved filter presets",
+        "apiRateLimit": "API rate limit",
+        "personalRoi": "Personal ROI ledger",
+        "publicRoi": "Public KickOracle ROI ledger access",
+        "roiExport": "ROI export & sharing",
+        "seats": "Seats included",
+        "historicalBackfill": "Historical data backfill",
+        "autoBetWebhook": "Copy-trade webhook hook",
+        "emailSupport": "Support response"
+      },
+      "notes": {
+        "scoutOnly": "Scout Pass only",
+        "syndicateOnly": "Syndicate tier only — requires user-managed broker endpoint"
+      },
+      "values": {
+        "included": "Included",
+        "notIncluded": "Not included",
+        "duration": {
+          "tournament": "60 days, group stage through final",
+          "subscription": "Ongoing, monthly or annual",
+          "season": "Ongoing, monthly or annual"
+        },
+        "inPlay": {
+          "solo": "Standard thresholds",
+          "studio": "Custom thresholds per market",
+          "syndicate": "Up to 16 markets monitored concurrently"
+        },
+        "bracket": {
+          "solo": "Single simulation per fixture",
+          "studio": "1,000-run Monte Carlo + export",
+          "syndicate": "1,000-run + API-triggered batch"
+        },
+        "channels": {
+          "solo": "1 Telegram + 1 webhook URL",
+          "studio": "3 independent channels + 1 shared",
+          "syndicate": "Unlimited channels + fan-out"
+        },
+        "presets": {
+          "solo": "3 saved filters",
+          "studio": "15 per seat, isolated per user",
+          "syndicate": "Unlimited + shared team library"
+        },
+        "rate": {
+          "solo": "60 requests / min",
+          "studio": "300 requests / min",
+          "syndicate": "1,500 requests / min + burst"
+        },
+        "export": {
+          "solo": "View only (no export)",
+          "studio": "CSV export + embed (KickOracle watermark)",
+          "syndicate": "White-label export + custom-logo iframe"
+        },
+        "seats": {
+          "one": "1 seat",
+          "three": "3 seats",
+          "ten": "10 seats"
+        },
+        "backfill": {
+          "tournament": "Current tournament window",
+          "season": "Current season",
+          "studio": "2 seasons",
+          "syndicate": "5 seasons + custom queries"
+        },
+        "support": {
+          "entry": "Email reply within 48h",
+          "solo": "Email reply within 48h",
+          "studio": "Email within 24h + monthly office hours",
+          "syndicate": "Dedicated Slack + 7-day model changelog brief"
+        }
+      }
+    },
+    "enterprise": {
+      "cta": "Need 20+ seats / copy-trade API / white label? Contact sales",
+      "subtitle": "Custom contracts, invoice billing, SLA, and bespoke integrations."
+    },
     "freeTier": {
       "label": "Free",
       "price": "$0",
