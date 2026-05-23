@@ -1,0 +1,157 @@
+{
+  "$schema": "./catalog.schema.note",
+  "catalog_version": "1.1.0",
+  "updated": "2026-05-22",
+  "brand": "KickOracle",
+  "description": "Registry of every skill and agent in the KickOracle marketing team. Reconciled against .claude/skills/ at every Heartbeat.",
+  "agents": [
+    {
+      "name": "market-researcher",
+      "thinks_in": "evidence, segments, search demand",
+      "owns": ["market-research", "keyword-research"]
+    },
+    {
+      "name": "content-creator",
+      "thinks_in": "stories, hooks, headlines",
+      "owns": ["blog-writer", "email-sequence", "social-content", "outreach-pitch"]
+    },
+    {
+      "name": "creative-designer",
+      "thinks_in": "layout, color, hierarchy",
+      "owns": ["social-creative", "landing-page"]
+    },
+    {
+      "name": "data-analyst",
+      "thinks_in": "numbers, charts, patterns",
+      "owns": ["campaign-report", "data-dashboard"]
+    },
+    {
+      "name": "campaign-strategist",
+      "thinks_in": "sequencing, leverage, the tournament calendar",
+      "owns": ["campaign-brief", "seo-schema-audit"]
+    }
+  ],
+  "skills": [
+    {
+      "id": "market-research",
+      "type": "research",
+      "owner": "market-researcher",
+      "description": "Decision-oriented market & competitive intelligence reports.",
+      "input": "research question, scope, the decision it informs",
+      "output_dir": "output/research/",
+      "services": ["WebSearch", "WebFetch"],
+      "reads": ["brand-context/positioning.md", "brand-context/competitors.md", "context/MEMORY.md", "context/learnings.md"]
+    },
+    {
+      "id": "keyword-research",
+      "type": "research",
+      "owner": "market-researcher",
+      "description": "Buyer-stage keyword maps, programmatic-SEO patterns, multilingual targets.",
+      "input": "topic area, target locales, page type",
+      "output_dir": "output/research/",
+      "services": ["WebSearch", "Ahrefs MCP (optional)"],
+      "reads": ["brand-context/positioning.md", "context/MEMORY.md", "../docs/marketing/keyword-strategy.md"]
+    },
+    {
+      "id": "blog-writer",
+      "type": "content",
+      "owner": "content-creator",
+      "description": "SEO-optimized, on-voice long-form blog posts for /blog/[slug].",
+      "input": "topic, target keywords, ICP segment, locale, word count",
+      "output_dir": "output/content/",
+      "services": ["WebSearch"],
+      "reads": ["brand-context/voice-profile.md", "brand-context/samples.md", "output/research/"]
+    },
+    {
+      "id": "email-sequence",
+      "type": "content",
+      "owner": "content-creator",
+      "description": "Beehiiv-ready welcome drips, blasts, briefing emails, re-engagement.",
+      "input": "email type, count, trigger, destination URLs",
+      "output_dir": "output/content/",
+      "services": [],
+      "reads": ["brand-context/voice-profile.md", "brand-context/samples.md"]
+    },
+    {
+      "id": "social-content",
+      "type": "content",
+      "owner": "content-creator",
+      "description": "Platform-native X/TikTok/Reddit copy, threads, and video scripts.",
+      "input": "platform, format, topic, destination URL",
+      "output_dir": "output/social/",
+      "services": ["WebSearch"],
+      "reads": ["brand-context/voice-profile.md", "brand-context/assets.md", "brand-context/competitors.md", "../docs/marketing/drafts/social-templates.md"]
+    },
+    {
+      "id": "outreach-pitch",
+      "type": "content",
+      "owner": "content-creator",
+      "description": "ORB Borrowed-channel pitches: podcasts, press, country media, creators, Reddit AMA.",
+      "input": "channel, target, angle",
+      "output_dir": "output/content/",
+      "services": ["WebSearch"],
+      "reads": ["brand-context/voice-profile.md", "brand-context/positioning.md", "brand-context/competitors.md", "../docs/marketing/drafts/outreach-templates.md"]
+    },
+    {
+      "id": "social-creative",
+      "type": "creative",
+      "owner": "creative-designer",
+      "description": "On-brand social creatives: single posts, carousels, share cards, OG images.",
+      "input": "format, platform + size, topic, data to feature",
+      "output_dir": "output/ads/",
+      "services": ["MCP image generation"],
+      "depends_on": [".mcp.json", "templates/social-creatives/"],
+      "reads": ["brand-context/assets.md", "brand-context/voice-profile.md"]
+    },
+    {
+      "id": "landing-page",
+      "type": "creative",
+      "owner": "creative-designer",
+      "description": "Responsive, self-contained HTML/CSS campaign landing pages.",
+      "input": "campaign/offer, CTA + destination, ICP segment, locales",
+      "output_dir": "output/pages/",
+      "services": [],
+      "reads": ["brand-context/assets.md", "brand-context/voice-profile.md", "brand-context/positioning.md"]
+    },
+    {
+      "id": "campaign-report",
+      "type": "analytics",
+      "owner": "data-analyst",
+      "description": "Written campaign performance reports: channel breakdown, KPI tracking, next moves.",
+      "input": "campaign/period, data source, date range",
+      "output_dir": "output/reports/",
+      "services": [],
+      "reads": ["context/MEMORY.md", "brand-context/positioning.md"]
+    },
+    {
+      "id": "data-dashboard",
+      "type": "analytics",
+      "owner": "data-analyst",
+      "description": "Self-contained interactive HTML dashboards with KPI scorecards and charts.",
+      "input": "data source, metrics, time grain",
+      "output_dir": "output/reports/",
+      "services": [],
+      "reads": ["context/MEMORY.md", "brand-context/assets.md"]
+    },
+    {
+      "id": "campaign-brief",
+      "type": "strategy",
+      "owner": "campaign-strategist",
+      "description": "Executable campaign briefs with objective, ORB mix, deliverables, timeline, delegation table.",
+      "input": "goal, moment/trigger, constraints",
+      "output_dir": "output/research/",
+      "services": [],
+      "reads": ["context/MEMORY.md", "brand-context/positioning.md", "brand-context/competitors.md", "../docs/marketing/marketing-plan.md"]
+    },
+    {
+      "id": "seo-schema-audit",
+      "type": "strategy",
+      "owner": "campaign-strategist",
+      "description": "Technical SEO audits: schema JSON-LD, sitemap/hreflang, internal linking, AI-Overview readiness.",
+      "input": "scope (full / route type / schema only)",
+      "output_dir": "output/reports/",
+      "services": [],
+      "reads": ["context/MEMORY.md", "../docs/marketing/schema-audit.md", "../docs/marketing/internal-linking.md"]
+    }
+  ]
+}

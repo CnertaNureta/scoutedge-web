@@ -1,0 +1,33 @@
+{
+  "$comment": "Permissions for the KickOracle marketing team workspace. Read-heavy + writes scoped to output/, context/, brand-context/. Never touches the parent web app's src/.",
+  "permissions": {
+    "allow": [
+      "Read",
+      "Grep",
+      "Glob",
+      "Edit",
+      "Write",
+      "WebSearch",
+      "WebFetch",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(find:*)",
+      "Bash(mkdir:*)",
+      "Bash(grep:*)",
+      "Bash(rg:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(open:*)"
+    ],
+    "deny": [
+      "Write(../src/**)",
+      "Write(../supabase/**)",
+      "Edit(../src/**)",
+      "Edit(../supabase/**)",
+      "Bash(rm -rf:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}
