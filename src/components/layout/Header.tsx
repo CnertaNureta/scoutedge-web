@@ -18,6 +18,7 @@ export default function Header() {
           <div className="hidden lg:flex gap-6 items-center">
             <NavDropdown
               label={t('predictions')}
+              href="/predictions"
               items={[
                 { label: t('aiPredictions'), href: '/predictions' },
                 { label: t('bracketPredictor'), href: '/bracket' },
@@ -30,6 +31,7 @@ export default function Header() {
             </Link>
             <NavDropdown
               label={t('citiesTravel')}
+              href="/cities"
               items={[
                 { label: t('hostCities'), href: '/cities' },
                 { label: t('travelGuide'), href: '/travel' },
@@ -39,6 +41,7 @@ export default function Header() {
             />
             <NavDropdown
               label={t('tournament')}
+              href="/schedule"
               items={[
                 { label: t('matchBoard'), href: '/matches' },
                 { label: t('fullSchedule'), href: '/schedule' },
@@ -49,6 +52,7 @@ export default function Header() {
             />
             <NavDropdown
               label={t('play')}
+              href="/predict"
               items={[
                 { label: t('predictMatches'), href: '/predict' },
                 { label: t('myLeagues'), href: '/leagues' },
@@ -61,6 +65,7 @@ export default function Header() {
             </Link>
             <NavDropdown
               label={t('fanZone')}
+              href="/blog"
               items={[
                 { label: t('stickerTracker'), href: '/stickers' },
                 { label: t('jerseysGear'), href: '/gear' },
@@ -71,6 +76,7 @@ export default function Header() {
             />
             <NavDropdown
               label={t('lingo')}
+              href="/lingo"
               items={[
                 { label: t('pronunciationGuide'), href: '/lingo' },
                 { label: t('countries'), href: '/lingo/countries' },

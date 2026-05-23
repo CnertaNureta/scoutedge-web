@@ -13,6 +13,7 @@ import {
   computePowerScore,
   deriveStubElo,
   deriveStubTrend,
+  rankTeamsByPowerScore,
 } from '@/lib/power-rankings-stub'
 import { getCompareFbrefStats } from '@/lib/fbref-stats'
 import { getLeaderboardData } from '@/lib/leaderboard-data'
@@ -556,15 +557,12 @@ export async function getMagazineHomeData(): Promise<MagazineHomeData> {
     getLeaderboardData().catch(() => null),
   ])
 
-  // Rank top contenders by the same `computePowerScore` used on
-  // /power-rankings so the two surfaces agree. Tie-break on FIFA rank for
-  // determinism.
-  const contenders = [...home.topTeams]
-    .sort((a, b) => {
-      const diff = computePowerScore(b) - computePowerScore(a)
-      if (diff !== 0) return diff
-      return a.fifaRanking - b.fifaRanking
-    })
+  // Rank top contenders with the canonical `rankTeamsByPowerScore` helper over
+  // the FULL team list — the same list and ranking `/power-rankings` and
+  // `/predictions` use — so all three surfaces agree on ordering and #1.
+  // (`home.topTeams` is a FIFA-rank-≤12 pre-filtered curation and would let a
+  // high-power-score team outside the FIFA top-12 silently disagree.)
+  const contenders = rankTeamsByPowerScore(home.teams)
     .slice(0, 8)
     .map(teamToContender)
 

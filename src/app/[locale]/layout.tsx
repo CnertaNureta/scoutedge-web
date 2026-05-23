@@ -12,6 +12,7 @@ import CountdownStrip from '@/components/marketing/CountdownStrip'
 import RenderProfiler from '@/components/debug/RenderProfiler'
 import AdSlot from '@/components/monetization/AdSlot'
 import { buildAlternates } from '@/lib/seo/build-alternates'
+import { OG_LOCALES } from '@/lib/og-utils'
 import {
   buildGraph,
   buildOrganizationSchema,
@@ -34,7 +35,6 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: LocaleLayoutProps): Promise<Metadata> {
   const { locale } = await params
-  const config = LOCALE_CONFIGS[locale as Locale]
   const alternates = buildAlternates(locale, '/')
 
   return {
@@ -44,7 +44,6 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
     },
     description:
       'Your North America 2026 match-day intelligence — fixtures, flights, and form in one brief. AI predictions, host-city travel guides, and team dossiers for all 48 nations.',
-    keywords: 'World Cup 2026, World Cup predictions, football analysis, squad chemistry',
     manifest: '/manifest.json',
     appleWebApp: {
       capable: true,
@@ -55,7 +54,7 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
       type: 'website',
       siteName: 'KickOracle',
       url: alternates.canonical,
-      locale: (config?.hreflang ?? 'en').replace('-', '_'),
+      locale: OG_LOCALES[locale] ?? 'en_US',
     },
     twitter: {
       card: 'summary_large_image',

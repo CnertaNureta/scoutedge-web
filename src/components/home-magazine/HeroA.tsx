@@ -87,6 +87,10 @@ export function HeroA({
     awayWinProb: 28,
     kickoffLabel: 'TONIGHT',
   }
+  // Alt text derives from the actual fixture being previewed so it always
+  // matches the teams the hero/live-card renders (the background photo is the
+  // visual anchor for that fixture). Falls back to the seeded fixture above.
+  const heroImageAlt = `${initialCardFixture.homeName} vs ${initialCardFixture.awayName} — World Cup 2026 match preview`
   return (
     <div
       data-testid="hero-a"
@@ -105,7 +109,7 @@ export function HeroA({
         className="no-caption"
         noCaption
         src="/images/kick-oracle/hero-bra-vini.jpg"
-        alt="Striker celebrating in golden-hour stadium light"
+        alt={heroImageAlt}
         priority
         sizes="100vw"
         style={{ position: 'absolute', inset: 0 }}

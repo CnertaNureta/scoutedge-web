@@ -53,7 +53,6 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
   return {
     title,
     description,
-    keywords: `${city.name} World Cup 2026, ${city.name} stadium, ${city.name} hotels, ${city.name} travel`,
     alternates,
     ...buildOGMeta({ title, description, url, locale }),
   }
@@ -202,7 +201,6 @@ interface QuickFactsProps {
     esimAvailable: string
     esimLimited: string
     findHotels: string
-    getEsim: string
   }
 }
 
@@ -229,24 +227,12 @@ function QuickFactsSidebar({ city, labels }: QuickFactsProps) {
       <InfoRow label={labels.esim} value={city.esimAvailable ? labels.esimAvailable : labels.esimLimited} />
 
       <div className="mt-6 space-y-3">
-        <a
-          href="#"
-          data-affiliate="hotel-booking"
-          data-city={city.slug}
+        <Link
+          href={`/cities/${city.slug}/hotels`}
           className="block w-full text-center bg-primary text-on-primary py-2.5 rounded-xl font-label font-bold uppercase tracking-widest text-sm hover:scale-[1.02] transition-transform"
         >
           {labels.findHotels}
-        </a>
-        {city.esimAvailable && (
-          <a
-            href="#"
-            data-affiliate="esim"
-            data-city={city.slug}
-            className="block w-full text-center border border-primary/30 text-primary py-2.5 rounded-xl font-label font-semibold uppercase tracking-widest text-sm hover:bg-primary/10 transition-colors"
-          >
-            {labels.getEsim}
-          </a>
-        )}
+        </Link>
       </div>
     </GlassCard>
   )
@@ -283,7 +269,6 @@ export default async function CityPage({ params }: CityPageProps) {
     esimAvailable: t('esimAvailable'),
     esimLimited: t('esimLimited'),
     findHotels: t('findHotels'),
-    getEsim: t('getEsim'),
   }
 
   // Cross-section linking data
@@ -492,14 +477,12 @@ export default async function CityPage({ params }: CityPageProps) {
                   )}
                 </div>
 
-                <a
-                  href="#"
-                  data-affiliate="hotel-search"
-                  data-city={city.slug}
+                <Link
+                  href={`/cities/${city.slug}/hotels`}
                   className="mt-6 block w-full text-center bg-primary text-on-primary py-3 rounded-xl font-label font-bold uppercase tracking-widest text-sm hover:scale-[1.02] transition-transform"
                 >
                   {t('searchHotelsIn', { city: city.name })}
-                </a>
+                </Link>
               </GlassCard>
             </div>
 

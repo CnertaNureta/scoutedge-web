@@ -4,7 +4,8 @@ import { getTranslations } from 'next-intl/server'
 import GlassCard from '@/components/ui/GlassCard'
 import Badge from '@/components/ui/Badge'
 import SectionHeader from '@/components/ui/SectionHeader'
-import { buildOGMeta, breadcrumbJsonLd } from '@/lib/og-utils'
+import { buildOGMeta, breadcrumbJsonLd, canonicalForLocale } from '@/lib/og-utils'
+import { buildAlternates } from '@/lib/seo/build-alternates'
 
 export const revalidate = 86400
 
@@ -31,30 +32,30 @@ const FAQ_KEYS = [
   { question: 'q6', answer: 'a6' },
 ] as const
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>
-}): Promise<Metadata> {
+type Props = { params: Promise<{ locale: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
+  const title = 'World Cup 2026 Volunteer Guide — How to Apply'
+  const description =
+    'Complete guide to volunteering at the 2026 FIFA World Cup. Requirements, benefits, roles, and how to apply across 16 host cities.'
+  const url = canonicalForLocale(locale, '/volunteer')
   return {
-    title: 'World Cup 2026 Volunteer Guide — How to Apply',
-    description:
-      'Complete guide to volunteering at the 2026 FIFA World Cup. Requirements, benefits, roles, and how to apply across 16 host cities.',
-    keywords: 'World Cup 2026 volunteer, FIFA volunteer 2026, volunteer roles, volunteer requirements',
-    alternates: { canonical: 'https://kickoracle.com/volunteer' },
+    title,
+    description,
+    alternates: buildAlternates(locale, '/volunteer'),
     robots: { index: false, follow: true },
     ...buildOGMeta({
-      title: 'World Cup 2026 Volunteer Guide — How to Apply',
-      description:
-        'Complete guide to volunteering at the 2026 FIFA World Cup. Requirements, benefits, roles, and how to apply for one of 30,000 volunteer positions across 16 host cities.',
-      url: 'https://kickoracle.com/volunteer',
+      title,
+      description: 'Complete guide to volunteering at the 2026 FIFA World Cup. Requirements, benefits, roles, and how to apply for one of 30,000 volunteer positions across 16 host cities.',
+      url,
       locale,
     }),
   }
 }
 
-export default async function VolunteerPage() {
+export default async function VolunteerPage({ params }: Props) {
+  await params
   const t = await getTranslations('volunteerPage')
 
   const breadcrumbs = breadcrumbJsonLd([

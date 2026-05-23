@@ -315,20 +315,20 @@ export default function BudgetCalculatorPage() {
               </div>
             </GlassCard>
 
-            {/* Affiliate placeholders */}
+            {/* Internal links to city resources */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <a href="#" data-affiliate="hotels" className="block">
+              <Link href={`/cities/${citySlug}/hotels`} className="block">
                 <GlassCard hover className="p-5 text-center">
-                  <span className="font-headline text-lg text-on-surface">🏨 Find Hotels</span>
-                  <p className="font-body text-xs text-on-surface-variant mt-1">Compare rates in {city.name}</p>
+                  <span className="font-headline text-lg text-on-surface">🏨 Hotel Guide</span>
+                  <p className="font-body text-xs text-on-surface-variant mt-1">Accommodation tips for {city.name}</p>
                 </GlassCard>
-              </a>
-              <a href="#" data-affiliate="esim" className="block">
+              </Link>
+              <Link href={`/cities/${citySlug}/tickets`} className="block">
                 <GlassCard hover className="p-5 text-center">
-                  <span className="font-headline text-lg text-on-surface">📱 Get eSIM</span>
-                  <p className="font-body text-xs text-on-surface-variant mt-1">Stay connected across 3 countries</p>
+                  <span className="font-headline text-lg text-on-surface">🎫 Ticket Guide</span>
+                  <p className="font-body text-xs text-on-surface-variant mt-1">Pricing &amp; how to buy in {city.name}</p>
                 </GlassCard>
-              </a>
+              </Link>
             </div>
           </div>
         </div>

@@ -3,10 +3,12 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import {
   buildOGMeta,
   canonical,
+  canonicalForLocale,
   breadcrumbJsonLd,
   productOfferJsonLd,
   jsonLdGraph,
 } from '@/lib/og-utils'
+import { buildAlternates } from '@/lib/seo/build-alternates'
 import NewsletterSignup from '@/components/monetization/NewsletterSignup'
 
 type Props = { params: Promise<{ locale: string }> }
@@ -14,12 +16,12 @@ type Props = { params: Promise<{ locale: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'subscribePage' })
-  const url = canonical(`/${locale}/subscribe`)
+  const url = canonicalForLocale(locale, '/subscribe')
 
   return {
     title: t('metaTitle'),
     description: t('metaDescription'),
-    alternates: { canonical: url },
+    alternates: buildAlternates(locale, '/subscribe'),
     robots: { index: false, follow: true },
     ...buildOGMeta({
       title: t('metaTitle'),

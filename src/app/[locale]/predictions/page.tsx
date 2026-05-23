@@ -6,6 +6,8 @@ import GlassCard from '@/components/ui/GlassCard'
 import Badge from '@/components/ui/Badge'
 import HeroRegistrationCta from '@/components/ui/HeroRegistrationCta'
 import { buildOGMeta, breadcrumbJsonLd, canonicalForLocale, itemListJsonLd, jsonLdGraph, faqPageJsonLd } from '@/lib/og-utils'
+import { buildAlternates } from '@/lib/seo/build-alternates'
+import { computePowerScore, rankTeamsByPowerScore } from '@/lib/power-rankings-stub'
 import Paywall from '@/components/monetization/Paywall'
 import { getPredictionsFaqs } from '@/data/faq-content'
 import FaqSection from '@/components/ui/FaqSection'
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t('heading'),
     description: t('description'),
-    alternates: { canonical: canonicalForLocale(locale, '/predictions') },
+    alternates: buildAlternates(locale, '/predictions'),
     ...buildOGMeta({
       title: t('heading'),
       description: t('description'),
@@ -32,15 +34,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export const revalidate = 300
 
+/**
+ * Win-probability display value, derived from the canonical `computePowerScore`
+ * so this page's ordering and "#1" can never diverge from the homepage Top
+ * Contenders rail or `/power-rankings`. The composite score (0-100) doubles as
+ * the win-probability percentage shown in the progress bar.
+ */
 function computeWinProbability(team: Team): number {
-  const rankFactor = Math.max(0, 100 - (team.fifaRanking - 1) * 1.8)
-  const raw =
-    rankFactor * 0.40 +
-    team.chemistry * 0.30 +
-    team.morale * 0.15 +
-    team.stability * 0.10 +
-    team.familiarity * 0.05
-  return Math.round(raw * 10) / 10
+  return Math.round(computePowerScore(team) * 10) / 10
 }
 
 interface PredictedTeam extends Team {
@@ -120,10 +121,14 @@ export default async function PredictionsPage({ params }: Props) {
   setRequestLocale(locale)
   const t = await getTranslations('predictionsPage')
   const teams = getAllTeams()
-  const predicted: PredictedTeam[] = teams
-    .map((team) => ({ ...team, winProbability: computeWinProbability(team), rank: 0 }))
-    .sort((a, b) => b.winProbability - a.winProbability)
-    .map((team, i) => ({ ...team, rank: i + 1 }))
+  // Rank via the canonical `computePowerScore` (FIFA-rank tie-break) so this
+  // page agrees with the homepage Top Contenders rail and `/power-rankings`
+  // on ordering — most importantly on who is #1.
+  const predicted: PredictedTeam[] = rankTeamsByPowerScore(teams).map((team, i) => ({
+    ...team,
+    winProbability: computeWinProbability(team),
+    rank: i + 1,
+  }))
 
   const topContenders = predicted.slice(0, 5)
   const remaining = predicted.slice(5)

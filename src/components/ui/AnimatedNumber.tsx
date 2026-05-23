@@ -26,7 +26,10 @@ export default function AnimatedNumber({
   className = '',
   style,
 }: AnimatedNumberProps) {
-  const [displayed, setDisplayed] = useState(0)
+  // Initialize to the real value so the server-rendered HTML (and the
+  // first client paint, before hydration effects run) shows the true
+  // number — crawlers and no-JS users must never see a placeholder 0.
+  const [displayed, setDisplayed] = useState(value)
   const ref = useRef<HTMLSpanElement>(null)
   const hasAnimated = useRef(false)
 
@@ -36,6 +39,10 @@ export default function AnimatedNumber({
       hasAnimated.current = true
       return
     }
+
+    // Count-up is a client-only progressive enhancement: reset to 0 and
+    // animate toward the real value once the element scrolls into view.
+    setDisplayed(0)
 
     const observer = new IntersectionObserver(
       ([entry]) => {

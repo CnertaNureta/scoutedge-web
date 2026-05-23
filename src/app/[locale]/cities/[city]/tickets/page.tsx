@@ -30,7 +30,6 @@ export async function generateMetadata({ params }: TicketsPageProps): Promise<Me
   return {
     title,
     description,
-    keywords: `${city.name} World Cup 2026 tickets, ${city.name} ticket prices, FIFA tickets ${city.name}, World Cup ticket categories`,
     alternates,
     ...buildOGMeta({ title, description, url: alternates.canonical, locale }),
   }
@@ -422,15 +421,8 @@ export default async function CityTicketsPage({ params }: TicketsPageProps) {
 
           {/* CTA */}
           <div className="mt-8 text-center">
-            <a
-              href="#"
-              data-affiliate="fifa-tickets"
-              className="inline-block bg-primary text-on-primary px-10 py-4 rounded-2xl font-label font-bold uppercase tracking-widest text-sm hover:scale-[1.03] transition-transform shadow-lg shadow-primary/20"
-            >
-              Visit FIFA Ticket Portal
-            </a>
-            <p className="text-on-surface-variant text-xs mt-3">
-              Opens the official FIFA ticket sales platform
+            <p className="text-on-surface-variant text-sm">
+              Purchase tickets through the official FIFA ticket sales platform at <span className="font-mono">FIFA.com/tickets</span>.
             </p>
           </div>
         </div>

@@ -56,3 +56,20 @@ export function deriveStubElo(team: Team): number {
 export function deriveStubTrend(_team: Team): string {
   return '—'
 }
+
+/**
+ * CANONICAL team ranking. Every surface that shows a "#1" / ordered team list
+ * (homepage Top Contenders, `/power-rankings`, `/predictions`) MUST rank
+ * through this so they never disagree on who is on top.
+ *
+ * Sort: descending `computePowerScore`, tie-broken by ascending FIFA rank
+ * (the externally-provided baseline) for full determinism. Returns a new
+ * array — the input is not mutated.
+ */
+export function rankTeamsByPowerScore<T extends Team>(teams: readonly T[]): T[] {
+  return [...teams].sort((a, b) => {
+    const diff = computePowerScore(b) - computePowerScore(a)
+    if (diff !== 0) return diff
+    return a.fifaRanking - b.fifaRanking
+  })
+}
