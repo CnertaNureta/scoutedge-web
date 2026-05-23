@@ -14,6 +14,9 @@ no paywall on data.
 
 ## Founder checklist — before sending each email
 
+> **Hard rule — do not send any pitch with `⚠️ founder-verify` text still in the body. If you
+> can't verify the article, do not send the pitch.**
+
 - [ ] **Verify the email address** — every address is a `pattern-guess`. Confirm via Hunter.io,
       Apollo, RocketReach, or the journalist's outlet author page / LinkedIn.
 - [ ] **Personalize the hook line** — every opener references a specific recent article marked
@@ -71,7 +74,7 @@ KickOracle is an independent, non-FIFA-affiliated AI platform. 10,000 Monte Carl
 match. Full methodology is published. The Power Rankings page is free — no paywall on the
 data.
 
-I'd be happy to share the chemistry/morale calibration under NDA, and we have an embeddable
+Happy to share the chemistry/morale calibration under NDA, and we have an embeddable
 widget if that's useful for an Athletic WC26 explainer.
 
 Would a 20-minute call work next week?
@@ -426,7 +429,7 @@ guest segments work best with one specific, pub-defensible counter-consensus tak
 
 **Body:**
 
-Rog — your recent MIB episode on (⚠️ founder-verify the recent USMNT / WC26 fan-culture
+Roger — your recent MIB episode on (⚠️ founder-verify the recent USMNT / WC26 fan-culture
 segment) is the exact audience we built this for: people who want to *understand* the
 tournament, not just watch the scoreboard.
 

@@ -81,7 +81,7 @@ Verification however you'd like (DM, photo, LinkedIn). Happy to flex the date.
 
 **If they ask** (3-bullet prep):
 
-- **"What value does this add over the existing power-ranking threads?"** → "Two things: published calibration (Brier 0.198 on Euro 2024, 0.211 on Copa 2024 — visible on /accuracy) and per-team divergence from bookmaker prices. Sub regulars already debate brackets; this just adds a transparent baseline."
+- **"What value does this add over the existing power-ranking threads?"** → "Two things: published calibration (Brier 0.198 on Euro 2024, 0.211 on Copa 2024 [stat-verify, confirm with @data-analyst] — visible on /accuracy) and per-team divergence from bookmaker prices. Sub regulars already debate brackets; this just adds a transparent baseline."
 - **"Will you spam the sub afterwards?"** → "No. One AMA, no follow-up posts, no organic seeding. If a comment thread asks me to do another, it goes through modmail first."
 - **"Are you affiliated with FIFA / a sportsbook / Polymarket?"** → "No. Independent two-person operation. We ingest public Polymarket midpoints as one market signal among several — no relationship, no payment, no affiliate."
 
@@ -121,8 +121,7 @@ Quick credentials so this doesn't read as a stranger on the internet:
 - Method: 10,000 Monte Carlo sims per fixture. Three input layers — per-player
   per-90 ratings (age-curve adjusted), squad chemistry index (pairwise familiarity +
   tactical fit), team-vs-team Monte Carlo with a Dixon-Coles-style draw correction.
-- Calibration: Brier 0.198 on Euro 2024, 0.211 on Copa 2024 — both published. Better
-  than bookmaker-implied probability on Copa, slightly worse on Euro knockouts.
+- Calibration: Brier 0.198 on Euro 2024, 0.211 on Copa 2024 [stat-verify, confirm with @data-analyst] — both published. Better than bookmaker-implied probability on Copa, slightly worse on Euro knockouts.
 - Distribution: 19 languages, 42K newsletter subscribers, 4.8-rated daily briefing.
 
 I'm in-thread for 4 hours starting now. Then a 24-hour sweep on late comments by
@@ -180,7 +179,7 @@ that, the thread is yours.
 
 ### Q1. "How accurate is your model — like, actually?"
 
-**A**: Published numbers, not vibes. Brier score 0.198 on Euro 2024 and 0.211 on Copa 2024, both on 3-way W/D/L. For context, perfect = 0, random = ~0.333, average bookmaker = ~0.205. So we beat bookmaker-implied probability on Copa and lagged it slightly on the Euro knockouts. Headline hit rate: `[hit rate: 62% int'l / 53% club — confirm with @data-analyst before AMA]`. The two specific places the model is worst: extra-time-into-pens, and high-friendly-form teams whose underlying per-90 numbers haven't caught up. Both are flagged on /accuracy. The page updates after every match.
+**A**: Published numbers, not vibes. Brier score 0.198 on Euro 2024 and 0.211 on Copa 2024 [stat-verify, confirm with @data-analyst], both on 3-way W/D/L. For context, perfect = 0, random = ~0.333, average bookmaker = ~0.205. So we beat bookmaker-implied probability on Copa and lagged it slightly on the Euro knockouts. Headline hit rate: 62% int'l / 53% club [stat-verify, confirm with @data-analyst]. The two specific places the model is worst: extra-time-into-pens, and high-friendly-form teams whose underlying per-90 numbers haven't caught up. Both are flagged on /accuracy. The page updates after every match.
 
 ---
 
@@ -198,7 +197,7 @@ that, the thread is yours.
 
 ### Q4. "What was the model's biggest miss?"
 
-**A**: Euro 2024 round-of-16: Spain vs Germany. Model gave Spain 31% to win in 90, Germany 38%, draw 31%. Actual outcome was a Spain extra-time win, which the model under-weighted because our extra-time-into-pens probability calibration was bad. We tightened the Dixon-Coles draw correction afterwards but the knockout-stage tail is still the model's worst region. The other big miss: Saudi Arabia's group at Copa 2024 — we under-rated their press intensity because the per-90 data was thin. Fix in the pipeline. Both misses are listed on /accuracy with the input that broke.
+**A**: The model's biggest miss profile is knockout-stage matches that go to extra time. The probability distribution flattens once a fixture leaves regular time, and on Euro 2024's round-of-16 weekend we under-weighted the extra-time path for a heavy favourite who eventually advanced through it [specific game + exact pre-match probabilities: confirm with @data-analyst before AMA]. We tightened the Dixon-Coles draw correction afterwards but the knockout-stage tail is still the model's worst region. The other repeat-miss profile: tournaments where a team's press intensity outruns their per-90 data — Copa 2024 surfaced one of these. Fix in the pipeline. Both miss-profiles are listed on /accuracy with the input that broke.
 
 ---
 
@@ -258,7 +257,7 @@ that, the thread is yours.
 
 ### Q14. "What happens after the tournament?"
 
-**A**: Pivots to Copa America 2027 prep through the back half of 2026, then Euro 2028 qualifiers, then the women's World Cup 2027 (which we've already done an internal backtest on the Champions League knockouts to keep ourselves honest about). The data pipeline is the durable asset; the WC 2026 tournament is the marketing window that gets it in front of enough people to build a sustainable subscriber base. The site will keep updating daily through the international break calendar — same daily briefing, same calibration page. The 42K newsletter list is the thing we're actually building.
+**A**: Pivots to Copa America 2027 prep through the back half of 2026, then Euro 2028 qualifiers, then the women's World Cup 2027. The data pipeline is the durable asset; the WC 2026 tournament is the marketing window that gets it in front of enough people to build a sustainable subscriber base. The site will keep updating daily through the international break calendar — same daily briefing, same calibration page. The 42K newsletter list is the thing we're actually building.
 
 ---
 

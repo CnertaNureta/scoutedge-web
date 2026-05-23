@@ -95,10 +95,9 @@ bracket. We don't take wagers and we don't push promo codes. If you read bookmak
 model's win-probability column is built to be argued against them.
 
 **Can I get a refund?**
-[founder: refund policy?] The site already advertises a 7-day money-back guarantee on the
-Tournament Pass module — confirm the cut-off (full refund within 7 days of purchase OR full
-refund up to 24h before kickoff on 11 June, whichever you intend) and lock the wording before
-launch.
+7-day money-back guarantee (matches the current `/pricing` claim — confirm before launch if
+changing). Full refund within 7 days of purchase; the Tournament Pass is otherwise
+non-refundable once kickoff lands.
 
 ### Footer microcopy
 
@@ -132,12 +131,14 @@ shortest path from `/pricing` view to checkout for the data-curious + high-engag
 > ★ KICK ORACLE · MODEL-FIRST · ALL 48 TEAMS · 10,000 SIMS PER MATCH
 
 **Headline (H1)**
-> The model called [founder: M1 hit-rate number, e.g. 64%] of last cycle's knockout fixtures.
+> The model called [founder: M1 hit-rate number from /methodology — currently 62% rolling on
+> international fixtures, stat-verify with @data-analyst] of last cycle's knockout fixtures.
 > Here is the pass that gives you the rest of it.
 
 **Subhead**
 > Win probability per fixture. Chemistry and morale on every squad. The model's value picks
-> against `庄家赔率`. Calibrated, transparent, and yours for the whole tournament.
+> against `庄家赔率` *(rendered as "bookmaker odds" in EN; kept verbatim in `zh`)*. Calibrated,
+> transparent, and yours for the whole tournament.
 
 **Primary CTA**
 > `Take the Pass — $39.99 →`
@@ -160,7 +161,7 @@ conversion work.
 | Win probability per fixture | 12 featured fixtures | All 104 | All 104 |
 | 10,000-sim Monte Carlo output | Summary only | Full distribution | Full distribution |
 | Squad chemistry + morale | Read | Per-team breakdowns | Per-team breakdowns |
-| Edge vs. `庄家赔率` ("value picks") | — | Every fixture, pre-match | Every fixture, pre-match |
+| Edge vs. `庄家赔率` *(rendered as "bookmaker odds" in EN; kept verbatim in `zh`)* ("value picks") | — | Every fixture, pre-match | Every fixture, pre-match |
 | Bracket builder + market overlay | Build, share | Overlay unlocked | Overlay unlocked |
 | Daily Briefing | With ads | Ad-free through 25 July | Ad-free, year-round |
 | Published methodology + hit-rate scorecard | Read | Read | Read |
@@ -182,7 +183,8 @@ delete the misses.
 **I already use bookmaker odds. What does the model add?**
 A second opinion built from inputs the market underweights — chemistry, morale, stability,
 travel load. The "edge vs market" column on every fixture shows you exactly where the model and
-`庄家赔率` disagree. Use it as a check, not a replacement.
+`庄家赔率` *(rendered as "bookmaker odds" in EN; kept verbatim in `zh`)* disagree. Use it as a
+check, not a replacement.
 
 **Why $39.99 one-shot when Premium is $9.99/mo?**
 The tournament is 38 days. A monthly subscription would bill you twice across that window and
@@ -191,9 +193,9 @@ tournament; Premium is the right shape for the club season after.
 
 ### Footer microcopy
 
-> 7-day money-back guarantee — [founder: confirm 7-day vs. 24h-before-kickoff window].
-> Independent, not affiliated with FIFA. Methodology is public. Probability you can argue with —
-> at the pub.
+> 7-day money-back guarantee (matches the current `/pricing` claim — confirm before launch if
+> changing). Independent, not affiliated with FIFA. Methodology is public. Probability you can
+> argue with — at the pub.
 
 ---
 
@@ -243,7 +245,7 @@ the funnel, and the variant's voice depends on being generous with what's free.
 | Bracket builder + share link | Yes | Yes | Yes |
 | Oracle's bracket (model's full picks) | Hidden — Pass unlocks | Visible, side-by-side with yours | Visible, side-by-side with yours |
 | Per-pick reasoning | — | Why the model disagrees, every pick | Why the model disagrees, every pick |
-| Edge vs. `庄家赔率` overlay | — | On every fixture in your bracket | On every fixture in your bracket |
+| Edge vs. `庄家赔率` *(rendered as "bookmaker odds" in EN; kept verbatim in `zh`)* overlay | — | On every fixture in your bracket | On every fixture in your bracket |
 | Pool leaderboard — rank vs. ~50,000 brackets | Rank visible | Rank + model's rank in your pool | Rank + model's rank in your pool |
 | Daily Briefing | With ads | Ad-free through 25 July | Ad-free, year-round |
 
@@ -271,8 +273,9 @@ to 2030. Either works. Both unlock the Oracle's bracket.
 
 ### Footer microcopy
 
-> 7-day money-back guarantee — [founder: confirm exact refund window]. Independent and not
-> affiliated with FIFA. Your bracket, your data — exportable at any time.
+> 7-day money-back guarantee (matches the current `/pricing` claim — confirm before launch if
+> changing). Independent and not affiliated with FIFA. Your bracket, your data — exportable at
+> any time.
 
 ---
 
@@ -286,8 +289,8 @@ Before any of the three goes live:
 - [ ] `博彩` grep on every Chinese surface that mirrors these variants (the `zh` /pricing
       route specifically)
 - [ ] M1 hit-rate number on Variant B is either live OR the fallback subhead is wired
-- [ ] Refund-policy copy reconciled with what `/pricing` already says — the founder decision
-      `[founder: refund policy?]` resolved before launch
+- [ ] Refund-policy copy reconciled with what `/pricing` already says — defaulted to "7-day
+      money-back guarantee" across all 3 variants; founder confirms before launch if changing
 - [ ] Mixpanel/PostHog dashboard segmented by `ko_pricing_variant` cookie value, not URL
 - [ ] 7-day money-back guarantee mentioned in trust strip on all three (matches current
       `/pricing` claim)
@@ -297,8 +300,8 @@ Before any of the three goes live:
 
 ## Open founder decisions (flagged inline above)
 
-1. **Refund policy exact wording** — 7-day vs. 24h-before-kickoff. The source A/B doc says
-   "7-day money-back guarantee" matches what `/pricing` already shows; confirm and lock.
+1. **Refund policy exact wording** — defaulted to "7-day money-back guarantee" across all 3
+   variants (matches current `/pricing`). Confirm before launch if changing.
 2. **M1 hit-rate number for Variant B headline** — needs to be live and consistent with
    `/methodology` before Variant B can ship its strongest headline. Fallback wired above.
 3. **Whether to surface Premium toggle in the hero** — currently included as a secondary line

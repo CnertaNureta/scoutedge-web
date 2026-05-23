@@ -1,9 +1,9 @@
 ---
 title: "Argentina at the 2026 World Cup: the champions on a clock"
 description: "The holders arrive favoured, but the model's edge isn't about quality — it's about whether the 2022 spine has another summer left in it."
-slug: /teams/argentina-world-cup-2026
+slug: /teams/argentina
 lang: en
-canonical: https://kickoracle.com/teams/argentina-world-cup-2026
+canonical: https://kickoracle.com/teams/argentina
 ---
 
 # Argentina at the 2026 World Cup: the champions on a clock
@@ -20,7 +20,7 @@ The vulnerability is calendar. The projections assume the spine plays close to p
 
 The morale story is straight: a squad that knows what it took to win one is harder to rattle than one chasing its first. That is a real edge in the group stage, where most upsets are emotional before they are tactical.
 
-What the model is least sure of is durability. Its projections assume the spine plays close to peak across seven matches in a North American summer. Fitness is the one input no model reads well three weeks out, and on this dial, Argentina's confidence interval is the widest of the marquee tier.
+What the model is least sure of is durability. Fitness is the one input no model reads well three weeks out, and on this dial, Argentina's confidence interval is the widest of the marquee tier.
 
 ## Model dials
 

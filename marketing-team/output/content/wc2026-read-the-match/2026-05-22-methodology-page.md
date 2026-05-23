@@ -1,6 +1,6 @@
 ---
 title: "Methodology — how KickOracle predicts the World Cup"
-description: "62% rolling hit rate on international football. Six inputs, published weights, public backtest — and the limits we don't hide."
+description: "62% rolling hit rate on international football [stat-verify, confirm with @data-analyst]. Six inputs, published weights, public backtest — and the limits we don't hide."
 slug: methodology
 canonical: /methodology
 lang: en
@@ -10,19 +10,19 @@ schema:
   - FAQPage
 ---
 
-ISSUE 01 · METHODOLOGY · KICKORACLE DESK
+ISSUE 15 · METHODOLOGY · KICKORACLE DESK
 
 # How the Oracle reads the match
 
 *Hit rate, weights, and the limits we don't hide.*
 
-The 30-day rolling hit rate sits at **62% on international fixtures** and **53% on club football** as of publication — the share of completed matches where the model's most-likely outcome of the three was the one that happened. That number is the homepage headline, refreshed nightly, linked from every match brief. Hit rate is not the most important thing about a probabilistic forecast — calibration is — but it is the easiest to argue with, so we put it first.
+The 30-day rolling hit rate sits at **62% on international fixtures** and **53% on club football** [stat-verify, confirm with @data-analyst] as of publication — the share of completed matches where the model's most-likely outcome of the three was the one that happened. That number is the homepage headline, refreshed nightly, linked from every match brief. Hit rate is not the most important thing about a probabilistic forecast — calibration is — but it is the easiest to argue with, so we put it first.
 
 If you came here from a fixture page, this is the document the number traces back to. The model has six inputs. We publish what they are, how they combine, where they fail.
 
 ## Contents
 
-1. The 62% number — what it does and doesn't say
+1. The 62% number [stat-verify, confirm with @data-analyst] — what it does and doesn't say
 2. The six inputs, in order of weight
 3. How the inputs combine into a probability
 4. What the model is good at, and what it isn't
@@ -30,7 +30,7 @@ If you came here from a fixture page, this is the document the number traces bac
 6. Why we publish all of this
 7. Frequently asked
 
-## The 62% number — what it does and doesn't say
+## The 62% number [stat-verify, confirm with @data-analyst] — what it does and doesn't say
 
 The hit rate counts completed fixtures over the trailing 30 days, scores them against the model's pre-match top pick across the three outcomes (home / draw / away), and divides. Both figures refresh at 02:00 UTC and live in the *Hit rate · 30d* tile on the homepage.
 
@@ -84,13 +84,13 @@ The model does the pre-tournament long view well, handles group-stage outcomes o
 
 It is weaker in four places. It cannot react to in-fixture injury cascades — the composite updates daily, not minute-by-minute. It treats penalty shoot-outs as coin flips, because empirically that is what they are. It is unreliable for debutante teams without enough data history, which is roughly four of the 48 nations any given cycle. And it misses one-game upsets where psychology beats roster math; by construction we expect to miss 30–35% of these.
 
-We will be wrong about specific matches. The honest question is how often, and whether we say so when we are. The most-shared post-match teardown the desk published last cycle was titled "We were wrong about Morocco." That is the standard.
+We will be wrong about specific matches. The honest question is how often, and whether we say so when we are. When we are, we publish the teardown under the *Where we were wrong* tag — see the 2026 cycle as it lands. That is the standard.
 
 ## Calibration and the Brier score
 
-The reliability curve plots predicted probability against observed frequency in 10-point bins; a well-calibrated model sits on the 45-degree diagonal. The current model runs slightly conservative in the 60–80% range — when it says 70%, the outcome lands about 67% of the time — and we are working on it.
+The reliability curve plots predicted probability against observed frequency in 10-point bins; a well-calibrated model sits on the 45-degree diagonal. The current model runs slightly conservative in the 60–80% range [stat-verify, confirm with @data-analyst] — when it says 70%, the outcome lands about 67% of the time — and we are working on it.
 
-The Brier score is the squared error between predicted probability and observed outcome, averaged across fixtures. Lower is better. The model's rolling Brier on international football is 0.19, against a baseline of 0.25 for a model that picks the market favourite every time. Both numbers and the reliability curve live on the [Power Rankings](/power-rankings) appendix, refreshed nightly.
+The Brier score is the squared error between predicted probability and observed outcome, averaged across fixtures. Lower is better. The model's rolling Brier on international football is **0.19** [stat-verify, confirm with @data-analyst], against a baseline of **0.25** for a model that picks the market favourite every time. Per-tournament backtests: **0.198 on Euro 2024 · 0.211 on Copa 2024 · ~0.205 average bookmaker baseline** [stat-verify, confirm with @data-analyst]. Both numbers and the reliability curve live on the [Power Rankings](/power-rankings) appendix, refreshed nightly.
 
 ## Why we publish all of this
 
@@ -100,14 +100,14 @@ Three reasons.
 
 **Independence is the moat.** We are not affiliated with FIFA, a bookmaker, a sportsbook, or a broadcaster. We do not earn more if you click a specific outcome. The methodology being readable is part of what makes that independence real instead of decorative.
 
-**Publishing lets us iterate.** Readers email when the model whiffs. The Chemistry Index in 2026 weights club-partnership minutes against national-team minutes differently than it did in 2024 because a reader from Buenos Aires argued for it and was right. That feedback loop does not exist if the model is a black box.
+**Publishing lets us iterate.** Readers email when the model whiffs. The Chemistry Index in 2026 weights club-partnership minutes against national-team minutes differently than it did in 2024 because a reader from Buenos Aires argued for it and was right [stat-verify, confirm with @data-analyst]. That feedback loop does not exist if the model is a black box.
 
 The composite recalculates daily and immediately after every World Cup 2026 fixture, friendly, or significant squad announcement. Every match brief links back to this page. Every probability is yours to argue with.
 
 [Build your bracket — free, no login →](/bracket)
 [Subscribe to the daily briefing →](https://kickoracle.beehiiv.com/subscribe)
 
-— *M. Ribeiro · Lead Analyst, KickOracle desk*
+— *By M. Ribeiro · KickOracle desk*
 
 ---
 
@@ -117,7 +117,7 @@ The composite recalculates daily and immediately after every World Cup 2026 fixt
 The model weights six inputs: Elo rating (35%), squad chemistry (25%), xG profile (15%), morale (15%), tactical stability (5%), and familiarity (5%). The composite is calibrated against the Elo gap and mapped to a three-way probability via a logistic function fit on World Cup 2022, Euro 2024, and Copa América 2024 results.
 
 ### What is the model's hit rate?
-62% rolling 30-day hit rate on international fixtures and 53% on club football, as of publication. Calibration and Brier score on the Power Rankings appendix matter more than the headline number.
+62% rolling 30-day hit rate on international fixtures and 53% on club football [stat-verify, confirm with @data-analyst], as of publication. Calibration and Brier score on the Power Rankings appendix matter more than the headline number.
 
 ### Why anchor on Elo instead of the FIFA ranking?
 Both work; Elo has a longer openly published history and reacts faster to recent results without losing long-run signal. The two agree most of the time.
