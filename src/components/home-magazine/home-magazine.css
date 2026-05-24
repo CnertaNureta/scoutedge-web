@@ -210,20 +210,20 @@
 /* ── Page-level chrome ──────────────────────── */
 .ko-module-band {
   width: 100%;
+  position: relative;
   overflow: hidden;
   --ko-band-scale: min(1, calc(100vw / 1440px));
   background: var(--ko-band-bg, var(--ink));
-  display: flex;
-  justify-content: center;
+  height: calc(var(--ko-band-height) * var(--ko-band-scale));
 }
 .ko-module-artboard {
   width: 1440px;
-  flex: none;
-  min-height: var(--ko-band-height);
-  /* `zoom` (unlike `transform: scale`) shrinks layout box too, so the band
-     auto-sizes to the scaled content height. Falls back to no-op on browsers
-     without `zoom` (all modern engines support it as of 2024). */
-  zoom: var(--ko-band-scale);
+  height: var(--ko-band-height);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform-origin: top left;
+  transform: translateX(-50%) scale(var(--ko-band-scale));
   display: grid;
 }
 .ko-section-rule {

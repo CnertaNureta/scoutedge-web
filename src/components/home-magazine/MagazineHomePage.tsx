@@ -167,7 +167,7 @@ export default function MagazineHomePage({
       <Rule />
 
       {/* 03 Briefing + Newsletter (merged) */}
-      <Band id="briefing" height={820}>
+      <Band id="briefing" height={1300}>
         <DailyBriefingModule
           newsletterSlot={newsletterSlot}
           leadStory={leadStory}
