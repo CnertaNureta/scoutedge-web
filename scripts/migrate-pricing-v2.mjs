@@ -32,6 +32,7 @@ import { fileURLToPath } from 'url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 loadEnvLocal()
+const PAGINATION_LIMIT = 1000
 
 const APPLY = process.argv.includes('--apply')
 const COHORT_ARG = process.argv.find(a => a.startsWith('--cohort='))
@@ -74,11 +75,15 @@ console.log('\n[migrate-pricing-v2] done.')
 async function migrateTournamentHolders() {
   console.log('— Tournament Pass holders ——')
   const nowIso = new Date().toISOString()
-  const { data: holders, error } = await supabase
-    .from('user_entitlements')
-    .select('id, user_id, valid_until')
-    .eq('entitlement_type', 'tournament_pass')
-    .gt('valid_until', nowIso)
+  const { data: holders, error } = await fetchAllPages(from =>
+    supabase
+      .from('user_entitlements')
+      .select('id, user_id, valid_until')
+      .eq('entitlement_type', 'tournament_pass')
+      .gt('valid_until', nowIso)
+      .order('id', { ascending: true })
+      .range(from, from + PAGINATION_LIMIT - 1)
+  )
   if (error) {
     console.error('  query failed:', error)
     return
@@ -134,12 +139,16 @@ async function migrateTournamentHolders() {
 async function grandfatherOneTimeScoutPass() {
   console.log('\n— One-time Scout Pass ($199) holders ——')
   const nowIso = new Date().toISOString()
-  const { data: holders, error } = await supabase
-    .from('user_entitlements')
-    .select('id, user_id, valid_until, amount_paid_cents, billing_period, auto_renew')
-    .eq('entitlement_type', 'scout_pass')
-    .gt('valid_until', nowIso)
-    .or('billing_period.is.null,billing_period.eq.one_time')
+  const { data: holders, error } = await fetchAllPages(from =>
+    supabase
+      .from('user_entitlements')
+      .select('id, user_id, valid_until, amount_paid_cents, billing_period, auto_renew')
+      .eq('entitlement_type', 'scout_pass')
+      .gt('valid_until', nowIso)
+      .or('billing_period.is.null,billing_period.eq.one_time')
+      .order('id', { ascending: true })
+      .range(from, from + PAGINATION_LIMIT - 1)
+  )
   if (error) {
     console.error('  query failed:', error)
     return
@@ -192,18 +201,45 @@ async function grandfatherOneTimeScoutPass() {
 async function reportTeamPassHolders() {
   console.log('\n— Team Pass holders (informational) ——')
   const nowIso = new Date().toISOString()
-  const { data: holders, error, count } = await supabase
-    .from('user_entitlements')
-    .select('user_id', { count: 'exact' })
-    .eq('entitlement_type', 'team_pass')
-    .gt('valid_until', nowIso)
+  const { data: holders, error } = await fetchAllPages(from =>
+    supabase
+      .from('user_entitlements')
+      .select('user_id')
+      .eq('entitlement_type', 'team_pass')
+      .gt('valid_until', nowIso)
+      .order('id', { ascending: true })
+      .range(from, from + PAGINATION_LIMIT - 1)
+  )
   if (error) {
     console.error('  query failed:', error)
     return
   }
   const uniqueUsers = new Set((holders ?? []).map(h => h.user_id)).size
-  console.log(`  active Team Pass rows: ${count ?? holders?.length ?? 0}; unique users: ${uniqueUsers}`)
+  console.log(`  active Team Pass rows: ${holders?.length ?? 0}; unique users: ${uniqueUsers}`)
   console.log('  ops action: send Season Pass 30-day free coupon via marketing platform.')
+}
+
+async function fetchAllPages(fetchPage) {
+  const rows = []
+  let from = 0
+
+  while (true) {
+    const { data, error } = await fetchPage(from)
+    if (error) {
+      return { data: null, error }
+    }
+
+    const pageRows = data ?? []
+    rows.push(...pageRows)
+
+    if (pageRows.length < PAGINATION_LIMIT) {
+      break
+    }
+
+    from += PAGINATION_LIMIT
+  }
+
+  return { data: rows, error: null }
 }
 
 function loadEnvLocal() {
