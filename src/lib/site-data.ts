@@ -50,6 +50,16 @@ export interface DailyBriefingSignal {
   headline: string
   detail: string
   impact: 'high' | 'medium' | 'low'
+  /** Optional structured ratings (0-100) — populated for chemistry-driven
+   *  signals so consumers can render visual tiles instead of parsing prose. */
+  metrics?: {
+    chemistry?: number
+    familiarity?: number
+    stability?: number
+    morale?: number
+  }
+  /** Optional coach attribution for tactical context surfaces. */
+  coachName?: string
 }
 
 export interface HomePageData {
@@ -703,6 +713,13 @@ function generateDailySignals(teams: Team[], players: Player[]): DailyBriefingSi
       headline: `${team.name} squad chemistry at ${team.chemistry}/100`,
       detail: `Strong cohesion detected across the squad. Familiarity index: ${team.familiarity}, Stability: ${team.stability}, Morale: ${team.morale}. Coach ${team.coachName}'s system appears well-drilled.`,
       impact: 'medium',
+      metrics: {
+        chemistry: team.chemistry,
+        familiarity: team.familiarity,
+        stability: team.stability,
+        morale: team.morale,
+      },
+      coachName: team.coachName,
     })
   }
 
@@ -713,6 +730,13 @@ function generateDailySignals(teams: Team[], players: Player[]): DailyBriefingSi
       headline: `${team.name} chemistry concerns - ${team.chemistry}/100`,
       detail: `Below-average squad cohesion detected. Morale: ${team.morale}, Stability: ${team.stability}. This could impact tournament preparation.`,
       impact: team.chemistry < 50 ? 'high' : 'medium',
+      metrics: {
+        chemistry: team.chemistry,
+        familiarity: team.familiarity,
+        stability: team.stability,
+        morale: team.morale,
+      },
+      coachName: team.coachName,
     })
   }
 

@@ -22,7 +22,7 @@ export default function FaqSection({
 }: FaqSectionProps) {
   if (items.length === 0) return null
   return (
-    <section className={`max-w-[1100px] mx-auto px-6 pb-20 ${className}`}>
+    <section className={`max-w-[1100px] mx-auto px-6 pt-20 pb-20 ${className}`}>
       <SectionHeader className="mb-6">{heading}</SectionHeader>
       <div className="space-y-3">
         {items.map((item) => (

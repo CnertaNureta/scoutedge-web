@@ -13,6 +13,14 @@ export interface BriefingLeadStoryProp {
   body: string
   author: string
   readMinutes: number
+  /** Optional 0-100 metric tiles rendered below the byline. */
+  metrics?: {
+    chemistry?: number
+    familiarity?: number
+    stability?: number
+    morale?: number
+  }
+  coachName?: string
 }
 
 export interface BriefingQuickStoryProp {
@@ -34,6 +42,8 @@ const DEMO_LEAD: BriefingLeadStoryProp = {
   body: "Eight months ago, Brazil were a fourth-place embarrassment. Tonight they walk in as favourites against the reigning champions. The press did it — not the names you'd guess.",
   author: 'BY M. RIBEIRO',
   readMinutes: 8,
+  metrics: { chemistry: 88, familiarity: 84, stability: 87, morale: 91 },
+  coachName: 'Dorival Júnior',
 }
 
 const DEMO_QUICK: BriefingQuickStoryProp[] = [
@@ -74,19 +84,34 @@ export function DailyBriefingModule({
 
       <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr', gap: 18 }}>
         {/* Lead story */}
-        <Link href="/daily-briefing" className="ko-card" style={{ background: 'var(--soft)', borderColor: 'var(--line-strong)', padding: 0, overflow: 'hidden', position: 'relative', display: 'block', color: 'inherit', textDecoration: 'none' }}>
-          <PhotoPlaceholder caption="[locker room · pre-match]" noCaption className="no-caption" src="/images/kick-oracle/briefing-lead.jpg" alt="Pre-match locker room atmosphere" style={{ height: 340, position: 'relative' }}>
+        <Link href="/daily-briefing" className="ko-card" style={{ background: 'var(--soft)', borderColor: 'var(--line-strong)', padding: 0, overflow: 'hidden', position: 'relative', display: 'flex', flexDirection: 'column', color: 'inherit', textDecoration: 'none' }}>
+          <PhotoPlaceholder caption="[locker room · pre-match]" noCaption className="no-caption" src="/images/kick-oracle/briefing-lead.jpg" alt="Pre-match locker room atmosphere" style={{ height: 460, position: 'relative' }}>
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 50%, rgba(15,26,19,0.95) 100%)' }} />
             <div style={{ position: 'absolute', top: 16, left: 16, display: 'flex', gap: 8 }}>
               <span className="ko-strike ko-label" style={{ fontSize: 9 }}>{t('leadBadge')}</span>
             </div>
             <div className="ko-display" style={{ position: 'absolute', right: 20, top: 14, fontSize: 100, fontStyle: 'italic', color: 'rgba(243,201,105,0.2)', lineHeight: 1 }}>01</div>
           </PhotoPlaceholder>
-          <div style={{ padding: 26 }}>
+          <div style={{ padding: 26, flex: 1, display: 'flex', flexDirection: 'column' }}>
             <div className="ko-eyebrow" style={{ color: 'var(--green)', marginBottom: 12 }}>{lead.eyebrow}</div>
             <div className="ko-display" style={{ fontSize: 38, lineHeight: 1, marginBottom: 14 }}>
               {lead.headline}
             </div>
+            {lead.metrics?.chemistry != null && (
+              <p
+                className="ko-display"
+                style={{
+                  fontSize: 18,
+                  lineHeight: 1.35,
+                  fontStyle: 'italic',
+                  color: 'var(--cream)',
+                  opacity: 0.78,
+                  margin: '0 0 14px 0',
+                }}
+              >
+                {deriveLeadDeck(lead.metrics.chemistry)}
+              </p>
+            )}
             <p style={{ fontSize: 14, lineHeight: 1.6, margin: 0, opacity: 0.85 }}>
               {lead.body}
             </p>
@@ -96,6 +121,21 @@ export function DailyBriefingModule({
               <div style={{ flex: 1 }} />
               <span className="ko-label ko-gold" style={{ fontSize: 11 }}>{t('readCta')}</span>
             </div>
+            {lead.metrics && (lead.metrics.familiarity != null || lead.metrics.stability != null || lead.metrics.morale != null) && (
+              <div style={{ marginTop: 'auto', paddingTop: 28, borderTop: '1px dashed var(--line)' }}>
+                <div className="ko-eyebrow ko-gold" style={{ marginBottom: 14 }}>By the numbers</div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+                  <BriefingMetricTile label="Familiarity" value={lead.metrics.familiarity} />
+                  <BriefingMetricTile label="Stability" value={lead.metrics.stability} />
+                  <BriefingMetricTile label="Morale" value={lead.metrics.morale} />
+                </div>
+                {lead.coachName && (
+                  <div className="ko-mono ko-muted" style={{ fontSize: 10, letterSpacing: '0.18em', marginTop: 16, textTransform: 'uppercase' }}>
+                    System · Coach {lead.coachName}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         </Link>
 
@@ -198,6 +238,42 @@ function BriefingStat({ v, l }: { v: string; l: string }) {
     <div>
       <div style={{ fontFamily: 'var(--f-condensed)', fontWeight: 900, fontSize: 18, lineHeight: 1 }}>{v}</div>
       <div className="ko-mono" style={{ fontSize: 9, marginTop: 3, letterSpacing: '0.18em' }}>{l.toUpperCase()}</div>
+    </div>
+  )
+}
+
+// One-line italic deck shown between the headline and body of the lead card.
+// Tier copy is intentionally team-agnostic so it works for any chemistry-driven
+// signal the daily-briefing pipeline elevates as the lead.
+function deriveLeadDeck(chemistry: number): string {
+  if (chemistry >= 90) return 'Numbers say tournament-ready — the system is set.'
+  if (chemistry >= 80) return 'Cohesion well above the field. Stable foundations to build on.'
+  if (chemistry >= 65) return 'Promising reads, but the bench depth still has questions to answer.'
+  return 'Below-cohort signal — manager has work to do before opening fixtures.'
+}
+
+function BriefingMetricTile({ label, value }: { label: string; value?: number }) {
+  const hasValue = typeof value === 'number' && Number.isFinite(value)
+  const pct = hasValue ? Math.max(0, Math.min(100, value)) : 0
+  // Gold ≥80, green ≥60, otherwise muted — matches the rest of the magazine's
+  // hierarchy where gold = elite, green = strong, muted = below threshold.
+  const accent = pct >= 80 ? 'var(--gold)' : pct >= 60 ? 'var(--green)' : 'var(--muted)'
+  return (
+    <div style={{ padding: '14px 14px 12px', background: 'var(--surface)', border: '1px solid var(--line)' }}>
+      <div className="ko-mono ko-muted" style={{ fontSize: 9, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 8 }}>
+        {label}
+      </div>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, marginBottom: 8 }}>
+        <div style={{ fontFamily: 'var(--f-condensed)', fontWeight: 900, fontSize: 30, lineHeight: 0.9, color: hasValue ? accent : 'var(--muted)' }}>
+          {hasValue ? value : '—'}
+        </div>
+        {hasValue && (
+          <div className="ko-mono ko-muted" style={{ fontSize: 9, letterSpacing: '0.16em' }}>/100</div>
+        )}
+      </div>
+      <div style={{ height: 3, background: 'var(--surface-2)', position: 'relative' }}>
+        <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${pct}%`, background: accent }} />
+      </div>
     </div>
   )
 }

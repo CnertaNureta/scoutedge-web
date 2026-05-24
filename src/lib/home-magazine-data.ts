@@ -6,6 +6,7 @@ import {
   getHomePageData,
   getMatchesBoardData,
   getDailyBriefingPageData,
+  type DailyBriefingSignal,
 } from '@/lib/site-data'
 import type { MatchFixture, Team } from '@/lib/types'
 import { computeGroupStandings, type GroupStanding } from '@/lib/standings'
@@ -112,6 +113,14 @@ export interface BriefingLeadStory {
   body: string
   author: string
   readMinutes: number
+  /** Optional 0-100 metric tiles rendered in the lead card's deep-dive panel. */
+  metrics?: {
+    chemistry?: number
+    familiarity?: number
+    stability?: number
+    morale?: number
+  }
+  coachName?: string
 }
 
 export interface BriefingQuickStory {
@@ -509,15 +518,7 @@ function buildCompareStats(
 }
 
 function buildLeadAndQuickStories(
-  signals:
-    | Array<{
-        type: string
-        team: { name: string; flag: string; slug: string }
-        headline: string
-        detail: string
-        impact: 'high' | 'medium' | 'low'
-      }>
-    | undefined
+  signals: DailyBriefingSignal[] | undefined
 ): { lead?: BriefingLeadStory; quick?: BriefingQuickStory[] } {
   if (!signals || signals.length === 0) return {}
   const [first, ...rest] = signals
@@ -527,6 +528,8 @@ function buildLeadAndQuickStories(
     body: first.detail,
     author: 'KICK ORACLE DESK',
     readMinutes: Math.max(2, Math.min(8, Math.ceil(first.detail.length / 220))),
+    metrics: first.metrics,
+    coachName: first.coachName,
   }
   const quick: BriefingQuickStory[] = rest.slice(0, 3).map((s) => ({
     tag: `${s.type.toUpperCase()} · ${codeFor(s.team.slug)}`,
