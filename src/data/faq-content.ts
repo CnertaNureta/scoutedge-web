@@ -63,7 +63,7 @@ export const PREDICTIONS_FAQS: FaqEntry[] = [
   {
     question: 'How does KickOracle predict World Cup 2026 matches?',
     answer:
-      'KickOracle weighs FIFA ranking (40%), squad chemistry (30%), team morale (15%), tactical stability (10%), and player familiarity (5%) to produce a win probability for every team in the 2026 World Cup field.',
+      'KickOracle weighs FIFA ranking (35%), squad chemistry (30%), team morale (15%), tactical stability (10%), and player familiarity (10%) to produce a win probability for every team in the 2026 World Cup field.',
   },
   {
     question: 'Who will win the 2026 World Cup according to AI?',

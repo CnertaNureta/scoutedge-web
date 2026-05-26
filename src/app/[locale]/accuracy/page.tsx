@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import {
@@ -59,6 +60,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function AccuracyPage({ params }: Props) {
+  // 2026-05-26 — temporarily 404'd while the LOO retrospective backtest is
+  // being replaced with a walk-forward run. The numbers previously rendered
+  // here (from `backtest-2024.json`) are placeholder data explicitly marked
+  // `_TODO: Replace placeholder values with real backtest results`. Real LOO
+  // numbers (in `backtest-extended.json`, 242 matches) show accuracy 45.45%
+  // and Brier 0.7544, materially worse than what was rendered. See findings
+  // memo: `~/.gstack/projects/zerozone-group1-scoutedge/2026-05-26-brier-investigation-findings.md`
+  // Restore this page (remove the notFound + restore the import flow) once
+  // `scoutedge_intelligence/audit/walk_forward.py` has produced canonical
+  // numbers and `backtest-2024.json` has been replaced with real data.
+  notFound()
+
   const { locale } = await params
   setRequestLocale(locale)
   const t = await getTranslations('accuracyPage')

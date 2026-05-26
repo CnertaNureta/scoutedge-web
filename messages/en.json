@@ -481,13 +481,13 @@
     "startFree": "Start Free",
     "methodology": "Methodology",
     "fifaRank": "FIFA {rank}",
-    "methodFifa": "FIFA Ranking (40%)",
-    "methodFifaDesc": "Why 40%? It's the only input with 30 years of out-of-sample predictive value. We anchor to it, then beat it on the other 60%.",
+    "methodFifa": "FIFA Ranking (35%)",
+    "methodFifaDesc": "Why 35%? It's the only input with 30 years of out-of-sample predictive value. We anchor to it, then beat it on the other 65%.",
     "methodChemistry": "Chemistry Index (30%)",
     "methodChemistryDesc": "Squad cohesion the ranking ignores: shared minutes, club partnerships, and tactical familiarity. The biggest single edge over bookmaker consensus.",
     "methodMorale": "Morale Score (15%)",
     "methodMoraleDesc": "Recent results, momentum, and locker-room signals. Captures hot streaks the FIFA ranking smooths out — and cold ones the market takes too long to price.",
-    "methodStability": "Stability & Familiarity (15%)",
+    "methodStability": "Stability & Familiarity (20%)",
     "methodStabilityDesc": "Coaching tenure and squad continuity. Tournament football punishes new managers and rebuilt rosters; this weighting catches the contenders quietly already in trouble."
   },
   "predictPage": {
