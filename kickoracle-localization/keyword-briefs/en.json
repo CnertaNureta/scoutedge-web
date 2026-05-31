@@ -1,0 +1,133 @@
+{
+  "locale": "en",
+  "coverage": "semrush_good",
+  "head_term": {
+    "kw": "world cup 2026",
+    "db": "us",
+    "volume": 301000,
+    "kd": "100",
+    "intent": "导航"
+  },
+  "prediction_term": {
+    "kw": "world cup 2026 predictions",
+    "volume": 590,
+    "kd": "23",
+    "intent": "信息"
+  },
+  "by_country": [
+    {
+      "c": "US",
+      "v": 590
+    },
+    {
+      "c": "UK",
+      "v": 320
+    },
+    {
+      "c": "CA",
+      "v": 110
+    },
+    {
+      "c": "AU",
+      "v": 70
+    },
+    {
+      "c": "FR",
+      "v": 50
+    },
+    {
+      "c": "NL",
+      "v": 50
+    },
+    {
+      "c": "其他",
+      "v": 190
+    }
+  ],
+  "top_related": [
+    {
+      "kw": "world cup 2026",
+      "vol": 301000,
+      "kd": 100
+    },
+    {
+      "kw": "fifa world cup 2026",
+      "vol": 201000,
+      "kd": 99
+    },
+    {
+      "kw": "world cup 2026 tickets",
+      "vol": 90500,
+      "kd": 40
+    },
+    {
+      "kw": "2026 world cup",
+      "vol": 74000,
+      "kd": 89
+    },
+    {
+      "kw": "fifa world cup 2026 tickets",
+      "vol": 60500,
+      "kd": 71
+    },
+    {
+      "kw": "2026 world cup predictions",
+      "vol": 720,
+      "kd": 29
+    },
+    {
+      "kw": "world cup 2026 predictions",
+      "vol": 590,
+      "kd": 23
+    },
+    {
+      "kw": "2026 fifa world cup predictions",
+      "vol": 390,
+      "kd": 24
+    },
+    {
+      "kw": "world cup 2026 prediction",
+      "vol": 390,
+      "kd": 18
+    },
+    {
+      "kw": "2026 fifa world cup winner prediction",
+      "vol": 260,
+      "kd": 17
+    }
+  ],
+  "top_questions": [
+    {
+      "kw": "where is the world cup 2026",
+      "vol": 12100
+    },
+    {
+      "kw": "when is the world cup 2026",
+      "vol": 8100
+    },
+    {
+      "kw": "when is world cup 2026",
+      "vol": 6600
+    },
+    {
+      "kw": "is messi playing in the world cup 2026",
+      "vol": 4400
+    },
+    {
+      "kw": "where is world cup 2026",
+      "vol": 4400
+    },
+    {
+      "kw": "who will win 2026 world cup predictions",
+      "vol": 210
+    },
+    {
+      "kw": "who will win 2026 fifa world cup predictions",
+      "vol": 70
+    },
+    {
+      "kw": "who is predicted to win the world cup 2026",
+      "vol": 50
+    }
+  ]
+}

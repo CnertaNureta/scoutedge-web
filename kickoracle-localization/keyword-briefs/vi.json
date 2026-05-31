@@ -1,0 +1,75 @@
+{
+  "locale": "vi",
+  "coverage": "semrush_good",
+  "head_term": {
+    "kw": "world cup 2026",
+    "db": "vn",
+    "volume": 49500,
+    "kd": "74",
+    "intent": "信息"
+  },
+  "prediction_term": {
+    "kw": "dự đoán world cup 2026",
+    "volume": null,
+    "kd": null,
+    "intent": null
+  },
+  "by_country": [
+    {
+      "c": "IN",
+      "v": 450000
+    },
+    {
+      "c": "US",
+      "v": 301000
+    },
+    {
+      "c": "PK",
+      "v": 246000
+    },
+    {
+      "c": "UK",
+      "v": 165000
+    },
+    {
+      "c": "CA",
+      "v": 49500
+    },
+    {
+      "c": "VN",
+      "v": 49500
+    },
+    {
+      "c": "其他",
+      "v": 549800
+    }
+  ],
+  "top_related": [
+    {
+      "kw": "2026 fifa world cup",
+      "vol": 60500,
+      "kd": 93
+    },
+    {
+      "kw": "world cup 2026",
+      "vol": 49500,
+      "kd": 74
+    },
+    {
+      "kw": "vòng loại world cup 2026 châu âu",
+      "vol": 40500,
+      "kd": 53
+    },
+    {
+      "kw": "vòng loại world cup 2026",
+      "vol": 22200,
+      "kd": 53
+    },
+    {
+      "kw": "vòng loại world cup 2026 châu á",
+      "vol": 22200,
+      "kd": 49
+    }
+  ],
+  "top_questions": []
+}

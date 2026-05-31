@@ -1,0 +1,20 @@
+{
+  "locale": "zh",
+  "coverage": "websearch_fallback",
+  "head_term": {
+    "kw": "2026世界杯",
+    "db": "cn",
+    "volume": null,
+    "kd": null,
+    "intent": null
+  },
+  "prediction_term": {
+    "kw": "2026世界杯预测",
+    "volume": null,
+    "kd": null,
+    "intent": null
+  },
+  "by_country": null,
+  "top_related": [],
+  "top_questions": []
+}

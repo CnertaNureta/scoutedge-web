@@ -1,0 +1,55 @@
+{
+  "locale": "th",
+  "coverage": "semrush_good",
+  "head_term": {
+    "kw": "ฟุตบอลโลก 2026",
+    "db": "th",
+    "volume": 1900,
+    "kd": "34",
+    "intent": "信息"
+  },
+  "prediction_term": {
+    "kw": "ทำนายฟุตบอลโลก 2026",
+    "volume": null,
+    "kd": null,
+    "intent": null
+  },
+  "by_country": [
+    {
+      "c": "TH",
+      "v": 1900
+    },
+    {
+      "c": "BE",
+      "v": 30
+    },
+    {
+      "c": "US",
+      "v": 20
+    },
+    {
+      "c": "AU",
+      "v": 10
+    },
+    {
+      "c": "CA",
+      "v": 10
+    },
+    {
+      "c": "DE",
+      "v": 10
+    },
+    {
+      "c": "其他",
+      "v": 20
+    }
+  ],
+  "top_related": [
+    {
+      "kw": "ฟุตบอลโลก 2026",
+      "vol": 1900,
+      "kd": 34
+    }
+  ],
+  "top_questions": []
+}

@@ -1,0 +1,36 @@
+{
+  "locale": "hu",
+  "coverage": "semrush_good",
+  "head_term": {
+    "kw": "világbajnokság 2026",
+    "db": "hu",
+    "volume": null,
+    "kd": null,
+    "intent": null
+  },
+  "prediction_term": {
+    "kw": "vb 2026 előrejelzések",
+    "volume": null,
+    "kd": null,
+    "intent": null
+  },
+  "by_country": null,
+  "top_related": [
+    {
+      "kw": "foci vb 2026",
+      "vol": 2900,
+      "kd": 20
+    },
+    {
+      "kw": "2026 foci vb",
+      "vol": 480,
+      "kd": 20
+    },
+    {
+      "kw": "foci vb 2026 helyszín",
+      "vol": 110,
+      "kd": 26
+    }
+  ],
+  "top_questions": []
+}

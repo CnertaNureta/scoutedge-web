@@ -1,0 +1,25 @@
+{
+  "locale": "fa",
+  "coverage": "websearch_fallback",
+  "head_term": {
+    "kw": "جام جهانی 2026",
+    "db": "ir",
+    "volume": null,
+    "kd": "不可用",
+    "intent": "不可用"
+  },
+  "prediction_term": {
+    "kw": "پیش بینی جام جهانی 2026",
+    "volume": null,
+    "kd": "不可用",
+    "intent": "不可用"
+  },
+  "by_country": [
+    {
+      "c": "US",
+      "v": 10
+    }
+  ],
+  "top_related": [],
+  "top_questions": []
+}

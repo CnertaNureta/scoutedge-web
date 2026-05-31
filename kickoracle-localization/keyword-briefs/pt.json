@@ -1,0 +1,96 @@
+{
+  "locale": "pt",
+  "coverage": "semrush_good",
+  "head_term": {
+    "kw": "copa do mundo 2026",
+    "db": "br",
+    "volume": 201000,
+    "kd": "61",
+    "intent": "信息"
+  },
+  "prediction_term": {
+    "kw": "previsões copa do mundo 2026",
+    "volume": null,
+    "kd": null,
+    "intent": null
+  },
+  "by_country": [
+    {
+      "c": "BR",
+      "v": 201000
+    },
+    {
+      "c": "PT",
+      "v": 4400
+    },
+    {
+      "c": "US",
+      "v": 2400
+    },
+    {
+      "c": "FR",
+      "v": 480
+    },
+    {
+      "c": "AO",
+      "v": 390
+    },
+    {
+      "c": "ES",
+      "v": 390
+    },
+    {
+      "c": "其他",
+      "v": 3200
+    }
+  ],
+  "top_related": [
+    {
+      "kw": "copa do mundo 2026",
+      "vol": 201000,
+      "kd": 61
+    },
+    {
+      "kw": "sorteio da copa do mundo 2026",
+      "vol": 60500,
+      "kd": 58
+    },
+    {
+      "kw": "grupos copa do mundo 2026",
+      "vol": 49500,
+      "kd": 50
+    },
+    {
+      "kw": "eliminatórias da copa do mundo 2026",
+      "vol": 33100,
+      "kd": 66
+    },
+    {
+      "kw": "eliminatórias da copa do mundo fifa de 2026",
+      "vol": 33100,
+      "kd": 82
+    }
+  ],
+  "top_questions": [
+    {
+      "kw": "onde sera a copa do mundo 2026",
+      "vol": 8100
+    },
+    {
+      "kw": "onde vai ser a copa do mundo de 2026",
+      "vol": 6600
+    },
+    {
+      "kw": "quando começa a copa do mundo 2026",
+      "vol": 6600
+    },
+    {
+      "kw": "qual a data da copa do mundo de 2026",
+      "vol": 4400
+    },
+    {
+      "kw": "quando vai ser a copa do mundo 2026",
+      "vol": 4400
+    }
+  ]
+}

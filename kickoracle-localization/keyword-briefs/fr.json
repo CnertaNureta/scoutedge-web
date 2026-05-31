@@ -1,0 +1,97 @@
+{
+  "locale": "fr",
+  "coverage": "semrush_good",
+  "head_term": {
+    "kw": "coupe du monde 2026",
+    "db": "fr",
+    "volume": 201000,
+    "kd": "71",
+    "intent": "信息"
+  },
+  "prediction_term": {
+    "kw": "pronostics coupe du monde 2026",
+    "volume": 40,
+    "kd": "不可用",
+    "intent": "不可用"
+  },
+  "by_country": [
+    {
+      "c": "FR",
+      "v": 40
+    },
+    {
+      "c": "BE",
+      "v": 10
+    },
+    {
+      "c": "CA",
+      "v": 10
+    },
+    {
+      "c": "DE",
+      "v": 10
+    },
+    {
+      "c": "AU",
+      "v": 0
+    },
+    {
+      "c": "BR",
+      "v": 0
+    }
+  ],
+  "top_related": [
+    {
+      "kw": "coupe du monde 2026",
+      "vol": 201000,
+      "kd": 71
+    },
+    {
+      "kw": "qualification coupe du monde 2026",
+      "vol": 110000,
+      "kd": 69
+    },
+    {
+      "kw": "tirage au sort coupe du monde 2026",
+      "vol": 60500,
+      "kd": 56
+    },
+    {
+      "kw": "coupe du monde de football 2026",
+      "vol": 49500,
+      "kd": 71
+    },
+    {
+      "kw": "eliminatoire coupe du monde 2026",
+      "vol": 40500,
+      "kd": 55
+    },
+    {
+      "kw": "pronostic coupe du monde 2026",
+      "vol": 320,
+      "kd": 17
+    }
+  ],
+  "top_questions": [
+    {
+      "kw": "combien d'équipe africaine en coupe du monde 2026",
+      "vol": 720
+    },
+    {
+      "kw": "où se déroulera la coupe du monde 2026",
+      "vol": 720
+    },
+    {
+      "kw": "qui est qualifié pour la coupe du monde 2026",
+      "vol": 720
+    },
+    {
+      "kw": "où se déroule la coupe du monde 2026",
+      "vol": 590
+    },
+    {
+      "kw": "où se passe la coupe du monde 2026",
+      "vol": 590
+    }
+  ]
+}

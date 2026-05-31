@@ -1,0 +1,96 @@
+{
+  "locale": "de",
+  "coverage": "semrush_good",
+  "head_term": {
+    "kw": "WM 2026",
+    "db": "de",
+    "volume": 201000,
+    "kd": "69",
+    "intent": "信息"
+  },
+  "prediction_term": {
+    "kw": "WM 2026 Prognosen",
+    "volume": null,
+    "kd": "不可用",
+    "intent": "不可用"
+  },
+  "by_country": [
+    {
+      "c": "DE",
+      "v": 201000
+    },
+    {
+      "c": "AT",
+      "v": 27100
+    },
+    {
+      "c": "CH",
+      "v": 18100
+    },
+    {
+      "c": "IT",
+      "v": 1300
+    },
+    {
+      "c": "ES",
+      "v": 880
+    },
+    {
+      "c": "TR",
+      "v": 720
+    },
+    {
+      "c": "其他",
+      "v": 4900
+    }
+  ],
+  "top_related": [
+    {
+      "kw": "darts wm 2026",
+      "vol": 201000,
+      "kd": 36
+    },
+    {
+      "kw": "wm 2026",
+      "vol": 201000,
+      "kd": 69
+    },
+    {
+      "kw": "dart wm 2026",
+      "vol": 40500,
+      "kd": 35
+    },
+    {
+      "kw": "darts-wm 2026",
+      "vol": 40500,
+      "kd": 35
+    },
+    {
+      "kw": "wm auslosung 2026",
+      "vol": 40500,
+      "kd": 45
+    }
+  ],
+  "top_questions": [
+    {
+      "kw": "wo ist die wm 2026",
+      "vol": 4400
+    },
+    {
+      "kw": "wo findet die wm 2026 statt",
+      "vol": 3600
+    },
+    {
+      "kw": "wann ist die wm 2026",
+      "vol": 2900
+    },
+    {
+      "kw": "wann ist wm 2026",
+      "vol": 2400
+    },
+    {
+      "kw": "wann beginnt die wm 2026",
+      "vol": 1300
+    }
+  ]
+}

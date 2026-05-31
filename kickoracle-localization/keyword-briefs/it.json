@@ -1,0 +1,84 @@
+{
+  "locale": "it",
+  "coverage": "semrush_good",
+  "head_term": {
+    "kw": "mondiali 2026",
+    "db": "it",
+    "volume": 60500,
+    "kd": "52",
+    "intent": "信息"
+  },
+  "prediction_term": {
+    "kw": "pronostici mondiali 2026",
+    "volume": 20,
+    "kd": "不可用",
+    "intent": "不可用"
+  },
+  "by_country": [
+    {
+      "c": "IT",
+      "v": 20
+    },
+    {
+      "c": "DE",
+      "v": 0
+    },
+    {
+      "c": "FR",
+      "v": 0
+    },
+    {
+      "c": "UK",
+      "v": 0
+    }
+  ],
+  "top_related": [
+    {
+      "kw": "qualificazioni mondiali 2026",
+      "vol": 90500,
+      "kd": 55
+    },
+    {
+      "kw": "mondiali 2026",
+      "vol": 60500,
+      "kd": 52
+    },
+    {
+      "kw": "qualificazioni mondiali 2026 partite",
+      "vol": 40500,
+      "kd": 54
+    },
+    {
+      "kw": "qualificazioni mondiali 2026 classifica",
+      "vol": 22200,
+      "kd": 55
+    },
+    {
+      "kw": "qualificazioni mondiali 2026 calendario",
+      "vol": 18100,
+      "kd": 48
+    }
+  ],
+  "top_questions": [
+    {
+      "kw": "dove si giocano i mondiali 2026",
+      "vol": 1300
+    },
+    {
+      "kw": "dove si giocheranno i mondiali 2026",
+      "vol": 590
+    },
+    {
+      "kw": "quando iniziano i mondiali 2026",
+      "vol": 590
+    },
+    {
+      "kw": "chi si qualifica ai mondiali 2026",
+      "vol": 390
+    },
+    {
+      "kw": "dove fanno i mondiali 2026",
+      "vol": 390
+    }
+  ]
+}

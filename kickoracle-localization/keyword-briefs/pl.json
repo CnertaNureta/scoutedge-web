@@ -1,0 +1,84 @@
+{
+  "locale": "pl",
+  "coverage": "semrush_good",
+  "head_term": {
+    "kw": "mistrzostwa świata 2026",
+    "db": "pl",
+    "volume": 12100,
+    "kd": "33",
+    "intent": "信息"
+  },
+  "prediction_term": {
+    "kw": "typy mistrzostw świata 2026",
+    "volume": null,
+    "kd": null,
+    "intent": null
+  },
+  "by_country": [
+    {
+      "c": "PL",
+      "v": 12100
+    },
+    {
+      "c": "DE",
+      "v": 260
+    },
+    {
+      "c": "UK",
+      "v": 170
+    },
+    {
+      "c": "NL",
+      "v": 90
+    },
+    {
+      "c": "US",
+      "v": 70
+    },
+    {
+      "c": "AU",
+      "v": 20
+    },
+    {
+      "c": "其他",
+      "v": 140
+    }
+  ],
+  "top_related": [
+    {
+      "kw": "mistrzostwa świata 2026",
+      "vol": 12100,
+      "kd": 33
+    },
+    {
+      "kw": "mistrzostwa świata w piłce nożnej 2026",
+      "vol": 12100,
+      "kd": 29
+    },
+    {
+      "kw": "mistrzostwa świata 2026 eliminacje",
+      "vol": 6600,
+      "kd": 43
+    },
+    {
+      "kw": "mistrzostwa świata w siatkówce 2026",
+      "vol": 2900,
+      "kd": 29
+    },
+    {
+      "kw": "dart mistrzostwa świata 2026",
+      "vol": 1300,
+      "kd": 23
+    }
+  ],
+  "top_questions": [
+    {
+      "kw": "gdzie będą mistrzostwa świata w piłce nożnej 2026",
+      "vol": 320
+    },
+    {
+      "kw": "gdzie będą mistrzostwa świata 2026",
+      "vol": 260
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "locale": "ko",
+  "coverage": "semrush_good",
+  "head_term": {
+    "kw": "2026 월드컵",
+    "db": "kr",
+    "volume": null,
+    "kd": null,
+    "intent": null
+  },
+  "prediction_term": {
+    "kw": "2026 월드컵 예측",
+    "volume": null,
+    "kd": null,
+    "intent": null
+  },
+  "by_country": null,
+  "top_related": [
+    {
+      "kw": "2026 월드컵",
+      "vol": 12100,
+      "kd": 35
+    },
+    {
+      "kw": "2026 년 fifa 월드컵",
+      "vol": 9900,
+      "kd": 39
+    },
+    {
+      "kw": "2026 월드컵 아시아 예선 순위",
+      "vol": 2900,
+      "kd": 41
+    },
+    {
+      "kw": "2026 월드컵 아시아 최종예선",
+      "vol": 2400,
+      "kd": 44
+    },
+    {
+      "kw": "2026 월드컵 예선 일정",
+      "vol": 2400,
+      "kd": 44
+    }
+  ],
+  "top_questions": []
+}

@@ -1,0 +1,41 @@
+{
+  "locale": "ru",
+  "coverage": "semrush_good",
+  "head_term": {
+    "kw": "чемпионат мира 2026",
+    "db": "ru",
+    "volume": null,
+    "kd": "全球搜索量",
+    "intent": null
+  },
+  "prediction_term": {
+    "kw": "прогнозы чемпионат мира 2026",
+    "volume": null,
+    "kd": null,
+    "intent": null
+  },
+  "by_country": [],
+  "top_related": [
+    {
+      "kw": "чемпионат мира по футболу 2026",
+      "vol": 880,
+      "kd": 37
+    },
+    {
+      "kw": "чм по футболу 2026",
+      "vol": 140,
+      "kd": 41
+    },
+    {
+      "kw": "чемпионат мира по футболу 2026 города",
+      "vol": 70,
+      "kd": 20
+    },
+    {
+      "kw": "2026 чемпионат мира по футболу",
+      "vol": 40,
+      "kd": 36
+    }
+  ],
+  "top_questions": []
+}

@@ -1,0 +1,72 @@
+{
+  "locale": "id",
+  "coverage": "semrush_good",
+  "head_term": {
+    "kw": "piala dunia 2026",
+    "db": "id",
+    "volume": 110000,
+    "kd": "37",
+    "intent": "信息,交易"
+  },
+  "prediction_term": {
+    "kw": "prediksi piala dunia 2026",
+    "volume": null,
+    "kd": "不可用",
+    "intent": "不可用"
+  },
+  "by_country": [
+    {
+      "c": "UK",
+      "v": 10
+    },
+    {
+      "c": "US",
+      "v": 10
+    },
+    {
+      "c": "AU",
+      "v": 0
+    },
+    {
+      "c": "BR",
+      "v": 0
+    }
+  ],
+  "top_related": [
+    {
+      "kw": "jadwal kualifikasi piala dunia fifa 2026",
+      "vol": 135000,
+      "kd": 44
+    },
+    {
+      "kw": "klasemen kualifikasi piala dunia fifa 2026",
+      "vol": 135000,
+      "kd": 65
+    },
+    {
+      "kw": "piala dunia 2026",
+      "vol": 110000,
+      "kd": 37
+    },
+    {
+      "kw": "kualifikasi piala dunia 2026",
+      "vol": 90500,
+      "kd": 47
+    },
+    {
+      "kw": "kualifikasi piala dunia 2026 zona asia",
+      "vol": 74000,
+      "kd": 43
+    }
+  ],
+  "top_questions": [
+    {
+      "kw": "kapan piala dunia 2026",
+      "vol": 22200
+    },
+    {
+      "kw": "kapan piala dunia 2026 dimulai",
+      "vol": 1600
+    }
+  ]
+}

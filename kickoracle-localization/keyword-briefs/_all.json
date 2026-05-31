@@ -1,0 +1,1352 @@
+{
+  "en": {
+    "locale": "en",
+    "coverage": "semrush_good",
+    "head_term": {
+      "kw": "world cup 2026",
+      "db": "us",
+      "volume": 301000,
+      "kd": "100",
+      "intent": "导航"
+    },
+    "prediction_term": {
+      "kw": "world cup 2026 predictions",
+      "volume": 590,
+      "kd": "23",
+      "intent": "信息"
+    },
+    "by_country": [
+      {
+        "c": "US",
+        "v": 590
+      },
+      {
+        "c": "UK",
+        "v": 320
+      },
+      {
+        "c": "CA",
+        "v": 110
+      },
+      {
+        "c": "AU",
+        "v": 70
+      },
+      {
+        "c": "FR",
+        "v": 50
+      },
+      {
+        "c": "NL",
+        "v": 50
+      },
+      {
+        "c": "其他",
+        "v": 190
+      }
+    ],
+    "top_related": [
+      {
+        "kw": "world cup 2026",
+        "vol": 301000,
+        "kd": 100
+      },
+      {
+        "kw": "fifa world cup 2026",
+        "vol": 201000,
+        "kd": 99
+      },
+      {
+        "kw": "world cup 2026 tickets",
+        "vol": 90500,
+        "kd": 40
+      },
+      {
+        "kw": "2026 world cup",
+        "vol": 74000,
+        "kd": 89
+      },
+      {
+        "kw": "fifa world cup 2026 tickets",
+        "vol": 60500,
+        "kd": 71
+      },
+      {
+        "kw": "2026 world cup predictions",
+        "vol": 720,
+        "kd": 29
+      },
+      {
+        "kw": "world cup 2026 predictions",
+        "vol": 590,
+        "kd": 23
+      },
+      {
+        "kw": "2026 fifa world cup predictions",
+        "vol": 390,
+        "kd": 24
+      },
+      {
+        "kw": "world cup 2026 prediction",
+        "vol": 390,
+        "kd": 18
+      },
+      {
+        "kw": "2026 fifa world cup winner prediction",
+        "vol": 260,
+        "kd": 17
+      }
+    ],
+    "top_questions": [
+      {
+        "kw": "where is the world cup 2026",
+        "vol": 12100
+      },
+      {
+        "kw": "when is the world cup 2026",
+        "vol": 8100
+      },
+      {
+        "kw": "when is world cup 2026",
+        "vol": 6600
+      },
+      {
+        "kw": "is messi playing in the world cup 2026",
+        "vol": 4400
+      },
+      {
+        "kw": "where is world cup 2026",
+        "vol": 4400
+      },
+      {
+        "kw": "who will win 2026 world cup predictions",
+        "vol": 210
+      },
+      {
+        "kw": "who will win 2026 fifa world cup predictions",
+        "vol": 70
+      },
+      {
+        "kw": "who is predicted to win the world cup 2026",
+        "vol": 50
+      }
+    ]
+  },
+  "ar": {
+    "locale": "ar",
+    "coverage": "semrush_good",
+    "head_term": {
+      "kw": "كأس العالم 2026",
+      "db": "sa",
+      "volume": null,
+      "kd": "全球搜索量",
+      "intent": null
+    },
+    "prediction_term": {
+      "kw": "توقعات كأس العالم 2026",
+      "volume": null,
+      "kd": "不可用",
+      "intent": "不可用"
+    },
+    "by_country": [
+      {
+        "c": "FR",
+        "v": 30
+      },
+      {
+        "c": "IL",
+        "v": 30
+      },
+      {
+        "c": "US",
+        "v": 10
+      },
+      {
+        "c": "AU",
+        "v": 0
+      },
+      {
+        "c": "BR",
+        "v": 0
+      }
+    ],
+    "top_related": [
+      {
+        "kw": "كأس العالم 2026",
+        "vol": 18100,
+        "kd": 38
+      },
+      {
+        "kw": "قرعة كاس العالم 2026",
+        "vol": 9900,
+        "kd": 39
+      },
+      {
+        "kw": "تصفيات كأس العالم 2026 آسيا",
+        "vol": 8100,
+        "kd": 32
+      },
+      {
+        "kw": "تصفيات كأس العالم 2026",
+        "vol": 4400,
+        "kd": 29
+      },
+      {
+        "kw": "متى كاس العالم 2026",
+        "vol": 2900,
+        "kd": 31
+      },
+      {
+        "kw": "مونديال 2026",
+        "vol": 480,
+        "kd": 30
+      }
+    ],
+    "top_questions": [
+      {
+        "kw": "متى كاس العالم 2026",
+        "vol": 2900
+      }
+    ]
+  },
+  "de": {
+    "locale": "de",
+    "coverage": "semrush_good",
+    "head_term": {
+      "kw": "WM 2026",
+      "db": "de",
+      "volume": 201000,
+      "kd": "69",
+      "intent": "信息"
+    },
+    "prediction_term": {
+      "kw": "WM 2026 Prognosen",
+      "volume": null,
+      "kd": "不可用",
+      "intent": "不可用"
+    },
+    "by_country": [
+      {
+        "c": "DE",
+        "v": 201000
+      },
+      {
+        "c": "AT",
+        "v": 27100
+      },
+      {
+        "c": "CH",
+        "v": 18100
+      },
+      {
+        "c": "IT",
+        "v": 1300
+      },
+      {
+        "c": "ES",
+        "v": 880
+      },
+      {
+        "c": "TR",
+        "v": 720
+      },
+      {
+        "c": "其他",
+        "v": 4900
+      }
+    ],
+    "top_related": [
+      {
+        "kw": "darts wm 2026",
+        "vol": 201000,
+        "kd": 36
+      },
+      {
+        "kw": "wm 2026",
+        "vol": 201000,
+        "kd": 69
+      },
+      {
+        "kw": "dart wm 2026",
+        "vol": 40500,
+        "kd": 35
+      },
+      {
+        "kw": "darts-wm 2026",
+        "vol": 40500,
+        "kd": 35
+      },
+      {
+        "kw": "wm auslosung 2026",
+        "vol": 40500,
+        "kd": 45
+      }
+    ],
+    "top_questions": [
+      {
+        "kw": "wo ist die wm 2026",
+        "vol": 4400
+      },
+      {
+        "kw": "wo findet die wm 2026 statt",
+        "vol": 3600
+      },
+      {
+        "kw": "wann ist die wm 2026",
+        "vol": 2900
+      },
+      {
+        "kw": "wann ist wm 2026",
+        "vol": 2400
+      },
+      {
+        "kw": "wann beginnt die wm 2026",
+        "vol": 1300
+      }
+    ]
+  },
+  "es": {
+    "locale": "es",
+    "coverage": "semrush_good",
+    "head_term": {
+      "kw": "mundial 2026",
+      "db": "mx",
+      "volume": 135000,
+      "kd": "60",
+      "intent": "信息,交易"
+    },
+    "prediction_term": {
+      "kw": "predicciones mundial 2026",
+      "volume": null,
+      "kd": "不可用",
+      "intent": "不可用"
+    },
+    "by_country": [
+      {
+        "c": "ES",
+        "v": 170
+      },
+      {
+        "c": "IT",
+        "v": 140
+      },
+      {
+        "c": "US",
+        "v": 70
+      },
+      {
+        "c": "FR",
+        "v": 20
+      },
+      {
+        "c": "NL",
+        "v": 20
+      },
+      {
+        "c": "其他",
+        "v": 40
+      }
+    ],
+    "top_related": [
+      {
+        "kw": "mundial 2026",
+        "vol": 135000,
+        "kd": 60
+      },
+      {
+        "kw": "sorteo mundial 2026",
+        "vol": 90500,
+        "kd": 44
+      },
+      {
+        "kw": "grupos mundial 2026",
+        "vol": 49500,
+        "kd": 51
+      },
+      {
+        "kw": "boletos mundial 2026",
+        "vol": 40500,
+        "kd": 47
+      },
+      {
+        "kw": "cuando empieza el mundial 2026",
+        "vol": 27100,
+        "kd": 48
+      },
+      {
+        "kw": "prediccion mundial 2026",
+        "vol": 880,
+        "kd": 35
+      }
+    ],
+    "top_questions": [
+      {
+        "kw": "cuándo empieza el mundial 2026",
+        "vol": 1600
+      }
+    ]
+  },
+  "fa": {
+    "locale": "fa",
+    "coverage": "websearch_fallback",
+    "head_term": {
+      "kw": "جام جهانی 2026",
+      "db": "ir",
+      "volume": null,
+      "kd": "不可用",
+      "intent": "不可用"
+    },
+    "prediction_term": {
+      "kw": "پیش بینی جام جهانی 2026",
+      "volume": null,
+      "kd": "不可用",
+      "intent": "不可用"
+    },
+    "by_country": [
+      {
+        "c": "US",
+        "v": 10
+      }
+    ],
+    "top_related": [],
+    "top_questions": []
+  },
+  "fr": {
+    "locale": "fr",
+    "coverage": "semrush_good",
+    "head_term": {
+      "kw": "coupe du monde 2026",
+      "db": "fr",
+      "volume": 201000,
+      "kd": "71",
+      "intent": "信息"
+    },
+    "prediction_term": {
+      "kw": "pronostics coupe du monde 2026",
+      "volume": 40,
+      "kd": "不可用",
+      "intent": "不可用"
+    },
+    "by_country": [
+      {
+        "c": "FR",
+        "v": 40
+      },
+      {
+        "c": "BE",
+        "v": 10
+      },
+      {
+        "c": "CA",
+        "v": 10
+      },
+      {
+        "c": "DE",
+        "v": 10
+      },
+      {
+        "c": "AU",
+        "v": 0
+      },
+      {
+        "c": "BR",
+        "v": 0
+      }
+    ],
+    "top_related": [
+      {
+        "kw": "coupe du monde 2026",
+        "vol": 201000,
+        "kd": 71
+      },
+      {
+        "kw": "qualification coupe du monde 2026",
+        "vol": 110000,
+        "kd": 69
+      },
+      {
+        "kw": "tirage au sort coupe du monde 2026",
+        "vol": 60500,
+        "kd": 56
+      },
+      {
+        "kw": "coupe du monde de football 2026",
+        "vol": 49500,
+        "kd": 71
+      },
+      {
+        "kw": "eliminatoire coupe du monde 2026",
+        "vol": 40500,
+        "kd": 55
+      },
+      {
+        "kw": "pronostic coupe du monde 2026",
+        "vol": 320,
+        "kd": 17
+      }
+    ],
+    "top_questions": [
+      {
+        "kw": "combien d'équipe africaine en coupe du monde 2026",
+        "vol": 720
+      },
+      {
+        "kw": "où se déroulera la coupe du monde 2026",
+        "vol": 720
+      },
+      {
+        "kw": "qui est qualifié pour la coupe du monde 2026",
+        "vol": 720
+      },
+      {
+        "kw": "où se déroule la coupe du monde 2026",
+        "vol": 590
+      },
+      {
+        "kw": "où se passe la coupe du monde 2026",
+        "vol": 590
+      }
+    ]
+  },
+  "hu": {
+    "locale": "hu",
+    "coverage": "semrush_good",
+    "head_term": {
+      "kw": "világbajnokság 2026",
+      "db": "hu",
+      "volume": null,
+      "kd": null,
+      "intent": null
+    },
+    "prediction_term": {
+      "kw": "vb 2026 előrejelzések",
+      "volume": null,
+      "kd": null,
+      "intent": null
+    },
+    "by_country": null,
+    "top_related": [
+      {
+        "kw": "foci vb 2026",
+        "vol": 2900,
+        "kd": 20
+      },
+      {
+        "kw": "2026 foci vb",
+        "vol": 480,
+        "kd": 20
+      },
+      {
+        "kw": "foci vb 2026 helyszín",
+        "vol": 110,
+        "kd": 26
+      }
+    ],
+    "top_questions": []
+  },
+  "id": {
+    "locale": "id",
+    "coverage": "semrush_good",
+    "head_term": {
+      "kw": "piala dunia 2026",
+      "db": "id",
+      "volume": 110000,
+      "kd": "37",
+      "intent": "信息,交易"
+    },
+    "prediction_term": {
+      "kw": "prediksi piala dunia 2026",
+      "volume": null,
+      "kd": "不可用",
+      "intent": "不可用"
+    },
+    "by_country": [
+      {
+        "c": "UK",
+        "v": 10
+      },
+      {
+        "c": "US",
+        "v": 10
+      },
+      {
+        "c": "AU",
+        "v": 0
+      },
+      {
+        "c": "BR",
+        "v": 0
+      }
+    ],
+    "top_related": [
+      {
+        "kw": "jadwal kualifikasi piala dunia fifa 2026",
+        "vol": 135000,
+        "kd": 44
+      },
+      {
+        "kw": "klasemen kualifikasi piala dunia fifa 2026",
+        "vol": 135000,
+        "kd": 65
+      },
+      {
+        "kw": "piala dunia 2026",
+        "vol": 110000,
+        "kd": 37
+      },
+      {
+        "kw": "kualifikasi piala dunia 2026",
+        "vol": 90500,
+        "kd": 47
+      },
+      {
+        "kw": "kualifikasi piala dunia 2026 zona asia",
+        "vol": 74000,
+        "kd": 43
+      }
+    ],
+    "top_questions": [
+      {
+        "kw": "kapan piala dunia 2026",
+        "vol": 22200
+      },
+      {
+        "kw": "kapan piala dunia 2026 dimulai",
+        "vol": 1600
+      }
+    ]
+  },
+  "it": {
+    "locale": "it",
+    "coverage": "semrush_good",
+    "head_term": {
+      "kw": "mondiali 2026",
+      "db": "it",
+      "volume": 60500,
+      "kd": "52",
+      "intent": "信息"
+    },
+    "prediction_term": {
+      "kw": "pronostici mondiali 2026",
+      "volume": 20,
+      "kd": "不可用",
+      "intent": "不可用"
+    },
+    "by_country": [
+      {
+        "c": "IT",
+        "v": 20
+      },
+      {
+        "c": "DE",
+        "v": 0
+      },
+      {
+        "c": "FR",
+        "v": 0
+      },
+      {
+        "c": "UK",
+        "v": 0
+      }
+    ],
+    "top_related": [
+      {
+        "kw": "qualificazioni mondiali 2026",
+        "vol": 90500,
+        "kd": 55
+      },
+      {
+        "kw": "mondiali 2026",
+        "vol": 60500,
+        "kd": 52
+      },
+      {
+        "kw": "qualificazioni mondiali 2026 partite",
+        "vol": 40500,
+        "kd": 54
+      },
+      {
+        "kw": "qualificazioni mondiali 2026 classifica",
+        "vol": 22200,
+        "kd": 55
+      },
+      {
+        "kw": "qualificazioni mondiali 2026 calendario",
+        "vol": 18100,
+        "kd": 48
+      }
+    ],
+    "top_questions": [
+      {
+        "kw": "dove si giocano i mondiali 2026",
+        "vol": 1300
+      },
+      {
+        "kw": "dove si giocheranno i mondiali 2026",
+        "vol": 590
+      },
+      {
+        "kw": "quando iniziano i mondiali 2026",
+        "vol": 590
+      },
+      {
+        "kw": "chi si qualifica ai mondiali 2026",
+        "vol": 390
+      },
+      {
+        "kw": "dove fanno i mondiali 2026",
+        "vol": 390
+      }
+    ]
+  },
+  "ja": {
+    "locale": "ja",
+    "coverage": "semrush_good",
+    "head_term": {
+      "kw": "ワールドカップ 2026",
+      "db": "jp",
+      "volume": null,
+      "kd": null,
+      "intent": null
+    },
+    "prediction_term": {
+      "kw": "ワールドカップ2026 予想",
+      "volume": null,
+      "kd": "不可用",
+      "intent": "不可用"
+    },
+    "by_country": [
+      {
+        "c": "US",
+        "v": 30
+      }
+    ],
+    "top_related": [
+      {
+        "kw": "ワールド カップ 2026",
+        "vol": 90500,
+        "kd": 60
+      },
+      {
+        "kw": "2026 ワールド カップ",
+        "vol": 18100,
+        "kd": 60
+      },
+      {
+        "kw": "2026 ワールドカップ",
+        "vol": 8100,
+        "kd": 61
+      },
+      {
+        "kw": "ワールドカップ2026 日本",
+        "vol": 8100,
+        "kd": 52
+      },
+      {
+        "kw": "fifa ワールド カップ 2026",
+        "vol": 2900,
+        "kd": 59
+      }
+    ],
+    "top_questions": [
+      {
+        "kw": "サッカーワールドカップ 2026",
+        "vol": 12100
+      },
+      {
+        "kw": "2026 ワールドカップ",
+        "vol": 8100
+      },
+      {
+        "kw": "2026 サッカーワールドカップ",
+        "vol": 480
+      },
+      {
+        "kw": "ワールド カップ 開催 日",
+        "vol": 390
+      },
+      {
+        "kw": "サッカー 試合 ワールド カップ",
+        "vol": 140
+      }
+    ]
+  },
+  "ko": {
+    "locale": "ko",
+    "coverage": "semrush_good",
+    "head_term": {
+      "kw": "2026 월드컵",
+      "db": "kr",
+      "volume": null,
+      "kd": null,
+      "intent": null
+    },
+    "prediction_term": {
+      "kw": "2026 월드컵 예측",
+      "volume": null,
+      "kd": null,
+      "intent": null
+    },
+    "by_country": null,
+    "top_related": [
+      {
+        "kw": "2026 월드컵",
+        "vol": 12100,
+        "kd": 35
+      },
+      {
+        "kw": "2026 년 fifa 월드컵",
+        "vol": 9900,
+        "kd": 39
+      },
+      {
+        "kw": "2026 월드컵 아시아 예선 순위",
+        "vol": 2900,
+        "kd": 41
+      },
+      {
+        "kw": "2026 월드컵 아시아 최종예선",
+        "vol": 2400,
+        "kd": 44
+      },
+      {
+        "kw": "2026 월드컵 예선 일정",
+        "vol": 2400,
+        "kd": 44
+      }
+    ],
+    "top_questions": []
+  },
+  "nl": {
+    "locale": "nl",
+    "coverage": "semrush_good",
+    "head_term": {
+      "kw": "wk 2026",
+      "db": "nl",
+      "volume": 49500,
+      "kd": "28",
+      "intent": "信息"
+    },
+    "prediction_term": {
+      "kw": "wk 2026 voorspellingen",
+      "volume": null,
+      "kd": "不可用",
+      "intent": "不可用"
+    },
+    "by_country": [
+      {
+        "c": "NL",
+        "v": 49500
+      },
+      {
+        "c": "BE",
+        "v": 6600
+      },
+      {
+        "c": "DE",
+        "v": 480
+      },
+      {
+        "c": "IT",
+        "v": 320
+      },
+      {
+        "c": "MA",
+        "v": 320
+      },
+      {
+        "c": "ES",
+        "v": 260
+      },
+      {
+        "c": "其他",
+        "v": 690
+      }
+    ],
+    "top_related": [
+      {
+        "kw": "wk 2026",
+        "vol": 49500,
+        "kd": 28
+      },
+      {
+        "kw": "wk darts 2026",
+        "vol": 18100,
+        "kd": 35
+      },
+      {
+        "kw": "wk voetbal 2026",
+        "vol": 12100,
+        "kd": 30
+      },
+      {
+        "kw": "wk kwalificatie 2026",
+        "vol": 9900,
+        "kd": 27
+      },
+      {
+        "kw": "loting wk 2026",
+        "vol": 8100,
+        "kd": 36
+      },
+      {
+        "kw": "wk 2026 voorspellen",
+        "vol": 30,
+        "kd": 11
+      }
+    ],
+    "top_questions": [
+      {
+        "kw": "wanneer wk 2026",
+        "vol": 1300
+      }
+    ]
+  },
+  "pl": {
+    "locale": "pl",
+    "coverage": "semrush_good",
+    "head_term": {
+      "kw": "mistrzostwa świata 2026",
+      "db": "pl",
+      "volume": 12100,
+      "kd": "33",
+      "intent": "信息"
+    },
+    "prediction_term": {
+      "kw": "typy mistrzostw świata 2026",
+      "volume": null,
+      "kd": null,
+      "intent": null
+    },
+    "by_country": [
+      {
+        "c": "PL",
+        "v": 12100
+      },
+      {
+        "c": "DE",
+        "v": 260
+      },
+      {
+        "c": "UK",
+        "v": 170
+      },
+      {
+        "c": "NL",
+        "v": 90
+      },
+      {
+        "c": "US",
+        "v": 70
+      },
+      {
+        "c": "AU",
+        "v": 20
+      },
+      {
+        "c": "其他",
+        "v": 140
+      }
+    ],
+    "top_related": [
+      {
+        "kw": "mistrzostwa świata 2026",
+        "vol": 12100,
+        "kd": 33
+      },
+      {
+        "kw": "mistrzostwa świata w piłce nożnej 2026",
+        "vol": 12100,
+        "kd": 29
+      },
+      {
+        "kw": "mistrzostwa świata 2026 eliminacje",
+        "vol": 6600,
+        "kd": 43
+      },
+      {
+        "kw": "mistrzostwa świata w siatkówce 2026",
+        "vol": 2900,
+        "kd": 29
+      },
+      {
+        "kw": "dart mistrzostwa świata 2026",
+        "vol": 1300,
+        "kd": 23
+      }
+    ],
+    "top_questions": [
+      {
+        "kw": "gdzie będą mistrzostwa świata w piłce nożnej 2026",
+        "vol": 320
+      },
+      {
+        "kw": "gdzie będą mistrzostwa świata 2026",
+        "vol": 260
+      }
+    ]
+  },
+  "pt": {
+    "locale": "pt",
+    "coverage": "semrush_good",
+    "head_term": {
+      "kw": "copa do mundo 2026",
+      "db": "br",
+      "volume": 201000,
+      "kd": "61",
+      "intent": "信息"
+    },
+    "prediction_term": {
+      "kw": "previsões copa do mundo 2026",
+      "volume": null,
+      "kd": null,
+      "intent": null
+    },
+    "by_country": [
+      {
+        "c": "BR",
+        "v": 201000
+      },
+      {
+        "c": "PT",
+        "v": 4400
+      },
+      {
+        "c": "US",
+        "v": 2400
+      },
+      {
+        "c": "FR",
+        "v": 480
+      },
+      {
+        "c": "AO",
+        "v": 390
+      },
+      {
+        "c": "ES",
+        "v": 390
+      },
+      {
+        "c": "其他",
+        "v": 3200
+      }
+    ],
+    "top_related": [
+      {
+        "kw": "copa do mundo 2026",
+        "vol": 201000,
+        "kd": 61
+      },
+      {
+        "kw": "sorteio da copa do mundo 2026",
+        "vol": 60500,
+        "kd": 58
+      },
+      {
+        "kw": "grupos copa do mundo 2026",
+        "vol": 49500,
+        "kd": 50
+      },
+      {
+        "kw": "eliminatórias da copa do mundo 2026",
+        "vol": 33100,
+        "kd": 66
+      },
+      {
+        "kw": "eliminatórias da copa do mundo fifa de 2026",
+        "vol": 33100,
+        "kd": 82
+      }
+    ],
+    "top_questions": [
+      {
+        "kw": "onde sera a copa do mundo 2026",
+        "vol": 8100
+      },
+      {
+        "kw": "onde vai ser a copa do mundo de 2026",
+        "vol": 6600
+      },
+      {
+        "kw": "quando começa a copa do mundo 2026",
+        "vol": 6600
+      },
+      {
+        "kw": "qual a data da copa do mundo de 2026",
+        "vol": 4400
+      },
+      {
+        "kw": "quando vai ser a copa do mundo 2026",
+        "vol": 4400
+      }
+    ]
+  },
+  "ru": {
+    "locale": "ru",
+    "coverage": "semrush_good",
+    "head_term": {
+      "kw": "чемпионат мира 2026",
+      "db": "ru",
+      "volume": null,
+      "kd": "全球搜索量",
+      "intent": null
+    },
+    "prediction_term": {
+      "kw": "прогнозы чемпионат мира 2026",
+      "volume": null,
+      "kd": null,
+      "intent": null
+    },
+    "by_country": [],
+    "top_related": [
+      {
+        "kw": "чемпионат мира по футболу 2026",
+        "vol": 880,
+        "kd": 37
+      },
+      {
+        "kw": "чм по футболу 2026",
+        "vol": 140,
+        "kd": 41
+      },
+      {
+        "kw": "чемпионат мира по футболу 2026 города",
+        "vol": 70,
+        "kd": 20
+      },
+      {
+        "kw": "2026 чемпионат мира по футболу",
+        "vol": 40,
+        "kd": 36
+      }
+    ],
+    "top_questions": []
+  },
+  "th": {
+    "locale": "th",
+    "coverage": "semrush_good",
+    "head_term": {
+      "kw": "ฟุตบอลโลก 2026",
+      "db": "th",
+      "volume": 1900,
+      "kd": "34",
+      "intent": "信息"
+    },
+    "prediction_term": {
+      "kw": "ทำนายฟุตบอลโลก 2026",
+      "volume": null,
+      "kd": null,
+      "intent": null
+    },
+    "by_country": [
+      {
+        "c": "TH",
+        "v": 1900
+      },
+      {
+        "c": "BE",
+        "v": 30
+      },
+      {
+        "c": "US",
+        "v": 20
+      },
+      {
+        "c": "AU",
+        "v": 10
+      },
+      {
+        "c": "CA",
+        "v": 10
+      },
+      {
+        "c": "DE",
+        "v": 10
+      },
+      {
+        "c": "其他",
+        "v": 20
+      }
+    ],
+    "top_related": [
+      {
+        "kw": "ฟุตบอลโลก 2026",
+        "vol": 1900,
+        "kd": 34
+      }
+    ],
+    "top_questions": []
+  },
+  "tr": {
+    "locale": "tr",
+    "coverage": "semrush_good",
+    "head_term": {
+      "kw": "2026 dünya kupası",
+      "db": "tr",
+      "volume": 14800,
+      "kd": "35",
+      "intent": "信息"
+    },
+    "prediction_term": {
+      "kw": "2026 dünya kupası tahminleri",
+      "volume": null,
+      "kd": null,
+      "intent": null
+    },
+    "by_country": [
+      {
+        "c": "TR",
+        "v": 14800
+      },
+      {
+        "c": "DE",
+        "v": 210
+      },
+      {
+        "c": "US",
+        "v": 70
+      },
+      {
+        "c": "FR",
+        "v": 40
+      },
+      {
+        "c": "NL",
+        "v": 40
+      },
+      {
+        "c": "AU",
+        "v": 20
+      },
+      {
+        "c": "其他",
+        "v": 180
+      }
+    ],
+    "top_related": [
+      {
+        "kw": "2026 dünya kupası",
+        "vol": 14800,
+        "kd": 35
+      },
+      {
+        "kw": "2026 dünya kupası elemeleri",
+        "vol": 14800,
+        "kd": 38
+      },
+      {
+        "kw": "dünya kupası 2026",
+        "vol": 12100,
+        "kd": 34
+      },
+      {
+        "kw": "2026 dünya kupası nerede",
+        "vol": 9900,
+        "kd": 29
+      },
+      {
+        "kw": "2026 fifa dünya kupası",
+        "vol": 5400,
+        "kd": 33
+      }
+    ],
+    "top_questions": []
+  },
+  "vi": {
+    "locale": "vi",
+    "coverage": "semrush_good",
+    "head_term": {
+      "kw": "world cup 2026",
+      "db": "vn",
+      "volume": 49500,
+      "kd": "74",
+      "intent": "信息"
+    },
+    "prediction_term": {
+      "kw": "dự đoán world cup 2026",
+      "volume": null,
+      "kd": null,
+      "intent": null
+    },
+    "by_country": [
+      {
+        "c": "IN",
+        "v": 450000
+      },
+      {
+        "c": "US",
+        "v": 301000
+      },
+      {
+        "c": "PK",
+        "v": 246000
+      },
+      {
+        "c": "UK",
+        "v": 165000
+      },
+      {
+        "c": "CA",
+        "v": 49500
+      },
+      {
+        "c": "VN",
+        "v": 49500
+      },
+      {
+        "c": "其他",
+        "v": 549800
+      }
+    ],
+    "top_related": [
+      {
+        "kw": "2026 fifa world cup",
+        "vol": 60500,
+        "kd": 93
+      },
+      {
+        "kw": "world cup 2026",
+        "vol": 49500,
+        "kd": 74
+      },
+      {
+        "kw": "vòng loại world cup 2026 châu âu",
+        "vol": 40500,
+        "kd": 53
+      },
+      {
+        "kw": "vòng loại world cup 2026",
+        "vol": 22200,
+        "kd": 53
+      },
+      {
+        "kw": "vòng loại world cup 2026 châu á",
+        "vol": 22200,
+        "kd": 49
+      }
+    ],
+    "top_questions": []
+  },
+  "zh": {
+    "locale": "zh",
+    "coverage": "websearch_fallback",
+    "head_term": {
+      "kw": "2026世界杯",
+      "db": "cn",
+      "volume": null,
+      "kd": null,
+      "intent": null
+    },
+    "prediction_term": {
+      "kw": "2026世界杯预测",
+      "volume": null,
+      "kd": null,
+      "intent": null
+    },
+    "by_country": null,
+    "top_related": [],
+    "top_questions": []
+  }
+}

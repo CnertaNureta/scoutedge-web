@@ -1,0 +1,81 @@
+{
+  "locale": "es",
+  "coverage": "semrush_good",
+  "head_term": {
+    "kw": "mundial 2026",
+    "db": "mx",
+    "volume": 135000,
+    "kd": "60",
+    "intent": "信息,交易"
+  },
+  "prediction_term": {
+    "kw": "predicciones mundial 2026",
+    "volume": null,
+    "kd": "不可用",
+    "intent": "不可用"
+  },
+  "by_country": [
+    {
+      "c": "ES",
+      "v": 170
+    },
+    {
+      "c": "IT",
+      "v": 140
+    },
+    {
+      "c": "US",
+      "v": 70
+    },
+    {
+      "c": "FR",
+      "v": 20
+    },
+    {
+      "c": "NL",
+      "v": 20
+    },
+    {
+      "c": "其他",
+      "v": 40
+    }
+  ],
+  "top_related": [
+    {
+      "kw": "mundial 2026",
+      "vol": 135000,
+      "kd": 60
+    },
+    {
+      "kw": "sorteo mundial 2026",
+      "vol": 90500,
+      "kd": 44
+    },
+    {
+      "kw": "grupos mundial 2026",
+      "vol": 49500,
+      "kd": 51
+    },
+    {
+      "kw": "boletos mundial 2026",
+      "vol": 40500,
+      "kd": 47
+    },
+    {
+      "kw": "cuando empieza el mundial 2026",
+      "vol": 27100,
+      "kd": 48
+    },
+    {
+      "kw": "prediccion mundial 2026",
+      "vol": 880,
+      "kd": 35
+    }
+  ],
+  "top_questions": [
+    {
+      "kw": "cuándo empieza el mundial 2026",
+      "vol": 1600
+    }
+  ]
+}

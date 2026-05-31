@@ -1,0 +1,85 @@
+{
+  "locale": "nl",
+  "coverage": "semrush_good",
+  "head_term": {
+    "kw": "wk 2026",
+    "db": "nl",
+    "volume": 49500,
+    "kd": "28",
+    "intent": "信息"
+  },
+  "prediction_term": {
+    "kw": "wk 2026 voorspellingen",
+    "volume": null,
+    "kd": "不可用",
+    "intent": "不可用"
+  },
+  "by_country": [
+    {
+      "c": "NL",
+      "v": 49500
+    },
+    {
+      "c": "BE",
+      "v": 6600
+    },
+    {
+      "c": "DE",
+      "v": 480
+    },
+    {
+      "c": "IT",
+      "v": 320
+    },
+    {
+      "c": "MA",
+      "v": 320
+    },
+    {
+      "c": "ES",
+      "v": 260
+    },
+    {
+      "c": "其他",
+      "v": 690
+    }
+  ],
+  "top_related": [
+    {
+      "kw": "wk 2026",
+      "vol": 49500,
+      "kd": 28
+    },
+    {
+      "kw": "wk darts 2026",
+      "vol": 18100,
+      "kd": 35
+    },
+    {
+      "kw": "wk voetbal 2026",
+      "vol": 12100,
+      "kd": 30
+    },
+    {
+      "kw": "wk kwalificatie 2026",
+      "vol": 9900,
+      "kd": 27
+    },
+    {
+      "kw": "loting wk 2026",
+      "vol": 8100,
+      "kd": 36
+    },
+    {
+      "kw": "wk 2026 voorspellen",
+      "vol": 30,
+      "kd": 11
+    }
+  ],
+  "top_questions": [
+    {
+      "kw": "wanneer wk 2026",
+      "vol": 1300
+    }
+  ]
+}

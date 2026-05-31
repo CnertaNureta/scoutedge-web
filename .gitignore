@@ -32,3 +32,8 @@ public/swe-worker-*.js
 
 # dev-time screenshot / diagnostic artifacts (local-only, not versioned)
 artifacts/
+
+# Localization research folder: ignored by default. Curated docs (per-locale
+# *.md, keyword-briefs/, qa-reports/) are force-added; raw Semrush scrape dumps
+# (keyword-data*/) and intermediate patch files (patches*/) stay local-only.
+kickoracle-localization/

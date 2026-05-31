@@ -1,0 +1,75 @@
+{
+  "locale": "tr",
+  "coverage": "semrush_good",
+  "head_term": {
+    "kw": "2026 dünya kupası",
+    "db": "tr",
+    "volume": 14800,
+    "kd": "35",
+    "intent": "信息"
+  },
+  "prediction_term": {
+    "kw": "2026 dünya kupası tahminleri",
+    "volume": null,
+    "kd": null,
+    "intent": null
+  },
+  "by_country": [
+    {
+      "c": "TR",
+      "v": 14800
+    },
+    {
+      "c": "DE",
+      "v": 210
+    },
+    {
+      "c": "US",
+      "v": 70
+    },
+    {
+      "c": "FR",
+      "v": 40
+    },
+    {
+      "c": "NL",
+      "v": 40
+    },
+    {
+      "c": "AU",
+      "v": 20
+    },
+    {
+      "c": "其他",
+      "v": 180
+    }
+  ],
+  "top_related": [
+    {
+      "kw": "2026 dünya kupası",
+      "vol": 14800,
+      "kd": 35
+    },
+    {
+      "kw": "2026 dünya kupası elemeleri",
+      "vol": 14800,
+      "kd": 38
+    },
+    {
+      "kw": "dünya kupası 2026",
+      "vol": 12100,
+      "kd": 34
+    },
+    {
+      "kw": "2026 dünya kupası nerede",
+      "vol": 9900,
+      "kd": 29
+    },
+    {
+      "kw": "2026 fifa dünya kupası",
+      "vol": 5400,
+      "kd": 33
+    }
+  ],
+  "top_questions": []
+}
