@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import fs from 'fs'
 import path from 'path'
@@ -23,20 +24,21 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, group } = await params
+  const t = await getTranslations({ locale, namespace: 'groupDetailPage' })
   const groupKey = group.toUpperCase()
   const teams = getTeamsByGroup(groupKey)
-  if (teams.length === 0) return { title: 'Group Not Found' }
+  if (teams.length === 0) return { title: t('metaGroupNotFound') }
 
-  const teamNames = teams.map((t) => t.name).join(', ')
+  const teamNames = teams.map((team) => team.name).join(', ')
   const seo = GROUP_SEO_META[groupKey]
   const seoTitle = seo?.title?.replace(/ \| KickOracle$/, '') ?? null
 
   return {
-    title: seoTitle ?? `Group ${groupKey} Analysis — World Cup 2026 | ${teamNames}`,
-    description: seo?.description ?? `In-depth AI analysis of World Cup 2026 Group ${groupKey}: ${teamNames}. Squad chemistry, FIFA rankings, tactical profiles, and prediction breakdowns.`,
+    title: seoTitle ?? t('metaTitle', { groupKey, teamNames }),
+    description: seo?.description ?? t('metaDescription', { groupKey, teamNames }),
     openGraph: {
-      title: seo?.ogTitle ?? `World Cup 2026 Group ${groupKey} — AI Analysis & Predictions`,
-      description: `Group ${groupKey}: ${teamNames}. AI-powered squad analysis, chemistry indexes, and match predictions.`,
+      title: seo?.ogTitle ?? t('ogTitle', { groupKey }),
+      description: t('ogDescription', { groupKey, teamNames }),
       type: 'article',
       locale: OG_LOCALES[locale] ?? 'en_US',
       url: canonicalForLocale(locale, `/groups/${group}`),
@@ -44,8 +46,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: `World Cup 2026 Group ${groupKey} | KickOracle`,
-      description: `AI analysis of Group ${groupKey}: ${teamNames}.`,
+      title: t('twitterTitle', { groupKey }),
+      description: t('twitterDescription', { groupKey, teamNames }),
     },
     alternates: buildAlternates(locale, `/groups/${groupKey.toLowerCase()}`),
   }
@@ -60,7 +62,7 @@ function getGroupStats(group: string) {
   return { avgChemistry, avgRanking, totalPlayers, topRanked }
 }
 
-function MatchFixtureCard({ fixture, locale }: { fixture: MatchFixture; locale: string }) {
+function MatchFixtureCard({ fixture, locale, t }: { fixture: MatchFixture; locale: string; t: Awaited<ReturnType<typeof getTranslations>> }) {
   const homeTeam = getTeamBySlug(fixture.homeTeamSlug)
   const awayTeam = getTeamBySlug(fixture.awayTeamSlug)
   if (!homeTeam || !awayTeam) return null
@@ -82,7 +84,7 @@ function MatchFixtureCard({ fixture, locale }: { fixture: MatchFixture; locale: 
         </Link>
         <div className="flex items-center gap-1 shrink-0">
           <span className="font-mono text-xs font-bold text-primary w-8 text-right">{Math.round(fixture.homeWinProb * 100)}%</span>
-          <span className="font-mono text-[10px] text-on-surface-variant px-1">vs</span>
+          <span className="font-mono text-[10px] text-on-surface-variant px-1">{t('vs')}</span>
           <span className="font-mono text-xs font-bold text-primary w-8">{Math.round(fixture.awayWinProb * 100)}%</span>
         </div>
         <Link href={`/teams/${awayTeam.slug}`} className="flex items-center gap-2 group flex-1 min-w-0 justify-end">
@@ -92,28 +94,29 @@ function MatchFixtureCard({ fixture, locale }: { fixture: MatchFixture; locale: 
       </div>
       <div className="mt-2 flex items-center justify-between">
         <span className="font-label text-[10px] text-on-surface-variant">{fixture.venue}, {fixture.city}</span>
-        <span className="font-mono text-[10px] text-on-surface-variant">Draw {Math.round(fixture.drawProb * 100)}%</span>
+        <span className="font-mono text-[10px] text-on-surface-variant">{t('drawProb', { pct: Math.round(fixture.drawProb * 100) })}</span>
       </div>
     </GlassCard>
   )
 }
 
-function getCompetitivenessLabel(avgRanking: number): string {
-  if (avgRanking <= 15) return 'Group of Death'
-  if (avgRanking <= 30) return 'Highly Competitive'
-  if (avgRanking <= 50) return 'Balanced'
-  return 'Open'
+function getCompetitivenessLabel(avgRanking: number, t: Awaited<ReturnType<typeof getTranslations>>): string {
+  if (avgRanking <= 15) return t('competitivenessGroupOfDeath')
+  if (avgRanking <= 30) return t('competitivenessHighlyCompetitive')
+  if (avgRanking <= 50) return t('competitivenessBalanced')
+  return t('competitivenessOpen')
 }
 
 export default async function GroupPage({ params }: PageProps) {
   const { locale, group } = await params
+  const t = await getTranslations('groupDetailPage')
   const groupKey = group.toUpperCase()
   const teams = getTeamsByGroup(groupKey)
   if (teams.length === 0) notFound()
 
   const allGroups = getAllGroups()
   const stats = getGroupStats(groupKey)
-  const competitiveness = getCompetitivenessLabel(stats.avgRanking)
+  const competitiveness = getCompetitivenessLabel(stats.avgRanking, t)
 
   const sortedTeams = [...teams].sort((a, b) => a.fifaRanking - b.fifaRanking)
   const fixtures = getFixturesByGroup(groupKey)
@@ -121,20 +124,20 @@ export default async function GroupPage({ params }: PageProps) {
   const collectionLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `World Cup 2026 Group ${groupKey}`,
-    description: `Analysis of Group ${groupKey} in the 2026 FIFA World Cup featuring ${teams.map((t) => t.name).join(', ')}`,
+    name: t('collectionName', { groupKey }),
+    description: t('collectionDescription', { groupKey, teams: teams.map((team) => team.name).join(', ') }),
     numberOfItems: teams.length,
-    hasPart: teams.map((t) => ({
+    hasPart: teams.map((team) => ({
       '@type': 'SportsTeam',
-      name: t.name,
-      url: `https://kickoracle.com/teams/${t.slug}`,
+      name: team.name,
+      url: `https://kickoracle.com/teams/${team.slug}`,
     })),
   }
 
   const breadcrumbs = breadcrumbJsonLd([
-    { name: 'Home', url: canonicalForLocale(locale, '/') },
-    { name: 'Groups', url: canonicalForLocale(locale, '/groups') },
-    { name: `Group ${groupKey}`, url: canonicalForLocale(locale, `/groups/${groupKey.toLowerCase()}`) },
+    { name: t('breadcrumbHome'), url: canonicalForLocale(locale, '/') },
+    { name: t('breadcrumbGroups'), url: canonicalForLocale(locale, '/groups') },
+    { name: t('groupLabel', { groupKey }), url: canonicalForLocale(locale, `/groups/${groupKey.toLowerCase()}`) },
   ])
 
   const jsonLd = jsonLdGraph([collectionLd, breadcrumbs])
@@ -147,16 +150,16 @@ export default async function GroupPage({ params }: PageProps) {
       />
 
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="max-w-[1440px] mx-auto px-6 pt-6 pb-2">
+      <nav aria-label={t('breadcrumbAriaLabel')} className="max-w-[1440px] mx-auto px-6 pt-6 pb-2">
         <ol className="flex items-center gap-2 font-label text-sm font-bold uppercase tracking-widest">
           <li>
             <Link href="/teams" className="text-on-surface-variant hover:text-primary transition-colors">
-              All Teams
+              {t('allTeams')}
             </Link>
           </li>
           <li className="text-outline-variant" aria-hidden="true">&rarr;</li>
           <li>
-            <span className="text-on-surface" aria-current="page">Group {groupKey}</span>
+            <span className="text-on-surface" aria-current="page">{t('groupLabel', { groupKey })}</span>
           </li>
         </ol>
       </nav>
@@ -167,31 +170,31 @@ export default async function GroupPage({ params }: PageProps) {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl" />
         </div>
         <div className="max-w-[1440px] mx-auto text-center relative">
-          <Badge variant="primary" size="md">World Cup 2026</Badge>
+          <Badge variant="primary" size="md">{t('badge')}</Badge>
           <h1 className="font-headline text-6xl md:text-8xl font-black tracking-tighter uppercase mt-4 mb-2">
-            Group <span className="text-primary">{groupKey}</span>
+            {t('heroTitlePrefix')} <span className="text-primary">{groupKey}</span>
           </h1>
           <p className="text-on-surface-variant text-lg max-w-2xl mx-auto mb-8">
-            {teams.map((t) => `${t.flag} ${t.name}`).join('  ·  ')}
+            {teams.map((team) => `${team.flag} ${team.name}`).join('  ·  ')}
           </p>
 
           {/* Quick Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl mx-auto">
             <GlassCard className="p-4 text-center">
               <p className="font-mono text-2xl font-bold text-primary">{stats.avgRanking}</p>
-              <p className="font-label text-xs text-on-surface-variant uppercase tracking-widest mt-1">Avg FIFA Rank</p>
+              <p className="font-label text-xs text-on-surface-variant uppercase tracking-widest mt-1">{t('avgFifaRank')}</p>
             </GlassCard>
             <GlassCard className="p-4 text-center">
               <p className="font-mono text-2xl font-bold text-primary">{stats.avgChemistry}</p>
-              <p className="font-label text-xs text-on-surface-variant uppercase tracking-widest mt-1">Avg Chemistry</p>
+              <p className="font-label text-xs text-on-surface-variant uppercase tracking-widest mt-1">{t('avgChemistry')}</p>
             </GlassCard>
             <GlassCard className="p-4 text-center">
               <p className="font-mono text-2xl font-bold text-primary">{stats.totalPlayers}</p>
-              <p className="font-label text-xs text-on-surface-variant uppercase tracking-widest mt-1">Total Players</p>
+              <p className="font-label text-xs text-on-surface-variant uppercase tracking-widest mt-1">{t('totalPlayers')}</p>
             </GlassCard>
             <GlassCard className="p-4 text-center">
               <p className="font-mono text-2xl font-bold text-secondary">{competitiveness}</p>
-              <p className="font-label text-xs text-on-surface-variant uppercase tracking-widest mt-1">Difficulty</p>
+              <p className="font-label text-xs text-on-surface-variant uppercase tracking-widest mt-1">{t('difficulty')}</p>
             </GlassCard>
           </div>
         </div>
@@ -201,7 +204,7 @@ export default async function GroupPage({ params }: PageProps) {
       <section className="max-w-[1440px] mx-auto px-6 mb-12">
         <h2 className="font-headline text-2xl font-bold uppercase tracking-tight mb-6 flex items-center gap-3">
           <span className="bg-primary-container text-on-primary-container px-4 py-1 rounded-full font-label text-sm">
-            Standings Preview
+            {t('standingsPreview')}
           </span>
         </h2>
         <GlassCard className="overflow-hidden">
@@ -209,12 +212,12 @@ export default async function GroupPage({ params }: PageProps) {
             <table className="w-full text-left">
               <thead>
                 <tr className="border-b border-white/10">
-                  <th className="font-label text-xs text-on-surface-variant uppercase tracking-widest px-6 py-4">#</th>
-                  <th className="font-label text-xs text-on-surface-variant uppercase tracking-widest px-6 py-4">Team</th>
-                  <th className="font-label text-xs text-on-surface-variant uppercase tracking-widest px-6 py-4 text-center">FIFA Rank</th>
-                  <th className="font-label text-xs text-on-surface-variant uppercase tracking-widest px-6 py-4 text-center hidden sm:table-cell">Confederation</th>
-                  <th className="font-label text-xs text-on-surface-variant uppercase tracking-widest px-6 py-4 text-center hidden md:table-cell">Morale</th>
-                  <th className="font-label text-xs text-on-surface-variant uppercase tracking-widest px-6 py-4 min-w-[160px]">Chemistry</th>
+                  <th className="font-label text-xs text-on-surface-variant uppercase tracking-widest px-6 py-4">{t('columnRank')}</th>
+                  <th className="font-label text-xs text-on-surface-variant uppercase tracking-widest px-6 py-4">{t('columnTeam')}</th>
+                  <th className="font-label text-xs text-on-surface-variant uppercase tracking-widest px-6 py-4 text-center">{t('columnFifaRank')}</th>
+                  <th className="font-label text-xs text-on-surface-variant uppercase tracking-widest px-6 py-4 text-center hidden sm:table-cell">{t('columnConfederation')}</th>
+                  <th className="font-label text-xs text-on-surface-variant uppercase tracking-widest px-6 py-4 text-center hidden md:table-cell">{t('columnMorale')}</th>
+                  <th className="font-label text-xs text-on-surface-variant uppercase tracking-widest px-6 py-4 min-w-[160px]">{t('columnChemistry')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -260,21 +263,25 @@ export default async function GroupPage({ params }: PageProps) {
         <section className="max-w-[1440px] mx-auto px-6 mb-12">
           <h2 className="font-headline text-2xl font-bold uppercase tracking-tight mb-6 flex items-center gap-3">
             <span className="bg-primary-container text-on-primary-container px-4 py-1 rounded-full font-label text-sm">
-              Match Schedule
+              {t('matchSchedule')}
             </span>
           </h2>
           <div className="space-y-3">
-            {(['Match Day 1', 'Match Day 2', 'Match Day 3'] as const).map((round) => {
+            {([
+              ['Match Day 1', t('matchDay1')],
+              ['Match Day 2', t('matchDay2')],
+              ['Match Day 3', t('matchDay3')],
+            ] as const).map(([round, roundLabel]) => {
               const roundFixtures = fixtures.filter((f) => f.round === round)
               if (roundFixtures.length === 0) return null
               return (
                 <div key={round}>
                   <h3 className="font-label text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-3">
-                    {round}
+                    {roundLabel}
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
                     {roundFixtures.map((fixture) => (
-                      <MatchFixtureCard key={`${fixture.homeTeamSlug}-${fixture.awayTeamSlug}`} fixture={fixture} locale={locale} />
+                      <MatchFixtureCard key={`${fixture.homeTeamSlug}-${fixture.awayTeamSlug}`} fixture={fixture} locale={locale} t={t} />
                     ))}
                   </div>
                 </div>
@@ -288,37 +295,39 @@ export default async function GroupPage({ params }: PageProps) {
       <section className="max-w-[1440px] mx-auto px-6 mb-12">
         <h2 className="font-headline text-2xl font-bold uppercase tracking-tight mb-6 flex items-center gap-3">
           <span className="bg-secondary-container text-on-secondary-container px-4 py-1 rounded-full font-label text-sm">
-            Qualification Scenarios
+            {t('qualificationScenarios')}
           </span>
         </h2>
         <GlassCard className="p-6 md:p-8">
           <div className="space-y-4">
             <p className="font-body text-sm text-on-surface-variant">
-              In the 2026 World Cup format, the <strong className="text-on-surface">top 2 teams</strong> from each group advance automatically, plus the <strong className="text-on-surface">best 8 third-placed teams</strong> across all 12 groups.
+              {t.rich('qualificationFormat', {
+                b: (chunks) => <strong className="text-on-surface">{chunks}</strong>,
+              })}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-4 text-center">
-                <p className="font-mono text-2xl font-bold text-green-400">1st–2nd</p>
-                <p className="font-label text-xs text-green-400/80 uppercase tracking-widest mt-1">Auto-Qualify</p>
+                <p className="font-mono text-2xl font-bold text-green-400">{t('rankFirstSecond')}</p>
+                <p className="font-label text-xs text-green-400/80 uppercase tracking-widest mt-1">{t('autoQualify')}</p>
               </div>
               <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-4 text-center">
-                <p className="font-mono text-2xl font-bold text-yellow-400">3rd</p>
-                <p className="font-label text-xs text-yellow-400/80 uppercase tracking-widest mt-1">May Qualify</p>
+                <p className="font-mono text-2xl font-bold text-yellow-400">{t('rankThird')}</p>
+                <p className="font-label text-xs text-yellow-400/80 uppercase tracking-widest mt-1">{t('mayQualify')}</p>
               </div>
               <div className="bg-red-500/10 border border-red-500/20 rounded-lg p-4 text-center">
-                <p className="font-mono text-2xl font-bold text-red-400">4th</p>
-                <p className="font-label text-xs text-red-400/80 uppercase tracking-widest mt-1">Eliminated</p>
+                <p className="font-mono text-2xl font-bold text-red-400">{t('rankFourth')}</p>
+                <p className="font-label text-xs text-red-400/80 uppercase tracking-widest mt-1">{t('eliminated')}</p>
               </div>
             </div>
             <div className="space-y-2 mt-4">
               {sortedTeams.map((team, i) => {
                 const scenario = i === 0
-                  ? 'Favored to top the group. A win on Match Day 1 could seal their path early.'
+                  ? t('scenarioFirst')
                   : i === 1
-                  ? 'Strong contender for automatic qualification. Results against the group favorite are key.'
+                  ? t('scenarioSecond')
                   : i === 2
-                  ? 'Needs at least one upset to have a realistic shot at the knockout round via 3rd place.'
-                  : 'Faces an uphill battle. Must maximize points from every match to avoid early elimination.'
+                  ? t('scenarioThird')
+                  : t('scenarioFourth')
                 return (
                   <div key={team.slug} className="flex items-start gap-3 bg-surface-container-low rounded-lg p-3">
                     <span className="text-xl shrink-0">{team.flag}</span>
@@ -327,7 +336,7 @@ export default async function GroupPage({ params }: PageProps) {
                       <span className={`ml-2 inline-flex px-2 py-0.5 rounded-full font-label text-[10px] font-bold uppercase tracking-widest ${
                         i < 2 ? 'bg-green-500/20 text-green-400' : i === 2 ? 'bg-yellow-500/20 text-yellow-400' : 'bg-red-500/20 text-red-400'
                       }`}>
-                        #{i + 1} Projected
+                        {t('projectedRank', { rank: i + 1 })}
                       </span>
                       <p className="font-body text-xs text-on-surface-variant mt-1">{scenario}</p>
                     </div>
@@ -343,7 +352,7 @@ export default async function GroupPage({ params }: PageProps) {
       <section className="max-w-[1440px] mx-auto px-6 mb-12">
         <h2 className="font-headline text-2xl font-bold uppercase tracking-tight mb-6 flex items-center gap-3">
           <span className="bg-primary-container text-on-primary-container px-4 py-1 rounded-full font-label text-sm">
-            Team Profiles
+            {t('teamProfiles')}
           </span>
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -357,37 +366,48 @@ export default async function GroupPage({ params }: PageProps) {
       <section className="max-w-[1440px] mx-auto px-6 mb-12">
         <h2 className="font-headline text-2xl font-bold uppercase tracking-tight mb-6 flex items-center gap-3">
           <span className="bg-primary-container text-on-primary-container px-4 py-1 rounded-full font-label text-sm">
-            AI Analysis
+            {t('aiAnalysis')}
           </span>
         </h2>
         <GlassCard className="p-8 md:p-12">
           <div className="prose prose-invert prose-lg max-w-none">
-            <h3>Group {groupKey} Overview</h3>
+            <h3>{t('overviewHeading', { groupKey })}</h3>
             <p>
-              Group {groupKey} features {teams.map((t) => t.name).join(', ')} in what is rated as a{' '}
-              <strong>{competitiveness.toLowerCase()}</strong> group. The favorite by FIFA ranking is{' '}
-              <strong>{stats.topRanked.flag} {stats.topRanked.name}</strong> (#{stats.topRanked.fifaRanking}),
-              but our AI chemistry analysis reveals a more nuanced picture.
+              {t.rich('overviewBody', {
+                groupKey,
+                teams: teams.map((team) => team.name).join(', '),
+                competitiveness: competitiveness.toLowerCase(),
+                favorite: `${stats.topRanked.flag} ${stats.topRanked.name}`,
+                rank: stats.topRanked.fifaRanking,
+                b: (chunks) => <strong>{chunks}</strong>,
+              })}
             </p>
 
-            <h3>Key Matchups to Watch</h3>
+            <h3>{t('keyMatchupsHeading')}</h3>
             <ul>
               {sortedTeams.length >= 2 && (
                 <li>
-                  <strong>{sortedTeams[0].flag} {sortedTeams[0].name} vs {sortedTeams[1].flag} {sortedTeams[1].name}</strong>
-                  {' '}&mdash; The top-two ranked sides clash in what could decide the group winner. Chemistry indexes of{' '}
-                  {sortedTeams[0].chemistry} and {sortedTeams[1].chemistry} suggest a tight contest.
+                  {t.rich('matchupTopTwo', {
+                    teamA: `${sortedTeams[0].flag} ${sortedTeams[0].name}`,
+                    teamB: `${sortedTeams[1].flag} ${sortedTeams[1].name}`,
+                    chemistryA: sortedTeams[0].chemistry,
+                    chemistryB: sortedTeams[1].chemistry,
+                    b: (chunks) => <strong>{chunks}</strong>,
+                  })}
                 </li>
               )}
               {sortedTeams.length >= 4 && (
                 <li>
-                  <strong>{sortedTeams[2].flag} {sortedTeams[2].name} vs {sortedTeams[3].flag} {sortedTeams[3].name}</strong>
-                  {' '}&mdash; A crucial match for qualification hopes between the underdogs.
+                  {t.rich('matchupUnderdogs', {
+                    teamA: `${sortedTeams[2].flag} ${sortedTeams[2].name}`,
+                    teamB: `${sortedTeams[3].flag} ${sortedTeams[3].name}`,
+                    b: (chunks) => <strong>{chunks}</strong>,
+                  })}
                 </li>
               )}
             </ul>
 
-            <h3>Chemistry Breakdown</h3>
+            <h3>{t('chemistryBreakdownHeading')}</h3>
             <div className="not-prose grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
               {sortedTeams.map((team) => (
                 <div key={team.slug} className="bg-surface-container-low rounded-lg p-4">
@@ -396,28 +416,26 @@ export default async function GroupPage({ params }: PageProps) {
                     <span className="font-headline text-sm font-bold uppercase tracking-tight">{team.name}</span>
                   </div>
                   <div className="space-y-2">
-                    <ChemistryBar value={team.familiarity} label="Familiarity" size="sm" />
-                    <ChemistryBar value={team.stability} label="Stability" size="sm" />
-                    <ChemistryBar value={team.morale} label="Morale" size="sm" />
-                    <ChemistryBar value={team.chemistry} label="Overall" size="sm" />
+                    <ChemistryBar value={team.familiarity} label={t('chemistryFamiliarity')} size="sm" />
+                    <ChemistryBar value={team.stability} label={t('chemistryStability')} size="sm" />
+                    <ChemistryBar value={team.morale} label={t('chemistryMorale')} size="sm" />
+                    <ChemistryBar value={team.chemistry} label={t('chemistryOverall')} size="sm" />
                   </div>
                 </div>
               ))}
             </div>
 
-            <h3>Prediction</h3>
+            <h3>{t('predictionHeading')}</h3>
             <p>
-              Based on our AI analysis combining FIFA rankings, squad chemistry, and recent form signals,
-              the most likely qualification order is:{' '}
-              {sortedTeams.map((t, i) => (
-                <span key={t.slug}>
+              {t('predictionIntro')}{' '}
+              {sortedTeams.map((team, i) => (
+                <span key={team.slug}>
                   {i > 0 && ', '}
-                  <strong>{i + 1}. {t.flag} {t.name}</strong>
+                  <strong>{i + 1}. {team.flag} {team.name}</strong>
                 </span>
               ))}.
               {sortedTeams.length >= 3 && (
-                <>{' '}However, with a top-3 format in this expanded World Cup, {sortedTeams[2].name} has
-                a realistic path to the knockout stage as a potential third-place qualifier.</>
+                <>{t('predictionThirdPlace', { team: sortedTeams[2].name })}</>
               )}
             </p>
           </div>
@@ -437,7 +455,7 @@ export default async function GroupPage({ params }: PageProps) {
           return (
             <section className="max-w-[1440px] mx-auto px-6 mb-16">
               <h2 className="font-headline text-2xl font-bold uppercase tracking-tight mb-6">
-                Group {groupKey} Deep Analysis
+                {t('deepAnalysisHeading', { groupKey })}
               </h2>
               <GlassCard className="p-8 md:p-12">
                 <div className="space-y-4">
@@ -454,7 +472,7 @@ export default async function GroupPage({ params }: PageProps) {
       {/* Other Groups Navigation */}
       <section className="max-w-[1440px] mx-auto px-6 mb-20">
         <h2 className="font-headline text-2xl font-bold uppercase tracking-tight mb-6">
-          Other Groups
+          {t('otherGroups')}
         </h2>
         <div className="flex flex-wrap gap-2">
           {allGroups
@@ -467,9 +485,9 @@ export default async function GroupPage({ params }: PageProps) {
                   href={`/groups/${g.toLowerCase()}`}
                   className="bg-surface-container hover:bg-surface-container-high border border-outline-variant/10 hover:border-outline-variant/30 rounded-lg px-4 py-3 transition-all duration-300 hover:-translate-y-0.5"
                 >
-                  <span className="font-headline text-sm font-bold uppercase tracking-tight">Group {g}</span>
+                  <span className="font-headline text-sm font-bold uppercase tracking-tight">{t('groupLabel', { groupKey: g })}</span>
                   <span className="block text-xs text-on-surface-variant mt-0.5">
-                    {groupTeams.map((t) => t.flag).join(' ')}
+                    {groupTeams.map((team) => team.flag).join(' ')}
                   </span>
                 </Link>
               )

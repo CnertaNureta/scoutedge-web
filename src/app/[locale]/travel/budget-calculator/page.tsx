@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import GlassCard from '@/components/ui/GlassCard'
 import Badge from '@/components/ui/Badge'
@@ -39,6 +40,7 @@ function formatUSD(amount: number): string {
 }
 
 export default function BudgetCalculatorPage() {
+  const t = useTranslations('travelBudgetPage')
   const [citySlug, setCitySlug] = useState(HOST_CITIES[0].slug)
   const [days, setDays] = useState(7)
   const [accomLevel, setAccomLevel] = useState<'budget' | 'moderate' | 'luxury'>('moderate')
@@ -88,24 +90,23 @@ export default function BudgetCalculatorPage() {
         <div className="absolute bottom-1/3 left-1/4 w-[300px] h-[300px] rounded-full bg-primary/6 blur-[120px] animate-float" style={{ animationDelay: '2s' }} />
 
         <div className="relative z-10 max-w-[1440px] mx-auto text-center">
-          <Badge variant="tertiary">Trip Planning</Badge>
+          <Badge variant="tertiary">{t('heroBadge')}</Badge>
 
           <h1 className="font-headline text-[clamp(2.5rem,8vw,6rem)] leading-[0.9] tracking-wide uppercase mt-4 mb-4">
-            <span className="block text-on-surface">Budget</span>
-            <span className="block text-tertiary">Calculator</span>
+            <span className="block text-on-surface">{t('heroTitleLine1')}</span>
+            <span className="block text-tertiary">{t('heroTitleLine2')}</span>
           </h1>
 
           <p className="font-body text-lg text-on-surface-variant max-w-2xl mx-auto mb-6">
-            Estimate your total trip cost for the 2026 World Cup. Adjust city, duration, and comfort level
-            to plan your budget.
+            {t('heroIntro')}
           </p>
 
           <div className="flex flex-wrap justify-center gap-3">
             <Link href="/travel/visa" className="px-5 py-2.5 rounded-xl bg-surface-container-high border border-white/10 font-label text-sm text-on-surface hover:border-white/20 transition-all">
-              Visa Guide
+              {t('visaGuideLink')}
             </Link>
             <Link href="/cities" className="px-5 py-2.5 rounded-xl bg-surface-container-high border border-white/10 font-label text-sm text-on-surface hover:border-white/20 transition-all">
-              Host Cities
+              {t('hostCitiesLink')}
             </Link>
           </div>
         </div>
@@ -118,13 +119,13 @@ export default function BudgetCalculatorPage() {
           <div className="lg:col-span-2 space-y-6">
             <GlassCard className="p-6">
               <h2 className="font-headline text-xl uppercase tracking-wide text-on-surface mb-6">
-                Trip Details
+                {t('tripDetailsHeading')}
               </h2>
 
               {/* City */}
               <div className="mb-5">
                 <label htmlFor="city" className="font-label text-xs uppercase tracking-wider text-on-surface-variant block mb-2">
-                  Host City
+                  {t('hostCityLabel')}
                 </label>
                 <select
                   id="city"
@@ -143,7 +144,7 @@ export default function BudgetCalculatorPage() {
               {/* Days */}
               <div className="mb-5">
                 <label htmlFor="days" className="font-label text-xs uppercase tracking-wider text-on-surface-variant block mb-2">
-                  Duration: <span className="text-primary font-mono">{days} nights</span>
+                  {t('durationLabel')} <span className="text-primary font-mono">{t('nightsCount', { count: days })}</span>
                 </label>
                 <input
                   id="days"
@@ -162,7 +163,7 @@ export default function BudgetCalculatorPage() {
               {/* Accommodation Level */}
               <div className="mb-5">
                 <span className="font-label text-xs uppercase tracking-wider text-on-surface-variant block mb-2">
-                  Comfort Level
+                  {t('comfortLevelLabel')}
                 </span>
                 <div className="grid grid-cols-3 gap-2">
                   {(['budget', 'moderate', 'luxury'] as const).map((level) => (
@@ -176,7 +177,7 @@ export default function BudgetCalculatorPage() {
                       }`}
                     >
                       {level === 'budget' ? '$' : level === 'moderate' ? '$$' : '$$$'}
-                      <span className="block font-body text-[10px] mt-0.5 normal-case">{level}</span>
+                      <span className="block font-body text-[10px] mt-0.5 normal-case">{t(`comfortLevelName.${level}`)}</span>
                     </button>
                   ))}
                 </div>
@@ -185,7 +186,7 @@ export default function BudgetCalculatorPage() {
               {/* Tickets */}
               <div className="mb-5">
                 <label htmlFor="ticketRound" className="font-label text-xs uppercase tracking-wider text-on-surface-variant block mb-2">
-                  Match Tickets
+                  {t('matchTicketsLabel')}
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                   <select
@@ -202,7 +203,7 @@ export default function BudgetCalculatorPage() {
                     <button
                       onClick={() => setTicketCount(Math.max(0, ticketCount - 1))}
                       className="w-10 h-10 rounded-xl bg-surface-container-high border border-white/10 font-mono text-on-surface hover:border-white/20 transition-all"
-                      aria-label="Decrease tickets"
+                      aria-label={t('decreaseTickets')}
                     >
                       −
                     </button>
@@ -210,7 +211,7 @@ export default function BudgetCalculatorPage() {
                     <button
                       onClick={() => setTicketCount(Math.min(10, ticketCount + 1))}
                       className="w-10 h-10 rounded-xl bg-surface-container-high border border-white/10 font-mono text-on-surface hover:border-white/20 transition-all"
-                      aria-label="Increase tickets"
+                      aria-label={t('increaseTickets')}
                     >
                       +
                     </button>
@@ -228,7 +229,7 @@ export default function BudgetCalculatorPage() {
                     className="w-5 h-5 rounded accent-primary"
                   />
                   <span className="font-label text-xs uppercase tracking-wider text-on-surface-variant">
-                    Include eSIM data plan (~$30)
+                    {t('includeEsimLabel')}
                   </span>
                 </label>
               </div>
@@ -240,18 +241,26 @@ export default function BudgetCalculatorPage() {
             {/* Total */}
             <GlassCard className="p-8 border-l-4 border-l-primary">
               <div className="flex items-baseline justify-between mb-2">
-                <span className="font-label text-xs uppercase tracking-wider text-on-surface-variant">Estimated Total</span>
+                <span className="font-label text-xs uppercase tracking-wider text-on-surface-variant">{t('estimatedTotalLabel')}</span>
                 <Badge variant="primary">{city.name}</Badge>
               </div>
               <div className="font-headline text-[clamp(3rem,6vw,5rem)] text-primary leading-none">
                 {formatUSD(breakdown.total)}
               </div>
               <p className="font-body text-sm text-on-surface-variant mt-2">
-                {days} nights · {accomLevel} comfort · {ticketCount} {ticketRound.toLowerCase()} ticket{ticketCount !== 1 ? 's' : ''}
+                {t('tripSummary', {
+                  nights: days,
+                  comfort: accomLevel,
+                  count: ticketCount,
+                  round: ticketRound.toLowerCase(),
+                })}
               </p>
               {breakdown.localCurrency && (
                 <p className="font-mono text-sm text-on-surface-variant mt-1">
-                  ≈ {breakdown.localCurrency.toLocaleString()} {breakdown.localCurrencyCode} (local costs only, excl. tickets)
+                  {t('localCurrencyEstimate', {
+                    amount: breakdown.localCurrency.toLocaleString(),
+                    code: breakdown.localCurrencyCode,
+                  })}
                 </p>
               )}
             </GlassCard>
@@ -259,17 +268,17 @@ export default function BudgetCalculatorPage() {
             {/* Breakdown */}
             <GlassCard className="p-6">
               <h3 className="font-headline text-lg uppercase tracking-wide text-on-surface mb-4">
-                Cost Breakdown
+                {t('costBreakdownHeading')}
               </h3>
               <div className="space-y-3">
                 {[
-                  { label: 'Accommodation', amount: breakdown.accommodation, color: 'bg-primary' },
-                  { label: 'Food & Dining', amount: breakdown.food, color: 'bg-tertiary' },
-                  { label: 'Local Transport', amount: breakdown.transport, color: 'bg-[#60a5fa]' },
-                  { label: `Tickets (${ticketCount}×)`, amount: breakdown.tickets, color: 'bg-secondary' },
-                  ...(breakdown.esim > 0 ? [{ label: 'eSIM Data', amount: breakdown.esim, color: 'bg-on-surface-variant' }] : []),
+                  { key: 'accommodation', label: t('accommodationLabel'), amount: breakdown.accommodation, color: 'bg-primary' },
+                  { key: 'food', label: t('foodDiningLabel'), amount: breakdown.food, color: 'bg-tertiary' },
+                  { key: 'transport', label: t('localTransportLabel'), amount: breakdown.transport, color: 'bg-[#60a5fa]' },
+                  { key: 'tickets', label: t('ticketsBreakdownLabel', { count: ticketCount }), amount: breakdown.tickets, color: 'bg-secondary' },
+                  ...(breakdown.esim > 0 ? [{ key: 'esim', label: t('esimDataLabel'), amount: breakdown.esim, color: 'bg-on-surface-variant' }] : []),
                 ].map((item) => (
-                  <div key={item.label}>
+                  <div key={item.key}>
                     <div className="flex justify-between items-center mb-1">
                       <span className="font-label text-xs text-on-surface-variant">{item.label}</span>
                       <span className="font-mono text-sm text-on-surface">{formatUSD(item.amount)}</span>
@@ -285,7 +294,7 @@ export default function BudgetCalculatorPage() {
               </div>
 
               <div className="border-t border-white/[0.08] mt-5 pt-4 flex justify-between items-center">
-                <span className="font-label text-sm uppercase text-on-surface">Total</span>
+                <span className="font-label text-sm uppercase text-on-surface">{t('totalLabel')}</span>
                 <span className="font-mono text-lg font-bold text-primary">{formatUSD(breakdown.total)}</span>
               </div>
             </GlassCard>
@@ -293,24 +302,24 @@ export default function BudgetCalculatorPage() {
             {/* City Quick Info */}
             <GlassCard className="p-6">
               <h3 className="font-headline text-lg uppercase tracking-wide text-on-surface mb-4">
-                {city.name} Quick Facts
+                {t('cityQuickFactsHeading', { city: city.name })}
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <div className="text-center">
                   <span className="block font-mono text-lg text-on-surface">{city.currency.split(' ')[0]}</span>
-                  <span className="font-label text-[10px] uppercase text-on-surface-variant">Currency</span>
+                  <span className="font-label text-[10px] uppercase text-on-surface-variant">{t('currencyLabel')}</span>
                 </div>
                 <div className="text-center">
                   <span className="block font-mono text-lg text-on-surface">{city.food.tipPercentage}%</span>
-                  <span className="font-label text-[10px] uppercase text-on-surface-variant">Tip</span>
+                  <span className="font-label text-[10px] uppercase text-on-surface-variant">{t('tipLabel')}</span>
                 </div>
                 <div className="text-center">
                   <span className="block font-mono text-lg text-on-surface">{city.weather.summerHighC}°C</span>
-                  <span className="font-label text-[10px] uppercase text-on-surface-variant">Avg High</span>
+                  <span className="font-label text-[10px] uppercase text-on-surface-variant">{t('avgHighLabel')}</span>
                 </div>
                 <div className="text-center">
                   <span className="block font-mono text-lg text-on-surface">{city.safety.level}</span>
-                  <span className="font-label text-[10px] uppercase text-on-surface-variant">Safety</span>
+                  <span className="font-label text-[10px] uppercase text-on-surface-variant">{t('safetyLabel')}</span>
                 </div>
               </div>
             </GlassCard>
@@ -319,14 +328,14 @@ export default function BudgetCalculatorPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Link href={`/cities/${citySlug}/hotels`} className="block">
                 <GlassCard hover className="p-5 text-center">
-                  <span className="font-headline text-lg text-on-surface">🏨 Hotel Guide</span>
-                  <p className="font-body text-xs text-on-surface-variant mt-1">Accommodation tips for {city.name}</p>
+                  <span className="font-headline text-lg text-on-surface">{t('hotelGuideTitle')}</span>
+                  <p className="font-body text-xs text-on-surface-variant mt-1">{t('hotelGuideDescription', { city: city.name })}</p>
                 </GlassCard>
               </Link>
               <Link href={`/cities/${citySlug}/tickets`} className="block">
                 <GlassCard hover className="p-5 text-center">
-                  <span className="font-headline text-lg text-on-surface">🎫 Ticket Guide</span>
-                  <p className="font-body text-xs text-on-surface-variant mt-1">Pricing &amp; how to buy in {city.name}</p>
+                  <span className="font-headline text-lg text-on-surface">{t('ticketGuideTitle')}</span>
+                  <p className="font-body text-xs text-on-surface-variant mt-1">{t('ticketGuideDescription', { city: city.name })}</p>
                 </GlassCard>
               </Link>
             </div>
@@ -337,9 +346,7 @@ export default function BudgetCalculatorPage() {
       {/* Disclaimer */}
       <section className="max-w-[1440px] mx-auto px-6 pb-20">
         <p className="font-body text-xs text-on-surface-variant/60 text-center">
-          Estimates are approximate and based on average costs as of early 2026. Actual prices may vary based on
-          demand, exchange rates, and booking timing. Ticket prices are estimated face-value ranges and may differ
-          from official FIFA pricing. This is an unofficial fan guide.
+          {t('disclaimer')}
         </p>
       </section>
 

@@ -68,6 +68,10 @@ export const CLIENT_NAMESPACES = [
   'stickerTracker',
   'storePage',
   'teamsPage',
+  // i18n full-localization (Phase B externalization)
+  'divergenceCard',
+  'stickerCostCalculatorPage',
+  'travelBudgetPage',
 ] as const
 
 type AnyMessages = Record<string, unknown>

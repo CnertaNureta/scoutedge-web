@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { notFound } from 'next/navigation'
 import { getCityBySlug, type HostCity } from '@/data/cities-data'
@@ -21,8 +22,15 @@ export async function generateMetadata({ params }: HotelPageProps): Promise<Meta
   const city = getCityBySlug(slug)
   if (!city) return {}
 
-  const title = `${city.name} Hotels — World Cup 2026 Accommodation Guide`
-  const description = `Best hotels near the ${city.name} World Cup 2026 venue. Budget from ${city.accommodation.budgetRange}, mid-range ${city.accommodation.midRange}, and luxury ${city.accommodation.luxury}. Average $${city.accommodation.avgNightlyUsd}/night.`
+  const t = await getTranslations({ locale, namespace: 'cityHotelsPage' })
+  const title = t('metaTitle', { city: city.name })
+  const description = t('metaDescription', {
+    city: city.name,
+    budget: city.accommodation.budgetRange,
+    mid: city.accommodation.midRange,
+    luxury: city.accommodation.luxury,
+    avg: city.accommodation.avgNightlyUsd,
+  })
   const alternates = buildAlternates(locale, `/cities/${slug}/hotels`)
 
   return {
@@ -118,40 +126,42 @@ export default async function CityHotelsPage({ params }: HotelPageProps) {
   const city = getCityBySlug(slug)
   if (!city) notFound()
 
+  const t = await getTranslations('cityHotelsPage')
+
   const flag = COUNTRY_FLAG[city.countryCode] ?? ''
   const isMexico = city.countryCode === 'MX'
   const isCanada = city.countryCode === 'CA'
 
   const breadcrumbs = breadcrumbJsonLd([
-    { name: 'Home', url: 'https://kickoracle.com' },
-    { name: 'Host Cities', url: 'https://kickoracle.com/cities' },
+    { name: t('breadcrumbHome'), url: 'https://kickoracle.com' },
+    { name: t('breadcrumbHostCities'), url: 'https://kickoracle.com/cities' },
     { name: city.name, url: `https://kickoracle.com/cities/${slug}` },
-    { name: 'Hotels', url: `https://kickoracle.com/cities/${slug}/hotels` },
+    { name: t('breadcrumbHotels'), url: `https://kickoracle.com/cities/${slug}/hotels` },
   ])
 
   const tippingNote = isMexico
-    ? `Tipping ${city.food.tipPercentage}% is customary at restaurants. Porters and housekeeping appreciate 20-50 MXN.`
+    ? t('tippingNoteMexico', { percent: city.food.tipPercentage })
     : isCanada
-      ? `Tipping ${city.food.tipPercentage}% is standard. Most places accept CAD cards but carry some cash for tips.`
-      : `Tipping ${city.food.tipPercentage}% is standard for services. Hotel housekeeping typically receives $2-5/night.`
+      ? t('tippingNoteCanada', { percent: city.food.tipPercentage })
+      : t('tippingNoteDefault', { percent: city.food.tipPercentage })
 
   const budgetDescription = isMexico
-    ? 'Hostels, guesthouses, and budget hotels in central neighborhoods. Great value with authentic local atmosphere.'
+    ? t('budgetDescriptionMexico')
     : isCanada
-      ? 'Hostels, budget chains, and outer-neighborhood hotels. Book early as prices surge during tournament weeks.'
-      : 'Hostels, budget chains, and suburban stays. Best for fans prioritizing match tickets over accommodation.'
+      ? t('budgetDescriptionCanada')
+      : t('budgetDescriptionDefault')
 
   const midDescription = isMexico
-    ? 'Well-located hotels in safe, walkable neighborhoods. Solid amenities and often include breakfast.'
+    ? t('midDescriptionMexico')
     : isCanada
-      ? 'Downtown hotels with good transit access. Expect modern amenities, concierge service, and stadium shuttle info.'
-      : 'Downtown and stadium-area hotels with good transit access. The sweet spot for most fans traveling to matches.'
+      ? t('midDescriptionCanada')
+      : t('midDescriptionDefault')
 
   const luxuryDescription = isMexico
-    ? 'World-class resorts and boutique hotels in premier neighborhoods. Full-service amenities and concierge support.'
+    ? t('luxuryDescriptionMexico')
     : isCanada
-      ? 'Premium downtown and waterfront properties. Full-service luxury with matchday concierge packages likely available.'
-      : 'Top-tier properties with premium matchday packages, concierge, and the best locations near venues and fan zones.'
+      ? t('luxuryDescriptionCanada')
+      : t('luxuryDescriptionDefault')
 
   return (
     <>
@@ -166,15 +176,15 @@ export default async function CityHotelsPage({ params }: HotelPageProps) {
         <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] rounded-full bg-tertiary/8 blur-[180px]" />
         <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] rounded-full bg-primary/6 blur-[160px]" />
         <div className="relative z-10 max-w-[1440px] mx-auto text-center">
-          <Badge variant="tertiary" size="md">Accommodation Guide</Badge>
+          <Badge variant="tertiary" size="md">{t('badge')}</Badge>
           <h1 className="font-headline text-5xl md:text-8xl tracking-wide uppercase mt-4 mb-2">
-            {city.name} <span className="text-primary">Hotels</span>
+            {city.name} <span className="text-primary">{t('hotelsWord')}</span>
           </h1>
           <p className="text-on-surface-variant text-xl mb-1">
             {flag} {city.state}, {city.country}
           </p>
           <p className="text-on-surface-variant text-lg max-w-2xl mx-auto mt-3">
-            Where to stay for World Cup 2026 matches in {city.name}. Budget, mid-range, and luxury picks with booking tips.
+            {t('heroSubtitle', { city: city.name })}
           </p>
         </div>
       </section>
@@ -185,30 +195,30 @@ export default async function CityHotelsPage({ params }: HotelPageProps) {
           <div className="glass-panel rounded-xl border border-white/[0.08] p-5 text-center">
             <p className="font-mono text-3xl text-primary">${city.accommodation.avgNightlyUsd}</p>
             <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">
-              Avg / Night
+              {t('avgNight')}
             </p>
           </div>
           <div className="glass-panel rounded-xl border border-white/[0.08] p-5 text-center">
             <p className="font-mono text-3xl text-tertiary">{priceSymbol(city.food.priceLevel)}</p>
             <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">
-              City Price Level
+              {t('cityPriceLevel')}
             </p>
           </div>
           <div className="glass-panel rounded-xl border border-white/[0.08] p-5 text-center">
             <p className="font-mono text-2xl text-on-surface">{city.currency.split(' ')[0]}</p>
             <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">
-              Currency
+              {t('currency')}
             </p>
           </div>
           <div className="glass-panel rounded-xl border border-white/[0.08] p-5 text-center">
             <p className="font-mono text-lg text-on-surface">
-              {city.accommodation.fanZoneNearby ? 'Yes' : 'No'}
+              {city.accommodation.fanZoneNearby ? t('yes') : t('no')}
             </p>
             <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">
-              Fan Zone Nearby
+              {t('fanZoneNearby')}
             </p>
             {city.accommodation.fanZoneNearby && (
-              <Badge variant="primary" size="sm">Confirmed</Badge>
+              <Badge variant="primary" size="sm">{t('confirmed')}</Badge>
             )}
           </div>
         </div>
@@ -221,11 +231,11 @@ export default async function CityHotelsPage({ params }: HotelPageProps) {
           <div className="space-y-12">
             {/* Accommodation Tiers */}
             <div>
-              <SectionHeader className="mb-6">Accommodation Tiers</SectionHeader>
+              <SectionHeader className="mb-6">{t('accommodationTiers')}</SectionHeader>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <AccommodationTierCard
                   tier="budget"
-                  label="Budget"
+                  label={t('budget')}
                   range={city.accommodation.budgetRange}
                   description={budgetDescription}
                   borderColor="bg-gradient-to-r from-white/10 to-transparent"
@@ -233,7 +243,7 @@ export default async function CityHotelsPage({ params }: HotelPageProps) {
                 />
                 <AccommodationTierCard
                   tier="mid"
-                  label="Mid-Range"
+                  label={t('midRange')}
                   range={city.accommodation.midRange}
                   description={midDescription}
                   borderColor="bg-gradient-to-r from-primary/30 to-transparent"
@@ -241,7 +251,7 @@ export default async function CityHotelsPage({ params }: HotelPageProps) {
                 />
                 <AccommodationTierCard
                   tier="luxury"
-                  label="Luxury"
+                  label={t('luxury')}
                   range={city.accommodation.luxury}
                   description={luxuryDescription}
                   borderColor="bg-gradient-to-r from-tertiary/30 to-transparent"
@@ -252,81 +262,83 @@ export default async function CityHotelsPage({ params }: HotelPageProps) {
 
             {/* Booking Tips */}
             <div>
-              <SectionHeader className="mb-6">Booking Tips</SectionHeader>
+              <SectionHeader className="mb-6">{t('bookingTips')}</SectionHeader>
               <GlassCard className="p-6 md:p-8">
                 <BookingTip
-                  title="Book Early, Save Big"
-                  text={`Hotel prices in ${city.name} are expected to surge 2-4x during World Cup match weeks. Book at least 6 months in advance for the best rates. Flexible cancellation policies are worth the small premium.`}
+                  title={t('bookEarly')}
+                  text={t('bookEarlyText', { city: city.name })}
                 />
                 <BookingTip
-                  title="Surge Pricing Warning"
-                  text={`Expect peak pricing around match days, especially for knockout rounds. Weekday matches may offer slightly lower rates. Consider arriving a day early and staying a day after to avoid the worst of the price spikes.`}
+                  title={t('surgePricingTitle')}
+                  text={t('surgePricingText')}
                 />
                 <BookingTip
-                  title="Neighborhood Strategy"
-                  text={`Staying near the stadium is convenient but expensive. Properties along ${city.transport.publicTransit.split(';')[0] ?? 'public transit lines'} routes offer a good balance of access and value. A 20-30 minute transit ride can save you 30-50% on accommodation.`}
+                  title={t('neighborhoodStrategyTitle')}
+                  text={t('neighborhoodStrategyText', {
+                    transit: city.transport.publicTransit.split(';')[0] ?? t('publicTransitLines'),
+                  })}
                 />
                 <BookingTip
-                  title="Alternative Stays"
-                  text="Short-term rentals (Airbnb, VRBO) can be cheaper for groups. Check local regulations as some cities enforce stricter short-term rental rules during major events. Hostels fill up fast for budget travelers."
+                  title={t('alternativeStaysTitle')}
+                  text={t('alternativeStaysText')}
                 />
                 <BookingTip
-                  title="Refund Protection"
-                  text="Always book with free cancellation when possible. Match schedules can shift, and you want the flexibility to adjust dates without losing your deposit. Travel insurance covering accommodation is strongly recommended."
+                  title={t('refundProtectionTitle')}
+                  text={t('refundProtectionText')}
                 />
               </GlassCard>
             </div>
 
             {/* What to Know */}
             <div>
-              <SectionHeader className="mb-6">What to Know</SectionHeader>
+              <SectionHeader className="mb-6">{t('whatToKnow')}</SectionHeader>
               <GlassCard className="p-6 md:p-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <h4 className="font-label text-xs uppercase tracking-widest text-primary mb-2">Currency & Payment</h4>
+                    <h4 className="font-label text-xs uppercase tracking-widest text-primary mb-2">{t('currencyPaymentTitle')}</h4>
                     <p className="text-on-surface font-body text-sm leading-relaxed">
-                      Local currency is <span className="font-mono">{city.currency}</span>. Most hotels accept major credit cards.
-                      {isMexico && ' ATMs are widely available. Some smaller properties may prefer cash. Watch exchange rates at airport kiosks.'}
-                      {isCanada && ' US dollars are sometimes accepted but at poor exchange rates. Use a no-foreign-transaction-fee card.'}
-                      {!isMexico && !isCanada && ' Contactless payments widely accepted. No need to carry large amounts of cash.'}
+                      {t('currencyPaymentIntro')} <span className="font-mono">{city.currency}</span>. {t('currencyPaymentCards')}
+                      {isMexico && ` ${t('currencyPaymentMexico')}`}
+                      {isCanada && ` ${t('currencyPaymentCanada')}`}
+                      {!isMexico && !isCanada && ` ${t('currencyPaymentDefault')}`}
                     </p>
                   </div>
                   <div>
-                    <h4 className="font-label text-xs uppercase tracking-widest text-primary mb-2">Tipping Customs</h4>
+                    <h4 className="font-label text-xs uppercase tracking-widest text-primary mb-2">{t('tippingCustomsTitle')}</h4>
                     <p className="text-on-surface font-body text-sm leading-relaxed">{tippingNote}</p>
                   </div>
                   <div>
-                    <h4 className="font-label text-xs uppercase tracking-widest text-primary mb-2">Safety</h4>
+                    <h4 className="font-label text-xs uppercase tracking-widest text-primary mb-2">{t('safetyTitle')}</h4>
                     <div className="flex items-center gap-2 mb-2">
                       <Badge variant={safetyVariant(city.safety.level)} size="sm">{city.safety.level}</Badge>
                     </div>
                     <p className="text-on-surface font-body text-sm leading-relaxed">{city.safety.notes}</p>
                   </div>
                   <div>
-                    <h4 className="font-label text-xs uppercase tracking-widest text-primary mb-2">Getting to Your Hotel</h4>
+                    <h4 className="font-label text-xs uppercase tracking-widest text-primary mb-2">{t('gettingToHotelTitle')}</h4>
                     <p className="text-on-surface font-body text-sm leading-relaxed">
-                      Fly into <span className="font-mono text-on-surface-variant text-xs">{city.transport.airportCode}</span> ({city.transport.airport}).
+                      {t('flyInto')} <span className="font-mono text-on-surface-variant text-xs">{city.transport.airportCode}</span> ({city.transport.airport}).
                       {city.transport.rideshare
-                        ? ' Uber and Lyft are available for airport transfers.'
-                        : ' Use registered taxis or pre-booked transfers from the airport.'}
-                      {' '}{city.transport.publicTransit.split(';')[0] ?? 'Public transit'} connects to most hotel areas.
+                        ? ` ${t('rideshareAvailable')}`
+                        : ` ${t('rideshareUnavailable')}`}
+                      {' '}{t('transitConnects', { transit: city.transport.publicTransit.split(';')[0] ?? t('publicTransit') })}
                     </p>
                   </div>
                   <div>
-                    <h4 className="font-label text-xs uppercase tracking-widest text-primary mb-2">Check-in Language</h4>
+                    <h4 className="font-label text-xs uppercase tracking-widest text-primary mb-2">{t('checkInLanguageTitle')}</h4>
                     <p className="text-on-surface font-body text-sm leading-relaxed">
-                      Primary language: <span className="font-mono">{city.language}</span>.
-                      {isMexico && ' Most tourist-area hotels have English-speaking staff, but learning basic Spanish phrases is appreciated.'}
-                      {isCanada && ' Service available in English and French in most properties.'}
-                      {!isMexico && !isCanada && ' International hotel chains and most properties will have multilingual staff during the tournament.'}
+                      {t('primaryLanguage')} <span className="font-mono">{city.language}</span>.
+                      {isMexico && ` ${t('languageMexico')}`}
+                      {isCanada && ` ${t('languageCanada')}`}
+                      {!isMexico && !isCanada && ` ${t('languageDefault')}`}
                     </p>
                   </div>
                   <div>
-                    <h4 className="font-label text-xs uppercase tracking-widest text-primary mb-2">Connectivity</h4>
+                    <h4 className="font-label text-xs uppercase tracking-widest text-primary mb-2">{t('connectivityTitle')}</h4>
                     <p className="text-on-surface font-body text-sm leading-relaxed">
                       {city.esimAvailable
-                        ? 'eSIM data plans are available for international travelers. Most hotels offer free Wi-Fi. Consider getting a local eSIM for reliable data during match days.'
-                        : 'eSIM availability is limited. Check with your carrier about international roaming plans. Most hotels offer free Wi-Fi.'}
+                        ? t('connectivityAvailable')
+                        : t('connectivityLimited')}
                     </p>
                   </div>
                 </div>
@@ -337,17 +349,16 @@ export default async function CityHotelsPage({ params }: HotelPageProps) {
             <div>
               <GlassCard className="p-8 md:p-10 text-center">
                 <h3 className="font-headline text-2xl md:text-3xl uppercase tracking-tight mb-3">
-                  Ready to Book?
+                  {t('readyToBook')}
                 </h3>
                 <p className="text-on-surface-variant text-sm max-w-lg mx-auto mb-6">
-                  Compare prices across hundreds of hotels in {city.name}. Prices shown are estimated averages
-                  and will vary based on dates and availability.
+                  {t('comparePrices', { city: city.name })}
                 </p>
                 <p className="text-on-surface-variant text-sm mb-2 font-label font-semibold uppercase tracking-widest">
-                  Average nightly rate: <span className="font-mono text-primary">${city.accommodation.avgNightlyUsd}</span>
+                  {t('averageNightlyRateLabel')} <span className="font-mono text-primary">${city.accommodation.avgNightlyUsd}</span>
                 </p>
                 <p className="text-on-surface-variant text-xs">
-                  Prices expected to surge during match weeks. Book early through your preferred travel platform.
+                  {t('pricesSurgeNote')}
                 </p>
               </GlassCard>
             </div>
@@ -356,33 +367,33 @@ export default async function CityHotelsPage({ params }: HotelPageProps) {
           {/* Right sidebar */}
           <aside className="hidden lg:block">
             <GlassCard className="p-6 sticky top-24">
-              <h3 className="font-headline text-lg uppercase tracking-tight mb-4">Quick Reference</h3>
+              <h3 className="font-headline text-lg uppercase tracking-tight mb-4">{t('quickReference')}</h3>
 
-              <InfoRow label="Avg Nightly Rate" value={
+              <InfoRow label={t('avgNightlyRate')} value={
                 <span className="font-mono text-primary">${city.accommodation.avgNightlyUsd}</span>
               } />
-              <InfoRow label="Budget Range" value={
+              <InfoRow label={t('budgetRange')} value={
                 <span className="font-mono text-xs">{city.accommodation.budgetRange}</span>
               } />
-              <InfoRow label="Mid-Range" value={
+              <InfoRow label={t('midRange')} value={
                 <span className="font-mono text-xs">{city.accommodation.midRange}</span>
               } />
-              <InfoRow label="Luxury" value={
+              <InfoRow label={t('luxury')} value={
                 <span className="font-mono text-xs">{city.accommodation.luxury}</span>
               } />
-              <InfoRow label="Fan Zone Nearby" value={
+              <InfoRow label={t('fanZoneNearby')} value={
                 city.accommodation.fanZoneNearby
-                  ? <Badge variant="primary" size="sm">Yes</Badge>
-                  : <span className="text-on-surface-variant">No</span>
+                  ? <Badge variant="primary" size="sm">{t('yes')}</Badge>
+                  : <span className="text-on-surface-variant">{t('no')}</span>
               } />
-              <InfoRow label="Currency" value={city.currency} />
-              <InfoRow label="Safety" value={
+              <InfoRow label={t('currency')} value={city.currency} />
+              <InfoRow label={t('safetyTitle')} value={
                 <Badge variant={safetyVariant(city.safety.level)} size="sm">{city.safety.level}</Badge>
               } />
-              <InfoRow label="Price Level" value={
+              <InfoRow label={t('priceLevel')} value={
                 <span className="font-mono text-tertiary">{priceSymbol(city.food.priceLevel)}</span>
               } />
-              <InfoRow label="Airport" value={
+              <InfoRow label={t('airport')} value={
                 <span className="font-mono text-xs">{city.transport.airportCode}</span>
               } />
 
@@ -391,7 +402,7 @@ export default async function CityHotelsPage({ params }: HotelPageProps) {
                   href={`/cities/${slug}`}
                   className="block w-full text-center border border-primary/30 text-primary py-2.5 rounded-xl font-label font-semibold uppercase tracking-widest text-sm hover:bg-primary/10 transition-colors"
                 >
-                  City Guide
+                  {t('cityGuide')}
                 </Link>
               </div>
             </GlassCard>
@@ -400,27 +411,27 @@ export default async function CityHotelsPage({ params }: HotelPageProps) {
 
         {/* Mobile sidebar (shown below content on small screens) */}
         <div className="lg:hidden mt-12">
-          <SectionHeader className="mb-6">Quick Reference</SectionHeader>
+          <SectionHeader className="mb-6">{t('quickReference')}</SectionHeader>
           <GlassCard className="p-6">
-            <InfoRow label="Avg Nightly Rate" value={
+            <InfoRow label={t('avgNightlyRate')} value={
               <span className="font-mono text-primary">${city.accommodation.avgNightlyUsd}</span>
             } />
-            <InfoRow label="Budget Range" value={
+            <InfoRow label={t('budgetRange')} value={
               <span className="font-mono text-xs">{city.accommodation.budgetRange}</span>
             } />
-            <InfoRow label="Mid-Range" value={
+            <InfoRow label={t('midRange')} value={
               <span className="font-mono text-xs">{city.accommodation.midRange}</span>
             } />
-            <InfoRow label="Luxury" value={
+            <InfoRow label={t('luxury')} value={
               <span className="font-mono text-xs">{city.accommodation.luxury}</span>
             } />
-            <InfoRow label="Fan Zone Nearby" value={
+            <InfoRow label={t('fanZoneNearby')} value={
               city.accommodation.fanZoneNearby
-                ? <Badge variant="primary" size="sm">Yes</Badge>
-                : <span className="text-on-surface-variant">No</span>
+                ? <Badge variant="primary" size="sm">{t('yes')}</Badge>
+                : <span className="text-on-surface-variant">{t('no')}</span>
             } />
-            <InfoRow label="Currency" value={city.currency} />
-            <InfoRow label="Safety" value={
+            <InfoRow label={t('currency')} value={city.currency} />
+            <InfoRow label={t('safetyTitle')} value={
               <Badge variant={safetyVariant(city.safety.level)} size="sm">{city.safety.level}</Badge>
             } />
 
@@ -429,7 +440,7 @@ export default async function CityHotelsPage({ params }: HotelPageProps) {
                 href={`/cities/${slug}`}
                 className="block w-full text-center border border-primary/30 text-primary py-2.5 rounded-xl font-label font-semibold uppercase tracking-widest text-sm hover:bg-primary/10 transition-colors"
               >
-                City Guide
+                {t('cityGuide')}
               </Link>
             </div>
           </GlassCard>
@@ -443,31 +454,31 @@ export default async function CityHotelsPage({ params }: HotelPageProps) {
             href={`/cities/${slug}`}
             className="border border-white/20 text-on-surface px-8 py-3 rounded-2xl font-label font-semibold uppercase tracking-widest hover:bg-white/[0.06] transition-colors"
           >
-            {city.name} Guide
+            {t('cityGuideNav', { city: city.name })}
           </Link>
           <Link
             href={`/cities/${slug}/schedule`}
             className="border border-white/20 text-on-surface px-8 py-3 rounded-2xl font-label font-semibold uppercase tracking-widest hover:bg-white/[0.06] transition-colors"
           >
-            Match Schedule
+            {t('matchSchedule')}
           </Link>
           <Link
             href={`/cities/${slug}/tickets`}
             className="bg-primary text-on-primary px-8 py-3 rounded-2xl font-label font-bold uppercase tracking-widest hover:scale-105 transition-transform"
           >
-            Tickets
+            {t('tickets')}
           </Link>
           <Link
             href={`/cities/${slug}/transport`}
             className="border border-white/20 text-on-surface px-8 py-3 rounded-2xl font-label font-semibold uppercase tracking-widest hover:bg-white/[0.06] transition-colors"
           >
-            Transport
+            {t('transport')}
           </Link>
           <Link
             href="/cities"
             className="border border-white/20 text-on-surface px-8 py-3 rounded-2xl font-label font-semibold uppercase tracking-widest hover:bg-white/[0.06] transition-colors"
           >
-            All Host Cities
+            {t('allHostCities')}
           </Link>
         </div>
       </section>

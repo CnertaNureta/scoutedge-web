@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo } from 'react'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import GlassCard from '@/components/ui/GlassCard'
 import SectionHeader from '@/components/ui/SectionHeader'
 
@@ -99,6 +99,7 @@ function calculateResults(
 
 export default function CostCalculator() {
   const locale = useLocale()
+  const t = useTranslations('stickerCostCalculatorPage')
 
   function formatCurrency(value: number): string {
     return new Intl.NumberFormat(locale, {
@@ -134,7 +135,7 @@ export default function CostCalculator() {
         <GlassCard className="lg:col-span-2 p-6 md:p-8">
           <h2 className="font-headline text-xl uppercase tracking-tight mb-6 text-on-surface flex items-center gap-2">
             <span className="w-1 h-6 rounded-full bg-tertiary shrink-0" />
-            Configure
+            {t('configureHeading')}
           </h2>
 
           <div className="space-y-7">
@@ -142,7 +143,7 @@ export default function CostCalculator() {
             <div>
               <div className="flex justify-between items-baseline mb-2">
                 <label htmlFor="total-stickers" className="font-label text-xs uppercase tracking-widest text-on-surface-variant">
-                  Total Stickers in Album
+                  {t('totalStickersLabel')}
                 </label>
                 <span className="font-mono text-sm text-primary font-semibold">
                   {totalStickers}
@@ -172,7 +173,7 @@ export default function CostCalculator() {
             {/* Stickers per pack */}
             <div>
               <label htmlFor="stickers-per-pack" className="block font-label text-xs uppercase tracking-widest text-on-surface-variant mb-2">
-                Stickers per Pack
+                {t('stickersPerPackLabel')}
               </label>
               <div className="flex gap-2">
                 {[5, 6].map((n) => (
@@ -186,7 +187,7 @@ export default function CostCalculator() {
                         : 'bg-surface-container-low border-outline-variant text-on-surface-variant hover:border-white/20'
                     }`}
                   >
-                    {n} stickers
+                    {t('stickersPerPackOption', { count: n })}
                   </button>
                 ))}
               </div>
@@ -196,7 +197,7 @@ export default function CostCalculator() {
             <div>
               <div className="flex justify-between items-baseline mb-2">
                 <label htmlFor="pack-price" className="font-label text-xs uppercase tracking-widest text-on-surface-variant">
-                  Pack Price (USD)
+                  {t('packPriceLabel')}
                 </label>
                 <span className="font-mono text-sm text-primary font-semibold">
                   ${packPrice.toFixed(2)}
@@ -227,10 +228,10 @@ export default function CostCalculator() {
             <div>
               <div className="flex justify-between items-baseline mb-2">
                 <label htmlFor="trading-partners" className="font-label text-xs uppercase tracking-widest text-on-surface-variant">
-                  Trading Partners
+                  {t('tradingPartnersLabel')}
                 </label>
                 <span className="font-mono text-sm text-tertiary font-semibold">
-                  {tradingPartners} {tradingPartners === 1 ? 'friend' : 'friends'}
+                  {t('tradingPartnersCount', { count: tradingPartners })}
                 </span>
               </div>
               <input
@@ -254,7 +255,7 @@ export default function CostCalculator() {
               </div>
               {savingsWithTrading && (
                 <p className="text-tertiary text-xs mt-2 font-label">
-                  Trading saves ~{savingsWithTrading}% of the effort
+                  {t('tradingSavingsTip', { percent: savingsWithTrading })}
                 </p>
               )}
             </div>
@@ -265,14 +266,14 @@ export default function CostCalculator() {
         <GlassCard className="lg:col-span-3 p-6 md:p-8">
           <h2 className="font-headline text-xl uppercase tracking-tight mb-6 text-on-surface flex items-center gap-2">
             <span className="w-1 h-6 rounded-full bg-primary shrink-0" />
-            Your Estimate
+            {t('estimateHeading')}
           </h2>
 
           {/* Hero stats */}
           <div className="grid grid-cols-2 gap-4 mb-8">
             <div className="glass-panel rounded-xl border border-white/[0.08] p-5 text-center">
               <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">
-                Expected Cost
+                {t('expectedCostLabel')}
               </p>
               <p className="font-mono text-3xl md:text-4xl font-bold text-primary leading-none">
                 {formatCurrency(results.expectedCost)}
@@ -280,7 +281,7 @@ export default function CostCalculator() {
             </div>
             <div className="glass-panel rounded-xl border border-white/[0.08] p-5 text-center">
               <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">
-                Packs Needed
+                {t('packsNeededLabel')}
               </p>
               <p className="font-mono text-3xl md:text-4xl font-bold text-on-surface leading-none">
                 {formatNumber(results.expectedPacks)}
@@ -288,7 +289,7 @@ export default function CostCalculator() {
             </div>
             <div className="glass-panel rounded-xl border border-white/[0.08] p-5 text-center">
               <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">
-                Total Stickers Opened
+                {t('totalStickersOpenedLabel')}
               </p>
               <p className="font-mono text-2xl font-bold text-on-surface leading-none">
                 {formatNumber(results.totalStickersCollected)}
@@ -296,7 +297,7 @@ export default function CostCalculator() {
             </div>
             <div className="glass-panel rounded-xl border border-white/[0.08] p-5 text-center">
               <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">
-                Duplicates
+                {t('duplicatesLabel')}
               </p>
               <p className="font-mono text-2xl font-bold text-secondary leading-none">
                 {formatNumber(results.expectedDuplicates)}
@@ -307,7 +308,7 @@ export default function CostCalculator() {
           {/* Completion milestones */}
           <div className="mb-2">
             <h3 className="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-4">
-              Cost by Completion Target
+              {t('costByCompletionHeading')}
             </h3>
             <div className="space-y-3">
               {results.completionMilestones.map(({ fraction, packs, cost }) => {
@@ -320,13 +321,15 @@ export default function CostCalculator() {
                   <div key={fraction}>
                     <div className="flex justify-between items-baseline mb-1.5">
                       <span className="font-mono text-xs text-on-surface-variant">
-                        {percent}%{' '}
+                        {t('percentValue', { value: percent })}{' '}
                         <span className="text-on-surface-variant/50">
-                          ({Math.floor(totalStickers * fraction)} stickers)
+                          {t('milestoneStickersCount', {
+                            count: Math.floor(totalStickers * fraction),
+                          })}
                         </span>
                       </span>
                       <span className="font-mono text-xs text-on-surface">
-                        {formatNumber(packs)} packs &middot;{' '}
+                        {t('milestonePacksSeparator', { packs: formatNumber(packs) })}{' '}
                         <span className="text-primary font-semibold">{formatCurrency(cost)}</span>
                       </span>
                     </div>
@@ -356,11 +359,10 @@ export default function CostCalculator() {
       <GlassCard className="p-6 md:p-8">
         <h2 className="font-headline text-xl uppercase tracking-tight mb-6 text-on-surface flex items-center gap-2">
           <span className="w-1 h-6 rounded-full bg-primary shrink-0" />
-          Album Fill Rate
+          {t('albumFillRateHeading')}
         </h2>
         <p className="text-on-surface-variant text-sm mb-6 max-w-xl">
-          See how your album fills up as you buy more packs. The first packs feel great —
-          but the last few stickers get exponentially harder to find.
+          {t('albumFillRateDescription')}
         </p>
 
         <div className="space-y-4">
@@ -370,7 +372,7 @@ export default function CostCalculator() {
               <div key={packs} className="group">
                 <div className="flex justify-between items-baseline mb-1.5">
                   <span className="font-mono text-xs text-on-surface-variant">
-                    {formatNumber(packs)} packs
+                    {t('packsLabel', { packs: formatNumber(packs) })}
                     <span className="text-on-surface-variant/40 ml-1.5">
                       ({formatCurrency(packs * packPrice)})
                     </span>
@@ -380,10 +382,10 @@ export default function CostCalculator() {
                       {unique}
                     </span>
                     <span className="text-on-surface-variant/50">
-                      /{totalStickers}
+                      {t('outOfTotal', { total: totalStickers })}
                     </span>
                     <span className="text-on-surface-variant ml-1.5">
-                      {percentage.toFixed(1)}%
+                      {t('percentValue', { value: percentage.toFixed(1) })}
                     </span>
                   </span>
                 </div>
@@ -399,7 +401,7 @@ export default function CostCalculator() {
                   >
                     {isComplete && (
                       <span className="absolute right-1 top-1/2 -translate-y-1/2 text-[9px] font-bold text-on-primary">
-                        DONE
+                        {t('doneBadge')}
                       </span>
                     )}
                   </div>
@@ -412,7 +414,7 @@ export default function CostCalculator() {
 
       {/* Did You Know section */}
       <div>
-        <SectionHeader className="mb-6">Did You Know?</SectionHeader>
+        <SectionHeader className="mb-6">{t('didYouKnowHeading')}</SectionHeader>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <GlassCard className="p-6 group" hover>
             <div className="flex items-start gap-4">
@@ -423,11 +425,14 @@ export default function CostCalculator() {
               </div>
               <div>
                 <h3 className="font-headline text-sm uppercase tracking-tight mb-1 text-on-surface">
-                  The Pack Problem
+                  {t('packProblemTitle')}
                 </h3>
                 <p className="text-on-surface-variant text-sm leading-relaxed">
-                  An average collector needs <span className="text-primary font-mono font-semibold">~970 packs</span> to
-                  complete a 700-sticker album. That is nearly 7x the album size in packs.
+                  {t.rich('packProblemBody', {
+                    highlight: (chunks) => (
+                      <span className="text-primary font-mono font-semibold">{chunks}</span>
+                    ),
+                  })}
                 </p>
               </div>
             </div>
@@ -442,11 +447,14 @@ export default function CostCalculator() {
               </div>
               <div>
                 <h3 className="font-headline text-sm uppercase tracking-tight mb-1 text-on-surface">
-                  Duplicate Mountain
+                  {t('duplicateMountainTitle')}
                 </h3>
                 <p className="text-on-surface-variant text-sm leading-relaxed">
-                  You will open roughly <span className="text-secondary font-mono font-semibold">~4,850 stickers</span> total — that
-                  means <span className="text-secondary font-mono font-semibold">~4,150 duplicates</span>. Almost 6 out of every 7.
+                  {t.rich('duplicateMountainBody', {
+                    highlight: (chunks) => (
+                      <span className="text-secondary font-mono font-semibold">{chunks}</span>
+                    ),
+                  })}
                 </p>
               </div>
             </div>
@@ -461,12 +469,14 @@ export default function CostCalculator() {
               </div>
               <div>
                 <h3 className="font-headline text-sm uppercase tracking-tight mb-1 text-on-surface">
-                  Trade to Save
+                  {t('tradeToSaveTitle')}
                 </h3>
                 <p className="text-on-surface-variant text-sm leading-relaxed">
-                  Trading with just <span className="text-tertiary font-mono font-semibold">3 friends</span> reduces
-                  your expected cost by roughly <span className="text-tertiary font-mono font-semibold">~35%</span>. The
-                  more you trade, the less you spend.
+                  {t.rich('tradeToSaveBody', {
+                    highlight: (chunks) => (
+                      <span className="text-tertiary font-mono font-semibold">{chunks}</span>
+                    ),
+                  })}
                 </p>
               </div>
             </div>
@@ -478,28 +488,36 @@ export default function CostCalculator() {
       <GlassCard className="p-6 md:p-8">
         <h2 className="font-headline text-xl uppercase tracking-tight mb-4 text-on-surface flex items-center gap-2">
           <span className="w-1 h-6 rounded-full bg-on-surface-variant shrink-0" />
-          The Math
+          {t('theMathHeading')}
         </h2>
         <div className="text-on-surface-variant text-sm leading-relaxed space-y-3 max-w-2xl">
           <p>
-            This calculator uses the{' '}
-            <span className="text-on-surface font-semibold">Coupon Collector&apos;s Problem</span> from
-            probability theory. The expected number of stickers to collect all{' '}
-            <span className="font-mono text-primary">N</span> unique items is:
+            {t.rich('theMathIntro', {
+              term: (chunks) => (
+                <span className="text-on-surface font-semibold">{chunks}</span>
+              ),
+              variable: (chunks) => (
+                <span className="font-mono text-primary">{chunks}</span>
+              ),
+            })}
           </p>
           <div className="glass-panel rounded-xl border border-white/[0.08] p-4 font-mono text-xs md:text-sm text-on-surface text-center">
             E[stickers] = N &times; H(N) = N &times; (1 + 1/2 + 1/3 + ... + 1/N)
           </div>
           <p>
-            For <span className="font-mono text-primary">{totalStickers}</span> stickers at{' '}
-            <span className="font-mono text-primary">{stickersPerPack}</span> per pack, H({results.effectiveStickers}) ={' '}
-            <span className="font-mono text-primary">{results.hN.toFixed(2)}</span>, giving{' '}
-            <span className="font-mono text-primary">{formatNumber(results.expectedPacks)}</span> expected
-            packs.
+            {t.rich('theMathExample', {
+              total: totalStickers,
+              perPack: stickersPerPack,
+              effective: results.effectiveStickers,
+              hN: results.hN.toFixed(2),
+              packs: formatNumber(results.expectedPacks),
+              highlight: (chunks) => (
+                <span className="font-mono text-primary">{chunks}</span>
+              ),
+            })}
           </p>
           <p className="text-on-surface-variant/60 text-xs">
-            Trading partners reduce the effective pool of stickers you need to find on your own,
-            modeled here with diminishing returns per additional partner.
+            {t('theMathNote')}
           </p>
         </div>
       </GlassCard>

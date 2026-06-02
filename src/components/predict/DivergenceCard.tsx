@@ -1,9 +1,12 @@
 'use client'
 
 import React, { useState, useId, useCallback, useRef } from 'react'
+import { useTranslations } from 'next-intl'
 import type { FullPrediction, ProbDict } from '@/lib/prediction-bridge'
 import { postDivergenceFeedback } from '@/lib/prediction-bridge'
 import './divergence-card.css'
+
+type DivergenceCardTranslations = ReturnType<typeof useTranslations<'divergenceCard'>>
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -33,10 +36,10 @@ function deriveDivergenceLevel(prediction: FullPrediction): DivergenceLevel {
   return kl > 0.06 ? 'strong' : 'mild'
 }
 
-function headlineText(level: DivergenceLevel): string {
-  if (level === 'agree') return 'Three sources agree'
-  if (level === 'strong') return 'Strong divergence'
-  return 'Mild divergence'
+function headlineText(level: DivergenceLevel, t: DivergenceCardTranslations): string {
+  if (level === 'agree') return t('headlineAgree')
+  if (level === 'strong') return t('headlineStrong')
+  return t('headlineMild')
 }
 
 function pct(value: number): string {
@@ -97,13 +100,19 @@ interface ProbBarProps {
 }
 
 function ProbBar({ label, probs }: ProbBarProps) {
+  const t = useTranslations('divergenceCard')
   return (
     <div className="dc-bar-row">
       <span className="dc-bar-label">{label}</span>
       <div
         className="dc-bar-track"
         role="group"
-        aria-label={`${label} probabilities: home ${pct(probs.home_win)}, draw ${pct(probs.draw)}, away ${pct(probs.away_win)}`}
+        aria-label={t('probBarAriaLabel', {
+          label,
+          home: pct(probs.home_win),
+          draw: pct(probs.draw),
+          away: pct(probs.away_win),
+        })}
       >
         <span
           className="dc-bar-seg dc-bar-seg--home"
@@ -169,6 +178,7 @@ interface ChallengePanelProps {
 }
 
 function ChallengePanel({ panelId, onSubmit, onCancel, isSubmitting }: ChallengePanelProps) {
+  const t = useTranslations('divergenceCard')
   const [state, setState] = useState<ChallengeState>(DEFAULT_CHALLENGE)
 
   const validSum = allFilled(state) ? sumOk(state) : true
@@ -183,15 +193,15 @@ function ChallengePanel({ panelId, onSubmit, onCancel, isSubmitting }: Challenge
   )
 
   return (
-    <div id={panelId} className="dc-challenge-panel" role="region" aria-label="Submit challenge">
-      <p className="dc-challenge-title">Your alternative probabilities</p>
+    <div id={panelId} className="dc-challenge-panel" role="region" aria-label={t('challengeRegionAriaLabel')}>
+      <p className="dc-challenge-title">{t('challengeTitle')}</p>
 
       <div className="dc-prob-inputs">
         {(
           [
-            { field: 'home', label: 'Home win' },
-            { field: 'draw', label: 'Draw' },
-            { field: 'away', label: 'Away win' },
+            { field: 'home', label: t('homeWin') },
+            { field: 'draw', label: t('draw') },
+            { field: 'away', label: t('awayWin') },
           ] as const
         ).map(({ field, label }) => (
           <div key={field} className="dc-prob-field">
@@ -215,35 +225,39 @@ function ChallengePanel({ panelId, onSubmit, onCancel, isSubmitting }: Challenge
       {allFilled(state) && (
         <p className={`dc-sum-hint${!validSum ? ' dc-sum-hint--error' : ''}`}>
           {validSum
-            ? `Sum: ${(parseProb(state.home) + parseProb(state.draw) + parseProb(state.away)).toFixed(2)} ✓`
-            : `Sum must equal 1.00 (current: ${(parseProb(state.home) + parseProb(state.draw) + parseProb(state.away)).toFixed(2)})`}
+            ? t('sumValid', {
+                sum: (parseProb(state.home) + parseProb(state.draw) + parseProb(state.away)).toFixed(2),
+              })
+            : t('sumInvalid', {
+                current: (parseProb(state.home) + parseProb(state.draw) + parseProb(state.away)).toFixed(2),
+              })}
         </p>
       )}
 
       <div className="dc-reason-field">
-        <label htmlFor={`${panelId}-reason`}>Reason</label>
+        <label htmlFor={`${panelId}-reason`}>{t('reasonLabel')}</label>
         <select
           id={`${panelId}-reason`}
           className="dc-select"
           value={state.reason}
           onChange={handleChange('reason')}
         >
-          <option value="late_intel">Late intel</option>
-          <option value="model_stale">Model stale</option>
-          <option value="sharp_money">Sharp money</option>
-          <option value="other">Other</option>
+          <option value="late_intel">{t('reasonLateIntel')}</option>
+          <option value="model_stale">{t('reasonModelStale')}</option>
+          <option value="sharp_money">{t('reasonSharpMoney')}</option>
+          <option value="other">{t('reasonOther')}</option>
         </select>
       </div>
 
       {state.reason === 'other' && (
         <div className="dc-reason-field">
-          <label htmlFor={`${panelId}-notes`}>Additional notes</label>
+          <label htmlFor={`${panelId}-notes`}>{t('notesLabel')}</label>
           <textarea
             id={`${panelId}-notes`}
             className="dc-textarea"
             value={state.notes}
             onChange={handleChange('notes')}
-            placeholder="Describe your reasoning…"
+            placeholder={t('notesPlaceholder')}
             rows={3}
           />
         </div>
@@ -251,7 +265,7 @@ function ChallengePanel({ panelId, onSubmit, onCancel, isSubmitting }: Challenge
 
       <div className="dc-challenge-actions">
         <button type="button" className="dc-cta dc-cta--cancel" onClick={onCancel}>
-          Cancel
+          {t('cancel')}
         </button>
         <button
           type="button"
@@ -260,7 +274,7 @@ function ChallengePanel({ panelId, onSubmit, onCancel, isSubmitting }: Challenge
           disabled={!canSubmit}
           aria-disabled={!canSubmit}
         >
-          {isSubmitting ? 'Sending…' : 'Submit challenge'}
+          {isSubmitting ? t('sending') : t('submitChallenge')}
         </button>
       </div>
     </div>
@@ -279,6 +293,7 @@ export function DivergenceCard({
   onAction,
   className = '',
 }: DivergenceCardProps): React.JSX.Element {
+  const t = useTranslations('divergenceCard')
   const uid = useId()
   const bodyId = `${uid}-body`
   const challengePanelId = `${uid}-challenge`
@@ -290,7 +305,7 @@ export function DivergenceCard({
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const level = deriveDivergenceLevel(prediction)
-  const headline = headlineText(level)
+  const headline = headlineText(level, t)
 
   const features = prediction.divergence_features
 
@@ -394,7 +409,7 @@ export function DivergenceCard({
         aria-live="polite"
         aria-atomic="true"
       >
-        Link copied
+        {t('linkCopied')}
       </div>
 
       {/* Header / toggle button */}
@@ -413,14 +428,14 @@ export function DivergenceCard({
 
         <div className="dc-headline">
           <p className="dc-headline-text">{headline}</p>
-          <p className="dc-headline-sub">Source divergence</p>
+          <p className="dc-headline-sub">{t('headlineSub')}</p>
         </div>
 
         <span
           className={`dc-badge dc-badge--${level}`}
-          aria-label={level === 'agree' ? 'Sources agree' : level === 'strong' ? 'Strong divergence' : 'Mild divergence'}
+          aria-label={level === 'agree' ? t('badgeAriaAgree') : level === 'strong' ? t('headlineStrong') : t('headlineMild')}
         >
-          {level === 'agree' ? '✓ Agree' : level === 'strong' ? '⚡ Strong' : '~ Mild'}
+          {level === 'agree' ? t('badgeAgree') : level === 'strong' ? t('badgeStrong') : t('badgeMild')}
         </span>
 
         <svg
@@ -446,13 +461,13 @@ export function DivergenceCard({
         id={bodyId}
         className={`dc-body${expanded ? ' dc-body--open' : ''}`}
         role="region"
-        aria-label="Divergence details"
+        aria-label={t('bodyAriaLabel')}
       >
         <div className="dc-body-inner">
           <hr className="dc-divider" aria-hidden="true" />
 
           {/* Probability bar stack */}
-          <section aria-label="Probability bars" className="dc-bars">
+          <section aria-label={t('probabilityBarsAriaLabel')} className="dc-bars">
             <ProbBar label="ML" probs={prediction.ml_probs} />
             <ProbBar label="SB" probs={prediction.sb_probs} />
             {prediction.poly_probs && <ProbBar label="Poly" probs={prediction.poly_probs} />}
@@ -466,7 +481,7 @@ export function DivergenceCard({
           )}
 
           {/* Divergence metrics */}
-          <section aria-label="Divergence metrics" className="dc-metrics">
+          <section aria-label={t('divergenceMetricsAriaLabel')} className="dc-metrics">
             <div className="dc-metric">
               <p className="dc-metric-value">
                 {metricValue(features?.max_pairwise_kl)}
@@ -491,21 +506,21 @@ export function DivergenceCard({
               <p className="dc-metric-value">
                 {prediction.confidence}
               </p>
-              <p className="dc-metric-label">Confidence</p>
+              <p className="dc-metric-label">{t('confidence')}</p>
             </div>
           </section>
 
           <hr className="dc-divider" aria-hidden="true" />
 
           {/* CTAs */}
-          <div className="dc-ctas" role="group" aria-label="Prediction actions">
+          <div className="dc-ctas" role="group" aria-label={t('predictionActionsAriaLabel')}>
             <button
               type="button"
               className="dc-cta dc-cta--agree"
               onClick={() => void handleAgree()}
-              aria-label="Agree with AI prediction"
+              aria-label={t('agreeAriaLabel')}
             >
-              ✓ Agree with AI
+              {t('agreeWithAi')}
             </button>
 
             <button
@@ -514,18 +529,18 @@ export function DivergenceCard({
               onClick={handleChallenge}
               aria-expanded={showChallenge}
               aria-controls={challengePanelId}
-              aria-label="Challenge this prediction"
+              aria-label={t('challengeAriaLabel')}
             >
-              ⚡ Challenge
+              {t('challenge')}
             </button>
 
             <button
               type="button"
               className="dc-cta dc-cta--share"
               onClick={() => void handleShare()}
-              aria-label="Share this prediction"
+              aria-label={t('shareAriaLabel')}
             >
-              ↗ Share
+              {t('share')}
             </button>
           </div>
 

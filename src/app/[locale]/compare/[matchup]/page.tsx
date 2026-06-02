@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { getAllMatchupSlugs, getHeadToHead } from '@/lib/compare-utils'
 import { getTeamBySlug } from '@/lib/data-service'
@@ -24,20 +25,21 @@ import {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; matchup: string }> }): Promise<Metadata> {
   const { locale, matchup } = await params
+  const t = await getTranslations({ locale, namespace: 'comparePage' })
   const parts = matchup.split('-vs-')
   const teamA = getTeamBySlug(parts[0])
   const teamB = getTeamBySlug(parts[1])
   const nameA = teamA?.name ?? parts[0]
   const nameB = teamB?.name ?? parts[1]
 
-  const title = `${nameA} vs ${nameB}: World Cup 2026 Head-to-Head Comparison`
-  const description = `AI-powered comparison of ${nameA} vs ${nameB} at the 2026 FIFA World Cup. Win probabilities, squad stats, chemistry indexes, key player matchups, and tactical analysis.`
+  const title = t('metaTitle', { nameA, nameB })
+  const description = t('metaDescription', { nameA, nameB })
   const url = canonicalForLocale(locale, `/compare/${matchup}`)
 
   return {
     title,
     description,
-    keywords: `${nameA} vs ${nameB}, ${nameA} vs ${nameB} World Cup 2026, World Cup 2026 prediction, ${nameA} World Cup 2026, ${nameB} World Cup 2026`,
+    keywords: t('metaKeywords', { nameA, nameB }),
     alternates: buildAlternates(locale, `/compare/${matchup}`),
     ...buildOGMeta({ title, description, url, locale, type: 'article' }),
   }
@@ -68,8 +70,9 @@ function StatRow({ label, valueA, valueB, higherIsBetter = true }: { label: stri
 
 export default async function CompareDetailPage({ params }: { params: Promise<{ locale: string; matchup: string }> }) {
   const { locale, matchup } = await params
+  const t = await getTranslations('comparePage')
   const data = getHeadToHead(matchup)
-  if (!data) return <div className="page-container py-20 text-center text-on-surface-variant">Matchup not found.</div>
+  if (!data) return <div className="page-container py-20 text-center text-on-surface-variant">{t('matchupNotFound')}</div>
 
   const { teamA, teamB, prediction, statDeltas: _statDeltas, squadA, squadB, keyPlayerMatchups, historyA, historyB, verdict } = data
   void _statDeltas
@@ -120,10 +123,10 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Breadcrumbs
         items={[
-          { name: 'Home', href: '/' },
-          { name: 'Predictions', href: '/predictions' },
-          { name: 'Compare', href: '/compare' },
-          { name: `${teamA.name} vs ${teamB.name}`, href: `/compare/${matchup}` },
+          { name: t('breadcrumbHome'), href: '/' },
+          { name: t('breadcrumbPredictions'), href: '/predictions' },
+          { name: t('breadcrumbCompare'), href: '/compare' },
+          { name: t('versus', { teamA: teamA.name, teamB: teamB.name }), href: `/compare/${matchup}` },
         ]}
       />
 
@@ -135,7 +138,7 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
 
         <div className="relative z-10 max-w-[1440px] mx-auto">
           <div className="text-center mb-8">
-            <Badge variant="outline" size="md">Head-to-Head Comparison</Badge>
+            <Badge variant="outline" size="md">{t('headToHeadBadge')}</Badge>
           </div>
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-6 md:gap-12">
             {/* Team A */}
@@ -144,13 +147,13 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
               <h2 className="font-headline text-3xl md:text-5xl uppercase tracking-wide group-hover:text-primary transition-colors">{teamA.name}</h2>
               <div className="flex justify-center gap-3 mt-2">
                 <Badge variant="primary" size="sm">#{teamA.fifaRanking}</Badge>
-                <Badge variant="outline" size="sm">Group {teamA.group}</Badge>
+                <Badge variant="outline" size="sm">{t('groupBadge', { group: teamA.group })}</Badge>
               </div>
             </Link>
 
             {/* VS */}
             <div className="flex flex-col items-center">
-              <span className="font-headline text-4xl md:text-6xl text-on-surface-variant tracking-tighter">VS</span>
+              <span className="font-headline text-4xl md:text-6xl text-on-surface-variant tracking-tighter">{t('vs')}</span>
             </div>
 
             {/* Team B */}
@@ -159,7 +162,7 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
               <h2 className="font-headline text-3xl md:text-5xl uppercase tracking-wide group-hover:text-primary transition-colors">{teamB.name}</h2>
               <div className="flex justify-center gap-3 mt-2">
                 <Badge variant="primary" size="sm">#{teamB.fifaRanking}</Badge>
-                <Badge variant="outline" size="sm">Group {teamB.group}</Badge>
+                <Badge variant="outline" size="sm">{t('groupBadge', { group: teamB.group })}</Badge>
               </div>
             </Link>
           </div>
@@ -173,7 +176,7 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
         <GlassCard className="p-6 md:p-8 relative overflow-hidden">
           <NeonAccentBar color={BRAND.primary} />
           <p className="font-label text-xs text-primary uppercase tracking-widest font-semibold mb-3">
-            TL;DR — Who&apos;s Better, {teamA.name} or {teamB.name}?
+            {t('tldrHeading', { teamA: teamA.name, teamB: teamB.name })}
           </p>
           <p className="text-on-surface leading-relaxed text-lg">{tldr}</p>
         </GlassCard>
@@ -181,14 +184,14 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
         {/* AI Summary — plain language */}
         <GlassCard className="p-6 md:p-8 relative overflow-hidden">
           <NeonAccentBar color={BRAND.tertiary} />
-          <h3 className="font-headline text-xl uppercase tracking-wide mb-4">The Bottom Line</h3>
+          <h3 className="font-headline text-xl uppercase tracking-wide mb-4">{t('bottomLine')}</h3>
           <p className="text-on-surface leading-relaxed text-lg">{verdict}</p>
         </GlassCard>
 
         {/* Key Differences — flat bulleted list, ideal for AI extraction */}
         <GlassCard className="p-6 md:p-8">
           <h2 className="font-headline text-xl uppercase tracking-wide mb-4">
-            Key Differences: {teamA.name} vs {teamB.name}
+            {t('keyDifferencesHeading', { teamA: teamA.name, teamB: teamB.name })}
           </h2>
           <ul className="space-y-3 text-on-surface leading-relaxed">
             {keyDifferences.map((diff) => (
@@ -205,8 +208,8 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
 
         {/* Who Wins? */}
         <GlassCard className="p-6 md:p-8">
-          <h3 className="font-headline text-xl uppercase tracking-wide mb-2 text-center">Who Wins?</h3>
-          <p className="text-on-surface-variant text-sm text-center mb-6">Our AI model weighs form, squad quality, and team cohesion to predict the most likely outcome.</p>
+          <h3 className="font-headline text-xl uppercase tracking-wide mb-2 text-center">{t('whoWins')}</h3>
+          <p className="text-on-surface-variant text-sm text-center mb-6">{t('whoWinsDesc')}</p>
           <ProbabilityBar
             homeProb={prediction.teamAWin}
             drawProb={prediction.draw}
@@ -218,25 +221,25 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
 
         {/* Stat Comparison with explanations */}
         <GlassCard className="p-6 md:p-8">
-          <h3 className="font-headline text-xl uppercase tracking-wide mb-2 text-center">How They Compare</h3>
-          <p className="text-on-surface-variant text-sm text-center mb-6">A side-by-side look at the key factors that could decide this matchup. Higher is better (except FIFA Ranking, where lower = stronger).</p>
+          <h3 className="font-headline text-xl uppercase tracking-wide mb-2 text-center">{t('howTheyCompare')}</h3>
+          <p className="text-on-surface-variant text-sm text-center mb-6">{t('howTheyCompareDesc')}</p>
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 mb-4">
             <div className="text-right font-headline text-sm uppercase tracking-wide text-primary">{teamA.name}</div>
             <div />
             <div className="font-headline text-sm uppercase tracking-wide text-primary">{teamB.name}</div>
           </div>
-          <StatRow label="FIFA Ranking" valueA={teamA.fifaRanking} valueB={teamB.fifaRanking} higherIsBetter={false} />
-          <StatRow label="Chemistry" valueA={teamA.chemistry} valueB={teamB.chemistry} />
-          <StatRow label="Familiarity" valueA={teamA.familiarity} valueB={teamB.familiarity} />
-          <StatRow label="Stability" valueA={teamA.stability} valueB={teamB.stability} />
-          <StatRow label="Morale" valueA={teamA.morale} valueB={teamB.morale} />
+          <StatRow label={t('statFifaRanking')} valueA={teamA.fifaRanking} valueB={teamB.fifaRanking} higherIsBetter={false} />
+          <StatRow label={t('statChemistry')} valueA={teamA.chemistry} valueB={teamB.chemistry} />
+          <StatRow label={t('statFamiliarity')} valueA={teamA.familiarity} valueB={teamB.familiarity} />
+          <StatRow label={t('statStability')} valueA={teamA.stability} valueB={teamB.stability} />
+          <StatRow label={t('statMorale')} valueA={teamA.morale} valueB={teamB.morale} />
           <div className="mt-6 p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-            <p className="font-label text-xs text-primary uppercase tracking-widest font-semibold mb-3">What do these mean?</p>
+            <p className="font-label text-xs text-primary uppercase tracking-widest font-semibold mb-3">{t('whatDoTheseMean')}</p>
             <ul className="space-y-2 text-sm text-on-surface-variant leading-relaxed">
-              <li><span className="text-on-surface font-semibold">Chemistry</span> — How well the squad plays together as a unit. Think Barcelona&apos;s tiki-taka vs a random group of all-stars.</li>
-              <li><span className="text-on-surface font-semibold">Familiarity</span> — How long these players have been playing together. Squads with years of shared experience read each other&apos;s runs instinctively.</li>
-              <li><span className="text-on-surface font-semibold">Stability</span> — How consistent the tactical system and lineup have been. Frequent coaching changes and formation experiments hurt this score.</li>
-              <li><span className="text-on-surface font-semibold">Morale</span> — The squad&apos;s current confidence and momentum. Recent wins, fan support, and media positivity all contribute.</li>
+              <li><span className="text-on-surface font-semibold">{t('statChemistry')}</span> — {t('chemistryExplain')}</li>
+              <li><span className="text-on-surface font-semibold">{t('statFamiliarity')}</span> — {t('familiarityExplain')}</li>
+              <li><span className="text-on-surface font-semibold">{t('statStability')}</span> — {t('stabilityExplain')}</li>
+              <li><span className="text-on-surface font-semibold">{t('statMorale')}</span> — {t('moraleExplain')}</li>
             </ul>
           </div>
         </GlassCard>
@@ -249,10 +252,10 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
               <h3 className="font-headline text-lg uppercase tracking-wide">{teamA.name}</h3>
             </div>
             <div className="space-y-3">
-              <ChemistryBar value={teamA.chemistry} label="Chemistry" />
-              <ChemistryBar value={teamA.familiarity} label="Familiarity" />
-              <ChemistryBar value={teamA.stability} label="Stability" />
-              <ChemistryBar value={teamA.morale} label="Morale" />
+              <ChemistryBar value={teamA.chemistry} label={t('statChemistry')} />
+              <ChemistryBar value={teamA.familiarity} label={t('statFamiliarity')} />
+              <ChemistryBar value={teamA.stability} label={t('statStability')} />
+              <ChemistryBar value={teamA.morale} label={t('statMorale')} />
             </div>
           </GlassCard>
           <GlassCard className="p-6">
@@ -261,32 +264,32 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
               <h3 className="font-headline text-lg uppercase tracking-wide">{teamB.name}</h3>
             </div>
             <div className="space-y-3">
-              <ChemistryBar value={teamB.chemistry} label="Chemistry" />
-              <ChemistryBar value={teamB.familiarity} label="Familiarity" />
-              <ChemistryBar value={teamB.stability} label="Stability" />
-              <ChemistryBar value={teamB.morale} label="Morale" />
+              <ChemistryBar value={teamB.chemistry} label={t('statChemistry')} />
+              <ChemistryBar value={teamB.familiarity} label={t('statFamiliarity')} />
+              <ChemistryBar value={teamB.stability} label={t('statStability')} />
+              <ChemistryBar value={teamB.morale} label={t('statMorale')} />
             </div>
           </GlassCard>
         </div>
 
         {/* Squad Comparison */}
         <GlassCard className="p-6 md:p-8">
-          <h3 className="font-headline text-xl uppercase tracking-wide mb-6 text-center">Squad Comparison</h3>
+          <h3 className="font-headline text-xl uppercase tracking-wide mb-6 text-center">{t('squadComparison')}</h3>
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 mb-4">
             <div className="text-right font-headline text-sm uppercase tracking-wide text-primary">{teamA.name}</div>
             <div />
             <div className="font-headline text-sm uppercase tracking-wide text-primary">{teamB.name}</div>
           </div>
-          <StatRow label="Squad Size" valueA={squadA.count} valueB={squadB.count} />
-          <StatRow label="Avg Rating" valueA={squadA.avgRating} valueB={squadB.avgRating} />
-          <StatRow label="Total Caps" valueA={squadA.totalCaps} valueB={squadB.totalCaps} />
-          <StatRow label="Total Goals" valueA={squadA.totalGoals} valueB={squadB.totalGoals} />
+          <StatRow label={t('statSquadSize')} valueA={squadA.count} valueB={squadB.count} />
+          <StatRow label={t('statAvgRating')} valueA={squadA.avgRating} valueB={squadB.avgRating} />
+          <StatRow label={t('statTotalCaps')} valueA={squadA.totalCaps} valueB={squadB.totalCaps} />
+          <StatRow label={t('statTotalGoals')} valueA={squadA.totalGoals} valueB={squadB.totalGoals} />
         </GlassCard>
 
         {/* Key Player Matchups */}
         {keyPlayerMatchups.length > 0 && (
           <div>
-            <SectionHeader className="mb-6">Key Player Matchups</SectionHeader>
+            <SectionHeader className="mb-6">{t('keyPlayerMatchups')}</SectionHeader>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {keyPlayerMatchups.map((m) => (
                 <GlassCard key={m.position} className="p-5 relative overflow-hidden">
@@ -298,7 +301,7 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
                       <div className="font-mono text-xs text-on-surface-variant">{m.teamAPlayer.rating}/10</div>
                       <div className="text-xs text-on-surface-variant">{m.teamAPlayer.club}</div>
                     </Link>
-                    <span className="text-on-surface-variant text-xs">vs</span>
+                    <span className="text-on-surface-variant text-xs">{t('vsLower')}</span>
                     <Link href={`/teams/${teamB.slug}/players/${m.teamBPlayer.slug}`} className="text-center group">
                       <div className="font-headline text-sm uppercase tracking-tight group-hover:text-primary transition-colors">{m.teamBPlayer.name}</div>
                       <div className="font-mono text-xs text-on-surface-variant">{m.teamBPlayer.rating}/10</div>
@@ -314,20 +317,20 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
         {/* World Cup History */}
         {(historyA || historyB) && (
           <GlassCard className="p-6 md:p-8">
-            <h3 className="font-headline text-xl uppercase tracking-wide mb-6 text-center">World Cup History</h3>
+            <h3 className="font-headline text-xl uppercase tracking-wide mb-6 text-center">{t('worldCupHistory')}</h3>
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 mb-4">
               <div className="text-right font-headline text-sm uppercase tracking-wide text-primary">{teamA.name}</div>
               <div />
               <div className="font-headline text-sm uppercase tracking-wide text-primary">{teamB.name}</div>
             </div>
-            <StatRow label="Appearances" valueA={historyA?.totalAppearances ?? 0} valueB={historyB?.totalAppearances ?? 0} />
-            <StatRow label="Titles" valueA={historyA?.titlesWon ?? 0} valueB={historyB?.titlesWon ?? 0} />
-            <StatRow label="WC Wins" valueA={historyA?.allTimeRecord.won ?? 0} valueB={historyB?.allTimeRecord.won ?? 0} />
-            <StatRow label="WC Matches" valueA={historyA?.allTimeRecord.played ?? 0} valueB={historyB?.allTimeRecord.played ?? 0} />
+            <StatRow label={t('statAppearances')} valueA={historyA?.totalAppearances ?? 0} valueB={historyB?.totalAppearances ?? 0} />
+            <StatRow label={t('statTitles')} valueA={historyA?.titlesWon ?? 0} valueB={historyB?.titlesWon ?? 0} />
+            <StatRow label={t('statWcWins')} valueA={historyA?.allTimeRecord.won ?? 0} valueB={historyB?.allTimeRecord.won ?? 0} />
+            <StatRow label={t('statWcMatches')} valueA={historyA?.allTimeRecord.played ?? 0} valueB={historyB?.allTimeRecord.played ?? 0} />
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-3">
-              <div className="text-right text-sm text-on-surface-variant">{historyA?.bestFinish ?? 'N/A'}</div>
-              <span className="font-label text-xs text-on-surface-variant uppercase tracking-widest text-center min-w-[100px]">Best Finish</span>
-              <div className="text-sm text-on-surface-variant">{historyB?.bestFinish ?? 'N/A'}</div>
+              <div className="text-right text-sm text-on-surface-variant">{historyA?.bestFinish ?? t('notAvailable')}</div>
+              <span className="font-label text-xs text-on-surface-variant uppercase tracking-widest text-center min-w-[100px]">{t('statBestFinish')}</span>
+              <div className="text-sm text-on-surface-variant">{historyB?.bestFinish ?? t('notAvailable')}</div>
             </div>
           </GlassCard>
         )}
@@ -340,26 +343,26 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
           return (
             <GlassCard className="p-6 md:p-8">
               <NeonAccentBar color={BRAND.tertiary} />
-              <h3 className="font-headline text-xl uppercase tracking-wide mb-2 text-center">All-Time Head-to-Head</h3>
+              <h3 className="font-headline text-xl uppercase tracking-wide mb-2 text-center">{t('allTimeHeadToHead')}</h3>
               <p className="text-on-surface-variant text-sm text-center mb-6">
-                {h2h.totalMatches} meetings · Last: {h2h.lastResult}
+                {t('meetingsSummary', { count: h2h.totalMatches, lastResult: h2h.lastResult })}
               </p>
               <div className="grid grid-cols-3 gap-4 mb-6">
                 <div className="text-center">
                   <div className="font-headline text-3xl md:text-4xl text-primary">
                     {isTeamAFirst ? h2h.teamAWins : h2h.teamBWins}
                   </div>
-                  <div className="text-xs text-on-surface-variant uppercase tracking-wider">{teamA.name} Wins</div>
+                  <div className="text-xs text-on-surface-variant uppercase tracking-wider">{t('teamWins', { team: teamA.name })}</div>
                 </div>
                 <div className="text-center">
                   <div className="font-headline text-3xl md:text-4xl text-on-surface-variant">{h2h.draws}</div>
-                  <div className="text-xs text-on-surface-variant uppercase tracking-wider">Draws</div>
+                  <div className="text-xs text-on-surface-variant uppercase tracking-wider">{t('draws')}</div>
                 </div>
                 <div className="text-center">
                   <div className="font-headline text-3xl md:text-4xl text-primary">
                     {isTeamAFirst ? h2h.teamBWins : h2h.teamAWins}
                   </div>
-                  <div className="text-xs text-on-surface-variant uppercase tracking-wider">{teamB.name} Wins</div>
+                  <div className="text-xs text-on-surface-variant uppercase tracking-wider">{t('teamWins', { team: teamB.name })}</div>
                 </div>
               </div>
               {/* Win ratio bar */}
@@ -371,18 +374,18 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
               {/* Goals */}
               <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-3 border-b border-white/[0.04]">
                 <div className="text-right font-mono text-lg font-bold text-primary">{isTeamAFirst ? h2h.teamAGoals : h2h.teamBGoals}</div>
-                <span className="font-label text-xs text-on-surface-variant uppercase tracking-widest text-center min-w-[100px]">Total Goals</span>
+                <span className="font-label text-xs text-on-surface-variant uppercase tracking-widest text-center min-w-[100px]">{t('statTotalGoals')}</span>
                 <div className="font-mono text-lg font-bold text-primary">{isTeamAFirst ? h2h.teamBGoals : h2h.teamAGoals}</div>
               </div>
               <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-3">
                 <div className="text-right font-mono text-lg font-bold">{h2h.worldCupMeetings}</div>
-                <span className="font-label text-xs text-on-surface-variant uppercase tracking-widest text-center min-w-[100px]">WC Meetings</span>
+                <span className="font-label text-xs text-on-surface-variant uppercase tracking-widest text-center min-w-[100px]">{t('statWcMeetings')}</span>
                 <div className="font-mono text-lg font-bold">{h2h.worldCupMeetings}</div>
               </div>
               {/* Notable meetings */}
               {h2h.notableMeetings.length > 0 && (
                 <div className="mt-4 space-y-2">
-                  <p className="font-label text-xs text-primary uppercase tracking-widest font-semibold">Key Encounters</p>
+                  <p className="font-label text-xs text-primary uppercase tracking-widest font-semibold">{t('keyEncounters')}</p>
                   {h2h.notableMeetings.map((m, i) => (
                     <div key={i} className="flex items-start gap-3 py-2 border-b border-white/[0.03] last:border-0">
                       <span className="font-mono text-xs text-tertiary font-bold shrink-0">{m.year}</span>
@@ -405,7 +408,7 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
             id="matchup-faq-heading"
             className="font-headline text-2xl md:text-3xl uppercase tracking-wide mb-6"
           >
-            {teamA.name} vs {teamB.name} — Frequently Asked Questions
+            {t('faqHeading', { teamA: teamA.name, teamB: teamB.name })}
           </h2>
           <div className="space-y-6">
             {faqs.map((faq) => (
@@ -422,7 +425,7 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
         {/* Related Comparisons */}
         {related.length > 0 && (
           <div>
-            <SectionHeader className="mb-6">Related Comparisons</SectionHeader>
+            <SectionHeader className="mb-6">{t('relatedComparisons')}</SectionHeader>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {related.map((slug) => {
                 const [aSlug, bSlug] = slug.split('-vs-')
@@ -437,7 +440,7 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
                           <span>{a.flag}</span>
                           <span className="font-headline text-sm uppercase tracking-tight">{a.name}</span>
                         </span>
-                        <span className="text-on-surface-variant text-xs mx-2">vs</span>
+                        <span className="text-on-surface-variant text-xs mx-2">{t('vsLower')}</span>
                         <span className="flex items-center gap-1.5 flex-row-reverse">
                           <span>{b.flag}</span>
                           <span className="font-headline text-sm uppercase tracking-tight text-right">{b.name}</span>
@@ -457,7 +460,7 @@ export default async function CompareDetailPage({ params }: { params: Promise<{ 
             href="/compare"
             className="inline-block border border-white/20 text-on-surface px-8 py-3 rounded-2xl font-label font-semibold uppercase tracking-widest hover:bg-white/[0.06] transition-colors"
           >
-            All Comparisons
+            {t('allComparisons')}
           </Link>
         </div>
       </div>

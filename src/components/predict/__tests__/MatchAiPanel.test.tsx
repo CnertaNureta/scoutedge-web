@@ -1,5 +1,16 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, waitFor, act } from '@testing-library/react'
+import { render as rtlRender, screen, waitFor, act } from '@testing-library/react'
+import { NextIntlClientProvider } from 'next-intl'
+import enMessages from '../../../../messages/en.json'
+
+function render(ui: Parameters<typeof rtlRender>[0], options?: Parameters<typeof rtlRender>[1]) {
+  return rtlRender(
+    <NextIntlClientProvider locale="en" messages={enMessages}>
+      {ui}
+    </NextIntlClientProvider>,
+    options,
+  )
+}
 import MatchAiPanel from '../MatchAiPanel'
 import { BridgeError, type FullPrediction } from '@/lib/prediction-bridge'
 import * as bridge from '@/lib/prediction-bridge'
