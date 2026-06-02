@@ -456,38 +456,38 @@
   },
   "oddsPage": {
     "badge": "Atualizado a Cada 5 min",
-    "heading": "Win Probability Analysis",
-    "description": "Compare consensus win probabilities across all 48 World Cup 2026 teams. AI-powered edge detection highlights where the market diverges from our model.",
+    "heading": "Análise de Probabilidade de Vitória",
+    "description": "Compare as probabilidades de vitória de consenso entre todas as 48 seleções da Copa do Mundo 2026. A detecção de vantagens com IA destaca onde o mercado diverge do nosso modelo.",
     "lastUpdated": "Última atualização: {date} · {count} seleções acompanhadas",
     "aiPredictions": "Previsões IA",
     "powerRankings": "Ranking de Força",
-    "valueBets": "AI Edges",
+    "valueBets": "Vantagens da IA",
     "aiDetected": "Detectado por IA",
-    "valueBetsDesc": "Teams where the AI probability model diverges from the consensus market baseline. A positive edge means the model rates the team higher than the market does.",
-    "fullOddsTable": "Full Probability Table",
+    "valueBetsDesc": "Seleções em que o modelo de probabilidade da IA diverge da referência de consenso do mercado. Uma vantagem positiva significa que o modelo avalia a seleção acima do que o mercado avalia.",
+    "fullOddsTable": "Tabela Completa de Probabilidades",
     "aiModel": "Modelo IA",
     "market": "Mercado",
     "edge": "Vantagem",
-    "bestOdds": "Best Price",
-    "howOddsWork": "How Market Prices Work",
+    "bestOdds": "Melhor Odd",
+    "howOddsWork": "Como Funcionam as Odds de Mercado",
     "methodologyBadge": "Metodologia",
-    "decimalOdds": "Decimal Price",
+    "decimalOdds": "Odd Decimal",
     "impliedProbability": "Probabilidade Implícita",
     "marketMovement": "Movimento do Mercado",
-    "valueBetsAiEdge": "AI Edges",
-    "disclaimer": "Disclaimer: Probability data is for informational purposes only. KickOracle does not facilitate transactions or financial decisions.",
+    "valueBetsAiEdge": "Vantagens da IA",
+    "disclaimer": "Aviso: os dados de probabilidade têm caráter apenas informativo. O KickOracle não intermedia transações nem decisões financeiras.",
     "team": "Seleção",
-    "avgOdds": "Avg Price",
+    "avgOdds": "Odd Média",
     "implProb": "Prob. Impl.",
     "move": "Mov.",
-    "methodDecimalOdds": "Decimal Price",
-    "methodDecimalOddsDesc": "Decimal prices express market prices as probability signals. For example, a price of 6.00 implies roughly a 16.7% chance before provider margin.",
-    "methodMarketMovementDesc": "<shortening>▲ Shortening</shortening> means prices are decreasing and implied probability is rising. <drifting>▼ Drifting</drifting> means prices are increasing and implied probability is falling. ▔ Stable means no significant change.",
-    "methodValueBets": "AI Edges",
-    "methodValueBetsDesc": "Our AI model independently estimates each team's tournament win probability using squad chemistry, form signals, and historical performance data. When the model's probability diverges significantly from the market's implied probability, we flag it as a model edge.",
-    "methodImpliedProb": "Implied Probability",
-    "methodImpliedProbDesc": "The market's estimate of a team's chance of winning, derived from price signals. Calculated as 1 / decimal price. Lower prices imply higher probability. Note that the sum of all implied probabilities can exceed 100% due to provider margin.",
-    "methodMarketMovement": "Market Movement"
+    "methodDecimalOdds": "Odd Decimal",
+    "methodDecimalOddsDesc": "As odds decimais expressam os preços do mercado como sinais de probabilidade. Por exemplo, uma odd de 6,00 implica cerca de 16,7% de chance antes da margem do provedor.",
+    "methodMarketMovementDesc": "<shortening>▲ Encurtando</shortening> significa que as odds estão caindo e a probabilidade implícita está subindo. <drifting>▼ Abrindo</drifting> significa que as odds estão subindo e a probabilidade implícita está caindo. ▔ Estável significa que não houve mudança significativa.",
+    "methodValueBets": "Vantagens da IA",
+    "methodValueBetsDesc": "Nosso modelo de IA estima de forma independente a probabilidade de título de cada seleção usando entrosamento de elenco, sinais de forma e dados históricos de desempenho. Quando a probabilidade do modelo diverge significativamente da probabilidade implícita do mercado, sinalizamos como uma vantagem do modelo.",
+    "methodImpliedProb": "Probabilidade Implícita",
+    "methodImpliedProbDesc": "A estimativa do mercado para a chance de uma seleção vencer, derivada dos sinais de preço. Calculada como 1 / odd decimal. Odds menores implicam probabilidade maior. Observe que a soma de todas as probabilidades implícitas pode ultrapassar 100% por causa da margem do provedor.",
+    "methodMarketMovement": "Movimento do Mercado"
   },
   "challengesPage": {
     "heading": "Desafio Diário",
@@ -525,7 +525,7 @@
     "accuracy": "Precisão",
     "exact": "Exatos",
     "predictions": "Previsões",
-    "anonymous": "Anonymous"
+    "anonymous": "Anônimo"
   },
   "quizPage": {
     "badge": "4 Categorias · Modos Cronometrado e Casual",
@@ -557,14 +557,14 @@
     "instruction": "Arraste jogadores para trocar posições no campo",
     "fanZone": "Zona do Torcedor",
     "formationBuilder": "Criador de Formações",
-    "selectTeam": "Select Team",
-    "formation": "Formation",
-    "lineup": "Lineup",
-    "empty": "Empty",
-    "autoFill": "Auto-fill",
-    "clear": "Clear",
-    "aiSquadAnalysis": "AI Squad Analysis →",
-    "aiSquadDesc": "Fitness, chemistry & win probability"
+    "selectTeam": "Escolher Seleção",
+    "formation": "Formação",
+    "lineup": "Escalação",
+    "empty": "Vazio",
+    "autoFill": "Preencher",
+    "clear": "Limpar",
+    "aiSquadAnalysis": "Análise de Elenco com IA →",
+    "aiSquadDesc": "Condição física, entrosamento e probabilidade de vitória"
   },
   "stickersPage": {
     "badge": "Ferramenta de Coleção",
@@ -633,13 +633,13 @@
     "browseStore": "Ver Loja",
     "recentActivity": "Atividade Recente",
     "howToEarn": "Como Ganhar ScoutCoins",
-    "action": "Action",
-    "coins": "Coins",
-    "frequency": "Frequency",
-    "predictions": "Predictions",
-    "challenges": "Challenges",
-    "leaderboard": "Leaderboard",
-    "store": "Store"
+    "action": "Ação",
+    "coins": "Moedas",
+    "frequency": "Frequência",
+    "predictions": "Palpites",
+    "challenges": "Desafios",
+    "leaderboard": "Classificação",
+    "store": "Loja"
   },
   "pricingPage": {
     "badge": "Copa do Mundo 2026",
@@ -662,7 +662,7 @@
   "auth": {
     "signIn": "Entrar",
     "signUp": "Criar Conta Grátis",
-    "signOut": "Sign Out"
+    "signOut": "Sair"
   },
   "storePage": {
     "heading": "Loja de Recompensas",
@@ -986,60 +986,60 @@
     "processing": "Processando..."
   },
   "pwa": {
-    "installTitle": "Install KickOracle",
-    "iosDescription": "Add to your Home Screen for offline access",
-    "androidDescription": "Get instant access & offline predictions",
-    "install": "Install",
-    "how": "How?",
-    "addToHomeScreen": "Add to Home Screen",
-    "iosStep1": "Tap the Share button in Safari",
-    "iosStep2": "Scroll down and tap \"Add to Home Screen\"",
-    "iosStep3": "Tap \"Add\" to confirm"
+    "installTitle": "Instalar o KickOracle",
+    "iosDescription": "Adicione à Tela de Início para acesso offline",
+    "androidDescription": "Tenha acesso instantâneo e palpites offline",
+    "install": "Instalar",
+    "how": "Como?",
+    "addToHomeScreen": "Adicionar à Tela de Início",
+    "iosStep1": "Toque no botão Compartilhar no Safari",
+    "iosStep2": "Role para baixo e toque em \"Adicionar à Tela de Início\"",
+    "iosStep3": "Toque em \"Adicionar\" para confirmar"
   },
   "chat": {
     "title": "KickOracle AI",
-    "subtitle": "World Cup 2026 Intelligence",
+    "subtitle": "Inteligência da Copa do Mundo 2026",
     "online": "Online",
-    "welcomeMessage": "Welcome to **KickOracle AI**. I know everything about World Cup 2026 — all 48 teams, 1,200+ players, match schedules, and AI predictions.\n\nWhat would you like to know?",
-    "placeholder": "Ask about any team, player, or match...",
-    "openChat": "Open AI assistant",
-    "closeChat": "Close chat"
+    "welcomeMessage": "Bem-vindo ao **KickOracle AI**. Eu sei tudo sobre a Copa do Mundo 2026 — todas as 48 seleções, mais de 1.200 jogadores, tabelas de jogos e palpites com IA.\n\nO que você quer saber?",
+    "placeholder": "Pergunte sobre qualquer seleção, jogador ou jogo...",
+    "openChat": "Abrir assistente de IA",
+    "closeChat": "Fechar chat"
   },
   "articleSubscribe": {
-    "desktopCta": "Get daily predictions in your inbox",
-    "mobileCta": "Daily predictions",
-    "subscribe": "Subscribe",
-    "confirmInbox": "Check your inbox to confirm!",
-    "dismiss": "Dismiss",
-    "errorEmail": "Please enter a valid email.",
-    "alreadySubscribed": "Already subscribed!",
-    "networkError": "Network error. Please try again."
+    "desktopCta": "Receba palpites diários na sua caixa de entrada",
+    "mobileCta": "Palpites diários",
+    "subscribe": "Inscrever-se",
+    "confirmInbox": "Confira sua caixa de entrada para confirmar!",
+    "dismiss": "Dispensar",
+    "errorEmail": "Por favor, insira um e-mail válido.",
+    "alreadySubscribed": "Você já está inscrito!",
+    "networkError": "Erro de rede. Tente novamente."
   },
   "share": {
-    "share": "Share",
-    "copied": "Copied",
-    "shareThisPage": "Share this page",
-    "shareLineup": "Share Lineup",
-    "copiedLineup": "Copied!"
+    "share": "Compartilhar",
+    "copied": "Copiado",
+    "shareThisPage": "Compartilhar esta página",
+    "shareLineup": "Compartilhar Escalação",
+    "copiedLineup": "Copiado!"
   },
   "teamSchedule": {
-    "groupStageSchedule": "Group Stage Schedule",
-    "win": "Win",
-    "draw": "Draw",
-    "lose": "Lose"
+    "groupStageSchedule": "Tabela da Fase de Grupos",
+    "win": "Vitória",
+    "draw": "Empate",
+    "lose": "Derrota"
   },
   "playerIntel": {
-    "intelligenceReport": "KickOracle Intelligence Report",
-    "fitnessStatus": "Fitness Status",
-    "sentimentAnalysis": "Sentiment Analysis",
-    "sentimentDescription": "How positive the media and fans are about this player right now. Based on AI analysis of recent news, social media, and press conferences.",
-    "selectionRisk": "Selection Risk",
-    "tacticalRead": "Tactical read: {note}",
-    "recentSignals": "Recent Signals",
-    "noSignals": "No recent signals. Check back as the tournament approaches.",
-    "signalsRefresh": "Signals refresh as new reporting and performance context arrive.",
-    "panelExpands": "This panel expands as more reporting and team context are gathered.",
-    "updated": "Updated {date} UTC"
+    "intelligenceReport": "Relatório de Inteligência KickOracle",
+    "fitnessStatus": "Condição Física",
+    "sentimentAnalysis": "Análise de Sentimento",
+    "sentimentDescription": "Quão positivos estão a mídia e os torcedores em relação a este jogador agora. Baseado em análise de IA de notícias recentes, redes sociais e coletivas de imprensa.",
+    "selectionRisk": "Risco de Convocação",
+    "tacticalRead": "Leitura tática: {note}",
+    "recentSignals": "Sinais Recentes",
+    "noSignals": "Sem sinais recentes. Volte conforme o torneio se aproxima.",
+    "signalsRefresh": "Os sinais são atualizados à medida que chegam novas reportagens e contexto de desempenho.",
+    "panelExpands": "Este painel se expande conforme mais reportagens e contexto da seleção são reunidos.",
+    "updated": "Atualizado em {date} UTC"
   },
   "blog": {
     "minRead": "{time} min de leitura"

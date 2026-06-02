@@ -290,7 +290,7 @@
     "titleFavorites": "우승 유력 후보",
     "contenders": "유력 후보",
     "darkHorses": "다크호스",
-    "longShots": "Dark Horses",
+    "longShots": "다크호스",
     "winProbability": "승률",
     "chemistry": "케미스트리",
     "morale": "사기",
@@ -405,38 +405,38 @@
   },
   "oddsPage": {
     "badge": "5분마다 업데이트",
-    "heading": "Win Probability Analysis",
-    "description": "Compare consensus win probabilities across all 48 World Cup 2026 teams. AI-powered edge detection highlights where the market diverges from our model.",
+    "heading": "승률 분석",
+    "description": "2026 월드컵 48개국 전체의 컨센서스 승률을 비교하세요. AI 기반 엣지 감지가 시장과 우리 모델이 엇갈리는 지점을 짚어냅니다.",
     "lastUpdated": "마지막 업데이트: {date} · {count}개 팀 추적",
     "aiPredictions": "AI 예측",
     "powerRankings": "파워 랭킹",
-    "valueBets": "AI Edges",
+    "valueBets": "AI 엣지",
     "aiDetected": "AI 감지",
-    "valueBetsDesc": "Teams where the AI probability model diverges from the consensus market baseline. A positive edge means the model rates the team higher than the market does.",
-    "fullOddsTable": "Full Probability Table",
+    "valueBetsDesc": "AI 확률 모델이 컨센서스 시장 기준선과 엇갈리는 팀들. 엣지가 플러스라는 것은 모델이 해당 팀을 시장보다 높게 평가한다는 뜻입니다.",
+    "fullOddsTable": "전체 확률 표",
     "aiModel": "AI 모델",
     "market": "시장",
     "edge": "엣지",
-    "bestOdds": "Best Price",
-    "howOddsWork": "How Market Prices Work",
+    "bestOdds": "최고가",
+    "howOddsWork": "시장 가격은 어떻게 작동하나",
     "methodologyBadge": "방법론",
-    "decimalOdds": "Decimal Price",
+    "decimalOdds": "소수 배당",
     "impliedProbability": "내재 확률",
     "marketMovement": "시장 변동",
-    "valueBetsAiEdge": "AI Edges",
-    "disclaimer": "Disclaimer: Probability data is for informational purposes only. KickOracle does not facilitate transactions or financial decisions.",
+    "valueBetsAiEdge": "AI 엣지",
+    "disclaimer": "고지: 확률 데이터는 정보 제공용으로만 제공됩니다. KickOracle은 거래나 금전적 결정을 중개하지 않습니다.",
     "team": "팀",
-    "avgOdds": "Avg Price",
+    "avgOdds": "평균가",
     "implProb": "내재 확률",
     "move": "변동",
-    "methodDecimalOdds": "Decimal Price",
-    "methodDecimalOddsDesc": "Decimal prices express market prices as probability signals. For example, a price of 6.00 implies roughly a 16.7% chance before provider margin.",
-    "methodMarketMovementDesc": "<shortening>▲ Shortening</shortening> means prices are decreasing and implied probability is rising. <drifting>▼ Drifting</drifting> means prices are increasing and implied probability is falling. ▔ Stable means no significant change.",
-    "methodValueBets": "AI Edges",
-    "methodValueBetsDesc": "Our AI model independently estimates each team's tournament win probability using squad chemistry, form signals, and historical performance data. When the model's probability diverges significantly from the market's implied probability, we flag it as a model edge.",
-    "methodImpliedProb": "Implied Probability",
-    "methodImpliedProbDesc": "The market's estimate of a team's chance of winning, derived from price signals. Calculated as 1 / decimal price. Lower prices imply higher probability. Note that the sum of all implied probabilities can exceed 100% due to provider margin.",
-    "methodMarketMovement": "Market Movement"
+    "methodDecimalOdds": "소수 배당",
+    "methodDecimalOddsDesc": "소수 배당은 시장 가격을 확률 신호로 표현합니다. 예를 들어 6.00의 가격은 사업자 마진 적용 전 약 16.7%의 확률을 의미합니다.",
+    "methodMarketMovementDesc": "<shortening>▲ 단축</shortening>은 가격이 내려가고 내재 확률이 오르고 있다는 뜻입니다. <drifting>▼ 확대</drifting>는 가격이 올라가고 내재 확률이 내려가고 있다는 뜻입니다. ▔ 안정은 의미 있는 변동이 없다는 뜻입니다.",
+    "methodValueBets": "AI 엣지",
+    "methodValueBetsDesc": "우리 AI 모델은 스쿼드 케미스트리, 폼 신호, 과거 성적 데이터를 활용해 각 팀의 대회 우승 확률을 독자적으로 추정합니다. 모델의 확률이 시장의 내재 확률과 크게 엇갈리면 이를 모델 엣지로 표시합니다.",
+    "methodImpliedProb": "내재 확률",
+    "methodImpliedProbDesc": "가격 신호에서 도출한, 해당 팀의 승리 가능성에 대한 시장의 추정치입니다. 1 / 소수 배당으로 계산하며, 가격이 낮을수록 확률이 높음을 의미합니다. 사업자 마진 때문에 모든 내재 확률의 합이 100%를 넘을 수 있습니다.",
+    "methodMarketMovement": "시장 변동"
   },
   "challengesPage": {
     "heading": "데일리 챌린지",
@@ -474,7 +474,7 @@
     "accuracy": "정확도",
     "exact": "정확 적중",
     "predictions": "예측",
-    "anonymous": "Anonymous"
+    "anonymous": "익명"
   },
   "quizPage": {
     "badge": "4개 카테고리 · 시간제한 & 캐주얼 모드",
@@ -506,14 +506,14 @@
     "instruction": "선수를 드래그하여 피치에서 위치를 교체하세요",
     "fanZone": "팬 존",
     "formationBuilder": "포메이션 빌더",
-    "selectTeam": "Select Team",
-    "formation": "Formation",
-    "lineup": "Lineup",
-    "empty": "Empty",
-    "autoFill": "Auto-fill",
-    "clear": "Clear",
-    "aiSquadAnalysis": "AI Squad Analysis →",
-    "aiSquadDesc": "Fitness, chemistry & win probability"
+    "selectTeam": "팀 선택",
+    "formation": "포메이션",
+    "lineup": "라인업",
+    "empty": "비어 있음",
+    "autoFill": "자동 채우기",
+    "clear": "비우기",
+    "aiSquadAnalysis": "AI 스쿼드 분석 →",
+    "aiSquadDesc": "컨디션, 케미스트리 & 승률"
   },
   "stickersPage": {
     "badge": "컬렉션 도구",
@@ -582,13 +582,13 @@
     "browseStore": "스토어 보기",
     "recentActivity": "최근 활동",
     "howToEarn": "ScoutCoins 획득 방법",
-    "action": "Action",
-    "coins": "Coins",
-    "frequency": "Frequency",
-    "predictions": "Predictions",
-    "challenges": "Challenges",
-    "leaderboard": "Leaderboard",
-    "store": "Store"
+    "action": "활동",
+    "coins": "코인",
+    "frequency": "빈도",
+    "predictions": "예측",
+    "challenges": "챌린지",
+    "leaderboard": "리더보드",
+    "store": "스토어"
   },
   "pricingPage": {
     "badge": "2026 월드컵",
@@ -620,7 +620,7 @@
   "auth": {
     "signIn": "로그인",
     "signUp": "무료 계정 만들기",
-    "signOut": "Sign Out"
+    "signOut": "로그아웃"
   },
   "storePage": {
     "heading": "보상 스토어",
@@ -924,7 +924,7 @@
     "avgLatency": "평균 레이턴시"
   },
   "paywall": {
-    "premiumBadge": "Premium",
+    "premiumBadge": "프리미엄",
     "signUpToUnlock": "가입하여 잠금 해제",
     "tournamentPassUpsell": "또는 <link>토너먼트 패스</link>로 모든 콘텐츠 이용",
     "scoutPassUpsell": "실시간 분석이 필요하신가요? <link>Scout Pass 보기</link>",
@@ -944,60 +944,60 @@
     "processing": "처리 중..."
   },
   "pwa": {
-    "installTitle": "Install KickOracle",
-    "iosDescription": "Add to your Home Screen for offline access",
-    "androidDescription": "Get instant access & offline predictions",
-    "install": "Install",
-    "how": "How?",
-    "addToHomeScreen": "Add to Home Screen",
-    "iosStep1": "Tap the Share button in Safari",
-    "iosStep2": "Scroll down and tap \"Add to Home Screen\"",
-    "iosStep3": "Tap \"Add\" to confirm"
+    "installTitle": "KickOracle 설치",
+    "iosDescription": "홈 화면에 추가하고 오프라인으로도 이용하세요",
+    "androidDescription": "바로 접속하고 오프라인 예측까지 받아보세요",
+    "install": "설치",
+    "how": "방법은?",
+    "addToHomeScreen": "홈 화면에 추가",
+    "iosStep1": "Safari에서 공유 버튼을 누르세요",
+    "iosStep2": "아래로 스크롤해 \"홈 화면에 추가\"를 누르세요",
+    "iosStep3": "\"추가\"를 눌러 확정하세요"
   },
   "chat": {
     "title": "KickOracle AI",
-    "subtitle": "World Cup 2026 Intelligence",
-    "online": "Online",
-    "welcomeMessage": "Welcome to **KickOracle AI**. I know everything about World Cup 2026 — all 48 teams, 1,200+ players, match schedules, and AI predictions.\n\nWhat would you like to know?",
-    "placeholder": "Ask about any team, player, or match...",
-    "openChat": "Open AI assistant",
-    "closeChat": "Close chat"
+    "subtitle": "2026 월드컵 인텔리전스",
+    "online": "온라인",
+    "welcomeMessage": "**KickOracle AI**에 오신 것을 환영합니다. 2026 월드컵의 모든 것을 알고 있습니다 — 48개국 전체, 1,200명 이상의 선수, 경기 일정, 그리고 AI 예측까지.\n\n무엇이 궁금하신가요?",
+    "placeholder": "어떤 팀, 선수, 경기든 물어보세요...",
+    "openChat": "AI 어시스턴트 열기",
+    "closeChat": "채팅 닫기"
   },
   "articleSubscribe": {
-    "desktopCta": "Get daily predictions in your inbox",
-    "mobileCta": "Daily predictions",
-    "subscribe": "Subscribe",
-    "confirmInbox": "Check your inbox to confirm!",
-    "dismiss": "Dismiss",
-    "errorEmail": "Please enter a valid email.",
-    "alreadySubscribed": "Already subscribed!",
-    "networkError": "Network error. Please try again."
+    "desktopCta": "매일의 예측을 메일함으로 받아보세요",
+    "mobileCta": "매일의 예측",
+    "subscribe": "구독하기",
+    "confirmInbox": "메일함에서 확인해 구독을 완료하세요!",
+    "dismiss": "닫기",
+    "errorEmail": "유효한 이메일 주소를 입력해주세요.",
+    "alreadySubscribed": "이미 구독 중입니다!",
+    "networkError": "네트워크 오류입니다. 다시 시도해주세요."
   },
   "share": {
-    "share": "Share",
-    "copied": "Copied",
-    "shareThisPage": "Share this page",
-    "shareLineup": "Share Lineup",
-    "copiedLineup": "Copied!"
+    "share": "공유",
+    "copied": "복사됨",
+    "shareThisPage": "이 페이지 공유",
+    "shareLineup": "라인업 공유",
+    "copiedLineup": "복사됨!"
   },
   "teamSchedule": {
-    "groupStageSchedule": "Group Stage Schedule",
-    "win": "Win",
-    "draw": "Draw",
-    "lose": "Lose"
+    "groupStageSchedule": "조별 리그 일정",
+    "win": "승",
+    "draw": "무",
+    "lose": "패"
   },
   "playerIntel": {
-    "intelligenceReport": "KickOracle Intelligence Report",
-    "fitnessStatus": "Fitness Status",
-    "sentimentAnalysis": "Sentiment Analysis",
-    "sentimentDescription": "How positive the media and fans are about this player right now. Based on AI analysis of recent news, social media, and press conferences.",
-    "selectionRisk": "Selection Risk",
-    "tacticalRead": "Tactical read: {note}",
-    "recentSignals": "Recent Signals",
-    "noSignals": "No recent signals. Check back as the tournament approaches.",
-    "signalsRefresh": "Signals refresh as new reporting and performance context arrive.",
-    "panelExpands": "This panel expands as more reporting and team context are gathered.",
-    "updated": "Updated {date} UTC"
+    "intelligenceReport": "KickOracle 인텔리전스 리포트",
+    "fitnessStatus": "컨디션 상태",
+    "sentimentAnalysis": "여론 분석",
+    "sentimentDescription": "현재 미디어와 팬이 이 선수를 얼마나 긍정적으로 보는지를 나타냅니다. 최근 뉴스, 소셜 미디어, 기자회견에 대한 AI 분석을 기반으로 합니다.",
+    "selectionRisk": "선발 리스크",
+    "tacticalRead": "전술적 해석: {note}",
+    "recentSignals": "최근 시그널",
+    "noSignals": "최근 시그널이 없습니다. 대회가 가까워지면 다시 확인해주세요.",
+    "signalsRefresh": "새로운 보도와 경기 맥락이 들어오면 시그널이 갱신됩니다.",
+    "panelExpands": "보도와 팀 맥락이 더 쌓이면 이 패널이 확장됩니다.",
+    "updated": "업데이트 {date} UTC"
   },
   "blog": {
     "minRead": "{time}분 읽기"

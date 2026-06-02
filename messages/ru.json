@@ -227,7 +227,7 @@
     "titleFavorites": "Фавориты турнира",
     "contenders": "Претенденты",
     "darkHorses": "Тёмные лошадки",
-    "longShots": "Dark Horses",
+    "longShots": "Тёмные лошадки",
     "winProbability": "Вероятность победы",
     "chemistry": "Химия",
     "morale": "Мораль",
@@ -342,38 +342,38 @@
   },
   "oddsPage": {
     "badge": "Обновление каждые 5 мин",
-    "heading": "Win Probability Analysis",
-    "description": "Compare consensus win probabilities across all 48 World Cup 2026 teams. AI-powered edge detection highlights where the market diverges from our model.",
+    "heading": "Анализ вероятности победы",
+    "description": "Сравните консенсусные вероятности победы всех 48 сборных ЧМ 2026. ИИ выявляет Edge — точки, где рынок расходится с нашей моделью.",
     "lastUpdated": "Обновлено: {date} · {count} сборных отслеживается",
     "aiPredictions": "ИИ-прогнозы",
     "powerRankings": "Рейтинг силы",
-    "valueBets": "AI Edges",
+    "valueBets": "Edge от ИИ",
     "aiDetected": "Обнаружено ИИ",
-    "valueBetsDesc": "Teams where the AI probability model diverges from the consensus market baseline. A positive edge means the model rates the team higher than the market does.",
-    "fullOddsTable": "Full Probability Table",
+    "valueBetsDesc": "Сборные, по которым вероятностная модель ИИ расходится с консенсусным рыночным ориентиром. Положительный Edge означает, что модель оценивает сборную выше, чем рынок.",
+    "fullOddsTable": "Полная таблица вероятностей",
     "aiModel": "Модель ИИ",
     "market": "Рынок",
     "edge": "Преимущество",
-    "bestOdds": "Best Price",
-    "howOddsWork": "How Market Prices Work",
+    "bestOdds": "Лучшая цена",
+    "howOddsWork": "Как работают рыночные цены",
     "methodologyBadge": "Методология",
-    "decimalOdds": "Decimal Price",
+    "decimalOdds": "Десятичная цена",
     "impliedProbability": "Подразумеваемая вероятность",
     "marketMovement": "Движение рынка",
-    "valueBetsAiEdge": "AI Edges",
-    "disclaimer": "Disclaimer: Probability data is for informational purposes only. KickOracle does not facilitate transactions or financial decisions.",
+    "valueBetsAiEdge": "Edge от ИИ",
+    "disclaimer": "Оговорка: данные о вероятностях носят исключительно информационный характер. KickOracle не проводит транзакции и не принимает финансовых решений.",
     "team": "Сборная",
-    "avgOdds": "Avg Price",
+    "avgOdds": "Сред. цена",
     "implProb": "Подр. вер.",
     "move": "Движение",
-    "methodDecimalOdds": "Decimal Price",
-    "methodDecimalOddsDesc": "Decimal prices express market prices as probability signals. For example, a price of 6.00 implies roughly a 16.7% chance before provider margin.",
-    "methodMarketMovementDesc": "<shortening>▲ Shortening</shortening> means prices are decreasing and implied probability is rising. <drifting>▼ Drifting</drifting> means prices are increasing and implied probability is falling. ▔ Stable means no significant change.",
-    "methodValueBets": "AI Edges",
-    "methodValueBetsDesc": "Our AI model independently estimates each team's tournament win probability using squad chemistry, form signals, and historical performance data. When the model's probability diverges significantly from the market's implied probability, we flag it as a model edge.",
-    "methodImpliedProb": "Implied Probability",
-    "methodImpliedProbDesc": "The market's estimate of a team's chance of winning, derived from price signals. Calculated as 1 / decimal price. Lower prices imply higher probability. Note that the sum of all implied probabilities can exceed 100% due to provider margin.",
-    "methodMarketMovement": "Market Movement"
+    "methodDecimalOdds": "Десятичная цена",
+    "methodDecimalOddsDesc": "Десятичные цены выражают рыночные цены как сигналы вероятности. Например, цена 6,00 соответствует примерно 16,7% вероятности до учёта маржи провайдера.",
+    "methodMarketMovementDesc": "<shortening>▲ Сужение</shortening> означает, что цены снижаются, а подразумеваемая вероятность растёт. <drifting>▼ Расхождение</drifting> означает, что цены растут, а подразумеваемая вероятность падает. ▔ Стабильно — без существенных изменений.",
+    "methodValueBets": "Edge от ИИ",
+    "methodValueBetsDesc": "Наша ИИ-модель самостоятельно оценивает вероятность победы каждой сборной в турнире на основе командной химии, сигналов формы и исторических данных. Когда вероятность модели существенно расходится с подразумеваемой вероятностью рынка, мы помечаем это как Edge модели.",
+    "methodImpliedProb": "Подразумеваемая вероятность",
+    "methodImpliedProbDesc": "Оценка рынком шанса сборной на победу, выведенная из ценовых сигналов. Рассчитывается как 1 / десятичная цена. Чем ниже цена, тем выше вероятность. Учтите, что сумма всех подразумеваемых вероятностей может превышать 100% из-за маржи провайдера.",
+    "methodMarketMovement": "Движение рынка"
   },
   "challengesPage": {
     "heading": "Задание дня",
@@ -411,7 +411,7 @@
     "accuracy": "Точность",
     "exact": "Точные",
     "predictions": "Прогнозы",
-    "anonymous": "Anonymous"
+    "anonymous": "Аноним"
   },
   "quizPage": {
     "badge": "4 категории · Режимы с таймером и без",
@@ -443,14 +443,14 @@
     "instruction": "Перетаскивайте игроков для смены позиций на поле",
     "fanZone": "Фан-зона",
     "formationBuilder": "Конструктор расстановок",
-    "selectTeam": "Select Team",
-    "formation": "Formation",
-    "lineup": "Lineup",
-    "empty": "Empty",
-    "autoFill": "Auto-fill",
-    "clear": "Clear",
-    "aiSquadAnalysis": "AI Squad Analysis →",
-    "aiSquadDesc": "Fitness, chemistry & win probability"
+    "selectTeam": "Выбрать сборную",
+    "formation": "Расстановка",
+    "lineup": "Состав",
+    "empty": "Пусто",
+    "autoFill": "Автозаполнение",
+    "clear": "Очистить",
+    "aiSquadAnalysis": "ИИ-анализ состава →",
+    "aiSquadDesc": "Форма, химия и вероятность победы"
   },
   "stickersPage": {
     "badge": "Инструмент коллекционера",
@@ -519,13 +519,13 @@
     "browseStore": "Магазин наград",
     "recentActivity": "Последняя активность",
     "howToEarn": "Как заработать ScoutCoins",
-    "action": "Action",
-    "coins": "Coins",
-    "frequency": "Frequency",
-    "predictions": "Predictions",
-    "challenges": "Challenges",
-    "leaderboard": "Leaderboard",
-    "store": "Store"
+    "action": "Действие",
+    "coins": "Монеты",
+    "frequency": "Частота",
+    "predictions": "Прогнозы",
+    "challenges": "Задания",
+    "leaderboard": "Таблица лидеров",
+    "store": "Магазин"
   },
   "pricingPage": {
     "badge": "Чемпионат мира 2026",
@@ -548,7 +548,7 @@
   "auth": {
     "signIn": "Войти",
     "signUp": "Создать бесплатный аккаунт",
-    "signOut": "Sign Out"
+    "signOut": "Выйти"
   },
   "storePage": {
     "heading": "Магазин наград",
@@ -872,60 +872,60 @@
     "processing": "Обработка..."
   },
   "pwa": {
-    "installTitle": "Install KickOracle",
-    "iosDescription": "Add to your Home Screen for offline access",
-    "androidDescription": "Get instant access & offline predictions",
-    "install": "Install",
-    "how": "How?",
-    "addToHomeScreen": "Add to Home Screen",
-    "iosStep1": "Tap the Share button in Safari",
-    "iosStep2": "Scroll down and tap \"Add to Home Screen\"",
-    "iosStep3": "Tap \"Add\" to confirm"
+    "installTitle": "Установить KickOracle",
+    "iosDescription": "Добавьте на главный экран для офлайн-доступа",
+    "androidDescription": "Мгновенный доступ и прогнозы офлайн",
+    "install": "Установить",
+    "how": "Как?",
+    "addToHomeScreen": "Добавить на главный экран",
+    "iosStep1": "Нажмите кнопку «Поделиться» в Safari",
+    "iosStep2": "Прокрутите вниз и нажмите «На экран Домой»",
+    "iosStep3": "Нажмите «Добавить» для подтверждения"
   },
   "chat": {
     "title": "KickOracle AI",
-    "subtitle": "World Cup 2026 Intelligence",
-    "online": "Online",
-    "welcomeMessage": "Welcome to **KickOracle AI**. I know everything about World Cup 2026 — all 48 teams, 1,200+ players, match schedules, and AI predictions.\n\nWhat would you like to know?",
-    "placeholder": "Ask about any team, player, or match...",
-    "openChat": "Open AI assistant",
-    "closeChat": "Close chat"
+    "subtitle": "Аналитика ЧМ 2026",
+    "online": "В сети",
+    "welcomeMessage": "Добро пожаловать в **KickOracle AI**. Я знаю всё о ЧМ 2026 — все 48 сборных, 1 200+ игроков, расписание матчей и ИИ-прогнозы.\n\nЧто бы вы хотели узнать?",
+    "placeholder": "Спросите о любой сборной, игроке или матче...",
+    "openChat": "Открыть ИИ-ассистента",
+    "closeChat": "Закрыть чат"
   },
   "articleSubscribe": {
-    "desktopCta": "Get daily predictions in your inbox",
-    "mobileCta": "Daily predictions",
-    "subscribe": "Subscribe",
-    "confirmInbox": "Check your inbox to confirm!",
-    "dismiss": "Dismiss",
-    "errorEmail": "Please enter a valid email.",
-    "alreadySubscribed": "Already subscribed!",
-    "networkError": "Network error. Please try again."
+    "desktopCta": "Получайте ежедневные прогнозы на почту",
+    "mobileCta": "Ежедневные прогнозы",
+    "subscribe": "Подписаться",
+    "confirmInbox": "Проверьте почту для подтверждения!",
+    "dismiss": "Закрыть",
+    "errorEmail": "Пожалуйста, введите корректный адрес электронной почты.",
+    "alreadySubscribed": "Вы уже подписаны!",
+    "networkError": "Ошибка сети. Попробуйте ещё раз."
   },
   "share": {
-    "share": "Share",
-    "copied": "Copied",
-    "shareThisPage": "Share this page",
-    "shareLineup": "Share Lineup",
-    "copiedLineup": "Copied!"
+    "share": "Поделиться",
+    "copied": "Скопировано",
+    "shareThisPage": "Поделиться страницей",
+    "shareLineup": "Поделиться составом",
+    "copiedLineup": "Скопировано!"
   },
   "teamSchedule": {
-    "groupStageSchedule": "Group Stage Schedule",
-    "win": "Win",
-    "draw": "Draw",
-    "lose": "Lose"
+    "groupStageSchedule": "Расписание группового этапа",
+    "win": "Победа",
+    "draw": "Ничья",
+    "lose": "Поражение"
   },
   "playerIntel": {
-    "intelligenceReport": "KickOracle Intelligence Report",
-    "fitnessStatus": "Fitness Status",
-    "sentimentAnalysis": "Sentiment Analysis",
-    "sentimentDescription": "How positive the media and fans are about this player right now. Based on AI analysis of recent news, social media, and press conferences.",
-    "selectionRisk": "Selection Risk",
-    "tacticalRead": "Tactical read: {note}",
-    "recentSignals": "Recent Signals",
-    "noSignals": "No recent signals. Check back as the tournament approaches.",
-    "signalsRefresh": "Signals refresh as new reporting and performance context arrive.",
-    "panelExpands": "This panel expands as more reporting and team context are gathered.",
-    "updated": "Updated {date} UTC"
+    "intelligenceReport": "Аналитический отчёт KickOracle",
+    "fitnessStatus": "Физическое состояние",
+    "sentimentAnalysis": "Анализ настроений",
+    "sentimentDescription": "Насколько позитивно СМИ и болельщики настроены к этому игроку прямо сейчас. На основе ИИ-анализа свежих новостей, соцсетей и пресс-конференций.",
+    "selectionRisk": "Риск невызова",
+    "tacticalRead": "Тактический разбор: {note}",
+    "recentSignals": "Свежие сигналы",
+    "noSignals": "Свежих сигналов нет. Загляните ближе к старту турнира.",
+    "signalsRefresh": "Сигналы обновляются по мере поступления новых публикаций и контекста по форме.",
+    "panelExpands": "Эта панель расширяется по мере сбора новых публикаций и командного контекста.",
+    "updated": "Обновлено {date} UTC"
   },
   "blog": {
     "minRead": "{time} мин чтения"
@@ -1545,7 +1545,7 @@
     }
   },
   "pkBattle": {
-    "badge": "PK BATTLE",
+    "badge": "PK БАТТЛ",
     "heroTitle1": "Игрок",
     "heroTitle2": "против игрока",
     "heroDescription": "Выберите двух игроков из любых 48 составов ЧМ и узнайте, кто победит. Рейтинг, опыт, форма, мотивация и позиционное противостояние — всё учитывается.",

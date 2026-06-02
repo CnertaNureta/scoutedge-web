@@ -254,7 +254,7 @@
     "titleFavorites": "優勝大本命",
     "contenders": "有力候補",
     "darkHorses": "ダークホース",
-    "longShots": "Dark Horses",
+    "longShots": "ダークホース",
     "winProbability": "優勝確率",
     "chemistry": "ケミストリー",
     "morale": "モラル",
@@ -369,38 +369,38 @@
   },
   "oddsPage": {
     "badge": "5分ごとに更新",
-    "heading": "Win Probability Analysis",
-    "description": "Compare consensus win probabilities across all 48 World Cup 2026 teams. AI-powered edge detection highlights where the market diverges from our model.",
+    "heading": "勝利確率分析",
+    "description": "ワールドカップ2026 全48チームのコンセンサス勝利確率を比較。AIによるエッジ検出が、市場と当社モデルの見解が分かれる箇所を浮き彫りにします。",
     "lastUpdated": "最終更新: {date} · {count}チーム追跡中",
     "aiPredictions": "AI予測",
     "powerRankings": "パワーランキング",
-    "valueBets": "AI Edges",
+    "valueBets": "AIエッジ",
     "aiDetected": "AI検出",
-    "valueBetsDesc": "Teams where the AI probability model diverges from the consensus market baseline. A positive edge means the model rates the team higher than the market does.",
-    "fullOddsTable": "Full Probability Table",
+    "valueBetsDesc": "AI確率モデルが市場コンセンサスの基準値から乖離しているチーム。エッジがプラスなら、モデルは市場よりそのチームを高く評価しています。",
+    "fullOddsTable": "全チーム確率テーブル",
     "aiModel": "AIモデル",
     "market": "市場",
     "edge": "エッジ",
-    "bestOdds": "Best Price",
-    "howOddsWork": "How Market Prices Work",
+    "bestOdds": "最良値",
+    "howOddsWork": "市場価格の仕組み",
     "methodologyBadge": "分析手法",
-    "decimalOdds": "Decimal Price",
+    "decimalOdds": "デシマル値",
     "impliedProbability": "インプライドプロバビリティ",
     "marketMovement": "市場の動き",
-    "valueBetsAiEdge": "AI Edges",
-    "disclaimer": "Disclaimer: Probability data is for informational purposes only. KickOracle does not facilitate transactions or financial decisions.",
+    "valueBetsAiEdge": "AIエッジ",
+    "disclaimer": "免責事項: 確率データは情報提供のみを目的としています。KickOracleは取引や金融判断の仲介・提供は行いません。",
     "team": "チーム",
-    "avgOdds": "Avg Price",
+    "avgOdds": "平均値",
     "implProb": "暗示確率",
     "move": "変動",
-    "methodDecimalOdds": "Decimal Price",
-    "methodDecimalOddsDesc": "Decimal prices express market prices as probability signals. For example, a price of 6.00 implies roughly a 16.7% chance before provider margin.",
-    "methodMarketMovementDesc": "<shortening>▲ Shortening</shortening> means prices are decreasing and implied probability is rising. <drifting>▼ Drifting</drifting> means prices are increasing and implied probability is falling. ▔ Stable means no significant change.",
-    "methodValueBets": "AI Edges",
-    "methodValueBetsDesc": "Our AI model independently estimates each team's tournament win probability using squad chemistry, form signals, and historical performance data. When the model's probability diverges significantly from the market's implied probability, we flag it as a model edge.",
-    "methodImpliedProb": "Implied Probability",
-    "methodImpliedProbDesc": "The market's estimate of a team's chance of winning, derived from price signals. Calculated as 1 / decimal price. Lower prices imply higher probability. Note that the sum of all implied probabilities can exceed 100% due to provider margin.",
-    "methodMarketMovement": "Market Movement"
+    "methodDecimalOdds": "デシマル値",
+    "methodDecimalOddsDesc": "デシマル値は市場価格を確率シグナルとして表したものです。たとえば6.00という値は、提供者マージンを除く前でおよそ16.7%の可能性を示します。",
+    "methodMarketMovementDesc": "<shortening>▲ ショートニング</shortening>は値が下がり、インプライドプロバビリティが上昇していることを示します。<drifting>▼ ドリフティング</drifting>は値が上がり、インプライドプロバビリティが下落していることを示します。▔ 安定は大きな変化がないことを示します。",
+    "methodValueBets": "AIエッジ",
+    "methodValueBetsDesc": "当社のAIモデルは、スカッドケミストリー、フォームシグナル、過去の成績データを用いて各チームの優勝確率を独自に推定します。モデルの確率が市場のインプライドプロバビリティから大きく乖離した場合、モデルエッジとして表示します。",
+    "methodImpliedProb": "インプライドプロバビリティ",
+    "methodImpliedProbDesc": "価格シグナルから導き出した、市場が見積もるチームの勝利可能性です。1 ÷ デシマル値で算出します。値が低いほど確率は高くなります。提供者マージンの影響で、全インプライドプロバビリティの合計は100%を超えることがあります。",
+    "methodMarketMovement": "市場の動き"
   },
   "challengesPage": {
     "heading": "デイリーチャレンジ",
@@ -438,7 +438,7 @@
     "accuracy": "正確性",
     "exact": "完全一致",
     "predictions": "予測",
-    "anonymous": "Anonymous"
+    "anonymous": "匿名"
   },
   "quizPage": {
     "badge": "4カテゴリ · タイムアタック＆カジュアルモード",
@@ -470,14 +470,14 @@
     "instruction": "選手をドラッグしてピッチ上のポジションを入れ替え",
     "fanZone": "ファンゾーン",
     "formationBuilder": "フォーメーションビルダー",
-    "selectTeam": "Select Team",
-    "formation": "Formation",
-    "lineup": "Lineup",
-    "empty": "Empty",
-    "autoFill": "Auto-fill",
-    "clear": "Clear",
-    "aiSquadAnalysis": "AI Squad Analysis →",
-    "aiSquadDesc": "Fitness, chemistry & win probability"
+    "selectTeam": "チームを選択",
+    "formation": "フォーメーション",
+    "lineup": "スターティングメンバー",
+    "empty": "空き",
+    "autoFill": "自動入力",
+    "clear": "クリア",
+    "aiSquadAnalysis": "AIスカッド分析 →",
+    "aiSquadDesc": "コンディション・ケミストリー・勝利確率"
   },
   "stickersPage": {
     "badge": "コレクションツール",
@@ -546,13 +546,13 @@
     "browseStore": "ストアを見る",
     "recentActivity": "最近のアクティビティ",
     "howToEarn": "ScoutCoins の稼ぎ方",
-    "action": "Action",
-    "coins": "Coins",
-    "frequency": "Frequency",
-    "predictions": "Predictions",
-    "challenges": "Challenges",
-    "leaderboard": "Leaderboard",
-    "store": "Store"
+    "action": "アクション",
+    "coins": "コイン",
+    "frequency": "頻度",
+    "predictions": "予想",
+    "challenges": "チャレンジ",
+    "leaderboard": "ランキング",
+    "store": "ストア"
   },
   "pricingPage": {
     "badge": "2026ワールドカップ",
@@ -624,7 +624,7 @@
   "auth": {
     "signIn": "ログイン",
     "signUp": "無料アカウントを作成",
-    "signOut": "Sign Out"
+    "signOut": "ログアウト"
   },
   "storePage": {
     "heading": "リワードストア",
@@ -928,7 +928,7 @@
     "avgLatency": "平均レイテンシ"
   },
   "paywall": {
-    "premiumBadge": "Premium",
+    "premiumBadge": "プレミアム",
     "signUpToUnlock": "登録してアンロック",
     "tournamentPassUpsell": "または<link>トーナメントパス</link>で全コンテンツを取得",
     "scoutPassUpsell": "リアルタイム分析が必要ですか？ <link>Scout Passを見る</link>",
@@ -948,60 +948,60 @@
     "processing": "処理中..."
   },
   "pwa": {
-    "installTitle": "Install KickOracle",
-    "iosDescription": "Add to your Home Screen for offline access",
-    "androidDescription": "Get instant access & offline predictions",
-    "install": "Install",
-    "how": "How?",
-    "addToHomeScreen": "Add to Home Screen",
-    "iosStep1": "Tap the Share button in Safari",
-    "iosStep2": "Scroll down and tap \"Add to Home Screen\"",
-    "iosStep3": "Tap \"Add\" to confirm"
+    "installTitle": "KickOracleをインストール",
+    "iosDescription": "ホーム画面に追加して、オフラインでもアクセス",
+    "androidDescription": "すぐにアクセス、オフライン予想も利用可能",
+    "install": "インストール",
+    "how": "方法は？",
+    "addToHomeScreen": "ホーム画面に追加",
+    "iosStep1": "Safariの共有ボタンをタップ",
+    "iosStep2": "下にスクロールして「ホーム画面に追加」をタップ",
+    "iosStep3": "「追加」をタップして確定"
   },
   "chat": {
     "title": "KickOracle AI",
-    "subtitle": "World Cup 2026 Intelligence",
-    "online": "Online",
-    "welcomeMessage": "Welcome to **KickOracle AI**. I know everything about World Cup 2026 — all 48 teams, 1,200+ players, match schedules, and AI predictions.\n\nWhat would you like to know?",
-    "placeholder": "Ask about any team, player, or match...",
-    "openChat": "Open AI assistant",
-    "closeChat": "Close chat"
+    "subtitle": "ワールドカップ2026 インテリジェンス",
+    "online": "オンライン",
+    "welcomeMessage": "**KickOracle AI** へようこそ。ワールドカップ2026のすべてを把握しています — 全48チーム、1,200名以上の選手、試合日程、AI予想。\n\n何をお知りになりたいですか？",
+    "placeholder": "チーム・選手・試合について何でも質問してください…",
+    "openChat": "AIアシスタントを開く",
+    "closeChat": "チャットを閉じる"
   },
   "articleSubscribe": {
-    "desktopCta": "Get daily predictions in your inbox",
-    "mobileCta": "Daily predictions",
-    "subscribe": "Subscribe",
-    "confirmInbox": "Check your inbox to confirm!",
-    "dismiss": "Dismiss",
-    "errorEmail": "Please enter a valid email.",
-    "alreadySubscribed": "Already subscribed!",
-    "networkError": "Network error. Please try again."
+    "desktopCta": "毎日の予想をメールでお届け",
+    "mobileCta": "毎日の予想",
+    "subscribe": "登録する",
+    "confirmInbox": "受信トレイを確認して登録を完了してください！",
+    "dismiss": "閉じる",
+    "errorEmail": "有効なメールアドレスを入力してください。",
+    "alreadySubscribed": "このメールアドレスはすでに登録されています。",
+    "networkError": "ネットワークエラーが発生しました。もう一度お試しください。"
   },
   "share": {
-    "share": "Share",
-    "copied": "Copied",
-    "shareThisPage": "Share this page",
-    "shareLineup": "Share Lineup",
-    "copiedLineup": "Copied!"
+    "share": "共有",
+    "copied": "コピーしました",
+    "shareThisPage": "このページを共有",
+    "shareLineup": "スターティングメンバーを共有",
+    "copiedLineup": "コピーしました！"
   },
   "teamSchedule": {
-    "groupStageSchedule": "Group Stage Schedule",
-    "win": "Win",
-    "draw": "Draw",
-    "lose": "Lose"
+    "groupStageSchedule": "グループステージ日程",
+    "win": "勝ち",
+    "draw": "引き分け",
+    "lose": "負け"
   },
   "playerIntel": {
-    "intelligenceReport": "KickOracle Intelligence Report",
-    "fitnessStatus": "Fitness Status",
-    "sentimentAnalysis": "Sentiment Analysis",
-    "sentimentDescription": "How positive the media and fans are about this player right now. Based on AI analysis of recent news, social media, and press conferences.",
-    "selectionRisk": "Selection Risk",
-    "tacticalRead": "Tactical read: {note}",
-    "recentSignals": "Recent Signals",
-    "noSignals": "No recent signals. Check back as the tournament approaches.",
-    "signalsRefresh": "Signals refresh as new reporting and performance context arrive.",
-    "panelExpands": "This panel expands as more reporting and team context are gathered.",
-    "updated": "Updated {date} UTC"
+    "intelligenceReport": "KickOracle インテリジェンスレポート",
+    "fitnessStatus": "コンディション",
+    "sentimentAnalysis": "センチメント分析",
+    "sentimentDescription": "この選手に対する現在のメディアやファンの評価がどれほど好意的かを示します。直近のニュース、SNS、記者会見をAIが分析した結果に基づきます。",
+    "selectionRisk": "選考リスク",
+    "tacticalRead": "戦術的読み解き: {note}",
+    "recentSignals": "最近のシグナル",
+    "noSignals": "最近のシグナルはありません。大会が近づいたら改めてご確認ください。",
+    "signalsRefresh": "新たな報道や成績の文脈が入り次第、シグナルは更新されます。",
+    "panelExpands": "報道やチームの文脈が集まるにつれて、このパネルは充実していきます。",
+    "updated": "更新 {date} UTC"
   },
   "blog": {
     "minRead": "{time}分で読める"

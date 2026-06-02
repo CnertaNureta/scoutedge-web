@@ -456,38 +456,38 @@
   },
   "oddsPage": {
     "badge": "Elke 5 min bijgewerkt",
-    "heading": "Win Probability Analysis",
-    "description": "Compare consensus win probabilities across all 48 World Cup 2026 teams. AI-powered edge detection highlights where the market diverges from our model.",
+    "heading": "Winkansanalyse",
+    "description": "Vergelijk de consensus-winkansen voor alle 48 landen op het WK 2026. AI-gestuurde edge-detectie laat zien waar de markt afwijkt van ons model.",
     "lastUpdated": "Laatst bijgewerkt: {date} · {count} landen gevolgd",
     "aiPredictions": "AI-Voorspellingen",
     "powerRankings": "Ranglijst",
     "valueBets": "AI Edges",
     "aiDetected": "AI Gedetecteerd",
-    "valueBetsDesc": "Teams where the AI probability model diverges from the consensus market baseline. A positive edge means the model rates the team higher than the market does.",
-    "fullOddsTable": "Full Probability Table",
+    "valueBetsDesc": "Landen waar het AI-kansmodel afwijkt van de consensus van de markt. Een positieve edge betekent dat het model het land hoger inschat dan de markt.",
+    "fullOddsTable": "Volledige kanstabel",
     "aiModel": "AI-Model",
     "market": "Markt",
     "edge": "Edge",
-    "bestOdds": "Best Price",
-    "howOddsWork": "How Market Prices Work",
+    "bestOdds": "Beste prijs",
+    "howOddsWork": "Hoe marktprijzen werken",
     "methodologyBadge": "Methodologie",
-    "decimalOdds": "Decimal Price",
+    "decimalOdds": "Decimale prijs",
     "impliedProbability": "Geïmpliceerde Kans",
     "marketMovement": "Marktbeweging",
     "valueBetsAiEdge": "AI Edges",
-    "disclaimer": "Disclaimer: Probability data is for informational purposes only. KickOracle does not facilitate transactions or financial decisions.",
+    "disclaimer": "Disclaimer: kansdata is uitsluitend ter informatie. KickOracle faciliteert geen transacties of financiële beslissingen.",
     "team": "Land",
-    "avgOdds": "Avg Price",
+    "avgOdds": "Gem. prijs",
     "implProb": "Geïmpl. Kans",
     "move": "Bew.",
-    "methodDecimalOdds": "Decimal Price",
-    "methodDecimalOddsDesc": "Decimal prices express market prices as probability signals. For example, a price of 6.00 implies roughly a 16.7% chance before provider margin.",
-    "methodMarketMovementDesc": "<shortening>▲ Shortening</shortening> means prices are decreasing and implied probability is rising. <drifting>▼ Drifting</drifting> means prices are increasing and implied probability is falling. ▔ Stable means no significant change.",
+    "methodDecimalOdds": "Decimale prijs",
+    "methodDecimalOddsDesc": "Decimale prijzen drukken marktprijzen uit als kanssignalen. Een prijs van 6,00 impliceert bijvoorbeeld ongeveer 16,7% kans vóór de marge van de aanbieder.",
+    "methodMarketMovementDesc": "<shortening>▲ Korter</shortening> betekent dat prijzen dalen en de geïmpliceerde kans stijgt. <drifting>▼ Langer</drifting> betekent dat prijzen stijgen en de geïmpliceerde kans daalt. ▔ Stabiel betekent geen noemenswaardige verandering.",
     "methodValueBets": "AI Edges",
-    "methodValueBetsDesc": "Our AI model independently estimates each team's tournament win probability using squad chemistry, form signals, and historical performance data. When the model's probability diverges significantly from the market's implied probability, we flag it as a model edge.",
-    "methodImpliedProb": "Implied Probability",
-    "methodImpliedProbDesc": "The market's estimate of a team's chance of winning, derived from price signals. Calculated as 1 / decimal price. Lower prices imply higher probability. Note that the sum of all implied probabilities can exceed 100% due to provider margin.",
-    "methodMarketMovement": "Market Movement"
+    "methodValueBetsDesc": "Ons AI-model schat de toernooiwinkans van elk land onafhankelijk in op basis van ploegchemie, vormsignalen en historische prestatiedata. Wanneer de kans van het model sterk afwijkt van de geïmpliceerde kans van de markt, markeren we dat als een model-edge.",
+    "methodImpliedProb": "Geïmpliceerde kans",
+    "methodImpliedProbDesc": "De inschatting van de markt van de winkans van een land, afgeleid uit prijssignalen. Berekend als 1 / decimale prijs. Lagere prijzen impliceren een hogere kans. Merk op dat de som van alle geïmpliceerde kansen meer dan 100% kan zijn door de marge van de aanbieder.",
+    "methodMarketMovement": "Marktbeweging"
   },
   "challengesPage": {
     "heading": "Dagelijkse Uitdaging",
@@ -525,7 +525,7 @@
     "accuracy": "Nauwkeurigheid",
     "exact": "Exact",
     "predictions": "Voorspellingen",
-    "anonymous": "Anonymous"
+    "anonymous": "Anoniem"
   },
   "quizPage": {
     "badge": "4 Categorieën · Tijd- & Vrije Modus",
@@ -557,14 +557,14 @@
     "instruction": "Sleep spelers om posities op het veld te wisselen",
     "fanZone": "Fanzone",
     "formationBuilder": "Opstellingsbouwer",
-    "selectTeam": "Select Team",
-    "formation": "Formation",
-    "lineup": "Lineup",
-    "empty": "Empty",
-    "autoFill": "Auto-fill",
-    "clear": "Clear",
-    "aiSquadAnalysis": "AI Squad Analysis →",
-    "aiSquadDesc": "Fitness, chemistry & win probability"
+    "selectTeam": "Kies land",
+    "formation": "Formatie",
+    "lineup": "Opstelling",
+    "empty": "Leeg",
+    "autoFill": "Automatisch invullen",
+    "clear": "Wissen",
+    "aiSquadAnalysis": "AI-selectieanalyse →",
+    "aiSquadDesc": "Fitheid, chemie & winkans"
   },
   "stickersPage": {
     "badge": "Collectietool",
@@ -633,13 +633,13 @@
     "browseStore": "Bekijk Winkel",
     "recentActivity": "Recente Activiteit",
     "howToEarn": "Hoe Je ScoutCoins Verdient",
-    "action": "Action",
-    "coins": "Coins",
-    "frequency": "Frequency",
-    "predictions": "Predictions",
-    "challenges": "Challenges",
-    "leaderboard": "Leaderboard",
-    "store": "Store"
+    "action": "Actie",
+    "coins": "Munten",
+    "frequency": "Frequentie",
+    "predictions": "Voorspellingen",
+    "challenges": "Uitdagingen",
+    "leaderboard": "Ranglijst",
+    "store": "Winkel"
   },
   "pricingPage": {
     "badge": "WK 2026",
@@ -662,7 +662,7 @@
   "auth": {
     "signIn": "Inloggen",
     "signUp": "Maak een Gratis Account",
-    "signOut": "Sign Out"
+    "signOut": "Uitloggen"
   },
   "storePage": {
     "heading": "Beloningenwinkel",
@@ -986,60 +986,60 @@
     "processing": "Verwerken..."
   },
   "pwa": {
-    "installTitle": "Install KickOracle",
-    "iosDescription": "Add to your Home Screen for offline access",
-    "androidDescription": "Get instant access & offline predictions",
-    "install": "Install",
-    "how": "How?",
-    "addToHomeScreen": "Add to Home Screen",
-    "iosStep1": "Tap the Share button in Safari",
-    "iosStep2": "Scroll down and tap \"Add to Home Screen\"",
-    "iosStep3": "Tap \"Add\" to confirm"
+    "installTitle": "Installeer KickOracle",
+    "iosDescription": "Zet op je beginscherm voor offline toegang",
+    "androidDescription": "Directe toegang & offline voorspellingen",
+    "install": "Installeren",
+    "how": "Hoe?",
+    "addToHomeScreen": "Zet op beginscherm",
+    "iosStep1": "Tik op de deelknop in Safari",
+    "iosStep2": "Scrol omlaag en tik op \"Zet op beginscherm\"",
+    "iosStep3": "Tik op \"Voeg toe\" om te bevestigen"
   },
   "chat": {
     "title": "KickOracle AI",
-    "subtitle": "World Cup 2026 Intelligence",
+    "subtitle": "WK 2026-intelligence",
     "online": "Online",
-    "welcomeMessage": "Welcome to **KickOracle AI**. I know everything about World Cup 2026 — all 48 teams, 1,200+ players, match schedules, and AI predictions.\n\nWhat would you like to know?",
-    "placeholder": "Ask about any team, player, or match...",
-    "openChat": "Open AI assistant",
-    "closeChat": "Close chat"
+    "welcomeMessage": "Welkom bij **KickOracle AI**. Ik weet alles over het WK 2026 — alle 48 landen, 1.200+ spelers, speelschema's en AI-voorspellingen.\n\nWat wil je weten?",
+    "placeholder": "Vraag naar een land, speler of wedstrijd...",
+    "openChat": "Open AI-assistent",
+    "closeChat": "Chat sluiten"
   },
   "articleSubscribe": {
-    "desktopCta": "Get daily predictions in your inbox",
-    "mobileCta": "Daily predictions",
-    "subscribe": "Subscribe",
-    "confirmInbox": "Check your inbox to confirm!",
-    "dismiss": "Dismiss",
-    "errorEmail": "Please enter a valid email.",
-    "alreadySubscribed": "Already subscribed!",
-    "networkError": "Network error. Please try again."
+    "desktopCta": "Ontvang dagelijkse voorspellingen in je inbox",
+    "mobileCta": "Dagelijkse voorspellingen",
+    "subscribe": "Inschrijven",
+    "confirmInbox": "Check je inbox om te bevestigen!",
+    "dismiss": "Sluiten",
+    "errorEmail": "Voer een geldig e-mailadres in.",
+    "alreadySubscribed": "Al ingeschreven!",
+    "networkError": "Netwerkfout. Probeer het opnieuw."
   },
   "share": {
-    "share": "Share",
-    "copied": "Copied",
-    "shareThisPage": "Share this page",
-    "shareLineup": "Share Lineup",
-    "copiedLineup": "Copied!"
+    "share": "Delen",
+    "copied": "Gekopieerd",
+    "shareThisPage": "Deel deze pagina",
+    "shareLineup": "Deel opstelling",
+    "copiedLineup": "Gekopieerd!"
   },
   "teamSchedule": {
-    "groupStageSchedule": "Group Stage Schedule",
-    "win": "Win",
-    "draw": "Draw",
-    "lose": "Lose"
+    "groupStageSchedule": "Groepsfaseschema",
+    "win": "Winst",
+    "draw": "Gelijk",
+    "lose": "Verlies"
   },
   "playerIntel": {
-    "intelligenceReport": "KickOracle Intelligence Report",
-    "fitnessStatus": "Fitness Status",
-    "sentimentAnalysis": "Sentiment Analysis",
-    "sentimentDescription": "How positive the media and fans are about this player right now. Based on AI analysis of recent news, social media, and press conferences.",
-    "selectionRisk": "Selection Risk",
-    "tacticalRead": "Tactical read: {note}",
-    "recentSignals": "Recent Signals",
-    "noSignals": "No recent signals. Check back as the tournament approaches.",
-    "signalsRefresh": "Signals refresh as new reporting and performance context arrive.",
-    "panelExpands": "This panel expands as more reporting and team context are gathered.",
-    "updated": "Updated {date} UTC"
+    "intelligenceReport": "KickOracle Intelligence-rapport",
+    "fitnessStatus": "Fitnessstatus",
+    "sentimentAnalysis": "Sentimentanalyse",
+    "sentimentDescription": "Hoe positief de media en fans op dit moment over deze speler zijn. Gebaseerd op AI-analyse van recent nieuws, sociale media en persconferenties.",
+    "selectionRisk": "Selectierisico",
+    "tacticalRead": "Tactische lezing: {note}",
+    "recentSignals": "Recente signalen",
+    "noSignals": "Nog geen recente signalen. Kom terug naarmate het toernooi dichterbij komt.",
+    "signalsRefresh": "Signalen verversen zodra er nieuwe berichtgeving en prestatiecontext binnenkomt.",
+    "panelExpands": "Dit paneel breidt uit naarmate er meer berichtgeving en teamcontext worden verzameld.",
+    "updated": "Bijgewerkt {date} UTC"
   },
   "blog": {
     "minRead": "{time} min lezen"
@@ -1216,7 +1216,7 @@
       "stadiums": "Stadions",
       "stadiumsDetail": "Wereldklasse locaties",
       "tournamentDates": "Toernooidata",
-      "tournamentDatesValue": "Jun–Jul",
+      "tournamentDatesValue": "jun–jul",
       "tournamentDatesDetail": "11 juni – 19 juli 2026",
       "totalMatches": "Totaal wedstrijden",
       "totalMatchesDetail": "48-team formaat",
@@ -1574,7 +1574,7 @@
     "ariaLabel": "Fitness: {status}"
   },
   "intelligenceReport": {
-    "title": "Intelligence Report",
+    "title": "Intelligence-rapport",
     "subtitle": "AI-aangedreven analyse",
     "aiAnalysisEngine": "AI-analyse-engine",
     "quickReference": "Snelle referentie",
@@ -1790,7 +1790,7 @@
     "iconicMoments": "Iconische momenten"
   },
   "matchCenter": {
-    "title": "Match Center",
+    "title": "Wedstrijdcentrum",
     "timezoneAdjustment": "Tijdzone-aanpassing",
     "homeTimezone": "{team} thuistijdzone:",
     "venuesHeading": "WK 2026-stadions — {count} stadions",

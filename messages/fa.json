@@ -20,7 +20,7 @@
     "locationBadge": "آمریکا · کانادا · مکزیک",
     "emailCaptureHeadline": "پیش‌بینی رایگان جام جهانی، هر روز بازی.",
     "emailCaptureSub": "یک گزارش کوتاه، بدون اسپم. هر وقت خواستی لغو اشتراک کن.",
-    "kickoffBadge": "Kicks off {days} days · June 11, 2026"
+    "kickoffBadge": "تا شروع {days} روز · ۱۱ ژوئن ۲۰۲۶"
   },
   "home": {
     "narrativeLibrary": "کتابخانه روایت‌ها",
@@ -342,38 +342,38 @@
   },
   "oddsPage": {
     "badge": "به‌روزرسانی هر ۵ دقیقه",
-    "heading": "Win Probability Analysis",
-    "description": "Compare consensus win probabilities across all 48 World Cup 2026 teams. AI-powered edge detection highlights where the market diverges from our model.",
+    "heading": "تحلیل احتمال پیروزی",
+    "description": "احتمال پیروزی اجماعی هر ۴۸ تیم جام جهانی ۲۰۲۶ را مقایسه کنید. تشخیص حاشیه با هوش مصنوعی نشان می‌دهد بازار کجا از مدل ما فاصله می‌گیرد.",
     "lastUpdated": "آخرین به‌روزرسانی: {date} · {count} تیم پیگیری‌شده",
     "aiPredictions": "پیش‌بینی هوش مصنوعی",
     "powerRankings": "رده‌بندی قدرت",
-    "valueBets": "AI Edges",
+    "valueBets": "حاشیه‌های هوش مصنوعی",
     "aiDetected": "تشخیص هوش مصنوعی",
-    "valueBetsDesc": "Teams where the AI probability model diverges from the consensus market baseline. A positive edge means the model rates the team higher than the market does.",
-    "fullOddsTable": "Full Probability Table",
+    "valueBetsDesc": "تیم‌هایی که مدل احتمال هوش مصنوعی برای آن‌ها از خط مبنای اجماع بازار فاصله می‌گیرد. حاشیه مثبت یعنی مدل، تیم را بالاتر از بازار ارزیابی می‌کند.",
+    "fullOddsTable": "جدول کامل احتمال‌ها",
     "aiModel": "مدل هوش مصنوعی",
     "market": "بازار",
     "edge": "حاشیه",
-    "bestOdds": "Best Price",
-    "howOddsWork": "How Market Prices Work",
+    "bestOdds": "بهترین قیمت",
+    "howOddsWork": "قیمت‌های بازار چگونه کار می‌کنند",
     "methodologyBadge": "روش‌شناسی",
-    "decimalOdds": "Decimal Price",
+    "decimalOdds": "قیمت اعشاری",
     "impliedProbability": "احتمال ضمنی",
     "marketMovement": "حرکت بازار",
-    "valueBetsAiEdge": "AI Edges",
-    "disclaimer": "Disclaimer: Probability data is for informational purposes only. KickOracle does not facilitate transactions or financial decisions.",
+    "valueBetsAiEdge": "حاشیه‌های هوش مصنوعی",
+    "disclaimer": "سلب مسئولیت: داده‌های احتمال صرفاً جنبه اطلاع‌رسانی دارند. KickOracle هیچ تراکنش یا تصمیم مالی را تسهیل نمی‌کند.",
     "team": "تیم",
-    "avgOdds": "Avg Price",
+    "avgOdds": "میانگین قیمت",
     "implProb": "احتمال ضمنی",
     "move": "حرکت",
-    "methodDecimalOdds": "Decimal Price",
-    "methodDecimalOddsDesc": "Decimal prices express market prices as probability signals. For example, a price of 6.00 implies roughly a 16.7% chance before provider margin.",
-    "methodMarketMovementDesc": "<shortening>▲ Shortening</shortening> means prices are decreasing and implied probability is rising. <drifting>▼ Drifting</drifting> means prices are increasing and implied probability is falling. ▔ Stable means no significant change.",
-    "methodValueBets": "AI Edges",
-    "methodValueBetsDesc": "Our AI model independently estimates each team's tournament win probability using squad chemistry, form signals, and historical performance data. When the model's probability diverges significantly from the market's implied probability, we flag it as a model edge.",
-    "methodImpliedProb": "Implied Probability",
-    "methodImpliedProbDesc": "The market's estimate of a team's chance of winning, derived from price signals. Calculated as 1 / decimal price. Lower prices imply higher probability. Note that the sum of all implied probabilities can exceed 100% due to provider margin.",
-    "methodMarketMovement": "Market Movement"
+    "methodDecimalOdds": "قیمت اعشاری",
+    "methodDecimalOddsDesc": "قیمت‌های اعشاری، قیمت‌های بازار را به‌صورت سیگنال احتمال بیان می‌کنند. برای مثال، قیمت ۶٫۰۰ پیش از حاشیه ارائه‌دهنده تقریباً معادل احتمال ۱۶٫۷٪ است.",
+    "methodMarketMovementDesc": "<shortening>▲ کاهش قیمت</shortening> یعنی قیمت‌ها در حال کم‌شدن و احتمال ضمنی در حال افزایش است. <drifting>▼ افزایش قیمت</drifting> یعنی قیمت‌ها در حال بالا رفتن و احتمال ضمنی در حال کاهش است. ▔ پایدار یعنی تغییر چشمگیری وجود ندارد.",
+    "methodValueBets": "حاشیه‌های هوش مصنوعی",
+    "methodValueBetsDesc": "مدل هوش مصنوعی ما احتمال قهرمانی هر تیم در تورنمنت را به‌طور مستقل و با استفاده از هماهنگی ترکیب، سیگنال‌های فرم و داده‌های عملکرد تاریخی برآورد می‌کند. هرگاه احتمال مدل به‌طور چشمگیری از احتمال ضمنی بازار فاصله بگیرد، آن را به‌عنوان حاشیه مدل علامت می‌زنیم.",
+    "methodImpliedProb": "احتمال ضمنی",
+    "methodImpliedProbDesc": "برآورد بازار از شانس پیروزی یک تیم که از سیگنال‌های قیمت استخراج می‌شود. به‌صورت ۱ تقسیم بر قیمت اعشاری محاسبه می‌شود. قیمت پایین‌تر یعنی احتمال بالاتر. توجه کنید که مجموع همه احتمال‌های ضمنی به‌دلیل حاشیه ارائه‌دهنده می‌تواند از ۱۰۰٪ بیشتر شود.",
+    "methodMarketMovement": "حرکت بازار"
   },
   "challengesPage": {
     "heading": "چالش روزانه",
@@ -411,7 +411,7 @@
     "accuracy": "دقت",
     "exact": "دقیق",
     "predictions": "پیش‌بینی‌ها",
-    "anonymous": "Anonymous"
+    "anonymous": "ناشناس"
   },
   "quizPage": {
     "badge": "۴ دسته · حالت زمان‌دار و آزاد",
@@ -443,14 +443,14 @@
     "instruction": "بازیکنان را بکشید تا جایگاه‌ها را در زمین عوض کنید",
     "fanZone": "منطقه هواداران",
     "formationBuilder": "سازنده ترکیب",
-    "selectTeam": "Select Team",
-    "formation": "Formation",
-    "lineup": "Lineup",
-    "empty": "Empty",
-    "autoFill": "Auto-fill",
-    "clear": "Clear",
-    "aiSquadAnalysis": "AI Squad Analysis →",
-    "aiSquadDesc": "Fitness, chemistry & win probability"
+    "selectTeam": "انتخاب تیم",
+    "formation": "آرایش",
+    "lineup": "ترکیب",
+    "empty": "خالی",
+    "autoFill": "چیدمان خودکار",
+    "clear": "پاک کردن",
+    "aiSquadAnalysis": "تحلیل ترکیب با هوش مصنوعی ←",
+    "aiSquadDesc": "آمادگی، هماهنگی و احتمال پیروزی"
   },
   "stickersPage": {
     "badge": "ابزار مجموعه‌داری",
@@ -519,13 +519,13 @@
     "browseStore": "مشاهده فروشگاه",
     "recentActivity": "فعالیت اخیر",
     "howToEarn": "چگونه ScoutCoins کسب کنیم",
-    "action": "Action",
-    "coins": "Coins",
-    "frequency": "Frequency",
-    "predictions": "Predictions",
-    "challenges": "Challenges",
-    "leaderboard": "Leaderboard",
-    "store": "Store"
+    "action": "فعالیت",
+    "coins": "سکه",
+    "frequency": "دفعات",
+    "predictions": "پیش‌بینی‌ها",
+    "challenges": "چالش‌ها",
+    "leaderboard": "جدول رده‌بندی",
+    "store": "فروشگاه"
   },
   "pricingPage": {
     "badge": "جام جهانی ۲۰۲۶",
@@ -548,7 +548,7 @@
   "auth": {
     "signIn": "ورود",
     "signUp": "ساخت حساب رایگان",
-    "signOut": "Sign Out"
+    "signOut": "خروج"
   },
   "storePage": {
     "heading": "فروشگاه جوایز",
@@ -872,60 +872,60 @@
     "processing": "در حال پردازش..."
   },
   "pwa": {
-    "installTitle": "Install KickOracle",
-    "iosDescription": "Add to your Home Screen for offline access",
-    "androidDescription": "Get instant access & offline predictions",
-    "install": "Install",
-    "how": "How?",
-    "addToHomeScreen": "Add to Home Screen",
-    "iosStep1": "Tap the Share button in Safari",
-    "iosStep2": "Scroll down and tap \"Add to Home Screen\"",
-    "iosStep3": "Tap \"Add\" to confirm"
+    "installTitle": "نصب KickOracle",
+    "iosDescription": "برای دسترسی آفلاین به صفحه اصلی اضافه کنید",
+    "androidDescription": "دسترسی فوری و پیش‌بینی‌های آفلاین داشته باشید",
+    "install": "نصب",
+    "how": "چطور؟",
+    "addToHomeScreen": "افزودن به صفحه اصلی",
+    "iosStep1": "در Safari روی دکمه اشتراک‌گذاری بزنید",
+    "iosStep2": "به پایین بروید و «افزودن به صفحه اصلی» را بزنید",
+    "iosStep3": "برای تأیید «افزودن» را بزنید"
   },
   "chat": {
     "title": "KickOracle AI",
-    "subtitle": "World Cup 2026 Intelligence",
-    "online": "Online",
-    "welcomeMessage": "Welcome to **KickOracle AI**. I know everything about World Cup 2026 — all 48 teams, 1,200+ players, match schedules, and AI predictions.\n\nWhat would you like to know?",
-    "placeholder": "Ask about any team, player, or match...",
-    "openChat": "Open AI assistant",
-    "closeChat": "Close chat"
+    "subtitle": "هوش جام جهانی ۲۰۲۶",
+    "online": "آنلاین",
+    "welcomeMessage": "به **KickOracle AI** خوش آمدید. من همه‌چیز را درباره جام جهانی ۲۰۲۶ می‌دانم — هر ۴۸ تیم، بیش از ۱٬۲۰۰ بازیکن، برنامه بازی‌ها و پیش‌بینی‌های هوش مصنوعی.\n\nدوست دارید چه چیزی بدانید؟",
+    "placeholder": "درباره هر تیم، بازیکن یا بازی بپرسید...",
+    "openChat": "باز کردن دستیار هوش مصنوعی",
+    "closeChat": "بستن گفت‌وگو"
   },
   "articleSubscribe": {
-    "desktopCta": "Get daily predictions in your inbox",
-    "mobileCta": "Daily predictions",
-    "subscribe": "Subscribe",
-    "confirmInbox": "Check your inbox to confirm!",
-    "dismiss": "Dismiss",
-    "errorEmail": "Please enter a valid email.",
-    "alreadySubscribed": "Already subscribed!",
-    "networkError": "Network error. Please try again."
+    "desktopCta": "پیش‌بینی‌های روزانه را در ایمیلتان بگیرید",
+    "mobileCta": "پیش‌بینی‌های روزانه",
+    "subscribe": "اشتراک",
+    "confirmInbox": "برای تأیید، ایمیلتان را بررسی کنید!",
+    "dismiss": "بستن",
+    "errorEmail": "لطفاً یک ایمیل معتبر وارد کنید.",
+    "alreadySubscribed": "قبلاً مشترک شده‌اید!",
+    "networkError": "خطای شبکه. لطفاً دوباره تلاش کنید."
   },
   "share": {
-    "share": "Share",
-    "copied": "Copied",
-    "shareThisPage": "Share this page",
-    "shareLineup": "Share Lineup",
-    "copiedLineup": "Copied!"
+    "share": "اشتراک‌گذاری",
+    "copied": "کپی شد",
+    "shareThisPage": "اشتراک‌گذاری این صفحه",
+    "shareLineup": "اشتراک‌گذاری ترکیب",
+    "copiedLineup": "کپی شد!"
   },
   "teamSchedule": {
-    "groupStageSchedule": "Group Stage Schedule",
-    "win": "Win",
-    "draw": "Draw",
-    "lose": "Lose"
+    "groupStageSchedule": "برنامه مرحله گروهی",
+    "win": "برد",
+    "draw": "مساوی",
+    "lose": "باخت"
   },
   "playerIntel": {
-    "intelligenceReport": "KickOracle Intelligence Report",
-    "fitnessStatus": "Fitness Status",
-    "sentimentAnalysis": "Sentiment Analysis",
-    "sentimentDescription": "How positive the media and fans are about this player right now. Based on AI analysis of recent news, social media, and press conferences.",
-    "selectionRisk": "Selection Risk",
-    "tacticalRead": "Tactical read: {note}",
-    "recentSignals": "Recent Signals",
-    "noSignals": "No recent signals. Check back as the tournament approaches.",
-    "signalsRefresh": "Signals refresh as new reporting and performance context arrive.",
-    "panelExpands": "This panel expands as more reporting and team context are gathered.",
-    "updated": "Updated {date} UTC"
+    "intelligenceReport": "گزارش اطلاعاتی KickOracle",
+    "fitnessStatus": "وضعیت آمادگی",
+    "sentimentAnalysis": "تحلیل احساسات",
+    "sentimentDescription": "اینکه رسانه‌ها و هواداران در حال حاضر چقدر نسبت به این بازیکن مثبت‌اند. بر پایه تحلیل هوش مصنوعی از اخبار اخیر، شبکه‌های اجتماعی و نشست‌های خبری.",
+    "selectionRisk": "ریسک انتخاب",
+    "tacticalRead": "تحلیل تاکتیکی: {note}",
+    "recentSignals": "سیگنال‌های اخیر",
+    "noSignals": "سیگنال تازه‌ای نیست. با نزدیک شدن تورنمنت دوباره سر بزنید.",
+    "signalsRefresh": "سیگنال‌ها با رسیدن گزارش‌های تازه و زمینه عملکرد جدید به‌روز می‌شوند.",
+    "panelExpands": "این پنل با جمع‌آوری گزارش‌ها و زمینه بیشتر تیم گسترده‌تر می‌شود.",
+    "updated": "به‌روزرسانی {date} UTC"
   },
   "blog": {
     "minRead": "{time} دقیقه مطالعه"
