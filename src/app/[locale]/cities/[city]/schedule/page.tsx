@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { notFound } from 'next/navigation'
 import { getCityBySlug } from '@/data/cities-data'
@@ -24,6 +25,8 @@ export async function generateMetadata({ params }: SchedulePageProps): Promise<M
   const city = getCityBySlug(slug)
   if (!city) return {}
 
+  const t = await getTranslations({ locale, namespace: 'citySchedulePage' })
+
   const venues = getAllVenues()
   const cityVenueNames = city.venueIds
     .map((id) => venues.find((v) => v.id === id))
@@ -32,14 +35,14 @@ export async function generateMetadata({ params }: SchedulePageProps): Promise<M
 
   const cityFixtures = MATCH_FIXTURES.filter((f) => cityVenueNames.includes(f.venue))
 
-  const title = `${city.name} Match Schedule — World Cup 2026`
-  const description = `${cityFixtures.length} World Cup 2026 matches in ${city.name}. Full schedule with dates, kickoff times, teams, groups, and venue details.`
+  const title = t('metaTitle', { city: city.name })
+  const description = t('metaDescription', { count: cityFixtures.length, city: city.name })
   const alternates = buildAlternates(locale, `/cities/${slug}/schedule`)
 
   return {
     title,
     description,
-    keywords: `${city.name} World Cup schedule, ${city.name} match times, ${city.name} FIFA 2026, World Cup fixtures ${city.name}`,
+    keywords: t('metaKeywords', { city: city.name }),
     alternates,
     ...buildOGMeta({ title, description, url: alternates.canonical, locale }),
   }
@@ -113,14 +116,18 @@ function groupFixturesByDate(
 
 /* ---------- Sub-components ---------- */
 
+type Translator = Awaited<ReturnType<typeof getTranslations>>
+
 function ProbabilityBar({
   homeProb,
   drawProb,
   awayProb,
+  t,
 }: {
   homeProb: number
   drawProb: number
   awayProb: number
+  t: Translator
 }) {
   const homePct = Math.round(homeProb * 100)
   const drawPct = Math.round(drawProb * 100)
@@ -129,9 +136,9 @@ function ProbabilityBar({
   return (
     <div className="mt-4">
       <div className="flex items-center justify-between text-[10px] font-label uppercase tracking-widest text-on-surface-variant mb-1.5">
-        <span>Home {homePct}%</span>
-        <span>Draw {drawPct}%</span>
-        <span>Away {awayPct}%</span>
+        <span>{t('homeProb', { percent: homePct })}</span>
+        <span>{t('drawProb', { percent: drawPct })}</span>
+        <span>{t('awayProb', { percent: awayPct })}</span>
       </div>
       <div className="flex h-2 rounded-full overflow-hidden gap-0.5">
         <div
@@ -155,10 +162,12 @@ function MatchCard({
   fixture,
   timezone,
   locale,
+  t,
 }: {
   fixture: EnrichedFixture
   timezone: string
   locale: string
+  t: Translator
 }) {
   return (
     <GlassCard className="p-5 md:p-6" hover>
@@ -169,7 +178,7 @@ function MatchCard({
         </span>
         <div className="flex items-center gap-2">
           <Badge variant="outline" size="sm">{fixture.round}</Badge>
-          <Badge variant="primary" size="sm">Group {fixture.group}</Badge>
+          <Badge variant="primary" size="sm">{t('groupLabel', { group: fixture.group })}</Badge>
         </div>
       </div>
 
@@ -188,7 +197,7 @@ function MatchCard({
         {/* VS divider */}
         <div className="flex flex-col items-center shrink-0 px-3">
           <span className="font-headline text-2xl text-on-surface-variant/60 tracking-widest">
-            VS
+            {t('vs')}
           </span>
         </div>
 
@@ -217,6 +226,7 @@ function MatchCard({
         homeProb={fixture.homeWinProb}
         drawProb={fixture.drawProb}
         awayProb={fixture.awayWinProb}
+        t={t}
       />
     </GlassCard>
   )
@@ -228,6 +238,8 @@ export default async function CitySchedulePage({ params }: SchedulePageProps) {
   const { locale, city: slug } = await params
   const city = getCityBySlug(slug)
   if (!city) notFound()
+
+  const t = await getTranslations('citySchedulePage')
 
   const venues = getAllVenues()
   const cityVenues = city.venueIds
@@ -245,10 +257,10 @@ export default async function CitySchedulePage({ params }: SchedulePageProps) {
   const matchCount = enrichedFixtures.length
 
   const breadcrumbs = breadcrumbJsonLd([
-    { name: 'Home', url: 'https://kickoracle.com' },
-    { name: 'Host Cities', url: 'https://kickoracle.com/cities' },
+    { name: t('breadcrumbHome'), url: 'https://kickoracle.com' },
+    { name: t('breadcrumbHostCities'), url: 'https://kickoracle.com/cities' },
     { name: city.name, url: `https://kickoracle.com/cities/${slug}` },
-    { name: 'Schedule', url: `https://kickoracle.com/cities/${slug}/schedule` },
+    { name: t('breadcrumbSchedule'), url: `https://kickoracle.com/cities/${slug}/schedule` },
   ])
 
   return (
@@ -264,7 +276,7 @@ export default async function CitySchedulePage({ params }: SchedulePageProps) {
         <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] rounded-full bg-primary/8 blur-[180px]" />
         <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] rounded-full bg-tertiary/6 blur-[160px]" />
         <div className="relative z-10 max-w-[1440px] mx-auto text-center">
-          <Badge variant="tertiary" size="md">Match Schedule</Badge>
+          <Badge variant="tertiary" size="md">{t('badge')}</Badge>
           <h1 className="font-headline text-5xl md:text-8xl tracking-wide uppercase mt-4 mb-2">
             {city.name}
           </h1>
@@ -274,11 +286,11 @@ export default async function CitySchedulePage({ params }: SchedulePageProps) {
                 <span className="font-mono text-primary text-2xl md:text-3xl font-bold">
                   {matchCount}
                 </span>{' '}
-                {matchCount === 1 ? 'match' : 'matches'} across{' '}
-                {cityVenues.length === 1 ? '1 venue' : `${cityVenues.length} venues`}
+                {t('matchesAcross', { count: matchCount })}{' '}
+                {t('venueCount', { count: cityVenues.length })}
               </>
             ) : (
-              'Match schedule pending'
+              t('scheduleSummaryPending')
             )}
           </p>
           {cityVenues.length > 0 && (
@@ -309,11 +321,10 @@ export default async function CitySchedulePage({ params }: SchedulePageProps) {
               </svg>
             </div>
             <h2 className="font-headline text-2xl uppercase tracking-tight mb-2">
-              Schedule Pending
+              {t('schedulePendingTitle')}
             </h2>
             <p className="text-on-surface-variant max-w-md mx-auto">
-              Match assignments for this venue are pending. Check back soon for updated
-              fixture dates and kickoff times.
+              {t('schedulePendingBody')}
             </p>
           </GlassCard>
         ) : (
@@ -327,7 +338,7 @@ export default async function CitySchedulePage({ params }: SchedulePageProps) {
                       {label}
                     </p>
                     <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-0.5">
-                      {matches.length} {matches.length === 1 ? 'match' : 'matches'}
+                      {t('matchCount', { count: matches.length })}
                     </p>
                   </div>
                   <div className="flex-1 h-px bg-gradient-to-r from-white/10 to-transparent" />
@@ -341,6 +352,7 @@ export default async function CitySchedulePage({ params }: SchedulePageProps) {
                       fixture={fixture}
                       timezone={city.timezone}
                       locale={locale}
+                      t={t}
                     />
                   ))}
                 </div>
@@ -352,35 +364,35 @@ export default async function CitySchedulePage({ params }: SchedulePageProps) {
 
       {/* City sub-page nav */}
       <section className="max-w-[960px] mx-auto px-6 pb-12">
-        <SectionHeader className="mb-6">Explore {city.name}</SectionHeader>
+        <SectionHeader className="mb-6">{t('explore', { city: city.name })}</SectionHeader>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <Link
             href={`/cities/${slug}`}
             className="glass-panel rounded-xl border border-white/[0.08] p-4 text-center hover:border-white/20 hover:bg-white/[0.04] transition-all"
           >
-            <p className="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Overview</p>
-            <p className="font-headline text-sm uppercase tracking-tight text-on-surface">City Guide</p>
+            <p className="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">{t('overview')}</p>
+            <p className="font-headline text-sm uppercase tracking-tight text-on-surface">{t('cityGuide')}</p>
           </Link>
           <Link
             href={`/cities/${slug}/hotels`}
             className="glass-panel rounded-xl border border-white/[0.08] p-4 text-center hover:border-white/20 hover:bg-white/[0.04] transition-all"
           >
-            <p className="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Stay</p>
-            <p className="font-headline text-sm uppercase tracking-tight text-on-surface">Hotels</p>
+            <p className="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">{t('stay')}</p>
+            <p className="font-headline text-sm uppercase tracking-tight text-on-surface">{t('hotels')}</p>
           </Link>
           <Link
             href={`/cities/${slug}/transport`}
             className="glass-panel rounded-xl border border-white/[0.08] p-4 text-center hover:border-white/20 hover:bg-white/[0.04] transition-all"
           >
-            <p className="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Travel</p>
-            <p className="font-headline text-sm uppercase tracking-tight text-on-surface">Transport</p>
+            <p className="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">{t('travel')}</p>
+            <p className="font-headline text-sm uppercase tracking-tight text-on-surface">{t('transport')}</p>
           </Link>
           <Link
             href={`/cities/${slug}/tickets`}
             className="glass-panel rounded-xl border border-white/[0.08] p-4 text-center hover:border-white/20 hover:bg-white/[0.04] transition-all"
           >
-            <p className="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">Tickets</p>
-            <p className="font-headline text-sm uppercase tracking-tight text-on-surface">Match Tickets</p>
+            <p className="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-1">{t('ticketsNav')}</p>
+            <p className="font-headline text-sm uppercase tracking-tight text-on-surface">{t('tickets')}</p>
           </Link>
         </div>
       </section>
@@ -392,13 +404,13 @@ export default async function CitySchedulePage({ params }: SchedulePageProps) {
             href="/cities"
             className="border border-white/20 text-on-surface px-8 py-3 rounded-2xl font-label font-semibold uppercase tracking-widest text-sm hover:bg-white/[0.06] transition-colors"
           >
-            All Host Cities
+            {t('allHostCities')}
           </Link>
           <Link
             href="/schedule"
             className="bg-primary text-on-primary px-8 py-3 rounded-2xl font-label font-bold uppercase tracking-widest text-sm hover:scale-105 transition-transform"
           >
-            Full Schedule
+            {t('fullSchedule')}
           </Link>
         </div>
       </section>

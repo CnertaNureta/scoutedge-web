@@ -4,12 +4,14 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import { useAuth } from '@/contexts/AuthContext'
 
 const AUTH_HERO_IMAGE =
   'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200&h=1600&q=80&fit=crop&crop=center'
 
 export default function LoginPage() {
+  const t = useTranslations('authLoginPage')
   const { signIn, signInWithProvider } = useAuth()
   const router = useRouter()
   const [email, setEmail] = useState('')
@@ -58,16 +60,15 @@ export default function LoginPage() {
         {/* Editorial text overlay */}
         <div className="absolute bottom-12 left-10 right-10 z-10">
           <p className="font-label text-[10px] font-semibold uppercase tracking-[0.3em] text-primary/80 mb-3">
-            World Cup 2026 Intelligence
+            {t('heroEyebrow')}
           </p>
           <h2 className="font-headline text-4xl xl:text-5xl leading-[0.95] text-on-surface/90 mb-4">
-            AI-Powered
+            {t('heroHeadlineLine1')}
             <br />
-            <span className="text-primary">Match Predictions</span>
+            <span className="text-primary">{t('heroHeadlineLine2')}</span>
           </h2>
           <p className="text-on-surface-variant text-sm max-w-md leading-relaxed">
-            Join thousands of analysts using KickOracle for data-driven World Cup insights,
-            prediction leagues, and real-time team intelligence.
+            {t('heroDescription')}
           </p>
         </div>
 
@@ -87,7 +88,7 @@ export default function LoginPage() {
           {/* Mobile-only branding header */}
           <div className="lg:hidden text-center mb-8">
             <p className="font-label text-[10px] font-semibold uppercase tracking-[0.3em] text-primary/70 mb-2">
-              World Cup 2026
+              {t('mobileEyebrow')}
             </p>
           </div>
 
@@ -116,11 +117,11 @@ export default function LoginPage() {
                   </svg>
                 </div>
                 <h1 className="font-headline text-4xl tracking-tight uppercase mb-2">
-                  <span className="text-on-surface">Sign</span>{' '}
-                  <span className="text-primary">In</span>
+                  <span className="text-on-surface">{t('titlePart1')}</span>{' '}
+                  <span className="text-primary">{t('titlePart2')}</span>
                 </h1>
                 <p className="text-on-surface-variant text-sm">
-                  Access your prediction leagues and leaderboards
+                  {t('subtitle')}
                 </p>
               </div>
 
@@ -136,7 +137,7 @@ export default function LoginPage() {
                     htmlFor="email"
                     className="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2"
                   >
-                    Email
+                    {t('emailLabel')}
                   </label>
                   <input
                     data-testid="login-email-input"
@@ -146,7 +147,7 @@ export default function LoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-colors"
-                    placeholder="you@example.com"
+                    placeholder={t('emailPlaceholder')}
                   />
                 </div>
 
@@ -156,13 +157,13 @@ export default function LoginPage() {
                       htmlFor="password"
                       className="block text-xs font-label uppercase tracking-widest text-on-surface-variant"
                     >
-                      Password
+                      {t('passwordLabel')}
                     </label>
                     <Link
                       href="/auth/forgot-password"
                       className="text-xs text-primary hover:text-primary/80 transition-colors"
                     >
-                      Forgot password?
+                      {t('forgotPassword')}
                     </Link>
                   </div>
                   <input
@@ -173,7 +174,7 @@ export default function LoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-colors"
-                    placeholder="Your password"
+                    placeholder={t('passwordPlaceholder')}
                   />
                 </div>
 
@@ -183,14 +184,14 @@ export default function LoginPage() {
                   disabled={loading}
                   className="w-full py-3.5 rounded-xl bg-primary text-on-primary font-headline font-bold tracking-tight text-lg hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {loading ? 'Signing in...' : 'Sign In'}
+                  {loading ? t('submitLoading') : t('submit')}
                 </button>
               </form>
 
               <div className="my-6 flex items-center gap-4">
                 <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
                 <span className="text-[10px] text-on-surface-variant uppercase tracking-widest font-label">
-                  or
+                  {t('dividerOr')}
                 </span>
                 <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
               </div>
@@ -218,7 +219,7 @@ export default function LoginPage() {
                       d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
                     />
                   </svg>
-                  Continue with Google
+                  {t('continueWithGoogle')}
                 </button>
 
                 <button
@@ -228,17 +229,17 @@ export default function LoginPage() {
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
                   </svg>
-                  Continue with Apple
+                  {t('continueWithApple')}
                 </button>
               </div>
 
               <p className="mt-8 text-center text-sm text-on-surface-variant">
-                Don&apos;t have an account?{' '}
+                {t('noAccountPrompt')}{' '}
                 <Link
                   href="/auth/register"
                   className="text-primary hover:text-primary/80 font-bold transition-colors"
                 >
-                  Create one
+                  {t('createOne')}
                 </Link>
               </p>
             </div>

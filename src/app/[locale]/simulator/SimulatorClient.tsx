@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef, useCallback, useEffect } from 'react'
+import { useTranslations } from 'next-intl'
 import GlassCard from '@/components/ui/GlassCard'
 import NeonAccentBar from '@/components/ui/NeonAccentBar'
 import { useHapticFeedback } from '@/hooks/useHapticFeedback'
@@ -74,7 +75,8 @@ const CARD_H = 900
 function drawSimulatorCard(
   canvas: HTMLCanvasElement,
   order: Record<string, string[]>,
-  groups: GroupData[]
+  groups: GroupData[],
+  t: (key: string, values?: Record<string, string | number>) => string
 ) {
   const ctx = canvas.getContext('2d')
   if (!ctx) return
@@ -105,7 +107,7 @@ function drawSimulatorCard(
   ctx.fillText('KICKORACLE', 50, 58)
   ctx.fillStyle = SURFACE.outline
   ctx.font = '16px Arial, sans-serif'
-  ctx.fillText('My World Cup 2026 Group Stage Bracket', 50, 82)
+  ctx.fillText(t('bracketTitle'), 50, 82)
 
   // Divider
   ctx.strokeStyle = SURFACE.outlineVariant
@@ -137,7 +139,7 @@ function drawSimulatorCard(
     ctx.fillStyle = BRAND.tertiary
     ctx.font = 'bold 14px Arial, sans-serif'
     ctx.textAlign = 'left'
-    ctx.fillText(`GROUP ${gd.group}`, x + 8, y + 20)
+    ctx.fillText(t('canvasGroupLabel', { group: gd.group }), x + 8, y + 20)
 
     // Teams
     userOrder.forEach((slug, pos) => {
@@ -175,7 +177,7 @@ function drawSimulatorCard(
   ctx.textAlign = 'center'
   ctx.fillStyle = SURFACE.outline
   ctx.font = '16px Arial, sans-serif'
-  ctx.fillText('Build your bracket at kickoracle.com/simulator', CARD_W / 2, CARD_H - 18)
+  ctx.fillText(t('canvasFooter'), CARD_W / 2, CARD_H - 18)
   ctx.textAlign = 'left'
 }
 
@@ -190,6 +192,7 @@ function GroupCard({
   userOrder: string[]
   onReorder: (group: string, newOrder: string[]) => void
 }) {
+  const t = useTranslations('simulatorSimulatorClient')
   const { trigger: haptic } = useHapticFeedback()
   const dragIdx = useRef<number | null>(null)
   const [dragOver, setDragOver] = useState<number | null>(null)
@@ -244,16 +247,16 @@ function GroupCard({
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <span className="font-headline text-lg uppercase tracking-wide text-on-surface">
-            Group {groupData.group}
+            {t('groupLabel', { group: groupData.group })}
           </span>
           {diffCount > 0 && (
             <span className="text-[9px] font-label font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-tertiary/15 text-tertiary">
-              {diffCount} change{diffCount > 1 ? 's' : ''}
+              {t('changeCount', { count: diffCount })}
             </span>
           )}
         </div>
         <span className="text-[9px] font-label text-on-surface-variant uppercase tracking-widest">
-          Top 2 advance
+          {t('topTwoAdvance')}
         </span>
       </div>
 
@@ -312,7 +315,7 @@ function GroupCard({
                   className={`text-[9px] font-mono font-bold shrink-0 ${
                     posChange > 0 ? 'text-primary' : 'text-secondary'
                   }`}
-                  title={`AI ranked #${aiIdx + 1}`}
+                  title={t('aiRankedTitle', { rank: aiIdx + 1 })}
                 >
                   {posChange > 0 ? `▲${posChange}` : `▼${Math.abs(posChange)}`}
                 </span>
@@ -324,7 +327,7 @@ function GroupCard({
                   onClick={() => moveUp(idx)}
                   disabled={idx === 0}
                   className="w-5 h-4 flex items-center justify-center rounded text-on-surface-variant hover:text-on-surface disabled:opacity-20 text-[10px] min-h-0"
-                  aria-label="Move up"
+                  aria-label={t('moveUp')}
                 >
                   ▲
                 </button>
@@ -332,7 +335,7 @@ function GroupCard({
                   onClick={() => moveDown(idx)}
                   disabled={idx === userOrder.length - 1}
                   className="w-5 h-4 flex items-center justify-center rounded text-on-surface-variant hover:text-on-surface disabled:opacity-20 text-[10px] min-h-0"
-                  aria-label="Move down"
+                  aria-label={t('moveDown')}
                 >
                   ▼
                 </button>
@@ -361,6 +364,7 @@ interface SimulatorClientProps {
 }
 
 export default function SimulatorClient({ groups }: SimulatorClientProps) {
+  const t = useTranslations('simulatorSimulatorClient')
   const { trigger: haptic } = useHapticFeedback()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [copied, setCopied] = useState(false)
@@ -417,8 +421,8 @@ export default function SimulatorClient({ groups }: SimulatorClientProps) {
     if (typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
-          title: 'My World Cup 2026 Group Stage Bracket',
-          text: 'Check out my World Cup 2026 group stage predictions on KickOracle!',
+          title: t('bracketTitle'),
+          text: t('shareText'),
           url,
         })
         return
@@ -437,8 +441,8 @@ export default function SimulatorClient({ groups }: SimulatorClientProps) {
   // Draw card whenever showCard becomes true or order changes while visible
   useEffect(() => {
     if (!showCard || !canvasRef.current) return
-    drawSimulatorCard(canvasRef.current, order, groups)
-  }, [showCard, order, groups])
+    drawSimulatorCard(canvasRef.current, order, groups, t)
+  }, [showCard, order, groups, t])
 
   async function handleDownloadCard() {
     if (!canvasRef.current) return
@@ -446,7 +450,7 @@ export default function SimulatorClient({ groups }: SimulatorClientProps) {
     setDownloading(true)
     try {
       // Redraw at full res before download
-      drawSimulatorCard(canvasRef.current, order, groups)
+      drawSimulatorCard(canvasRef.current, order, groups, t)
       const dataUrl = canvasRef.current.toDataURL('image/png')
       const a = document.createElement('a')
       a.href = dataUrl
@@ -458,9 +462,7 @@ export default function SimulatorClient({ groups }: SimulatorClientProps) {
   }
 
   function twitterShareUrl(): string {
-    const text = encodeURIComponent(
-      `My World Cup 2026 group stage bracket is ready! Check it out on KickOracle 👇`
-    )
+    const text = encodeURIComponent(t('twitterShareText'))
     const url = encodeURIComponent(getShareUrl())
     return `https://twitter.com/intent/tweet?text=${text}&url=${url}&hashtags=WorldCup2026,KickOracle`
   }
@@ -476,26 +478,26 @@ export default function SimulatorClient({ groups }: SimulatorClientProps) {
         <GlassCard className="p-4 text-center relative overflow-hidden">
           <NeonAccentBar color={BRAND.primary} />
           <div className="font-headline text-2xl text-primary">{groups.length}</div>
-          <span className="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">Groups</span>
+          <span className="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">{t('statGroups')}</span>
         </GlassCard>
         <GlassCard className="p-4 text-center relative overflow-hidden">
           <NeonAccentBar color={BRAND.tertiary} />
           <div className="font-headline text-2xl" style={{ color: BRAND.tertiary }}>{advancementDiffs}</div>
-          <span className="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">Groups Differ from AI</span>
+          <span className="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">{t('statGroupsDiffer')}</span>
         </GlassCard>
         <GlassCard className="p-4 text-center relative overflow-hidden">
           <NeonAccentBar color={BRAND.secondary} />
           <div className="font-headline text-2xl" style={{ color: BRAND.secondary }}>{positionDiffs}</div>
-          <span className="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">Position Changes</span>
+          <span className="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">{t('statPositionChanges')}</span>
         </GlassCard>
       </div>
 
       {/* Instructions */}
       <div className="mb-6 p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
         <p className="text-on-surface-variant text-xs font-label">
-          <span className="text-primary font-bold">Desktop:</span> Drag teams to reorder within each group.
-          <span className="ml-4 text-tertiary font-bold">Mobile:</span> Use the ▲▼ arrows.
-          Green = advancing (top 2). ▲▼ indicators show how your pick differs from the AI.
+          <span className="text-primary font-bold">{t('instructionsDesktopLabel')}</span> {t('instructionsDesktopText')}
+          <span className="ml-4 text-tertiary font-bold">{t('instructionsMobileLabel')}</span> {t('instructionsMobileText')}
+          {' '}{t('instructionsLegend')}
         </p>
       </div>
 
@@ -517,13 +519,13 @@ export default function SimulatorClient({ groups }: SimulatorClientProps) {
           onClick={handleGenerateCard}
           className="inline-flex items-center gap-2 bg-primary text-on-primary font-label text-sm font-bold uppercase tracking-widest px-6 py-3 rounded-full hover:opacity-90 transition-opacity min-h-[44px]"
         >
-          Generate Share Card
+          {t('generateShareCard')}
         </button>
         <button
           onClick={handleShareLink}
           className="inline-flex items-center gap-2 bg-surface-container-high text-on-surface font-label text-sm font-bold uppercase tracking-widest px-6 py-3 rounded-full hover:bg-surface-container-highest transition-colors min-h-[44px]"
         >
-          {copied ? 'Link Copied!' : 'Share Bracket Link'}
+          {copied ? t('linkCopied') : t('shareBracketLink')}
         </button>
         <a
           href={twitterShareUrl()}
@@ -531,14 +533,14 @@ export default function SimulatorClient({ groups }: SimulatorClientProps) {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 bg-[#1d9bf020] text-[#1d9bf0] border border-[#1d9bf030] font-label text-sm font-bold uppercase tracking-widest px-6 py-3 rounded-full hover:bg-[#1d9bf030] transition-colors min-h-[44px]"
         >
-          Post on X
+          {t('postOnX')}
         </a>
         {positionDiffs > 0 && (
           <button
             onClick={resetAll}
             className="inline-flex items-center gap-2 bg-white/[0.04] text-on-surface-variant font-label text-sm font-bold uppercase tracking-widest px-6 py-3 rounded-full hover:bg-white/[0.07] transition-colors min-h-[44px]"
           >
-            Reset to AI
+            {t('resetToAi')}
           </button>
         )}
       </div>
@@ -549,14 +551,14 @@ export default function SimulatorClient({ groups }: SimulatorClientProps) {
           <NeonAccentBar color={BRAND.tertiary} />
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-headline text-lg uppercase tracking-wide text-on-surface">
-              Your Bracket Card
+              {t('yourBracketCard')}
             </h3>
             <button
               onClick={handleDownloadCard}
               disabled={downloading}
               className="inline-flex items-center gap-2 bg-primary text-on-primary font-label text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full hover:opacity-90 transition-opacity disabled:opacity-60 min-h-[44px]"
             >
-              {downloading ? 'Saving…' : 'Download PNG'}
+              {downloading ? t('saving') : t('downloadPng')}
             </button>
           </div>
           <div className="w-full overflow-hidden rounded-xl bg-background border border-white/[0.06]">
@@ -565,7 +567,7 @@ export default function SimulatorClient({ groups }: SimulatorClientProps) {
               width={CARD_W}
               height={CARD_H}
               className="w-full h-auto block"
-              aria-label="Your World Cup 2026 group stage bracket"
+              aria-label={t('canvasAriaLabel')}
             />
           </div>
         </GlassCard>

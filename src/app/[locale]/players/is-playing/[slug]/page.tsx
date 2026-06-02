@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Link } from '@/i18n/navigation'
 import { notFound } from 'next/navigation'
+import { getTranslations } from 'next-intl/server'
 import { getAllPlayers, getTeamBySlug } from '@/lib/data-service'
 import { buildOGMeta, breadcrumbJsonLd } from '@/lib/og-utils'
 import { buildAlternates } from '@/lib/seo/build-alternates'
@@ -21,20 +22,30 @@ function formatUpdated(iso: string, locale: string): string {
   return d.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })
 }
 
-function buildFaq(playerName: string, teamName: string, status: PlayerStatus, reason: string, updated: string, locale: string) {
+type Translator = Awaited<ReturnType<typeof getTranslations>>
+
+function buildFaq(
+  t: Translator,
+  playerName: string,
+  teamName: string,
+  status: PlayerStatus,
+  reason: string,
+  updated: string,
+  locale: string,
+) {
   const answer = STATUS_CONFIG[status]
   return [
     {
-      q: `Is ${playerName} playing in the 2026 World Cup?`,
-      a: `${answer.label}. ${reason}`,
+      q: t('faqPlayingQuestion', { name: playerName }),
+      a: t('faqPlayingAnswer', { label: answer.label, reason }),
     },
     {
-      q: `When was ${playerName}'s 2026 World Cup status last updated?`,
-      a: `The last editorial update to ${playerName}'s status was on ${formatUpdated(updated, locale)}.`,
+      q: t('faqUpdatedQuestion', { name: playerName }),
+      a: t('faqUpdatedAnswer', { name: playerName, updated: formatUpdated(updated, locale) }),
     },
     {
-      q: `Which team does ${playerName} play for?`,
-      a: `${playerName} represents ${teamName} at international level.`,
+      q: t('faqTeamQuestion', { name: playerName }),
+      a: t('faqTeamAnswer', { name: playerName, team: teamName }),
     },
   ]
 }
@@ -44,19 +55,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const player = getAllPlayers().find((p) => p.slug === slug)
   if (!player) return {}
 
+  const t = await getTranslations({ locale, namespace: 'playerStatusPage' })
   const team = getTeamBySlug(player.teamSlug)
   const teamName = team?.name ?? player.teamSlug
   const resolved = resolvePlayerStatus(player)
   const status = STATUS_CONFIG[resolved.status]
 
-  const title = `Is ${player.name} Playing in the 2026 World Cup? ${status.label} | KickOracle`
-  const description = `${player.name} (${teamName}) 2026 World Cup status: ${status.label}. ${resolved.reason} Updated ${formatUpdated(resolved.updated, locale)}.`
+  const title = t('metaTitle', { name: player.name, label: status.label })
+  const description = t('metaDescription', {
+    name: player.name,
+    team: teamName,
+    label: status.label,
+    reason: resolved.reason,
+    updated: formatUpdated(resolved.updated, locale),
+  })
   const alternates = buildAlternates(locale, `/players/is-playing/${slug}`)
 
   return {
     title,
     description,
-    keywords: `is ${player.name} playing world cup 2026, ${player.name} 2026 world cup, ${player.name} ${teamName} squad, ${player.name} fitness status`,
+    keywords: t('metaKeywords', { name: player.name, team: teamName }),
     alternates,
     ...buildOGMeta({ title, description, url: alternates.canonical, locale }),
   }
@@ -67,6 +85,7 @@ export default async function IsPlayingPage({ params }: Props) {
   const player = getAllPlayers().find((p) => p.slug === slug)
   if (!player) notFound()
 
+  const t = await getTranslations('playerStatusPage')
   const team = getTeamBySlug(player.teamSlug)
   const teamName = team?.name ?? player.teamSlug.replace(/-/g, ' ')
   const teamFlag = team?.flag ?? ''
@@ -75,13 +94,13 @@ export default async function IsPlayingPage({ params }: Props) {
   const url = `https://kickoracle.com/players/is-playing/${slug}`
 
   const breadcrumbs = breadcrumbJsonLd([
-    { name: 'Home', url: 'https://kickoracle.com' },
-    { name: 'Players', url: 'https://kickoracle.com/teams' },
+    { name: t('breadcrumbHome'), url: 'https://kickoracle.com' },
+    { name: t('breadcrumbPlayers'), url: 'https://kickoracle.com/teams' },
     { name: teamName, url: `https://kickoracle.com/teams/${player.teamSlug}` },
-    { name: `Is ${player.name} Playing?`, url },
+    { name: t('breadcrumbIsPlaying', { name: player.name }), url },
   ])
 
-  const faq = buildFaq(player.name, teamName, resolved.status, resolved.reason, resolved.updated, locale)
+  const faq = buildFaq(t, player.name, teamName, resolved.status, resolved.reason, resolved.updated, locale)
   const faqJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -114,28 +133,34 @@ export default async function IsPlayingPage({ params }: Props) {
         <div className="absolute inset-0 mesh-gradient" />
         <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-primary/8 blur-[180px]" />
         <div className="relative z-10 max-w-[1200px] mx-auto text-center">
-          <Badge variant="outline" size="md">Squad Tracker</Badge>
+          <Badge variant="outline" size="md">{t('badge')}</Badge>
           <h1 className="font-headline text-4xl md:text-7xl tracking-wide uppercase mt-4 mb-4">
-            Is {player.name} Playing<br />in the 2026 World Cup?
+            {t('headingLine1', { name: player.name })}<br />{t('headingLine2')}
           </h1>
           <div className={`inline-flex items-center gap-3 px-6 py-3 rounded-full ring-1 ${toneRing} mt-4`}>
             <span className="text-2xl" aria-hidden>{config.emoji}</span>
             <span className="font-headline text-xl uppercase tracking-wide">{config.label}</span>
           </div>
           <p className="text-on-surface-variant text-base mt-4">
-            {teamFlag} {teamName} &middot; {player.position} &middot; Age {player.age} &middot; Updated {formatUpdated(resolved.updated, locale)}
+            {t('metaLine', {
+              flag: teamFlag,
+              team: teamName,
+              position: player.position,
+              age: player.age,
+              updated: formatUpdated(resolved.updated, locale),
+            })}
           </p>
         </div>
       </section>
 
       <section className="max-w-[1100px] mx-auto px-6 pb-12">
         <GlassCard className="p-6 md:p-8">
-          <SectionHeader className="mb-4">Current Status</SectionHeader>
+          <SectionHeader className="mb-4">{t('currentStatus')}</SectionHeader>
           <p className="text-on-surface text-lg leading-relaxed mb-4">{resolved.reason}</p>
           <p className="text-on-surface-variant text-sm leading-relaxed">{config.description}</p>
           {resolved.source === 'derived' && (
             <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-4">
-              Derived from current fitness intel &middot; refreshed with our scouting feed
+              {t('derivedNote')}
             </p>
           )}
         </GlassCard>
@@ -145,25 +170,25 @@ export default async function IsPlayingPage({ params }: Props) {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="glass-panel rounded-xl border border-white/[0.08] p-4 text-center">
             <p className="font-mono text-2xl text-primary">{player.caps}</p>
-            <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">Caps</p>
+            <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">{t('caps')}</p>
           </div>
           <div className="glass-panel rounded-xl border border-white/[0.08] p-4 text-center">
             <p className="font-mono text-2xl text-primary">{player.goals}</p>
-            <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">Goals</p>
+            <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">{t('goals')}</p>
           </div>
           <div className="glass-panel rounded-xl border border-white/[0.08] p-4 text-center">
             <p className="font-mono text-2xl text-primary">{player.assists}</p>
-            <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">Assists</p>
+            <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">{t('assists')}</p>
           </div>
           <div className="glass-panel rounded-xl border border-white/[0.08] p-4 text-center">
             <p className="font-mono text-2xl text-primary">{player.rating.toFixed(1)}</p>
-            <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">Rating</p>
+            <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">{t('rating')}</p>
           </div>
         </div>
       </section>
 
       <section className="max-w-[1100px] mx-auto px-6 pb-12">
-        <SectionHeader className="mb-6">Frequently Asked</SectionHeader>
+        <SectionHeader className="mb-6">{t('frequentlyAsked')}</SectionHeader>
         <div className="space-y-4">
           {faq.map((item) => (
             <GlassCard key={item.q} className="p-5 md:p-6">
@@ -180,19 +205,19 @@ export default async function IsPlayingPage({ params }: Props) {
             href={`/players/${slug}`}
             className="bg-primary text-on-primary px-6 py-3 rounded-2xl font-label font-bold uppercase tracking-widest hover:scale-105 transition-transform"
           >
-            Full Player Profile
+            {t('fullPlayerProfile')}
           </Link>
           <Link
             href={`/teams/${player.teamSlug}/qualified`}
             className="border border-white/20 text-on-surface px-6 py-3 rounded-2xl font-label font-semibold uppercase tracking-widest hover:bg-white/[0.06] transition-colors"
           >
-            {teamFlag} {teamName} Squad Tracker
+            {t('teamSquadTracker', { flag: teamFlag, team: teamName })}
           </Link>
           <Link
             href="/power-rankings"
             className="border border-white/20 text-on-surface px-6 py-3 rounded-2xl font-label font-semibold uppercase tracking-widest hover:bg-white/[0.06] transition-colors"
           >
-            Power Rankings
+            {t('powerRankings')}
           </Link>
         </div>
       </section>

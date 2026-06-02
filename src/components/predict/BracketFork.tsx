@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useCallback, useId } from 'react'
+import { useTranslations } from 'next-intl'
 import type { BaseBracketResponse, BracketForkResponse } from '@/lib/prediction-bridge'
 import { getBaseBracket, postBracketFork } from '@/lib/prediction-bridge'
 import './bracket-fork.css'
@@ -305,8 +306,10 @@ function SlotCard({
   onPickTeam,
   onCancelPicker,
 }: SlotCardProps) {
+  const t = useTranslations('predictBracketFork')
   const winner = overrides[slot.path] ?? slot.predicted
   const isTbd = winner === 'TBD'
+  const tbdLabel = t('tbd')
   const isPickerOpen = activePicker === slot.path
   const pickerId = `bf-picker-${slot.path}`
 
@@ -327,21 +330,21 @@ function SlotCard({
     .join(' ')
 
   return (
-    <li role="treeitem" aria-selected={false} aria-label={`Match: ${slot.home} vs ${slot.away}`} className={slotClass}>
+    <li role="treeitem" aria-selected={false} aria-label={t('matchAriaLabel', { home: slot.home, away: slot.away })} className={slotClass}>
       <div className="bf-slot-matchup" aria-hidden="true">
-        {slot.home} <span>vs</span> {slot.away}
+        {slot.home} <span>{t('vs')}</span> {slot.away}
       </div>
       <div className="bf-slot-winner-row">
-        <span className={winnerClass} aria-label={`Predicted winner: ${isTbd ? 'TBD' : winner}`}>
-          {isTbd ? 'TBD' : winner}
+        <span className={winnerClass} aria-label={t('predictedWinnerAriaLabel', { winner: isTbd ? tbdLabel : winner })}>
+          {isTbd ? tbdLabel : winner}
         </span>
         {slot.prob !== undefined && !isTbd && (
-          <span className="bf-prob-badge" aria-label={`Probability ${Math.round(slot.prob * 100)}%`}>
+          <span className="bf-prob-badge" aria-label={t('probabilityAriaLabel', { percent: Math.round(slot.prob * 100) })}>
             {Math.round(slot.prob * 100)}%
           </span>
         )}
         {slot.stale && (
-          <span className="bf-stale-icon" aria-label="Override may be stale due to upstream change">
+          <span className="bf-stale-icon" aria-label={t('staleAriaLabel')}>
             ⚠
           </span>
         )}
@@ -350,12 +353,12 @@ function SlotCard({
       <button
         type="button"
         className="bf-fork-btn"
-        aria-label={`Fork from here: ${slot.home} vs ${slot.away}`}
+        aria-label={t('forkFromHereAriaLabel', { home: slot.home, away: slot.away })}
         aria-expanded={isPickerOpen}
         aria-controls={isPickerOpen ? pickerId : undefined}
         onClick={() => onForkClick(slot.path)}
       >
-        ⑂ Fork from here
+        ⑂ {t('forkFromHere')}
       </button>
 
       {isPickerOpen && (
@@ -363,9 +366,9 @@ function SlotCard({
           id={pickerId}
           className="bf-picker"
           role="group"
-          aria-label={`Pick winner for ${slot.home} vs ${slot.away}`}
+          aria-label={t('pickWinnerAriaLabel', { home: slot.home, away: slot.away })}
         >
-          <span className="bf-picker-label">Who advances?</span>
+          <span className="bf-picker-label">{t('whoAdvances')}</span>
           <button
             type="button"
             className="bf-picker-option"
@@ -383,7 +386,7 @@ function SlotCard({
             {slot.away}
           </button>
           <button type="button" className="bf-picker-cancel" onClick={onCancelPicker}>
-            Cancel
+            {t('cancel')}
           </button>
         </div>
       )}
@@ -410,10 +413,11 @@ function RoundCol({
   onPickTeam,
   onCancelPicker,
 }: RoundColProps) {
+  const t = useTranslations('predictBracketFork')
   return (
     <ul
       role="group"
-      aria-label={`${roundKey} matches`}
+      aria-label={t('roundMatchesAriaLabel', { round: roundKey })}
       className={`bf-round-col bf-round-col--${roundKey.toLowerCase().replace(' ', '-')}`}
     >
       {slots.map((slot) => (
@@ -442,6 +446,7 @@ export function BracketFork({
   onForkCreated,
   className,
 }: BracketForkProps): React.JSX.Element {
+  const t = useTranslations('predictBracketFork')
   const titleId = useId()
 
   // ── Bracket data state ────────────────────────────────────
@@ -480,7 +485,7 @@ export function BracketFork({
       .catch((err: unknown) => {
         if (!cancelled) {
           setLoadError(
-            err instanceof Error ? err.message : 'Failed to load bracket',
+            err instanceof Error ? err.message : t('errorLoadBracket'),
           )
           setIsLoading(false)
         }
@@ -489,7 +494,7 @@ export function BracketFork({
     return () => {
       cancelled = true
     }
-  }, [baseProp])
+  }, [baseProp, t])
 
   // ── Hydrate from initialFork when base becomes available ──
   useEffect(() => {
@@ -552,19 +557,19 @@ export function BracketFork({
       onForkCreated?.(fork)
     } catch (err: unknown) {
       setSaveError(
-        err instanceof Error ? err.message : 'Failed to save fork. Please try again.',
+        err instanceof Error ? err.message : t('errorSaveFork'),
       )
     } finally {
       setIsSaving(false)
     }
-  }, [base, overrides, userId, activePicker, savedFork?.id, r16, qf, sf, final, onForkCreated])
+  }, [base, overrides, userId, activePicker, savedFork?.id, r16, qf, sf, final, onForkCreated, t])
 
   // ── Share ─────────────────────────────────────────────────
   const handleShare = useCallback(async () => {
     if (!savedFork) return
     const shareUrl = toAbsoluteShareUrl(buildForkShareUrl(savedFork))
     const shareData = {
-      title: 'My WC2026 Bracket Fork — KickOracle',
+      title: t('shareTitle'),
       url: shareUrl,
     }
 
@@ -582,7 +587,7 @@ export function BracketFork({
     } catch {
       // Clipboard unavailable — silent fail
     }
-  }, [savedFork])
+  }, [savedFork, t])
 
   const overrideCount = Object.keys(overrides).length
 
@@ -590,9 +595,9 @@ export function BracketFork({
   if (isLoading) {
     return (
       <div className={['bf-root', className].filter(Boolean).join(' ')} aria-busy="true">
-        <div className="bf-loading" role="status" aria-label="Loading bracket">
+        <div className="bf-loading" role="status" aria-label={t('loadingBracketAriaLabel')}>
           <div className="bf-spinner" aria-hidden="true" />
-          Loading bracket…
+          {t('loadingBracket')}
         </div>
       </div>
     )
@@ -618,15 +623,15 @@ export function BracketFork({
       {/* Header */}
       <header className="bf-header">
         <h2 id={titleId} className="bf-title">
-          WC 2026 Bracket
+          {t('title')}
         </h2>
         {overrideCount > 0 && (
-          <span className="bf-overrides-badge" aria-label={`${overrideCount} overrides active`}>
-            {overrideCount} override{overrideCount !== 1 ? 's' : ''}
+          <span className="bf-overrides-badge" aria-label={t('overridesActiveAriaLabel', { count: overrideCount })}>
+            {t('overridesBadge', { count: overrideCount })}
           </span>
         )}
         {savedFork && 'fork_count' in savedFork && (
-          <span className="bf-fork-count" aria-label="Fork count">
+          <span className="bf-fork-count" aria-label={t('forkCountAriaLabel')}>
             ⑂ {savedFork?.fork_count ?? 0}
           </span>
         )}
@@ -634,21 +639,21 @@ export function BracketFork({
 
       {/* Phase column labels */}
       <div className="bf-phase-labels" aria-hidden="true">
-        <span className="bf-phase-label bf-phase-label--groups">Groups</span>
-        <span className="bf-phase-label">Round of 16</span>
-        <span className="bf-phase-label">Quarter-finals</span>
-        <span className="bf-phase-label">Semi-finals</span>
-        <span className="bf-phase-label">Final</span>
+        <span className="bf-phase-label bf-phase-label--groups">{t('phaseGroups')}</span>
+        <span className="bf-phase-label">{t('phaseRoundOf16')}</span>
+        <span className="bf-phase-label">{t('phaseQuarterFinals')}</span>
+        <span className="bf-phase-label">{t('phaseSemiFinals')}</span>
+        <span className="bf-phase-label">{t('phaseFinal')}</span>
       </div>
 
       {/* Tree */}
-      <ul role="tree" aria-label="Tournament bracket" className="bf-tree">
+      <ul role="tree" aria-label={t('tournamentBracketAriaLabel')} className="bf-tree">
         {/* Groups column */}
-        <li role="treeitem" aria-selected={false} aria-label="Group stage" className="bf-groups-col">
+        <li role="treeitem" aria-selected={false} aria-label={t('groupStageAriaLabel')} className="bf-groups-col">
           {WC_GROUPS.map((g) => (
-            <div key={g.label} className="bf-group-box" aria-label={`Group ${g.label}`}>
-              <div className="bf-group-label">Group {g.label}</div>
-              <ul className="bf-group-teams" aria-label={`Group ${g.label} teams`}>
+            <div key={g.label} className="bf-group-box" aria-label={t('groupAriaLabel', { group: g.label })}>
+              <div className="bf-group-label">{t('groupLabel', { group: g.label })}</div>
+              <ul className="bf-group-teams" aria-label={t('groupTeamsAriaLabel', { group: g.label })}>
                 {g.teams.map((team, ti) => (
                   <li
                     key={team}
@@ -663,7 +668,7 @@ export function BracketFork({
         </li>
 
         {/* R16 */}
-        <li role="treeitem" aria-selected={false} aria-label="Round of 16">
+        <li role="treeitem" aria-selected={false} aria-label={t('phaseRoundOf16')}>
           <RoundCol
             slots={r16}
             roundKey="R16"
@@ -676,7 +681,7 @@ export function BracketFork({
         </li>
 
         {/* QF */}
-        <li role="treeitem" aria-selected={false} aria-label="Quarter-finals">
+        <li role="treeitem" aria-selected={false} aria-label={t('phaseQuarterFinals')}>
           <RoundCol
             slots={qf}
             roundKey="QF"
@@ -689,7 +694,7 @@ export function BracketFork({
         </li>
 
         {/* SF */}
-        <li role="treeitem" aria-selected={false} aria-label="Semi-finals">
+        <li role="treeitem" aria-selected={false} aria-label={t('phaseSemiFinals')}>
           <RoundCol
             slots={sf}
             roundKey="SF"
@@ -702,8 +707,8 @@ export function BracketFork({
         </li>
 
         {/* Final */}
-        <li role="treeitem" aria-selected={false} aria-label="Final">
-          <ul role="group" aria-label="Final match" className="bf-round-col bf-round-col--final">
+        <li role="treeitem" aria-selected={false} aria-label={t('phaseFinal')}>
+          <ul role="group" aria-label={t('finalMatchAriaLabel')} className="bf-round-col bf-round-col--final">
             <SlotCard
               slot={final}
               overrides={overrides}
@@ -723,10 +728,10 @@ export function BracketFork({
           className="bf-btn bf-btn--primary"
           onClick={handleSave}
           disabled={isSaving || overrideCount === 0}
-          aria-label="Save your bracket fork"
+          aria-label={t('saveForkAriaLabel')}
           aria-busy={isSaving}
         >
-          {isSaving ? 'Saving…' : 'Save fork'}
+          {isSaving ? t('saving') : t('saveFork')}
         </button>
 
         {savedFork && (
@@ -734,9 +739,9 @@ export function BracketFork({
             type="button"
             className="bf-btn bf-btn--ghost"
             onClick={handleShare}
-            aria-label="Share your bracket fork"
+            aria-label={t('shareForkAriaLabel')}
           >
-            Share
+            {t('share')}
           </button>
         )}
       </div>
@@ -750,7 +755,7 @@ export function BracketFork({
 
       {/* Share URL */}
       {savedFork && (
-        <div className="bf-share-url" aria-label="Shareable fork URL">
+        <div className="bf-share-url" aria-label={t('shareableForkUrlAriaLabel')}>
           <span aria-hidden="true">🔗</span>
           <span className="bf-share-url-text">
             {buildForkShareUrl(savedFork)}

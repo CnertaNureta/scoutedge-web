@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { notFound } from 'next/navigation'
 import { getCityBySlug } from '@/data/cities-data'
@@ -23,14 +24,21 @@ export async function generateMetadata({ params }: TransportPageProps): Promise<
   const city = getCityBySlug(slug)
   if (!city) return {}
 
-  const title = `${city.name} Transport Guide — Getting Around During World Cup 2026`
-  const description = `Complete transport guide for ${city.name} during the 2026 FIFA World Cup. Airport transfers from ${city.transport.airportCode}, public transit, rideshare tips, walkability, and how to reach the stadium.`
+  const t = await getTranslations({ locale, namespace: 'cityTransportPage' })
+  const title = t('metaTitle', { city: city.name })
+  const description = t('metaDescription', {
+    city: city.name,
+    airportCode: city.transport.airportCode,
+  })
   const alternates = buildAlternates(locale, `/cities/${slug}/transport`)
 
   return {
     title,
     description,
-    keywords: `${city.name} transport, ${city.name} airport, ${city.transport.airportCode}, ${city.name} public transit, World Cup 2026 transport`,
+    keywords: t('metaKeywords', {
+      city: city.name,
+      airportCode: city.transport.airportCode,
+    }),
     alternates,
     ...buildOGMeta({ title, description, url: alternates.canonical, locale }),
   }
@@ -44,43 +52,36 @@ const COUNTRY_FLAG: Record<string, string> = {
   CA: '\u{1F1E8}\u{1F1E6}',
 }
 
-/** Tips keyed by country code for context-aware advice */
-const TRANSIT_APP_TIPS: Record<string, { apps: string[]; note: string }> = {
-  US: {
-    apps: ['Google Maps', 'Apple Maps', 'Transit App', 'Citymapper'],
-    note: 'Download offline maps before match day. Cell service can be slow near packed stadiums.',
-  },
-  MX: {
-    apps: ['Google Maps', 'Moovit', 'Uber'],
-    note: 'Google Maps transit directions work well in Mexican cities. Consider a local eSIM for data.',
-  },
-  CA: {
-    apps: ['Google Maps', 'Transit App', 'Citymapper'],
-    note: 'Transit App has excellent real-time data for Canadian cities.',
-  },
+/** Navigation app lists keyed by country code (proper nouns — not translated) */
+const TRANSIT_APPS: Record<string, string[]> = {
+  US: ['Google Maps', 'Apple Maps', 'Transit App', 'Citymapper'],
+  MX: ['Google Maps', 'Moovit', 'Uber'],
+  CA: ['Google Maps', 'Transit App', 'Citymapper'],
 }
 
-function getStadiumTips(venue: Venue, citySlug: string): string[] {
+type Translator = Awaited<ReturnType<typeof getTranslations>>
+
+function getStadiumTips(venue: Venue, t: Translator): string[] {
   const tips: string[] = []
 
   if (venue.roofType === 'Retractable' || venue.roofType === 'Fixed') {
-    tips.push(`${venue.name} has a ${venue.roofType.toLowerCase()} roof — weather is less of a concern.`)
+    tips.push(t('stadiumTipRoofCovered', { venue: venue.name, roofType: venue.roofType.toLowerCase() }))
   } else {
-    tips.push(`${venue.name} is an open-air venue — check the forecast and dress accordingly.`)
+    tips.push(t('stadiumTipOpenAir', { venue: venue.name }))
   }
 
-  tips.push(`Capacity is ${venue.capacity.toLocaleString()} — expect significant crowds on approach routes.`)
+  tips.push(t('stadiumTipCapacity', { capacity: venue.capacity.toLocaleString() }))
 
   if (venue.altitudeMeters > 1500) {
-    tips.push(`At ${venue.altitudeMeters.toLocaleString()}m altitude, stay hydrated and give yourself extra time walking.`)
+    tips.push(t('stadiumTipAltitude', { altitude: venue.altitudeMeters.toLocaleString() }))
   }
 
   if (venue.city !== venue.metro) {
-    tips.push(`The stadium is in ${venue.city}, not central ${venue.metro}. Plan for extra travel time.`)
+    tips.push(t('stadiumTipMetro', { city: venue.city, metro: venue.metro }))
   }
 
-  tips.push('Arrive at least 90 minutes before kickoff for security screening and finding your seat.')
-  tips.push('FIFA World Cup events typically restrict parking — public transit or organized shuttles are strongly recommended.')
+  tips.push(t('stadiumTipArrive'))
+  tips.push(t('stadiumTipParking'))
 
   return tips
 }
@@ -132,19 +133,27 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
   const city = getCityBySlug(slug)
   if (!city) notFound()
 
+  const t = await getTranslations('cityTransportPage')
+
   const venues = getAllVenues()
   const cityVenues = city.venueIds
     .map((id) => venues.find((v) => v.id === id))
     .filter((v): v is Venue => v !== undefined)
 
   const flag = COUNTRY_FLAG[city.countryCode] ?? ''
-  const transitApps = TRANSIT_APP_TIPS[city.countryCode] ?? TRANSIT_APP_TIPS.US
+  const transitAppList = TRANSIT_APPS[city.countryCode] ?? TRANSIT_APPS.US
+  const transitAppNote =
+    city.countryCode === 'MX'
+      ? t('navAppsNoteMexico')
+      : city.countryCode === 'CA'
+        ? t('navAppsNoteCanada')
+        : t('navAppsNoteDefault')
 
   const breadcrumbs = breadcrumbJsonLd([
-    { name: 'Home', url: 'https://kickoracle.com' },
-    { name: 'Host Cities', url: 'https://kickoracle.com/cities' },
+    { name: t('breadcrumbHome'), url: 'https://kickoracle.com' },
+    { name: t('breadcrumbHostCities'), url: 'https://kickoracle.com/cities' },
     { name: city.name, url: `https://kickoracle.com/cities/${slug}` },
-    { name: 'Transport', url: `https://kickoracle.com/cities/${slug}/transport` },
+    { name: t('breadcrumbTransport'), url: `https://kickoracle.com/cities/${slug}/transport` },
   ])
 
   const airportCodes = city.transport.airportCode.split('/')
@@ -162,16 +171,15 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
         <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] rounded-full bg-tertiary/8 blur-[180px]" />
         <div className="absolute bottom-0 left-1/3 w-[400px] h-[400px] rounded-full bg-primary/6 blur-[160px]" />
         <div className="relative z-10 max-w-[1440px] mx-auto text-center">
-          <Badge variant="primary" size="md">Transport Guide</Badge>
+          <Badge variant="primary" size="md">{t('badge')}</Badge>
           <h1 className="font-headline text-5xl md:text-8xl tracking-wide uppercase mt-4 mb-2">
-            Getting Around
+            {t('heroHeadline')}
           </h1>
           <p className="text-on-surface-variant text-xl mb-1">
             {flag} {city.name} &middot; {city.state}, {city.country}
           </p>
           <p className="text-on-surface-variant text-lg max-w-2xl mx-auto mt-3">
-            Everything you need to navigate {city.name} during the 2026 FIFA World Cup &mdash;
-            airports, public transit, rideshare, and stadium access.
+            {t('heroSubtitle', { city: city.name })}
           </p>
         </div>
       </section>
@@ -182,9 +190,9 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
 
           {/* Transport overview tiles */}
           <div>
-            <SectionHeader className="mb-6">Transport at a Glance</SectionHeader>
+            <SectionHeader className="mb-6">{t('atAGlance')}</SectionHeader>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <InfoTile label="Airport" accent="primary" value={
+              <InfoTile label={t('airport')} accent="primary" value={
                 <div>
                   <p className="font-body">{city.transport.airport}</p>
                   <div className="flex flex-wrap gap-1.5 mt-2">
@@ -199,17 +207,17 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
                   </div>
                 </div>
               } />
-              <InfoTile label="Public Transit" accent="tertiary" value={
+              <InfoTile label={t('publicTransit')} accent="tertiary" value={
                 <p className="font-body text-sm">{city.transport.publicTransit}</p>
               } />
-              <InfoTile label="Rideshare" accent="secondary" value={
+              <InfoTile label={t('rideshare')} accent="secondary" value={
                 <p className="font-body text-sm">
                   {city.transport.rideshare
-                    ? 'Uber & Lyft available'
-                    : 'Limited availability'}
+                    ? t('rideshareAvailableShort')
+                    : t('rideshareLimitedShort')}
                 </p>
               } />
-              <InfoTile label="Walkability" accent="primary" value={
+              <InfoTile label={t('walkability')} accent="primary" value={
                 <p className="font-body text-sm">{city.transport.walkability}</p>
               } />
             </div>
@@ -217,7 +225,7 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
 
           {/* Airport section */}
           <div>
-            <SectionHeader className="mb-6">Airport &amp; Arrivals</SectionHeader>
+            <SectionHeader className="mb-6">{t('airportArrivals')}</SectionHeader>
             <GlassCard className="p-6 md:p-8">
               <div className="flex items-start justify-between mb-6">
                 <div>
@@ -234,25 +242,25 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
-                  <TipCard icon="&#9992;" title="Airport to City Center">
+                  <TipCard icon="&#9992;" title={t('airportToCity')}>
                     {city.countryCode === 'MX'
-                      ? `Use authorized airport taxis or rideshare (Uber) from ${city.transport.airportCode}. Avoid unmarked taxis.`
-                      : `Rideshare (Uber/Lyft) and airport shuttles are the most convenient options from ${city.transport.airportCode}. Check for dedicated World Cup shuttle services.`}
+                      ? t('airportToCityBodyMexico', { airportCode: city.transport.airportCode })
+                      : t('airportToCityBodyDefault', { airportCode: city.transport.airportCode })}
                   </TipCard>
-                  <TipCard icon="&#128652;" title="Public Transit from Airport">
-                    {city.transport.publicTransit}. Check schedules in advance as services may run extended hours during match days.
+                  <TipCard icon="&#128652;" title={t('publicTransitFromAirport')}>
+                    {t('airportPublicTransitBody', { transit: city.transport.publicTransit })}
                   </TipCard>
                 </div>
                 <div className="space-y-4">
-                  <TipCard icon="&#128176;" title="Currency & Payment">
-                    Local currency is {city.currency}. Contactless payments are widely accepted.
-                    {city.countryCode === 'MX' && ' ATMs are available in airport arrivals — withdraw pesos on arrival.'}
-                    {city.countryCode === 'CA' && ' USD is not commonly accepted — exchange to CAD.'}
+                  <TipCard icon="&#128176;" title={t('currencyPayment')}>
+                    {t('currencyPaymentBody', { currency: city.currency })}
+                    {city.countryCode === 'MX' && t('currencyPaymentMexicoSuffix')}
+                    {city.countryCode === 'CA' && t('currencyPaymentCanadaSuffix')}
                   </TipCard>
-                  <TipCard icon="&#128246;" title="SIM Card / eSIM">
+                  <TipCard icon="&#128246;" title={t('simCardEsim')}>
                     {city.esimAvailable
-                      ? `eSIM is available and recommended. Purchase before arrival for immediate data access at ${city.transport.airportCode}. Major carriers offer tourist plans.`
-                      : `eSIM support may be limited. Consider purchasing a local SIM card at the airport on arrival.`}
+                      ? t('simCardEsimBodyAvailable', { airportCode: city.transport.airportCode })
+                      : t('simCardEsimBodyLimited')}
                   </TipCard>
                 </div>
               </div>
@@ -261,7 +269,7 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
 
           {/* Public Transit section */}
           <div>
-            <SectionHeader className="mb-6">Public Transit</SectionHeader>
+            <SectionHeader className="mb-6">{t('publicTransit')}</SectionHeader>
             <GlassCard className="p-6 md:p-8">
               <p className="text-on-surface text-lg leading-relaxed mb-6">
                 {city.transport.publicTransit}
@@ -269,25 +277,25 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="glass-panel rounded-xl border border-white/[0.08] p-5">
-                  <p className="text-xs font-label uppercase tracking-widest text-primary mb-2">Match Day Service</p>
+                  <p className="text-xs font-label uppercase tracking-widest text-primary mb-2">{t('matchDayService')}</p>
                   <p className="text-on-surface-variant text-sm leading-relaxed">
-                    Expect extended service hours on match days. Follow FIFA and local transit authority announcements for special routes and schedules.
+                    {t('matchDayServiceText')}
                   </p>
                 </div>
                 <div className="glass-panel rounded-xl border border-white/[0.08] p-5">
-                  <p className="text-xs font-label uppercase tracking-widest text-tertiary mb-2">Fares &amp; Passes</p>
+                  <p className="text-xs font-label uppercase tracking-widest text-tertiary mb-2">{t('faresPasses')}</p>
                   <p className="text-on-surface-variant text-sm leading-relaxed">
                     {city.countryCode === 'MX'
-                      ? 'Transit fares are very affordable. Carry small change or a rechargeable transit card.'
+                      ? t('faresPassesMexico')
                       : city.countryCode === 'CA'
-                        ? 'Contactless payment (tap) is accepted on most transit systems. Day passes offer the best value.'
-                        : 'Most systems accept contactless payment. Look for multi-day passes or event-specific transit deals.'}
+                        ? t('faresPassesCanada')
+                        : t('faresPassesDefault')}
                   </p>
                 </div>
                 <div className="glass-panel rounded-xl border border-white/[0.08] p-5">
-                  <p className="text-xs font-label uppercase tracking-widest text-secondary mb-2">Crowd Tips</p>
+                  <p className="text-xs font-label uppercase tracking-widest text-secondary mb-2">{t('crowdTips')}</p>
                   <p className="text-on-surface-variant text-sm leading-relaxed">
-                    Transit will be crowded 2 hours before and 1 hour after matches. Travel early or wait 30&ndash;45 minutes post-match for calmer services.
+                    {t('crowdTipsText')}
                   </p>
                 </div>
               </div>
@@ -296,46 +304,46 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
 
           {/* Rideshare section */}
           <div>
-            <SectionHeader className="mb-6">Rideshare &amp; Taxis</SectionHeader>
+            <SectionHeader className="mb-6">{t('rideshareTaxis')}</SectionHeader>
             <GlassCard className="p-6 md:p-8">
               <div className="flex items-center gap-3 mb-4">
                 <Badge variant={city.transport.rideshare ? 'primary' : 'outline'} size="md">
-                  {city.transport.rideshare ? 'Uber & Lyft Available' : 'Limited Rideshare'}
+                  {city.transport.rideshare ? t('rideshareAvailableBadge') : t('rideshareLimitedBadge')}
                 </Badge>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <h4 className="font-label text-xs uppercase tracking-widest text-primary mb-3">
-                    Availability
+                    {t('availability')}
                   </h4>
                   <p className="text-on-surface-variant text-sm leading-relaxed">
                     {city.transport.rideshare
-                      ? `Uber and Lyft operate throughout ${city.name}. Expect surge pricing before and after matches — consider scheduling rides in advance or using designated pickup/drop-off zones.`
-                      : `Rideshare availability is limited in ${city.name}. Use official taxi services or public transit where possible.`}
+                      ? t('rideshareAvailableBody', { city: city.name })
+                      : t('rideshareLimitedBody', { city: city.name })}
                   </p>
                 </div>
                 <div>
                   <h4 className="font-label text-xs uppercase tracking-widest text-tertiary mb-3">
-                    Match Day Tips
+                    {t('matchDayTips')}
                   </h4>
                   <ul className="space-y-2 text-on-surface-variant text-sm">
                     <li className="flex items-start gap-2">
                       <span className="text-tertiary mt-0.5 shrink-0">&bull;</span>
-                      Set your pickup location to a nearby street rather than the stadium entrance
+                      {t('rideshareTipPickup')}
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-tertiary mt-0.5 shrink-0">&bull;</span>
-                      Expect 20&ndash;40 minute wait times after the final whistle
+                      {t('rideshareTipWait')}
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-tertiary mt-0.5 shrink-0">&bull;</span>
-                      Walk 10&ndash;15 minutes from the venue before requesting a ride
+                      {t('rideshareTipWalk')}
                     </li>
                     {city.countryCode === 'MX' && (
                       <li className="flex items-start gap-2">
                         <span className="text-tertiary mt-0.5 shrink-0">&bull;</span>
-                        Only use authorized taxis or ride-hailing apps &mdash; avoid street hails at night
+                        {t('rideshareTipMexico')}
                       </li>
                     )}
                   </ul>
@@ -346,7 +354,7 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
 
           {/* Walkability section */}
           <div>
-            <SectionHeader className="mb-6">Walkability</SectionHeader>
+            <SectionHeader className="mb-6">{t('walkability')}</SectionHeader>
             <GlassCard className="p-6 md:p-8">
               <div className="flex items-start justify-between">
                 <div className="flex-1">
@@ -356,17 +364,23 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
                   <div className="space-y-3">
                     <div className="flex items-start gap-2 text-on-surface-variant text-sm">
                       <span className="text-primary mt-0.5 shrink-0">&bull;</span>
-                      Wear comfortable walking shoes &mdash; match days involve significant walking to and from transit stops and venues.
+                      {t('walkabilityTipShoes')}
                     </div>
                     <div className="flex items-start gap-2 text-on-surface-variant text-sm">
                       <span className="text-primary mt-0.5 shrink-0">&bull;</span>
                       {city.weather.summerHighC >= 32
-                        ? `Summer highs reach ${city.weather.summerHighC}\u00B0C (${Math.round(city.weather.summerHighC * 1.8 + 32)}\u00B0F) — carry water and seek shade when walking long distances.`
-                        : `Summer weather is generally pleasant for walking with highs around ${city.weather.summerHighC}\u00B0C (${Math.round(city.weather.summerHighC * 1.8 + 32)}\u00B0F).`}
+                        ? t('walkabilityTipHot', {
+                            highC: city.weather.summerHighC,
+                            highF: Math.round(city.weather.summerHighC * 1.8 + 32),
+                          })
+                        : t('walkabilityTipPleasant', {
+                            highC: city.weather.summerHighC,
+                            highF: Math.round(city.weather.summerHighC * 1.8 + 32),
+                          })}
                     </div>
                     <div className="flex items-start gap-2 text-on-surface-variant text-sm">
                       <span className="text-primary mt-0.5 shrink-0">&bull;</span>
-                      Fan zones and public viewing areas are typically located in walkable downtown districts.
+                      {t('walkabilityTipFanZones')}
                     </div>
                   </div>
                 </div>
@@ -378,12 +392,12 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
           {cityVenues.length > 0 && (
             <div>
               <SectionHeader className="mb-6">
-                Getting to the {cityVenues.length === 1 ? 'Stadium' : 'Stadiums'}
+                {t('gettingToStadiums', { count: cityVenues.length })}
               </SectionHeader>
 
               <div className="space-y-6">
                 {cityVenues.map((venue) => {
-                  const tips = getStadiumTips(venue, slug)
+                  const tips = getStadiumTips(venue, t)
                   return (
                     <GlassCard key={venue.id} className="p-6 md:p-8">
                       <div className="flex items-start justify-between mb-6">
@@ -395,7 +409,7 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
                             {venue.city}, {venue.state}
                           </p>
                         </div>
-                        <Badge variant="tertiary" size="md">Venue</Badge>
+                        <Badge variant="tertiary" size="md">{t('venue')}</Badge>
                       </div>
 
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
@@ -404,13 +418,13 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
                             {venue.capacity.toLocaleString()}
                           </p>
                           <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">
-                            Capacity
+                            {t('capacity')}
                           </p>
                         </div>
                         <div className="glass-panel rounded-xl border border-white/[0.08] p-4 text-center">
                           <p className="font-mono text-lg text-on-surface">{venue.roofType}</p>
                           <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">
-                            Roof
+                            {t('roof')}
                           </p>
                         </div>
                         <div className="glass-panel rounded-xl border border-white/[0.08] p-4 text-center">
@@ -418,7 +432,7 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
                             {venue.coordinates.lat.toFixed(4)}&deg;N
                           </p>
                           <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">
-                            Latitude
+                            {t('latitude')}
                           </p>
                         </div>
                         <div className="glass-panel rounded-xl border border-white/[0.08] p-4 text-center">
@@ -426,14 +440,14 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
                             {Math.abs(venue.coordinates.lng).toFixed(4)}&deg;W
                           </p>
                           <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">
-                            Longitude
+                            {t('longitude')}
                           </p>
                         </div>
                       </div>
 
                       <div className="space-y-3">
                         <h4 className="font-label text-xs uppercase tracking-widest text-primary mb-2">
-                          Stadium Access Tips
+                          {t('stadiumAccessTips')}
                         </h4>
                         {tips.map((tip, i) => (
                           <div key={i} className="flex items-start gap-2 text-on-surface-variant text-sm">
@@ -446,7 +460,7 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
                       {venue.notes && (
                         <div className="mt-6 p-4 rounded-xl bg-tertiary/8 border border-tertiary/20">
                           <p className="text-tertiary text-sm font-label">
-                            <span className="font-bold">Note:</span> {venue.notes}
+                            <span className="font-bold">{t('noteLabel')}</span> {venue.notes}
                           </p>
                         </div>
                       )}
@@ -459,42 +473,41 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
 
           {/* Transport Tips */}
           <div>
-            <SectionHeader className="mb-6">Essential Transport Tips</SectionHeader>
+            <SectionHeader className="mb-6">{t('essentialTransportTips')}</SectionHeader>
             <GlassCard className="p-6 md:p-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* Left column */}
                 <div className="space-y-5">
-                  <TipCard icon="&#128241;" title="Navigation Apps">
-                    Download {transitApps.apps.join(', ')} before your trip. {transitApps.note}
+                  <TipCard icon="&#128241;" title={t('navigationApps')}>
+                    {t('navAppsBody', { apps: transitAppList.join(', '), note: transitAppNote })}
                   </TipCard>
-                  <TipCard icon="&#128246;" title="Stay Connected">
+                  <TipCard icon="&#128246;" title={t('stayConnected')}>
                     {city.esimAvailable
-                      ? 'An eSIM is the easiest way to get data on arrival. Purchase before you fly and activate when you land.'
-                      : 'Consider buying a local SIM at the airport. Free Wi-Fi is available at most hotels and fan zones.'}
-                    {' '}Reliable data is essential for navigation and live updates during match days.
+                      ? t('stayConnectedEsim')
+                      : t('stayConnectedSim')}
+                    {' '}{t('stayConnectedSuffix')}
                   </TipCard>
-                  <TipCard icon="&#9200;" title="Time Zone">
-                    {city.name} is in the <span className="font-mono text-primary">{city.timezone}</span> zone
-                    (UTC{city.utcOffset >= 0 ? '+' : ''}{city.utcOffset}).
-                    Set your phone to update automatically to avoid missing kickoff.
+                  <TipCard icon="&#9200;" title={t('timeZone')}>
+                    {t('timeZoneIntro', { city: city.name })}{' '}
+                    <span className="font-mono text-primary">{city.timezone}</span>{' '}
+                    {t('timeZoneMid')}
+                    {' '}(UTC{city.utcOffset >= 0 ? '+' : ''}{city.utcOffset}).{' '}
+                    {t('timeZoneOutro')}
                   </TipCard>
                 </div>
 
                 {/* Right column */}
                 <div className="space-y-5">
-                  <TipCard icon="&#127915;" title="Match Day Planning">
-                    Plan your stadium route a day in advance. Save the venue coordinates offline.
-                    Allow at least 2 hours from your accommodation to your seat.
+                  <TipCard icon="&#127915;" title={t('matchDayPlanning')}>
+                    {t('matchDayPlanningBody')}
                   </TipCard>
-                  <TipCard icon="&#128179;" title="Payment & Fares">
+                  <TipCard icon="&#128179;" title={t('paymentFares')}>
                     {city.countryCode === 'MX'
-                      ? 'Carry cash (pesos) for smaller transit fares and taxis. Credit cards work for Uber.'
-                      : 'Contactless payment is widely accepted on transit. Keep a small amount of local cash as backup.'}
+                      ? t('paymentFaresMexico')
+                      : t('paymentFaresDefault')}
                   </TipCard>
-                  <TipCard icon="&#128682;" title="Accessibility">
-                    All World Cup venues offer accessible transport options.
-                    Contact FIFA&apos;s accessibility team in advance for stadium-specific assistance.
-                    Most public transit systems have accessible routes &mdash; check before travelling.
+                  <TipCard icon="&#128682;" title={t('accessibility')}>
+                    {t('accessibilityBody')}
                   </TipCard>
                 </div>
               </div>
@@ -511,31 +524,31 @@ export default async function CityTransportPage({ params }: TransportPageProps) 
             href={`/cities/${slug}`}
             className="border border-white/20 text-on-surface px-8 py-3 rounded-2xl font-label font-semibold uppercase tracking-widest hover:bg-white/[0.06] transition-colors"
           >
-            {city.name} Guide
+            {t('cityGuideNav', { city: city.name })}
           </Link>
           <Link
             href={`/cities/${slug}/hotels`}
             className="border border-white/20 text-on-surface px-8 py-3 rounded-2xl font-label font-semibold uppercase tracking-widest hover:bg-white/[0.06] transition-colors"
           >
-            Hotels
+            {t('hotels')}
           </Link>
           <Link
             href={`/cities/${slug}/schedule`}
             className="bg-primary text-on-primary px-8 py-3 rounded-2xl font-label font-bold uppercase tracking-widest hover:scale-105 transition-transform"
           >
-            Match Schedule
+            {t('matchSchedule')}
           </Link>
           <Link
             href={`/cities/${slug}/tickets`}
             className="border border-white/20 text-on-surface px-8 py-3 rounded-2xl font-label font-semibold uppercase tracking-widest hover:bg-white/[0.06] transition-colors"
           >
-            Tickets
+            {t('tickets')}
           </Link>
           <Link
             href="/cities"
             className="border border-white/20 text-on-surface px-8 py-3 rounded-2xl font-label font-semibold uppercase tracking-widest hover:bg-white/[0.06] transition-colors"
           >
-            All Host Cities
+            {t('allHostCities')}
           </Link>
         </div>
       </section>

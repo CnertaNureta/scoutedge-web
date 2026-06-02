@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { notFound } from 'next/navigation'
 import {
@@ -21,12 +22,18 @@ export async function generateMetadata({ params }: CountryPageProps): Promise<Me
   const country = getLingoCountryBySlug(slug)
   if (!country) return {}
 
+  const t = await getTranslations({ locale, namespace: 'lingoCountriesPage' })
+
   return {
-    title: `How to Pronounce ${country.name} — World Cup 2026 Pronunciation Guide`,
-    description: `How to say ${country.name} correctly: ${country.phonetic}. IPA: ${country.ipa}. Includes local name, fun facts, and common mistakes.`,
+    title: t('metaTitle', { name: country.name }),
+    description: t('metaDescription', {
+      name: country.name,
+      phonetic: country.phonetic,
+      ipa: country.ipa,
+    }),
     openGraph: {
-      title: `How to Pronounce ${country.name} | KickOracle Lingo`,
-      description: `${country.phonetic}. Learn the correct pronunciation with IPA, phonetics, and fun facts.`,
+      title: t('metaOgTitle', { name: country.name }),
+      description: t('metaOgDescription', { phonetic: country.phonetic }),
       locale: OG_LOCALES[locale] ?? 'en_US',
     },
   }
@@ -37,6 +44,8 @@ export default async function LingoCountryPage({ params }: CountryPageProps) {
   const country = getLingoCountryBySlug(slug)
   if (!country) notFound()
 
+  const t = await getTranslations('lingoCountriesPage')
+
   const countryPlayers = getLingoPlayersByCountry(country.id)
   const regionCountries = getLingoCountriesByRegion(country.region)
     .filter((c) => c.id !== country.id)
@@ -46,11 +55,11 @@ export default async function LingoCountryPage({ params }: CountryPageProps) {
     <article className="mx-auto max-w-3xl px-6 py-12">
       <nav className="mb-8 text-sm text-lingo-text-muted" aria-label="Breadcrumb">
         <Link href="/lingo" className="hover:text-lingo-accent">
-          Lingo
+          {t('breadcrumbLingo')}
         </Link>
         <span className="mx-2">/</span>
         <Link href="/lingo/countries" className="hover:text-lingo-accent">
-          Countries
+          {t('breadcrumbCountries')}
         </Link>
         <span className="mx-2">/</span>
         <span className="text-lingo-text">{country.name}</span>
@@ -64,7 +73,7 @@ export default async function LingoCountryPage({ params }: CountryPageProps) {
           <DifficultyBadge rating={country.difficultyRating} />
         </div>
         <h1 className="text-3xl font-bold text-lingo-text sm:text-4xl">
-          How to Pronounce {country.name}
+          {t('heading', { name: country.name })}
         </h1>
         <div className="mt-4">
           <PhoneticDisplay phonetic={country.phonetic} ipa={country.ipa} size="lg" />
@@ -72,14 +81,14 @@ export default async function LingoCountryPage({ params }: CountryPageProps) {
       </header>
 
       <section className="mb-10">
-        <h2 className="mb-4 text-xl font-semibold text-lingo-text">Syllable Breakdown</h2>
+        <h2 className="mb-4 text-xl font-semibold text-lingo-text">{t('syllableBreakdown')}</h2>
         <SyllableBreakdown syllables={country.syllables} stressIndex={country.stressIndex} />
         <p className="mt-4 text-sm leading-relaxed text-lingo-text-muted">{country.audioHint}</p>
       </section>
 
       {country.localName !== country.name && (
         <section className="mb-10 rounded-2xl border border-lingo-border/50 bg-lingo-surface p-6">
-          <h2 className="mb-2 text-lg font-semibold text-lingo-text">How Locals Say It</h2>
+          <h2 className="mb-2 text-lg font-semibold text-lingo-text">{t('howLocalsSayIt')}</h2>
           <p className="text-base text-lingo-phonetic">{country.localName}</p>
           {country.localPronunciation && (
             <p className="mt-1 font-mono text-sm text-lingo-ipa">{country.localPronunciation}</p>
@@ -89,7 +98,7 @@ export default async function LingoCountryPage({ params }: CountryPageProps) {
 
       {country.commonMistakes.length > 0 && (
         <section className="mb-10">
-          <h2 className="mb-4 text-xl font-semibold text-lingo-text">Common Mistakes</h2>
+          <h2 className="mb-4 text-xl font-semibold text-lingo-text">{t('commonMistakes')}</h2>
           <div className="flex flex-wrap gap-2">
             {country.commonMistakes.map((mistake) => (
               <span
@@ -105,29 +114,29 @@ export default async function LingoCountryPage({ params }: CountryPageProps) {
       )}
 
       <section className="mb-10 rounded-2xl border border-lingo-accent/20 bg-lingo-accent/5 p-6">
-        <h2 className="mb-2 text-lg font-semibold text-lingo-text">Fun Fact About the Name</h2>
+        <h2 className="mb-2 text-lg font-semibold text-lingo-text">{t('funFactHeading')}</h2>
         <p className="text-sm leading-relaxed text-lingo-text-muted">{country.funFact}</p>
       </section>
 
       <section className="mb-10 rounded-2xl border border-lingo-border/50 bg-lingo-surface p-6">
         <h2 className="mb-2 text-lg font-semibold text-lingo-text">
-          {country.name} at World Cup 2026
+          {t('worldCupHeading', { name: country.name })}
         </h2>
         <p className="mb-4 text-sm text-lingo-text-muted">
-          {country.name} competes in the {country.region} confederation.
+          {t('confederationLine', { name: country.name, region: country.region })}
         </p>
         <Link
           href={`/teams/${country.id}`}
           className="inline-flex items-center rounded-xl bg-lingo-accent/10 px-4 py-2 text-sm font-medium text-lingo-accent transition-colors hover:bg-lingo-accent/20"
         >
-          View {country.name} squad analysis →
+          {t('squadAnalysisLink', { name: country.name })}
         </Link>
       </section>
 
       {countryPlayers.length > 0 && (
         <section className="mb-10">
           <h2 className="mb-4 text-xl font-semibold text-lingo-text">
-            Players from {country.name}
+            {t('playersFrom', { name: country.name })}
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {countryPlayers.map((player) => (
@@ -140,7 +149,7 @@ export default async function LingoCountryPage({ params }: CountryPageProps) {
       {regionCountries.length > 0 && (
         <section className="mb-10">
           <h2 className="mb-4 text-xl font-semibold text-lingo-text">
-            Other {country.region} Teams
+            {t('otherRegionTeams', { region: country.region })}
           </h2>
           <div className="grid gap-3 sm:grid-cols-3">
             {regionCountries.map((c) => (

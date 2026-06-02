@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import GlassCard from '@/components/ui/GlassCard'
 import Badge from '@/components/ui/Badge'
@@ -22,22 +23,35 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, stadium } = await params
+  const t = await getTranslations({ locale, namespace: 'stadiumDetailPage' })
   const venue = getVenueById(stadium)
   if (!venue) {
-    return { title: 'Venue Not Found' }
+    return { title: t('metaTitleFallback') }
   }
 
+  const title = t('metaTitle', { name: venue.name })
+
   const ogData = buildOGMeta({
-    title: `${venue.name} — World Cup 2026 Venue Guide`,
-    description: `Complete guide to ${venue.name} in ${venue.city}, ${venue.country}. Capacity: ${venue.capacity.toLocaleString()}, climate data, hosting rounds, and travel tips for the 2026 FIFA World Cup.`,
+    title,
+    description: t('metaDescriptionOg', {
+      name: venue.name,
+      city: venue.city,
+      country: venue.country,
+      capacity: venue.capacity.toLocaleString(),
+    }),
     url: canonicalForLocale(locale, `/stadiums/${stadium}`),
     type: 'article',
     section: 'Stadiums',
   })
 
   return {
-    title: `${venue.name} — World Cup 2026 Venue Guide`,
-    description: `Complete guide to ${venue.name} in ${venue.city}, ${venue.country}. Capacity: ${venue.capacity.toLocaleString()}, climate, and match schedule.`,
+    title,
+    description: t('metaDescription', {
+      name: venue.name,
+      city: venue.city,
+      country: venue.country,
+      capacity: venue.capacity.toLocaleString(),
+    }),
     alternates: buildAlternates(locale, `/stadiums/${stadium}`),
     ...ogData,
   }
@@ -62,6 +76,7 @@ function getRoundVariant(round: string): 'primary' | 'secondary' | 'tertiary' | 
 
 export default async function StadiumPage({ params }: Props) {
   const { locale, stadium } = await params
+  const t = await getTranslations('stadiumDetailPage')
   const venue = getVenueById(stadium)
   if (!venue) notFound()
 
@@ -92,7 +107,7 @@ export default async function StadiumPage({ params }: Props) {
         <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-tertiary/6 blur-[160px]" />
 
         <div className="relative z-10 max-w-[1440px] mx-auto text-center">
-          <Badge variant="primary" size="md">Venue</Badge>
+          <Badge variant="primary" size="md">{t('heroBadge')}</Badge>
           <h1 className="font-headline text-4xl md:text-7xl lg:text-8xl tracking-wide uppercase mt-4 mb-3">
             {venue.name}
           </h1>
@@ -106,11 +121,11 @@ export default async function StadiumPage({ params }: Props) {
       <section className="max-w-[1440px] mx-auto px-6 -mt-8 relative z-20 mb-16">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           {[
-            { label: 'Capacity', value: venue.capacity.toLocaleString(), icon: '🏟️' },
-            { label: 'Surface', value: venue.surface, icon: '🌱' },
-            { label: 'Roof', value: venue.roofType, icon: '🏗️' },
-            { label: 'Opened', value: String(venue.yearOpened), icon: '📅' },
-            { label: 'Altitude', value: `${venue.altitudeMeters.toLocaleString()}m`, icon: '⛰️' },
+            { label: t('capacity'), value: venue.capacity.toLocaleString(), icon: '🏟️' },
+            { label: t('surface'), value: venue.surface, icon: '🌱' },
+            { label: t('roof'), value: venue.roofType, icon: '🏗️' },
+            { label: t('opened'), value: String(venue.yearOpened), icon: '📅' },
+            { label: t('altitude'), value: `${venue.altitudeMeters.toLocaleString()}m`, icon: '⛰️' },
           ].map((stat) => (
             <GlassCard key={stat.label} className="p-5 text-center">
               <span className="text-2xl block mb-2">{stat.icon}</span>
@@ -125,10 +140,10 @@ export default async function StadiumPage({ params }: Props) {
 
       {/* ── Hosting Rounds ────────────────────────────────────── */}
       <section className="max-w-[1440px] mx-auto px-6 mb-16">
-        <SectionHeader className="mb-8">Hosting Rounds</SectionHeader>
+        <SectionHeader className="mb-8">{t('hostingRounds')}</SectionHeader>
         <GlassCard className="p-6 md:p-8">
           <p className="text-on-surface-variant text-sm mb-5">
-            Matches scheduled at {venue.name} during the 2026 FIFA World Cup:
+            {t('matchesScheduledIntro', { name: venue.name })}
           </p>
           <div className="flex flex-wrap gap-3">
             {venue.hostingRounds.map((round) => (
@@ -140,10 +155,10 @@ export default async function StadiumPage({ params }: Props) {
           {venue.hostingRounds.includes('Final') && (
             <div className="mt-6 p-4 rounded-xl bg-tertiary/10 border border-tertiary/20">
               <p className="text-tertiary font-label text-sm font-semibold uppercase tracking-wide">
-                World Cup Final Venue
+                {t('finalVenueLabel')}
               </p>
               <p className="text-on-surface-variant text-sm mt-1">
-                {venue.name} has been selected to host the 2026 FIFA World Cup Final.
+                {t('finalVenueDescription', { name: venue.name })}
               </p>
             </div>
           )}
@@ -152,20 +167,20 @@ export default async function StadiumPage({ params }: Props) {
 
       {/* ── Climate ────────────────────────────────────────────── */}
       <section className="max-w-[1440px] mx-auto px-6 mb-16">
-        <SectionHeader accentColor="#e9c400" className="mb-8">Climate &amp; Weather</SectionHeader>
+        <SectionHeader accentColor="#e9c400" className="mb-8">{t('climateWeather')}</SectionHeader>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <GlassCard className="p-6 md:p-8">
-            <h3 className="font-headline text-xl uppercase tracking-tight mb-5">June</h3>
+            <h3 className="font-headline text-xl uppercase tracking-tight mb-5">{t('june')}</h3>
             <div className="grid grid-cols-2 gap-6">
               <div>
-                <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">High</p>
+                <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">{t('high')}</p>
                 <p className="font-mono text-3xl text-primary font-bold">
                   {venue.climate.juneAvgHighC}&deg;C
                 </p>
                 <p className="font-mono text-sm text-on-surface-variant">{cToF(venue.climate.juneAvgHighC)}&deg;F</p>
               </div>
               <div>
-                <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Low</p>
+                <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">{t('low')}</p>
                 <p className="font-mono text-3xl text-on-surface font-bold">
                   {venue.climate.juneAvgLowC}&deg;C
                 </p>
@@ -175,17 +190,17 @@ export default async function StadiumPage({ params }: Props) {
           </GlassCard>
 
           <GlassCard className="p-6 md:p-8">
-            <h3 className="font-headline text-xl uppercase tracking-tight mb-5">July</h3>
+            <h3 className="font-headline text-xl uppercase tracking-tight mb-5">{t('july')}</h3>
             <div className="grid grid-cols-2 gap-6">
               <div>
-                <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">High</p>
+                <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">{t('high')}</p>
                 <p className="font-mono text-3xl text-primary font-bold">
                   {venue.climate.julyAvgHighC}&deg;C
                 </p>
                 <p className="font-mono text-sm text-on-surface-variant">{cToF(venue.climate.julyAvgHighC)}&deg;F</p>
               </div>
               <div>
-                <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Low</p>
+                <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">{t('low')}</p>
                 <p className="font-mono text-3xl text-on-surface font-bold">
                   {venue.climate.julyAvgLowC}&deg;C
                 </p>
@@ -197,15 +212,15 @@ export default async function StadiumPage({ params }: Props) {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
           <GlassCard className="p-5 text-center">
-            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Humidity</p>
+            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">{t('humidity')}</p>
             <p className="font-mono text-2xl text-on-surface font-bold">{venue.climate.humidityPercent}%</p>
           </GlassCard>
           <GlassCard className="p-5 text-center">
-            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Rainy Days / Month</p>
+            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">{t('rainyDaysPerMonth')}</p>
             <p className="font-mono text-2xl text-on-surface font-bold">{venue.climate.rainyDaysPerMonth}</p>
           </GlassCard>
           <GlassCard className="p-5">
-            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Conditions</p>
+            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">{t('conditions')}</p>
             <p className="text-on-surface text-sm leading-relaxed">{venue.climate.description}</p>
           </GlassCard>
         </div>
@@ -213,45 +228,45 @@ export default async function StadiumPage({ params }: Props) {
 
       {/* ── Location ────────────────────────────────────────────── */}
       <section className="max-w-[1440px] mx-auto px-6 mb-16">
-        <SectionHeader className="mb-8">Location</SectionHeader>
+        <SectionHeader className="mb-8">{t('location')}</SectionHeader>
         <GlassCard className="p-6 md:p-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
-              <h3 className="font-headline text-lg uppercase tracking-tight mb-4">Address</h3>
+              <h3 className="font-headline text-lg uppercase tracking-tight mb-4">{t('address')}</h3>
               <dl className="space-y-3">
                 <div>
-                  <dt className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">City</dt>
+                  <dt className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">{t('city')}</dt>
                   <dd className="text-on-surface">{venue.city}, {venue.state}</dd>
                 </div>
                 <div>
-                  <dt className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Metro Area</dt>
+                  <dt className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">{t('metroArea')}</dt>
                   <dd className="text-on-surface">{venue.metro}</dd>
                 </div>
                 <div>
-                  <dt className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Country</dt>
+                  <dt className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">{t('country')}</dt>
                   <dd className="text-on-surface">{countryFlag} {venue.country}</dd>
                 </div>
               </dl>
             </div>
             <div>
-              <h3 className="font-headline text-lg uppercase tracking-tight mb-4">Coordinates &amp; Time</h3>
+              <h3 className="font-headline text-lg uppercase tracking-tight mb-4">{t('coordinatesTime')}</h3>
               <dl className="space-y-3">
                 <div>
-                  <dt className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Coordinates</dt>
+                  <dt className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">{t('coordinates')}</dt>
                   <dd className="font-mono text-on-surface text-sm">
                     {venue.coordinates.lat.toFixed(4)}&deg;N, {Math.abs(venue.coordinates.lng).toFixed(4)}&deg;W
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Timezone</dt>
+                  <dt className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">{t('timezone')}</dt>
                   <dd className="text-on-surface">{venue.timezone} (UTC{venue.utcOffset >= 0 ? '+' : ''}{venue.utcOffset})</dd>
                 </div>
                 <div>
-                  <dt className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Altitude</dt>
+                  <dt className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">{t('altitude')}</dt>
                   <dd className="text-on-surface">
                     {venue.altitudeMeters.toLocaleString()}m ({Math.round(venue.altitudeMeters * 3.281).toLocaleString()} ft)
                     {venue.altitudeMeters > 1500 && (
-                      <span className="text-secondary text-xs ml-2">High altitude — acclimatization recommended</span>
+                      <span className="text-secondary text-xs ml-2">{t('highAltitudeNote')}</span>
                     )}
                   </dd>
                 </div>
@@ -264,7 +279,7 @@ export default async function StadiumPage({ params }: Props) {
       {/* ── Notes ────────────────────────────────────────────── */}
       {venue.notes && (
         <section className="max-w-[1440px] mx-auto px-6 mb-16">
-          <SectionHeader className="mb-8">Stadium Notes</SectionHeader>
+          <SectionHeader className="mb-8">{t('stadiumNotes')}</SectionHeader>
           <GlassCard className="p-6 md:p-8">
             <p className="text-on-surface-variant leading-relaxed">{venue.notes}</p>
           </GlassCard>
@@ -279,20 +294,20 @@ export default async function StadiumPage({ params }: Props) {
               href={`/cities/${citySlug}`}
               className="bg-primary text-on-primary px-8 py-3 rounded-2xl font-label font-bold uppercase tracking-widest hover:scale-105 transition-transform inline-block"
             >
-              {venue.metro} City Guide
+              {t('cityGuideLink', { metro: venue.metro })}
             </Link>
           )}
           <Link
             href="/stadiums"
             className="border border-white/20 text-on-surface px-8 py-3 rounded-2xl font-label font-bold uppercase tracking-widest hover:bg-white/5 transition-colors inline-block"
           >
-            All Stadiums
+            {t('allStadiums')}
           </Link>
           <Link
             href="/travel"
             className="border border-white/20 text-on-surface px-8 py-3 rounded-2xl font-label font-bold uppercase tracking-widest hover:bg-white/5 transition-colors inline-block"
           >
-            Travel Guide
+            {t('travelGuide')}
           </Link>
         </div>
       </section>

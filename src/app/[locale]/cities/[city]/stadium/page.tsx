@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { notFound } from 'next/navigation'
 import GlassCard from '@/components/ui/GlassCard'
@@ -20,11 +21,13 @@ export async function generateMetadata({ params }: StadiumPageProps): Promise<Me
   const city = getCityBySlug(slug)
   if (!city) return {}
 
-  const primaryVenue = getVenueById(city.venueIds[0])
-  const venueName = primaryVenue?.name ?? 'stadium'
+  const t = await getTranslations({ locale, namespace: 'cityStadiumPage' })
 
-  const title = `${city.name} Stadium Guide — ${venueName} at World Cup 2026`
-  const description = `Venue profile for ${venueName} in ${city.name}. Capacity, climate, matches, and getting there for World Cup 2026.`
+  const primaryVenue = getVenueById(city.venueIds[0])
+  const venueName = primaryVenue?.name ?? t('venueFallback')
+
+  const title = t('metaTitle', { city: city.name, venue: venueName })
+  const description = t('metaDescription', { city: city.name, venue: venueName })
   const alternates = buildAlternates(locale, `/cities/${slug}/stadium`)
 
   return {
@@ -40,6 +43,8 @@ export default async function CityStadiumPage({ params }: StadiumPageProps) {
   const city = getCityBySlug(slug)
   if (!city) notFound()
 
+  const t = await getTranslations('cityStadiumPage')
+
   const venues = city.venueIds.map(getVenueById).filter(Boolean)
   const primary = venues[0]
   if (!primary) notFound()
@@ -48,10 +53,10 @@ export default async function CityStadiumPage({ params }: StadiumPageProps) {
   const nearbyStadiums = allVenues.filter((v) => v.id !== primary.id && v.countryCode === primary.countryCode).slice(0, 3)
 
   const breadcrumbs = breadcrumbJsonLd([
-    { name: 'Home', url: 'https://kickoracle.com' },
-    { name: 'Cities', url: 'https://kickoracle.com/cities' },
+    { name: t('breadcrumbHome'), url: 'https://kickoracle.com' },
+    { name: t('breadcrumbCities'), url: 'https://kickoracle.com/cities' },
     { name: city.name, url: `https://kickoracle.com/cities/${slug}` },
-    { name: 'Stadium', url: `https://kickoracle.com/cities/${slug}/stadium` },
+    { name: t('breadcrumbStadium'), url: `https://kickoracle.com/cities/${slug}/stadium` },
   ])
 
   return (
@@ -61,7 +66,7 @@ export default async function CityStadiumPage({ params }: StadiumPageProps) {
       <section className="relative py-20 md:py-28 px-6 overflow-hidden">
         <div className="absolute inset-0 mesh-gradient" />
         <div className="relative z-10 max-w-[1100px] mx-auto text-center">
-          <Badge variant="tertiary" size="md">Stadium Guide</Badge>
+          <Badge variant="tertiary" size="md">{t('badge')}</Badge>
           <h1 className="font-headline text-4xl md:text-7xl tracking-wide uppercase mt-4 mb-3">
             {primary.name}
           </h1>
@@ -76,19 +81,19 @@ export default async function CityStadiumPage({ params }: StadiumPageProps) {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <GlassCard className="p-5 text-center">
             <p className="font-mono text-2xl md:text-3xl text-primary">{primary.capacity.toLocaleString()}</p>
-            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Capacity</p>
+            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">{t('capacity')}</p>
           </GlassCard>
           <GlassCard className="p-5 text-center">
             <p className="font-mono text-2xl md:text-3xl text-tertiary">{primary.yearOpened}</p>
-            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Opened</p>
+            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">{t('opened')}</p>
           </GlassCard>
           <GlassCard className="p-5 text-center">
             <p className="font-mono text-sm md:text-base text-on-surface">{primary.roofType}</p>
-            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Roof</p>
+            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">{t('roof')}</p>
           </GlassCard>
           <GlassCard className="p-5 text-center">
             <p className="font-mono text-sm md:text-base text-on-surface">{primary.surface.split('(')[0].trim()}</p>
-            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Surface</p>
+            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">{t('surface')}</p>
           </GlassCard>
         </div>
       </section>
@@ -97,22 +102,22 @@ export default async function CityStadiumPage({ params }: StadiumPageProps) {
       <section className="max-w-[1100px] mx-auto px-6 mb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <GlassCard className="p-6 md:p-8">
-            <h3 className="font-headline text-lg uppercase tracking-tight mb-4">Match Climate</h3>
+            <h3 className="font-headline text-lg uppercase tracking-tight mb-4">{t('matchClimate')}</h3>
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
-                <span className="text-on-surface-variant">June avg high</span>
+                <span className="text-on-surface-variant">{t('juneAvgHigh')}</span>
                 <span className="font-mono text-primary">{primary.climate.juneAvgHighC}°C</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-on-surface-variant">July avg high</span>
+                <span className="text-on-surface-variant">{t('julyAvgHigh')}</span>
                 <span className="font-mono text-primary">{primary.climate.julyAvgHighC}°C</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-on-surface-variant">Humidity</span>
+                <span className="text-on-surface-variant">{t('humidity')}</span>
                 <span className="font-mono text-on-surface">{primary.climate.humidityPercent}%</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-on-surface-variant">Rainy days/month</span>
+                <span className="text-on-surface-variant">{t('rainyDaysPerMonth')}</span>
                 <span className="font-mono text-on-surface">{primary.climate.rainyDaysPerMonth}</span>
               </div>
             </div>
@@ -122,7 +127,7 @@ export default async function CityStadiumPage({ params }: StadiumPageProps) {
           </GlassCard>
 
           <GlassCard className="p-6 md:p-8">
-            <h3 className="font-headline text-lg uppercase tracking-tight mb-4">Hosting</h3>
+            <h3 className="font-headline text-lg uppercase tracking-tight mb-4">{t('hosting')}</h3>
             <div className="flex flex-wrap gap-2 mb-4">
               {primary.hostingRounds.map((round) => (
                 <Badge key={round} variant="outline" size="sm">{round}</Badge>
@@ -137,20 +142,20 @@ export default async function CityStadiumPage({ params }: StadiumPageProps) {
 
       {/* Getting there */}
       <section className="max-w-[1100px] mx-auto px-6 mb-16">
-        <SectionHeader className="mb-6">Getting to the Stadium</SectionHeader>
+        <SectionHeader className="mb-6">{t('gettingToStadium')}</SectionHeader>
         <GlassCard className="p-6 md:p-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
-              <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-2">Nearest Airport</p>
+              <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-2">{t('nearestAirport')}</p>
               <p className="text-on-surface font-mono">{city.transport.airportCode}</p>
               <p className="text-on-surface-variant text-sm">{city.transport.airport}</p>
             </div>
             <div>
-              <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-2">Public Transit</p>
+              <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-2">{t('publicTransit')}</p>
               <p className="text-on-surface-variant text-sm">{city.transport.publicTransit}</p>
             </div>
             <div>
-              <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-2">Walkability</p>
+              <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-2">{t('walkability')}</p>
               <p className="text-on-surface-variant text-sm">{city.transport.walkability}</p>
             </div>
           </div>
@@ -160,14 +165,14 @@ export default async function CityStadiumPage({ params }: StadiumPageProps) {
       {/* Nearby venues */}
       {nearbyStadiums.length > 0 && (
         <section className="max-w-[1100px] mx-auto px-6 mb-16">
-          <SectionHeader className="mb-6">Other Venues in {primary.country}</SectionHeader>
+          <SectionHeader className="mb-6">{t('otherVenuesIn', { country: primary.country })}</SectionHeader>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {nearbyStadiums.map((v) => (
               <Link key={v.id} href={`/stadiums/${v.id}`} className="group">
                 <GlassCard className="p-5" hover>
                   <h4 className="font-headline text-base uppercase tracking-tight group-hover:text-primary transition-colors">{v.name}</h4>
                   <p className="text-xs text-on-surface-variant mt-1">{v.metro}, {v.state}</p>
-                  <p className="font-mono text-sm text-primary mt-2">{v.capacity.toLocaleString()} capacity</p>
+                  <p className="font-mono text-sm text-primary mt-2">{t('venueCapacity', { capacity: v.capacity.toLocaleString() })}</p>
                 </GlassCard>
               </Link>
             ))}
@@ -178,10 +183,10 @@ export default async function CityStadiumPage({ params }: StadiumPageProps) {
       {/* Sub-nav */}
       <section className="max-w-[1100px] mx-auto px-6 pb-20">
         <div className="flex flex-wrap gap-3 justify-center">
-          <Link href={`/cities/${city.slug}`} className="border border-white/20 px-5 py-2 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors">City Overview</Link>
-          <Link href={`/cities/${city.slug}/costs`} className="border border-white/20 px-5 py-2 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors">Costs</Link>
-          <Link href={`/cities/${city.slug}/food`} className="border border-white/20 px-5 py-2 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors">Food</Link>
-          <Link href={`/cities/${city.slug}/transport`} className="border border-white/20 px-5 py-2 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors">Transport</Link>
+          <Link href={`/cities/${city.slug}`} className="border border-white/20 px-5 py-2 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors">{t('navCityOverview')}</Link>
+          <Link href={`/cities/${city.slug}/costs`} className="border border-white/20 px-5 py-2 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors">{t('navCosts')}</Link>
+          <Link href={`/cities/${city.slug}/food`} className="border border-white/20 px-5 py-2 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors">{t('navFood')}</Link>
+          <Link href={`/cities/${city.slug}/transport`} className="border border-white/20 px-5 py-2 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors">{t('navTransport')}</Link>
         </div>
       </section>
     </>

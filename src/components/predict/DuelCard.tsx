@@ -1,9 +1,12 @@
 'use client'
 
 import React, { useState, useCallback, useId } from 'react'
+import { useTranslations } from 'next-intl'
 import type { FullPrediction } from '@/lib/prediction-bridge'
 import { postDuelSubmit } from '@/lib/prediction-bridge'
 import './duel-card.css'
+
+type DuelCardTranslator = ReturnType<typeof useTranslations>
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -77,10 +80,10 @@ function renorm(
   return updated
 }
 
-function confidenceLabel(c: Confidence): string {
-  if (c === 'high') return '🔥 High'
-  if (c === 'medium') return '⚖️ Medium'
-  return '❓ Low'
+function confidenceLabel(c: Confidence, t: DuelCardTranslator): string {
+  if (c === 'high') return t('confidenceHigh')
+  if (c === 'medium') return t('confidenceMedium')
+  return t('confidenceLow')
 }
 
 // ---------------------------------------------------------------------------
@@ -95,7 +98,13 @@ interface ProbBarProps {
 }
 
 function ProbBar({ probHome, probDraw, probAway, side }: ProbBarProps): React.JSX.Element {
-  const barLabel = `${side === 'ai' ? 'AI' : 'Your'} probabilities — home ${pct(probHome)}, draw ${pct(probDraw)}, away ${pct(probAway)}`
+  const t = useTranslations('predictDuelCard')
+  const barLabel = t('probBarAriaLabel', {
+    side: side === 'ai' ? t('probBarSideAi') : t('probBarSideYour'),
+    home: pct(probHome),
+    draw: pct(probDraw),
+    away: pct(probAway),
+  })
   return (
     <div className="duel-probbar">
       <div
@@ -137,6 +146,7 @@ interface ScoreboardProps {
 }
 
 function Scoreboard({ submission, aiPrediction, matchId, formId }: ScoreboardProps): React.JSX.Element {
+  const t = useTranslations('predictDuelCard')
   const confPct = Math.round(
     (submission.confidence_level === 'high'
       ? 0.85
@@ -151,7 +161,7 @@ function Scoreboard({ submission, aiPrediction, matchId, formId }: ScoreboardPro
       <div className="duel-sides">
         {/* AI side */}
         <div className="duel-side duel-side--ai">
-          <span className="duel-side-label">🤖 AI</span>
+          <span className="duel-side-label">{t('sideLabelAi')}</span>
           <ProbBar
             probHome={aiPrediction.final_probs.home_win}
             probDraw={aiPrediction.final_probs.draw}
@@ -160,11 +170,11 @@ function Scoreboard({ submission, aiPrediction, matchId, formId }: ScoreboardPro
           />
         </div>
 
-        <div className="duel-side-divider" aria-hidden="true">vs</div>
+        <div className="duel-side-divider" aria-hidden="true">{t('sideDivider')}</div>
 
         {/* Human side */}
         <div className="duel-side duel-side--human">
-          <span className="duel-side-label">👤 You</span>
+          <span className="duel-side-label">{t('sideLabelYou')}</span>
           <ProbBar
             probHome={submission.prob_home}
             probDraw={submission.prob_draw}
@@ -176,11 +186,11 @@ function Scoreboard({ submission, aiPrediction, matchId, formId }: ScoreboardPro
 
       {/* User call summary */}
       <div className="duel-user-call" role="note">
-        Your call:{' '}
+        {t('yourCallLabel')}{' '}
         <strong>
           {submission.home_score}–{submission.away_score}
         </strong>{' '}
-        ({confPct}% confident)
+        {t('confidentNote', { count: confPct })}
       </div>
 
       {/* Accessible announcement for locked state */}
@@ -191,8 +201,10 @@ function Scoreboard({ submission, aiPrediction, matchId, formId }: ScoreboardPro
         aria-atomic="true"
         data-testid="duel-locked-announcement"
       >
-        Prediction locked for match {matchId}. Locked until{' '}
-        {new Date(submission.locked_until).toLocaleString()}.
+        {t('lockedAnnouncement', {
+          matchId,
+          date: new Date(submission.locked_until).toLocaleString(),
+        })}
       </div>
     </div>
   )
@@ -229,6 +241,7 @@ export function DuelCard({
   onSubmitted,
   className = '',
 }: DuelCardProps): React.JSX.Element {
+  const t = useTranslations('predictDuelCard')
   const uid = useId()
   const formId = `${uid}-form`
   const homeScoreId = `${uid}-home-score`
@@ -314,12 +327,12 @@ export function DuelCard({
       setSubmission(sub)
       onSubmitted?.(sub)
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Submission failed — please retry.'
+      const message = err instanceof Error ? err.message : t('submissionFailed')
       setError(message)
     } finally {
       setIsSubmitting(false)
     }
-  }, [canSubmit, matchId, userId, form, kickoffUtc, onSubmitted])
+  }, [canSubmit, matchId, userId, form, kickoffUtc, onSubmitted, t])
 
   // ---- Determine display state ----
 
@@ -334,8 +347,8 @@ export function DuelCard({
           <p className="duel-match-id">{matchId}</p>
         </div>
         {locked && (
-          <span className="duel-lock-badge" aria-label="Prediction locked until kickoff">
-            🔒 Locked until kickoff
+          <span className="duel-lock-badge" aria-label={t('lockBadgeAriaLabel')}>
+            {t('lockBadge')}
           </span>
         )}
       </header>
@@ -358,7 +371,7 @@ export function DuelCard({
             aria-atomic="true"
             data-testid="duel-locked-announcement"
           >
-            This match has kicked off. No prediction was submitted.
+            {t('kickedOffNoSubmission')}
           </div>
         </div>
       ) : (
@@ -367,26 +380,26 @@ export function DuelCard({
           id={formId}
           className="duel-form"
           role="form"
-          aria-label="Submit your duel prediction"
+          aria-label={t('formAriaLabel')}
           onSubmit={(e) => {
             e.preventDefault()
             void handleSubmit()
           }}
         >
           {/* AI snapshot */}
-          <div className="duel-ai-preview" aria-label="AI prediction snapshot">
-            <span className="duel-ai-preview-label">🤖 AI prediction</span>
-            <div className="duel-ai-preview-probs" aria-label="AI probabilities">
+          <div className="duel-ai-preview" aria-label={t('aiSnapshotAriaLabel')}>
+            <span className="duel-ai-preview-label">{t('aiPredictionLabel')}</span>
+            <div className="duel-ai-preview-probs" aria-label={t('aiProbabilitiesAriaLabel')}>
               <span data-testid="prediction-home-win-prob">
-                Home
+                {t('home')}
                 <strong>{pct(aiPrediction.final_probs.home_win)}</strong>
               </span>
               <span data-testid="prediction-draw-prob">
-                Draw
+                {t('draw')}
                 <strong>{pct(aiPrediction.final_probs.draw)}</strong>
               </span>
               <span data-testid="prediction-away-win-prob">
-                Away
+                {t('away')}
                 <strong>{pct(aiPrediction.final_probs.away_win)}</strong>
               </span>
             </div>
@@ -394,10 +407,10 @@ export function DuelCard({
 
           {/* Scores */}
           <fieldset className="duel-form-group">
-            <legend>Your predicted score</legend>
+            <legend>{t('predictedScoreLegend')}</legend>
             <div className="duel-score-inputs">
               <div className="duel-score-field">
-                <label htmlFor={homeScoreId}>Home</label>
+                <label htmlFor={homeScoreId}>{t('home')}</label>
                 <input
                   id={homeScoreId}
                   type="number"
@@ -407,12 +420,12 @@ export function DuelCard({
                   step={1}
                   value={form.home_score}
                   onChange={handleScoreChange('home_score')}
-                  aria-label="Home team score"
+                  aria-label={t('homeTeamScoreAriaLabel')}
                 />
               </div>
               <span className="duel-score-separator" aria-hidden="true">–</span>
               <div className="duel-score-field">
-                <label htmlFor={awayScoreId}>Away</label>
+                <label htmlFor={awayScoreId}>{t('away')}</label>
                 <input
                   id={awayScoreId}
                   type="number"
@@ -422,7 +435,7 @@ export function DuelCard({
                   step={1}
                   value={form.away_score}
                   onChange={handleScoreChange('away_score')}
-                  aria-label="Away team score"
+                  aria-label={t('awayTeamScoreAriaLabel')}
                 />
               </div>
             </div>
@@ -430,13 +443,13 @@ export function DuelCard({
 
           {/* Probabilities */}
           <fieldset className="duel-form-group">
-            <legend>Your outcome probabilities</legend>
+            <legend>{t('outcomeProbabilitiesLegend')}</legend>
             <div className="duel-sliders">
               {(
                 [
-                  { field: 'prob_home', label: 'Home win', id: probHomeId },
-                  { field: 'prob_draw', label: 'Draw', id: probDrawId },
-                  { field: 'prob_away', label: 'Away win', id: probAwayId },
+                  { field: 'prob_home', label: t('homeWin'), id: probHomeId },
+                  { field: 'prob_draw', label: t('draw'), id: probDrawId },
+                  { field: 'prob_away', label: t('awayWin'), id: probAwayId },
                 ] as const
               ).map(({ field, label, id }) => (
                 <div key={field} className="duel-slider-row">
@@ -465,8 +478,8 @@ export function DuelCard({
 
           {/* Confidence */}
           <fieldset data-testid="prediction-confidence" className="duel-form-group">
-            <legend>Confidence level</legend>
-            <div className="duel-confidence-group" role="radiogroup" aria-label="Confidence level">
+            <legend>{t('confidenceLevelLegend')}</legend>
+            <div className="duel-confidence-group" role="radiogroup" aria-label={t('confidenceLevelLegend')}>
               {(['low', 'medium', 'high'] as const).map((c) => (
                 <label key={c} className="duel-radio-label">
                   <input
@@ -475,9 +488,9 @@ export function DuelCard({
                     value={c}
                     checked={form.confidence_level === c}
                     onChange={() => handleConfidence(c)}
-                    aria-label={`Confidence: ${c}`}
+                    aria-label={t('confidenceValueAriaLabel', { level: c })}
                   />
-                  {confidenceLabel(c)}
+                  {confidenceLabel(c, t)}
                 </label>
               ))}
             </div>
@@ -500,10 +513,10 @@ export function DuelCard({
             {isSubmitting ? (
               <>
                 <span className="duel-spinner" aria-hidden="true" />
-                Submitting…
+                {t('submitting')}
               </>
             ) : (
-              'Submit prediction'
+              t('submitPrediction')
             )}
           </button>
         </form>

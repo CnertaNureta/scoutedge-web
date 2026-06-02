@@ -3,12 +3,14 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import { useAuth } from '@/contexts/AuthContext'
 
 const AUTH_HERO_IMAGE =
   'https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200&h=1600&q=80&fit=crop&crop=center'
 
 export default function ForgotPasswordPage() {
+  const t = useTranslations('authForgotPasswordPage')
   const { resetPassword } = useAuth()
   const [email, setEmail] = useState('')
   const [error, setError] = useState('')
@@ -56,18 +58,18 @@ export default function ForgotPasswordPage() {
                 </svg>
               </div>
               <h1 className="font-headline text-3xl tracking-tight uppercase text-primary mb-2">
-                Check your email
+                {t('successHeading')}
               </h1>
               <p className="text-on-surface-variant text-sm mb-6">
-                If an account exists for{' '}
-                <span className="text-on-surface font-bold">{email}</span>, we sent a password
-                reset link.
+                {t('successPrefix')}{' '}
+                <span className="text-on-surface font-bold">{email}</span>
+                {t('successSuffix')}
               </p>
               <Link
                 href="/auth/login"
                 className="inline-block px-6 py-2.5 rounded-xl border border-white/[0.08] text-on-surface font-label font-bold tracking-tight hover:bg-white/[0.04] transition-colors"
               >
-                Back to Sign In
+                {t('backToSignIn')}
               </Link>
             </div>
           </div>
@@ -94,16 +96,15 @@ export default function ForgotPasswordPage() {
 
         <div className="absolute bottom-12 left-10 right-10 z-10">
           <p className="font-label text-[10px] font-semibold uppercase tracking-[0.3em] text-primary/80 mb-3">
-            Account Recovery
+            {t('accountRecovery')}
           </p>
           <h2 className="font-headline text-4xl xl:text-5xl leading-[0.95] text-on-surface/90 mb-4">
-            Get Back
+            {t('heroHeadingLine1')}
             <br />
-            <span className="text-primary">In The Game</span>
+            <span className="text-primary">{t('heroHeadingLine2')}</span>
           </h2>
           <p className="text-on-surface-variant text-sm max-w-md leading-relaxed">
-            Reset your password and get back to tracking your predictions and climbing the
-            leaderboard.
+            {t('heroDescription')}
           </p>
         </div>
 
@@ -121,7 +122,7 @@ export default function ForgotPasswordPage() {
         <div className="w-full max-w-md">
           <div className="lg:hidden text-center mb-8">
             <p className="font-label text-[10px] font-semibold uppercase tracking-[0.3em] text-primary/70 mb-2">
-              Account Recovery
+              {t('accountRecovery')}
             </p>
           </div>
 
@@ -149,11 +150,11 @@ export default function ForgotPasswordPage() {
                   </svg>
                 </div>
                 <h1 className="font-headline text-4xl tracking-tight uppercase mb-2">
-                  <span className="text-on-surface">Reset</span>{' '}
-                  <span className="text-primary">Password</span>
+                  <span className="text-on-surface">{t('headingReset')}</span>{' '}
+                  <span className="text-primary">{t('headingPassword')}</span>
                 </h1>
                 <p className="text-on-surface-variant text-sm">
-                  Enter your email and we&apos;ll send a reset link
+                  {t('subtitle')}
                 </p>
               </div>
 
@@ -169,7 +170,7 @@ export default function ForgotPasswordPage() {
                     htmlFor="email"
                     className="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2"
                   >
-                    Email
+                    {t('emailLabel')}
                   </label>
                   <input
                     id="email"
@@ -178,7 +179,7 @@ export default function ForgotPasswordPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-colors"
-                    placeholder="you@example.com"
+                    placeholder={t('emailPlaceholder')}
                   />
                 </div>
 
@@ -187,17 +188,17 @@ export default function ForgotPasswordPage() {
                   disabled={loading}
                   className="w-full py-3.5 rounded-xl bg-primary text-on-primary font-headline font-bold tracking-tight text-lg hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {loading ? 'Sending...' : 'Send Reset Link'}
+                  {loading ? t('sending') : t('sendResetLink')}
                 </button>
               </form>
 
               <p className="mt-8 text-center text-sm text-on-surface-variant">
-                Remember your password?{' '}
+                {t('rememberPassword')}{' '}
                 <Link
                   href="/auth/login"
                   className="text-primary hover:text-primary/80 font-bold transition-colors"
                 >
-                  Sign in
+                  {t('signIn')}
                 </Link>
               </p>
             </div>

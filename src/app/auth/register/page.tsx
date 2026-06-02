@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useAuth } from '@/contexts/AuthContext'
@@ -10,6 +11,7 @@ const AUTH_HERO_IMAGE =
   'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=1200&h=1600&q=80&fit=crop&crop=center'
 
 export default function RegisterPage() {
+  const t = useTranslations('authRegisterPage')
   const { signUp, signInWithProvider } = useAuth()
   const [displayName, setDisplayName] = useState('')
   const [email, setEmail] = useState('')
@@ -24,12 +26,12 @@ export default function RegisterPage() {
     setError('')
 
     if (password !== confirmPassword) {
-      setError('Passwords do not match')
+      setError(t('errorPasswordsDoNotMatch'))
       return
     }
 
     if (password.length < 6) {
-      setError('Password must be at least 6 characters')
+      setError(t('errorPasswordTooShort'))
       return
     }
 
@@ -82,18 +84,18 @@ export default function RegisterPage() {
                 </svg>
               </div>
               <h1 className="font-headline text-3xl tracking-tight uppercase text-primary mb-2">
-                Check your email
+                {t('successHeading')}
               </h1>
               <p className="text-on-surface-variant text-sm mb-6">
-                We sent a confirmation link to{' '}
-                <span className="text-on-surface font-bold">{email}</span>. Click the link to
-                activate your account.
+                {t('successSentTo')}{' '}
+                <span className="text-on-surface font-bold">{email}</span>
+                {t('successActivatePrompt')}
               </p>
               <Link
                 href="/auth/login"
                 className="inline-block px-6 py-2.5 rounded-xl border border-white/[0.08] text-on-surface font-label font-bold tracking-tight hover:bg-white/[0.04] transition-colors"
               >
-                Back to Sign In
+                {t('backToSignIn')}
               </Link>
             </div>
           </div>
@@ -120,18 +122,17 @@ export default function RegisterPage() {
 
         <div className="absolute bottom-12 left-10 right-10 z-10">
           <p className="font-label text-[10px] font-semibold uppercase tracking-[0.3em] text-primary/80 mb-3">
-            Join the Community
+            {t('joinTheCommunity')}
           </p>
           <h2 className="font-headline text-4xl xl:text-5xl leading-[0.95] text-on-surface/90 mb-4">
-            Predict.
+            {t('sloganPredict')}
             <br />
-            Compete.
+            {t('sloganCompete')}
             <br />
-            <span className="text-primary">Win.</span>
+            <span className="text-primary">{t('sloganWin')}</span>
           </h2>
           <p className="text-on-surface-variant text-sm max-w-md leading-relaxed">
-            Create prediction leagues with friends, climb the global leaderboard, and prove your
-            football IQ before the World Cup kicks off.
+            {t('communityDescription')}
           </p>
         </div>
 
@@ -149,7 +150,7 @@ export default function RegisterPage() {
         <div className="w-full max-w-md">
           <div className="lg:hidden text-center mb-8">
             <p className="font-label text-[10px] font-semibold uppercase tracking-[0.3em] text-primary/70 mb-2">
-              World Cup 2026
+              {t('worldCup2026')}
             </p>
           </div>
 
@@ -162,11 +163,11 @@ export default function RegisterPage() {
             <div className="relative">
               <div className="text-center mb-8">
                 <h1 className="font-headline text-4xl tracking-tight uppercase mb-2">
-                  <span className="text-on-surface">Create</span>{' '}
-                  <span className="text-primary">Account</span>
+                  <span className="text-on-surface">{t('createHeadingCreate')}</span>{' '}
+                  <span className="text-primary">{t('createHeadingAccount')}</span>
                 </h1>
                 <p className="text-on-surface-variant text-sm">
-                  Join KickOracle for premium World Cup intel
+                  {t('createSubtitle')}
                 </p>
               </div>
 
@@ -182,7 +183,7 @@ export default function RegisterPage() {
                     htmlFor="displayName"
                     className="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2"
                   >
-                    Display Name
+                    {t('displayNameLabel')}
                   </label>
                   <input
                     id="displayName"
@@ -190,7 +191,7 @@ export default function RegisterPage() {
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
                     className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-colors"
-                    placeholder="Your name (optional)"
+                    placeholder={t('displayNamePlaceholder')}
                   />
                 </div>
 
@@ -199,7 +200,7 @@ export default function RegisterPage() {
                     htmlFor="email"
                     className="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2"
                   >
-                    Email
+                    {t('emailLabel')}
                   </label>
                   <input
                     id="email"
@@ -208,7 +209,7 @@ export default function RegisterPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-colors"
-                    placeholder="you@example.com"
+                    placeholder={t('emailPlaceholder')}
                   />
                 </div>
 
@@ -217,7 +218,7 @@ export default function RegisterPage() {
                     htmlFor="password"
                     className="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2"
                   >
-                    Password
+                    {t('passwordLabel')}
                   </label>
                   <input
                     id="password"
@@ -226,7 +227,7 @@ export default function RegisterPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-colors"
-                    placeholder="At least 6 characters"
+                    placeholder={t('passwordPlaceholder')}
                   />
                 </div>
 
@@ -235,7 +236,7 @@ export default function RegisterPage() {
                     htmlFor="confirmPassword"
                     className="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2"
                   >
-                    Confirm Password
+                    {t('confirmPasswordLabel')}
                   </label>
                   <input
                     id="confirmPassword"
@@ -244,7 +245,7 @@ export default function RegisterPage() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.08] text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-colors"
-                    placeholder="Confirm your password"
+                    placeholder={t('confirmPasswordPlaceholder')}
                   />
                 </div>
 
@@ -253,14 +254,14 @@ export default function RegisterPage() {
                   disabled={loading}
                   className="w-full py-3.5 rounded-xl bg-primary text-on-primary font-headline font-bold tracking-tight text-lg hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {loading ? 'Creating account...' : 'Create Account'}
+                  {loading ? t('creatingAccount') : t('createAccount')}
                 </button>
               </form>
 
               <div className="my-6 flex items-center gap-4">
                 <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
                 <span className="text-[10px] text-on-surface-variant uppercase tracking-widest font-label">
-                  or
+                  {t('orDivider')}
                 </span>
                 <div className="flex-1 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
               </div>
@@ -288,7 +289,7 @@ export default function RegisterPage() {
                       d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
                     />
                   </svg>
-                  Continue with Google
+                  {t('continueWithGoogle')}
                 </button>
 
                 <button
@@ -298,17 +299,17 @@ export default function RegisterPage() {
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
                   </svg>
-                  Continue with Apple
+                  {t('continueWithApple')}
                 </button>
               </div>
 
               <p className="mt-8 text-center text-sm text-on-surface-variant">
-                Already have an account?{' '}
+                {t('alreadyHaveAccount')}{' '}
                 <Link
                   href="/auth/login"
                   className="text-primary hover:text-primary/80 font-bold transition-colors"
                 >
-                  Sign in
+                  {t('signIn')}
                 </Link>
               </p>
             </div>

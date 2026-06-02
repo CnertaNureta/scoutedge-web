@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect, useCallback } from 'react'
+import { useTranslations } from 'next-intl'
 import GlassCard from '@/components/ui/GlassCard'
 import NeonAccentBar from '@/components/ui/NeonAccentBar'
 import { useHapticFeedback } from '@/hooks/useHapticFeedback'
@@ -57,9 +58,12 @@ function roundRectPath(
   ctx.closePath()
 }
 
+type CardTranslator = (key: string, values?: Record<string, string | number>) => string
+
 function drawShareCard(
   canvas: HTMLCanvasElement,
-  team: Contender
+  team: Contender,
+  t: CardTranslator
 ) {
   const ctx = canvas.getContext('2d')
   if (!ctx) return
@@ -98,7 +102,7 @@ function drawShareCard(
 
   ctx.fillStyle = SURFACE.outline
   ctx.font = '18px Arial, sans-serif'
-  ctx.fillText('kickoracle.com · AI-Powered World Cup Intelligence', 56, 88)
+  ctx.fillText(t('canvasTagline'), 56, 88)
 
   // Divider
   ctx.strokeStyle = SURFACE.outlineVariant
@@ -112,7 +116,7 @@ function drawShareCard(
   ctx.textAlign = 'center'
   ctx.fillStyle = SURFACE.onSurfaceVariant
   ctx.font = '18px Arial, sans-serif'
-  ctx.fillText('MY 2026 FIFA WORLD CUP CHAMPION PICK', CARD_W / 2, 158)
+  ctx.fillText(t('canvasLabel'), CARD_W / 2, 158)
 
   // ── Flag (emoji) ──
   ctx.font = '148px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", serif'
@@ -129,7 +133,7 @@ function drawShareCard(
   const prob = CHAMP_PROBS[team.slug] ?? 5
   ctx.fillStyle = BRAND.primary
   ctx.font = 'bold 26px Arial, sans-serif'
-  ctx.fillText(`AI Championship Probability: ${prob}%`, CARD_W / 2, 510)
+  ctx.fillText(t('canvasProbability', { prob }), CARD_W / 2, 510)
 
   // ── Probability bar ──
   const barW = 500
@@ -170,7 +174,7 @@ function drawShareCard(
   ctx.textAlign = 'center'
   ctx.fillStyle = SURFACE.outline
   ctx.font = '18px Arial, sans-serif'
-  ctx.fillText('Make your own pick at kickoracle.com/share', CARD_W / 2, CARD_H - 22)
+  ctx.fillText(t('canvasFooter'), CARD_W / 2, CARD_H - 22)
 
   ctx.textAlign = 'left'
 }
@@ -180,6 +184,7 @@ interface ShareCardClientProps {
 }
 
 export default function ShareCardClient({ contenders }: ShareCardClientProps) {
+  const t = useTranslations('shareShareCardClient')
   const [selected, setSelected] = useState<Contender | null>(null)
   const [copied, setCopied] = useState(false)
   const [downloading, setDownloading] = useState(false)
@@ -188,8 +193,8 @@ export default function ShareCardClient({ contenders }: ShareCardClientProps) {
 
   const redrawCard = useCallback(() => {
     if (!canvasRef.current || !selected) return
-    drawShareCard(canvasRef.current, selected)
-  }, [selected])
+    drawShareCard(canvasRef.current, selected, t as CardTranslator)
+  }, [selected, t])
 
   useEffect(() => {
     redrawCard()
@@ -219,7 +224,7 @@ export default function ShareCardClient({ contenders }: ShareCardClientProps) {
     if (!canvasRef.current || !selected) return
     haptic('light')
 
-    const shareText = `I'm picking ${selected.flag} ${selected.name} to win the 2026 FIFA World Cup! What's your pick? 🏆`
+    const shareText = t('shareText', { flag: selected.flag, team: selected.name })
     const shareUrl = 'https://kickoracle.com/share'
 
     if (typeof navigator !== 'undefined' && navigator.share && navigator.canShare) {
@@ -230,12 +235,12 @@ export default function ShareCardClient({ contenders }: ShareCardClientProps) {
         if (blob) {
           const file = new File([blob], `kickoracle-${selected.slug}-pick.png`, { type: 'image/png' })
           if (navigator.canShare({ files: [file] })) {
-            await navigator.share({ title: 'My World Cup 2026 Champion Pick', text: shareText, files: [file] })
+            await navigator.share({ title: t('shareTitle'), text: shareText, files: [file] })
             return
           }
         }
         // Fall through if file share not supported
-        await navigator.share({ title: 'My World Cup 2026 Champion Pick', text: shareText, url: shareUrl })
+        await navigator.share({ title: t('shareTitle'), text: shareText, url: shareUrl })
         return
       } catch (err) {
         if (err instanceof Error && err.name === 'AbortError') return
@@ -254,7 +259,7 @@ export default function ShareCardClient({ contenders }: ShareCardClientProps) {
 
   function twitterShareUrl(team: Contender): string {
     const text = encodeURIComponent(
-      `I'm picking ${team.flag} ${team.name} to win the 2026 FIFA World Cup! 🏆 Make your pick at`
+      t('twitterShareText', { flag: team.flag, team: team.name })
     )
     const url = encodeURIComponent('https://kickoracle.com/share')
     return `https://twitter.com/intent/tweet?text=${text}&url=${url}&hashtags=WorldCup2026,KickOracle`
@@ -262,7 +267,7 @@ export default function ShareCardClient({ contenders }: ShareCardClientProps) {
 
   function whatsappShareUrl(team: Contender): string {
     const text = encodeURIComponent(
-      `I'm picking ${team.flag} ${team.name} to win the 2026 FIFA World Cup! 🏆 Make your pick at https://kickoracle.com/share`
+      t('whatsappShareText', { flag: team.flag, team: team.name })
     )
     return `https://wa.me/?text=${text}`
   }
@@ -272,10 +277,10 @@ export default function ShareCardClient({ contenders }: ShareCardClientProps) {
       {/* Team selector */}
       <div className="mb-10">
         <h2 className="font-headline text-xl uppercase tracking-wide mb-2 text-on-surface">
-          Pick Your Champion
+          {t('pickYourChampion')}
         </h2>
         <p className="text-on-surface-variant text-sm mb-6">
-          Select the team you believe will lift the trophy in 2026.
+          {t('pickYourChampionSubtitle')}
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-3">
           {contenders.map((team) => {
@@ -314,7 +319,7 @@ export default function ShareCardClient({ contenders }: ShareCardClientProps) {
           <GlassCard className="p-4 md:p-6 mb-6 relative overflow-hidden">
             <NeonAccentBar color={BRAND.primary} />
             <h3 className="font-headline text-lg uppercase tracking-wide mb-4 text-on-surface">
-              Your Share Card
+              {t('yourShareCard')}
             </h3>
             <div className="w-full overflow-hidden rounded-xl bg-background border border-white/[0.06]">
               <canvas
@@ -322,7 +327,7 @@ export default function ShareCardClient({ contenders }: ShareCardClientProps) {
                 width={CARD_W}
                 height={CARD_H}
                 className="w-full h-auto block"
-                aria-label={`Share card: ${selected.name} as 2026 World Cup champion`}
+                aria-label={t('canvasAriaLabel', { team: selected.name })}
               />
             </div>
           </GlassCard>
@@ -335,7 +340,7 @@ export default function ShareCardClient({ contenders }: ShareCardClientProps) {
               disabled={downloading}
               className="inline-flex items-center gap-2 bg-primary text-on-primary font-label text-sm font-bold uppercase tracking-widest px-6 py-3 rounded-full hover:opacity-90 transition-opacity min-h-[44px] disabled:opacity-60"
             >
-              {downloading ? 'Saving…' : 'Download PNG'}
+              {downloading ? t('saving') : t('downloadPng')}
             </button>
 
             {/* Web Share / Copy */}
@@ -343,7 +348,7 @@ export default function ShareCardClient({ contenders }: ShareCardClientProps) {
               onClick={handleShare}
               className="inline-flex items-center gap-2 bg-surface-container-high text-on-surface font-label text-sm font-bold uppercase tracking-widest px-6 py-3 rounded-full hover:bg-surface-container-highest transition-colors min-h-[44px]"
             >
-              {copied ? 'Copied!' : 'Share'}
+              {copied ? t('copied') : t('share')}
             </button>
 
             {/* Twitter/X */}
@@ -353,7 +358,7 @@ export default function ShareCardClient({ contenders }: ShareCardClientProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#1d9bf020] text-[#1d9bf0] border border-[#1d9bf030] font-label text-sm font-bold uppercase tracking-widest px-6 py-3 rounded-full hover:bg-[#1d9bf030] transition-colors min-h-[44px]"
             >
-              Post on X
+              {t('postOnX')}
             </a>
 
             {/* WhatsApp */}
@@ -371,7 +376,7 @@ export default function ShareCardClient({ contenders }: ShareCardClientProps) {
           <GlassCard className="p-5 md:p-6 relative overflow-hidden">
             <NeonAccentBar color={BRAND.tertiary} />
             <h3 className="font-headline text-base uppercase tracking-wide mb-4 text-on-surface">
-              AI Championship Probabilities
+              {t('aiChampionshipProbabilities')}
             </h3>
             <div className="space-y-2">
               {contenders
@@ -396,7 +401,7 @@ export default function ShareCardClient({ contenders }: ShareCardClientProps) {
                         {team.name}
                         {isUserPick && (
                           <span className="ml-1.5 text-[9px] bg-primary/20 text-primary px-1.5 py-0.5 rounded-full">
-                            Your Pick
+                            {t('yourPick')}
                           </span>
                         )}
                       </span>
@@ -429,7 +434,7 @@ export default function ShareCardClient({ contenders }: ShareCardClientProps) {
           <NeonAccentBar color={BRAND.primary} />
           <div className="text-4xl mb-3">🏆</div>
           <p className="text-on-surface-variant text-sm">
-            Select a team above to generate your shareable champion prediction card.
+            {t('emptyStatePrompt')}
           </p>
         </GlassCard>
       )}

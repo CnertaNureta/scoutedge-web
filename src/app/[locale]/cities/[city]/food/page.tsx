@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { notFound } from 'next/navigation'
 import GlassCard from '@/components/ui/GlassCard'
@@ -19,8 +20,13 @@ export async function generateMetadata({ params }: FoodPageProps): Promise<Metad
   const city = getCityBySlug(slug)
   if (!city) return {}
 
-  const title = `${city.name} Food Guide — Local Specialties & Tipping Etiquette`
-  const description = `Where to eat in ${city.name} during World Cup 2026. Local specialty: ${city.food.localSpecialty}. Tipping: ${city.food.tipPercentage}%.`
+  const t = await getTranslations({ locale, namespace: 'cityFoodPage' })
+  const title = t('metaTitle', { city: city.name })
+  const description = t('metaDescription', {
+    city: city.name,
+    localSpecialty: city.food.localSpecialty,
+    percent: city.food.tipPercentage,
+  })
   const alternates = buildAlternates(locale, `/cities/${slug}/food`)
 
   return {
@@ -31,10 +37,36 @@ export async function generateMetadata({ params }: FoodPageProps): Promise<Metad
   }
 }
 
-const PRICE_LABEL: Record<string, { label: string; symbols: string }> = {
-  budget: { label: 'Budget-friendly', symbols: '$' },
-  moderate: { label: 'Moderate', symbols: '$$' },
-  expensive: { label: 'Expensive', symbols: '$$$' },
+type Translator = Awaited<ReturnType<typeof getTranslations>>
+
+/** Price-tier symbols ($/$$/$$$) are technical glyphs — not translated. */
+const PRICE_SYMBOLS: Record<string, string> = {
+  budget: '$',
+  moderate: '$$',
+  expensive: '$$$',
+}
+
+function getPriceLabel(level: string, t: Translator): { label: string; symbols: string } {
+  const symbols = PRICE_SYMBOLS[level] ?? PRICE_SYMBOLS.moderate
+  if (level === 'budget') return { label: t('priceBudget'), symbols }
+  if (level === 'expensive') return { label: t('priceExpensive'), symbols }
+  return { label: t('priceModerate'), symbols }
+}
+
+function getTippingGuide(countryCode: string, percent: number, t: Translator): string {
+  if (countryCode === 'MX') return t('tippingGuideMexico', { percent })
+  if (countryCode === 'CA') return t('tippingGuideCanada', { percent })
+  return t('tippingGuideDefault', { percent })
+}
+
+function getDiningTips(countryCode: string, t: Translator): string[] {
+  if (countryCode === 'MX') {
+    return [t('diningTipMexico1'), t('diningTipMexico2'), t('diningTipMexico3'), t('diningTipMexico4')]
+  }
+  if (countryCode === 'CA') {
+    return [t('diningTipCanada1'), t('diningTipCanada2'), t('diningTipCanada3'), t('diningTipCanada4')]
+  }
+  return [t('diningTipDefault1'), t('diningTipDefault2'), t('diningTipDefault3'), t('diningTipDefault4')]
 }
 
 export default async function CityFoodPage({ params }: FoodPageProps) {
@@ -42,27 +74,18 @@ export default async function CityFoodPage({ params }: FoodPageProps) {
   const city = getCityBySlug(slug)
   if (!city) notFound()
 
-  const priceInfo = PRICE_LABEL[city.food.priceLevel]
-  const isMexico = city.countryCode === 'MX'
-  const isCanada = city.countryCode === 'CA'
+  const t = await getTranslations('cityFoodPage')
 
-  const tippingGuide = isMexico
-    ? `${city.food.tipPercentage}% is customary at restaurants. Porters and housekeeping appreciate 20–50 MXN. Most locals tip in cash.`
-    : isCanada
-      ? `${city.food.tipPercentage}% is standard. Most places accept CAD cards but carry some cash for tips. Many restaurants pre-set tip options (15/18/20%) on terminals.`
-      : `${city.food.tipPercentage}% is standard for services. Bartenders get $1–2 per drink, baristas appreciate rounding up, and delivery drivers expect 15%.`
+  const priceInfo = getPriceLabel(city.food.priceLevel, t)
 
-  const diningTips = isMexico
-    ? ['Lunch (comida) is the biggest meal — 2–4 PM', 'Street tacos are safe and cheap at busy stalls', 'Drink only sealed bottled water', 'Markets (mercados) offer the most authentic local food']
-    : isCanada
-      ? ['Most restaurants seat until 10 PM; book ahead near venues', 'Food courts offer affordable international options', 'Tap water is safe and free everywhere', 'Breakfast diners are a great budget pick']
-      : ['Reserve dinner 1–2 weeks ahead during tournament', 'Food halls offer better value than restaurant rows', 'Sales tax (varies by state) is added at the register', 'Fast-casual chains are budget-friendly and consistent']
+  const tippingGuide = getTippingGuide(city.countryCode, city.food.tipPercentage, t)
+  const diningTips = getDiningTips(city.countryCode, t)
 
   const breadcrumbs = breadcrumbJsonLd([
-    { name: 'Home', url: 'https://kickoracle.com' },
-    { name: 'Cities', url: 'https://kickoracle.com/cities' },
+    { name: t('breadcrumbHome'), url: 'https://kickoracle.com' },
+    { name: t('breadcrumbCities'), url: 'https://kickoracle.com/cities' },
     { name: city.name, url: `https://kickoracle.com/cities/${slug}` },
-    { name: 'Food', url: `https://kickoracle.com/cities/${slug}/food` },
+    { name: t('breadcrumbFood'), url: `https://kickoracle.com/cities/${slug}/food` },
   ])
 
   return (
@@ -72,12 +95,12 @@ export default async function CityFoodPage({ params }: FoodPageProps) {
       <section className="relative py-20 md:py-28 px-6 overflow-hidden">
         <div className="absolute inset-0 mesh-gradient" />
         <div className="relative z-10 max-w-[1100px] mx-auto text-center">
-          <Badge variant="tertiary" size="md">Food & Culture</Badge>
+          <Badge variant="tertiary" size="md">{t('badge')}</Badge>
           <h1 className="font-headline text-4xl md:text-7xl tracking-wide uppercase mt-4 mb-3">
-            {city.name} <span className="gradient-text">Food</span>
+            {city.name} <span className="gradient-text">{t('foodWord')}</span>
           </h1>
           <p className="text-on-surface-variant text-lg max-w-2xl mx-auto">
-            Local specialties, dining etiquette, and price expectations for World Cup 2026 visitors.
+            {t('heroSubtitle')}
           </p>
         </div>
       </section>
@@ -90,17 +113,17 @@ export default async function CityFoodPage({ params }: FoodPageProps) {
           </GlassCard>
           <GlassCard className="p-5 text-center">
             <p className="font-mono text-3xl text-tertiary">{city.food.tipPercentage}%</p>
-            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Standard Tip</p>
+            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">{t('standardTip')}</p>
           </GlassCard>
           <GlassCard className="p-5 text-center">
             <p className="font-mono text-3xl text-on-surface">{city.currency.split(' ')[0]}</p>
-            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Currency</p>
+            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">{t('currency')}</p>
           </GlassCard>
         </div>
       </section>
 
       <section className="max-w-[1100px] mx-auto px-6 mb-16">
-        <SectionHeader className="mb-6">Must-Try Local Specialties</SectionHeader>
+        <SectionHeader className="mb-6">{t('mustTryLocalSpecialties')}</SectionHeader>
         <GlassCard className="p-6 md:p-8">
           <p className="text-on-surface-variant leading-relaxed">{city.food.localSpecialty}</p>
         </GlassCard>
@@ -109,11 +132,11 @@ export default async function CityFoodPage({ params }: FoodPageProps) {
       <section className="max-w-[1100px] mx-auto px-6 mb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <GlassCard className="p-6 md:p-8">
-            <h3 className="font-headline text-lg uppercase tracking-tight mb-4">Tipping Guide</h3>
+            <h3 className="font-headline text-lg uppercase tracking-tight mb-4">{t('tippingGuide')}</h3>
             <p className="text-on-surface-variant text-sm leading-relaxed">{tippingGuide}</p>
           </GlassCard>
           <GlassCard className="p-6 md:p-8">
-            <h3 className="font-headline text-lg uppercase tracking-tight mb-4">Dining Tips</h3>
+            <h3 className="font-headline text-lg uppercase tracking-tight mb-4">{t('diningTips')}</h3>
             <ul className="space-y-2">
               {diningTips.map((tip) => (
                 <li key={tip} className="flex items-start gap-2 text-on-surface-variant text-sm">
@@ -128,10 +151,10 @@ export default async function CityFoodPage({ params }: FoodPageProps) {
 
       <section className="max-w-[1100px] mx-auto px-6 pb-20">
         <div className="flex flex-wrap gap-3 justify-center">
-          <Link href={`/cities/${city.slug}`} className="border border-white/20 px-5 py-2 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors">City Overview</Link>
-          <Link href={`/cities/${city.slug}/costs`} className="border border-white/20 px-5 py-2 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors">Costs</Link>
-          <Link href={`/cities/${city.slug}/stadium`} className="border border-white/20 px-5 py-2 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors">Stadium</Link>
-          <Link href={`/cities/${city.slug}/transport`} className="border border-white/20 px-5 py-2 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors">Transport</Link>
+          <Link href={`/cities/${city.slug}`} className="border border-white/20 px-5 py-2 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors">{t('navCityOverview')}</Link>
+          <Link href={`/cities/${city.slug}/costs`} className="border border-white/20 px-5 py-2 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors">{t('navCosts')}</Link>
+          <Link href={`/cities/${city.slug}/stadium`} className="border border-white/20 px-5 py-2 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors">{t('navStadium')}</Link>
+          <Link href={`/cities/${city.slug}/transport`} className="border border-white/20 px-5 py-2 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-white/5 transition-colors">{t('navTransport')}</Link>
         </div>
       </section>
     </>

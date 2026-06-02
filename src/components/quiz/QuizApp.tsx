@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { CATEGORIES, getProgressiveQuestions, getMixedQuestions } from "@/data/quiz-questions";
 import type { Category, Question } from "@/data/quiz-questions";
 import { trackEvent } from "@/lib/analytics";
+
+type QuizTranslator = ReturnType<typeof useTranslations>;
 
 type GameMode = "casual" | "timed";
 type Screen = "home" | "mode-select" | "quiz" | "results";
@@ -22,10 +25,10 @@ interface QuizState {
   timerActive: boolean;
 }
 
-function buildShareText(score: number, total: number, category: string): string {
+function buildShareText(t: QuizTranslator, score: number, total: number, category: string): string {
   const pct = Math.round((score / total) * 100);
   const stars = pct >= 90 ? "🏆" : pct >= 70 ? "⚽" : pct >= 50 ? "🎯" : "📚";
-  return `${stars} I scored ${score}/${total} (${pct}%) on the World Cup 2026 ${category} quiz!\nCan you beat me? 👇\nhttps://kickoracle.com/play/quiz`;
+  return t("shareText", { stars, score, total, pct, category });
 }
 
 function shareOnTwitter(text: string) {
@@ -46,14 +49,15 @@ async function copyToClipboard(text: string) {
 }
 
 function HomeScreen({ onSelectCategory }: { onSelectCategory: (c: Category | "mixed") => void }) {
+  const t = useTranslations("quizQuizApp");
   return (
     <div className="space-y-8">
       <div className="text-center">
         <h1 className="mb-3 text-4xl font-bold text-[#f1f5f9]">
-          FIFA World Cup 2026 Quiz
+          {t("homeTitle")}
         </h1>
         <p className="text-lg text-[#94a3b8]">
-          Test your football knowledge across 4 categories
+          {t("homeSubtitle")}
         </p>
       </div>
 
@@ -81,10 +85,10 @@ function HomeScreen({ onSelectCategory }: { onSelectCategory: (c: Category | "mi
           <span className="text-3xl">🎲</span>
           <div>
             <div className="font-semibold text-[#f1f5f9] group-hover:text-[#e94560]">
-              Mixed Bag
+              {t("mixedBag")}
             </div>
             <div className="mt-0.5 text-sm text-[#64748b]">
-              10 random questions from all categories — for the true expert
+              {t("mixedBagDescription")}
             </div>
           </div>
         </button>
@@ -102,15 +106,16 @@ function ModeSelectScreen({
   onSelectMode: (m: GameMode) => void;
   onBack: () => void;
 }) {
-  const label = category === "mixed" ? "Mixed Bag" : CATEGORIES[category].label;
+  const t = useTranslations("quizQuizApp");
+  const label = category === "mixed" ? t("mixedBag") : CATEGORIES[category].label;
   return (
     <div className="space-y-6">
       <button onClick={onBack} className="flex items-center gap-1 text-sm text-[#64748b] hover:text-[#f1f5f9]">
-        ← Back
+        {t("back")}
       </button>
       <div className="text-center">
         <h2 className="text-2xl font-bold text-[#f1f5f9]">{label}</h2>
-        <p className="mt-1 text-[#64748b]">Choose your mode</p>
+        <p className="mt-1 text-[#64748b]">{t("chooseYourMode")}</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <button
@@ -118,9 +123,9 @@ function ModeSelectScreen({
           className="rounded-[0.75rem] border border-[#1e293b] bg-[#111827] p-6 text-left transition-all hover:border-[#e94560]"
         >
           <div className="mb-2 text-2xl">😌</div>
-          <div className="font-semibold text-[#f1f5f9]">Casual</div>
+          <div className="font-semibold text-[#f1f5f9]">{t("modeCasual")}</div>
           <div className="mt-1 text-sm text-[#64748b]">
-            No timer. Take your time and learn as you go.
+            {t("modeCasualDescription")}
           </div>
         </button>
         <button
@@ -128,9 +133,9 @@ function ModeSelectScreen({
           className="rounded-[0.75rem] border border-[#1e293b] bg-[#111827] p-6 text-left transition-all hover:border-[#e94560]"
         >
           <div className="mb-2 text-2xl">⏱️</div>
-          <div className="font-semibold text-[#f1f5f9]">Timed</div>
+          <div className="font-semibold text-[#f1f5f9]">{t("modeTimed")}</div>
           <div className="mt-1 text-sm text-[#64748b]">
-            {TIMED_SECONDS} seconds per question. Race the clock!
+            {t("modeTimedDescription", { seconds: TIMED_SECONDS })}
           </div>
         </button>
       </div>
@@ -185,6 +190,7 @@ function QuizScreen({
   onAnswer: (idx: number) => void;
   onNext: () => void;
 }) {
+  const t = useTranslations("quizQuizApp");
   const { questions, currentIndex, selected, mode, timeLeft } = state;
   const q = questions[currentIndex];
   const isAnswered = selected !== null;
@@ -247,7 +253,7 @@ function QuizScreen({
             onClick={onNext}
             className="w-full rounded-md bg-[#e94560] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#e94560]/90"
           >
-            {currentIndex + 1 < questions.length ? "Next Question →" : "See Results →"}
+            {currentIndex + 1 < questions.length ? t("nextQuestion") : t("seeResults")}
           </button>
         </div>
       )}
@@ -274,16 +280,18 @@ function ResultsScreen({
   onRestart: () => void;
   onHome: () => void;
 }) {
+  const t = useTranslations("quizQuizApp");
   const [copied, setCopied] = useState(false);
   const pct = Math.round((score / total) * 100);
-  const label = category === "mixed" ? "Mixed Bag" : CATEGORIES[category].label;
-  const shareText = buildShareText(score, total, label);
+  const label = category === "mixed" ? t("mixedBag") : CATEGORIES[category].label;
+  const modeLabel = mode === "timed" ? t("modeTimed") : t("modeCasual");
+  const shareText = buildShareText(t, score, total, label);
 
   const grade =
-    pct >= 90 ? { emoji: "🏆", text: "World Cup Expert!", color: "text-yellow-400" }
-    : pct >= 70 ? { emoji: "⚽", text: "Solid Knowledge!", color: "text-green-400" }
-    : pct >= 50 ? { emoji: "🎯", text: "Getting There!", color: "text-blue-400" }
-    : { emoji: "📚", text: "Keep Learning!", color: "text-[#64748b]" };
+    pct >= 90 ? { emoji: "🏆", text: t("gradeExpert"), color: "text-yellow-400" }
+    : pct >= 70 ? { emoji: "⚽", text: t("gradeSolid"), color: "text-green-400" }
+    : pct >= 50 ? { emoji: "🎯", text: t("gradeGettingThere"), color: "text-blue-400" }
+    : { emoji: "📚", text: t("gradeKeepLearning"), color: "text-[#64748b]" };
 
   async function handleCopy() {
     const ok = await copyToClipboard(shareText);
@@ -301,11 +309,11 @@ function ResultsScreen({
         <p className="mt-1 text-5xl font-extrabold text-[#f1f5f9]">
           {score}<span className="text-2xl font-normal text-[#64748b]">/{total}</span>
         </p>
-        <p className="text-[#64748b]">{pct}% correct · {label} · {mode === "timed" ? "Timed" : "Casual"}</p>
+        <p className="text-[#64748b]">{t("scoreSummary", { pct, label, mode: modeLabel })}</p>
       </div>
 
       <div className="rounded-[0.75rem] border border-[#1e293b] bg-[#111827] p-5">
-        <p className="mb-3 text-sm font-semibold text-[#cbd5e1]">Share your score</p>
+        <p className="mb-3 text-sm font-semibold text-[#cbd5e1]">{t("shareYourScore")}</p>
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => shareOnTwitter(shareText)}
@@ -323,13 +331,13 @@ function ResultsScreen({
             onClick={handleCopy}
             className="flex items-center gap-2 rounded-md border border-[#334155] bg-[#1e293b] px-4 py-2 text-sm font-medium text-[#cbd5e1] transition-colors hover:bg-[#334155]"
           >
-            {copied ? "✓ Copied!" : "📋 Copy"}
+            {copied ? t("copied") : t("copy")}
           </button>
         </div>
       </div>
 
       <div className="space-y-3">
-        <h3 className="font-semibold text-[#94a3b8]">Review your answers</h3>
+        <h3 className="font-semibold text-[#94a3b8]">{t("reviewYourAnswers")}</h3>
         {questions.map((q, i) => {
           const ans = answers[i];
           const correct = ans === q.correctIndex;
@@ -340,7 +348,7 @@ function ResultsScreen({
               </p>
               {!correct && (
                 <p className="mt-1 text-[#94a3b8]">
-                  Correct: <strong>{q.options[q.correctIndex]}</strong>
+                  {t("correctLabel")} <strong>{q.options[q.correctIndex]}</strong>
                 </p>
               )}
             </div>
@@ -352,9 +360,9 @@ function ResultsScreen({
         href="/teams"
         className="block rounded-[0.75rem] border border-[#0f3460]/40 bg-gradient-to-r from-[#1a1a2e] to-[#16213e] p-5 text-white"
       >
-        <p className="font-semibold">Ready to go deeper?</p>
+        <p className="font-semibold">{t("ctaTitle")}</p>
         <p className="mt-1 text-sm text-[#94a3b8]">
-          Explore AI-powered analysis and predictions for all 48 teams →
+          {t("ctaDescription")}
         </p>
       </Link>
 
@@ -363,13 +371,13 @@ function ResultsScreen({
           onClick={onRestart}
           className="flex-1 rounded-md border border-[#334155] bg-[#1e293b] py-2.5 text-sm font-medium text-[#cbd5e1] transition-colors hover:bg-[#334155]"
         >
-          Try Again
+          {t("tryAgain")}
         </button>
         <button
           onClick={onHome}
           className="flex-1 rounded-md bg-[#1a1a2e] py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
         >
-          New Category
+          {t("newCategory")}
         </button>
       </div>
     </div>

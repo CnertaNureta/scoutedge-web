@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import Badge from '@/components/ui/Badge'
 import GlassCard from '@/components/ui/GlassCard'
@@ -152,6 +152,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function WorldCupSeoPageRoute({ params }: PageProps) {
   const { locale, slug } = await params
   setRequestLocale(locale)
+  const t = await getTranslations('worldCup2026Page')
 
   const page = getWorldCupSeoPage(slug)
   if (!page) notFound()
@@ -257,7 +258,7 @@ export default async function WorldCupSeoPageRoute({ params }: PageProps) {
           <div className="max-w-3xl">
             <Badge variant="tertiary" size="md">{page.badge}</Badge>
             <p className="mt-5 font-label text-xs font-semibold uppercase tracking-widest text-primary">
-              Updated {updatedLabel} · Primary keyword: {page.primaryKeyword}
+              {t('updatedKeyword', { updated: updatedLabel, keyword: page.primaryKeyword })}
             </p>
             <h1 className="mt-4 font-headline text-4xl md:text-6xl lg:text-7xl uppercase tracking-wide leading-[0.95] text-on-surface">
               {page.title}
@@ -270,13 +271,13 @@ export default async function WorldCupSeoPageRoute({ params }: PageProps) {
                 href="/world-cup-2026/predictions"
                 className="bg-primary text-on-primary px-6 py-3 rounded-2xl font-label text-xs font-bold uppercase tracking-widest hover:opacity-90 transition-opacity"
               >
-                See predictions
+                {t('seePredictions')}
               </Link>
               <Link
                 href="/world-cup-2026/groups"
                 className="border border-white/20 text-on-surface px-6 py-3 rounded-2xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-white/[0.06] transition-colors"
               >
-                Track groups
+                {t('trackGroups')}
               </Link>
             </div>
           </div>
@@ -299,7 +300,7 @@ export default async function WorldCupSeoPageRoute({ params }: PageProps) {
 
       <section className="max-w-[1160px] mx-auto px-6 pb-12">
         <GlassCard className="p-6 md:p-8">
-          <SectionHeader className="mb-5">Search validation</SectionHeader>
+          <SectionHeader className="mb-5">{t('searchValidation')}</SectionHeader>
           <ul className="grid gap-3 text-sm md:text-base text-on-surface-variant">
             {page.searchSignals.map((signal) => (
               <li key={signal} className="flex gap-3">
@@ -347,7 +348,7 @@ export default async function WorldCupSeoPageRoute({ params }: PageProps) {
       ) : null}
 
       <section className="max-w-[1160px] mx-auto px-6 pb-12">
-        <SectionHeader className="mb-6">Frequently asked questions</SectionHeader>
+        <SectionHeader className="mb-6">{t('faqHeading')}</SectionHeader>
         <div className="space-y-4">
           {page.faqs.map((faq) => (
             <GlassCard key={faq.question} className="p-5 md:p-6">
@@ -364,7 +365,7 @@ export default async function WorldCupSeoPageRoute({ params }: PageProps) {
 
       <section className="max-w-[1160px] mx-auto px-6 pb-20">
         <GlassCard className="p-6 md:p-8">
-          <SectionHeader className="mb-5">Next reads</SectionHeader>
+          <SectionHeader className="mb-5">{t('nextReads')}</SectionHeader>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {page.relatedLinks.map((link) => (
               <Link

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { setRequestLocale } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { buildAlternates } from '@/lib/seo/build-alternates'
 import { buildOGMeta, canonicalForLocale, itemListJsonLd, jsonLdGraph } from '@/lib/og-utils'
@@ -23,8 +23,9 @@ const STATUS_PRIORITY: Record<PlayerStatus, number> = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  const title = 'World Cup 2026 Qualified Teams'
-  const description = 'Track World Cup 2026 qualified teams, playoff entries, groups, squad signals, and team pages.'
+  const t = await getTranslations({ locale, namespace: 'teamsQualifiedPage' })
+  const title = t('metaTitle')
+  const description = t('metaDescription')
 
   return {
     title,
@@ -52,6 +53,7 @@ function getSquadCounts(teamSlug: string) {
 export default async function QualifiedTeamsPage({ params }: Props) {
   const { locale } = await params
   setRequestLocale(locale)
+  const t = await getTranslations('teamsQualifiedPage')
 
   const teams = [...getAllTeams()].sort((a, b) => {
     if (a.isPlayoff !== b.isPlayoff) return a.isPlayoff ? 1 : -1
@@ -66,19 +68,23 @@ export default async function QualifiedTeamsPage({ params }: Props) {
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'World Cup 2026 Qualified Teams',
-      description: 'Qualified teams and playoff entries for the 2026 FIFA World Cup.',
+      name: t('metaTitle'),
+      description: t('collectionDescription'),
       numberOfItems: teams.length,
     },
     itemListJsonLd(
       teams.map((team) => ({
         name: team.name,
         url: canonicalForLocale(locale, `/teams/${team.slug}/qualified`),
-        description: `${team.name} qualification tracker, Group ${team.group}, FIFA rank #${team.fifaRanking}.`,
+        description: t('teamTrackerDescription', {
+          team: team.name,
+          group: team.group,
+          rank: team.fifaRanking,
+        }),
       })),
       {
-        name: 'Qualified Team Trackers',
-        description: 'Team-by-team qualification and squad readiness trackers.',
+        name: t('itemListName'),
+        description: t('itemListDescription'),
         url: canonicalForLocale(locale, '/teams/qualified'),
       },
     ),
@@ -91,12 +97,12 @@ export default async function QualifiedTeamsPage({ params }: Props) {
       <section className="relative px-6 py-16 md:py-20 overflow-hidden">
         <div className="absolute inset-0 mesh-gradient" />
         <div className="relative z-10 max-w-[1440px] mx-auto">
-          <Badge variant="primary" size="md">Team Tracker</Badge>
+          <Badge variant="primary" size="md">{t('heroBadge')}</Badge>
           <h1 className="font-headline text-5xl md:text-7xl uppercase tracking-wide text-on-surface mt-5 mb-4">
-            Qualified Teams
+            {t('heroHeading')}
           </h1>
           <p className="max-w-3xl text-base md:text-lg text-on-surface-variant leading-relaxed">
-            Every confirmed and playoff World Cup 2026 team, grouped with squad-readiness signals and quick links into team dossiers.
+            {t('heroDescription')}
           </p>
         </div>
       </section>
@@ -105,26 +111,26 @@ export default async function QualifiedTeamsPage({ params }: Props) {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <GlassCard className="p-4 text-center">
             <p className="font-mono text-3xl font-bold text-primary">{qualified.length}</p>
-            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Qualified</p>
+            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">{t('statQualified')}</p>
           </GlassCard>
           <GlassCard className="p-4 text-center">
             <p className="font-mono text-3xl font-bold text-tertiary">{playoff.length}</p>
-            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Playoff</p>
+            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">{t('statPlayoff')}</p>
           </GlassCard>
           <GlassCard className="p-4 text-center">
             <p className="font-mono text-3xl font-bold text-secondary">{groups.length}</p>
-            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Groups</p>
+            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">{t('statGroups')}</p>
           </GlassCard>
           <GlassCard className="p-4 text-center">
             <p className="font-mono text-3xl font-bold text-primary">48</p>
-            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Final Field</p>
+            <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">{t('statFinalField')}</p>
           </GlassCard>
         </div>
       </section>
 
       <section className="max-w-[1440px] mx-auto px-6 pb-16">
         <SectionHeader className="mb-8" withRule>
-          Team Field
+          {t('teamFieldHeading')}
         </SectionHeader>
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
           {teams.map((team) => {
@@ -139,7 +145,7 @@ export default async function QualifiedTeamsPage({ params }: Props) {
                 <div className="flex items-start justify-between gap-4 mb-5">
                   <div className="min-w-0">
                     <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">
-                      Group {team.group} · FIFA #{team.fifaRanking}
+                      {t('groupRankLabel', { group: team.group, rank: team.fifaRanking })}
                     </p>
                     <h2 className="flex items-center gap-2 font-headline text-2xl uppercase tracking-wide text-on-surface">
                       <span className="text-3xl shrink-0">{team.flag}</span>
@@ -147,7 +153,7 @@ export default async function QualifiedTeamsPage({ params }: Props) {
                     </h2>
                   </div>
                   <Badge variant={team.isPlayoff ? 'tertiary' : 'primary'}>
-                    {team.isPlayoff ? 'Playoff' : 'Qualified'}
+                    {team.isPlayoff ? t('statusPlayoff') : t('statusQualified')}
                   </Badge>
                 </div>
 
@@ -158,15 +164,15 @@ export default async function QualifiedTeamsPage({ params }: Props) {
                 <div className="grid grid-cols-3 gap-3 mb-5">
                   <div className="rounded-lg border border-white/[0.07] bg-white/[0.03] p-3 text-center">
                     <p className="font-mono text-lg font-bold text-primary">{team.chemistry}</p>
-                    <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Chem</p>
+                    <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">{t('statChem')}</p>
                   </div>
                   <div className="rounded-lg border border-white/[0.07] bg-white/[0.03] p-3 text-center">
                     <p className="font-mono text-lg font-bold text-secondary">{team.morale}</p>
-                    <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Morale</p>
+                    <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">{t('statMorale')}</p>
                   </div>
                   <div className="rounded-lg border border-white/[0.07] bg-white/[0.03] p-3 text-center">
                     <p className="font-mono text-lg font-bold text-tertiary">{alertCount}</p>
-                    <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Alerts</p>
+                    <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">{t('statAlerts')}</p>
                   </div>
                 </div>
 
@@ -176,7 +182,7 @@ export default async function QualifiedTeamsPage({ params }: Props) {
                       key={status}
                       className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 font-label text-[10px] uppercase tracking-widest text-on-surface-variant"
                     >
-                      {status.replace('-', ' ')} {count}
+                      {t('statusPill', { label: t(`statusName.${status}`), count })}
                     </span>
                   ))}
                 </div>
@@ -186,13 +192,13 @@ export default async function QualifiedTeamsPage({ params }: Props) {
                     href={`/teams/${team.slug}/qualified`}
                     className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-primary px-5 py-2 font-label text-xs font-bold uppercase tracking-widest text-on-primary hover:opacity-90 transition-opacity"
                   >
-                    Squad Status
+                    {t('squadStatusLink')}
                   </Link>
                   <Link
                     href={`/teams/${team.slug}`}
                     className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-white/15 px-5 py-2 font-label text-xs font-bold uppercase tracking-widest text-on-surface hover:bg-white/[0.06] transition-colors"
                   >
-                    Team Dossier
+                    {t('teamDossierLink')}
                   </Link>
                 </div>
               </GlassCard>

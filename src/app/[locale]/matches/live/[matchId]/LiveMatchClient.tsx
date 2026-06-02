@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { useMatchLive } from '@/hooks/useMatchLive'
 import { usePredictions } from '@/hooks/usePredictions'
@@ -52,6 +52,7 @@ export default function LiveMatchClient({
   awayTeam,
 }: LiveMatchClientProps) {
   const locale = useLocale()
+  const t = useTranslations('matchesLiveLiveMatchClient')
   const dataMatchId = predictionMatchId ?? matchId
   const { state: matchState, connectionStatus, lastUpdatedAt } = useMatchLive(matchId, {
     status: 'not_started',
@@ -94,11 +95,11 @@ export default function LiveMatchClient({
       <div className="page-container py-8 md:py-12">
         <nav className="flex items-center gap-2 text-sm text-on-surface-variant mb-6">
           <Link href="/matches" className="hover:text-primary transition-colors">
-            Matches
+            {t('breadcrumbMatches')}
           </Link>
           <span>/</span>
           <span className="text-on-surface">
-            {homeTeam.name} vs {awayTeam.name}
+            {t('breadcrumbMatchup', { home: homeTeam.name, away: awayTeam.name })}
           </span>
         </nav>
 
@@ -113,12 +114,12 @@ export default function LiveMatchClient({
           <Badge variant="outline" size="sm">{matchInfo.venue}</Badge>
           <Badge variant="outline" size="sm">{matchInfo.city}</Badge>
           <Badge variant="outline" size="sm">{matchInfo.kickoff}</Badge>
-          <Badge variant="outline" size="sm">Group {fixture.group}</Badge>
+          <Badge variant="outline" size="sm">{t('groupBadge', { group: fixture.group })}</Badge>
         </div>
 
         {lastUpdatedAt && (
           <p className="mt-3 text-center font-label text-[10px] uppercase tracking-widest text-on-surface-variant">
-            Last update: {lastUpdatedAt.toLocaleTimeString()}
+            {t('lastUpdate', { time: lastUpdatedAt.toLocaleTimeString() })}
           </p>
         )}
 
@@ -126,7 +127,7 @@ export default function LiveMatchClient({
           <div className="space-y-6">
             <section>
               <h2 className="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-3 px-1">
-                Predict & Compete
+                {t('predictAndCompete')}
               </h2>
               <PredictionVoting
                 markets={markets}
@@ -144,14 +145,14 @@ export default function LiveMatchClient({
             <section>
               <div className="flex items-center gap-2 mb-3 px-1">
                 <h2 className="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant">
-                  Match Flow
+                  {t('matchFlow')}
                 </h2>
                 {!hasPremium && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-tertiary/10 border border-tertiary/20 px-2 py-0.5">
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" className="text-tertiary">
                       <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="currentColor"/>
                     </svg>
-                    <span className="text-tertiary font-label text-[9px] font-bold uppercase tracking-widest">VIP</span>
+                    <span className="text-tertiary font-label text-[9px] font-bold uppercase tracking-widest">{t('vipBadge')}</span>
                   </span>
                 )}
               </div>
@@ -181,23 +182,23 @@ export default function LiveMatchClient({
                 <SignalsFeed maxVisible={5} />
                 <GlassCard className="p-5">
                   <h3 className="font-headline text-base uppercase tracking-wide text-on-surface mb-3">
-                    Model Edge
+                    {t('modelEdge')}
                   </h3>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-on-surface">{homeTeam.name} win</span>
+                      <span className="text-sm text-on-surface">{t('teamWin', { team: homeTeam.name })}</span>
                       <span className="font-mono text-sm font-bold text-primary">
                         {Math.round(fixture.homeWinProb * 100)}%
                       </span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-on-surface">Draw</span>
+                      <span className="text-sm text-on-surface">{t('draw')}</span>
                       <span className="font-mono text-sm font-bold text-on-surface-variant">
                         {Math.round(fixture.drawProb * 100)}%
                       </span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-on-surface">{awayTeam.name} win</span>
+                      <span className="text-sm text-on-surface">{t('teamWin', { team: awayTeam.name })}</span>
                       <span className="font-mono text-sm font-bold text-secondary">
                         {Math.round(fixture.awayWinProb * 100)}%
                       </span>
@@ -209,7 +210,7 @@ export default function LiveMatchClient({
                     <div className="bg-secondary" style={{ width: `${fixture.awayWinProb * 100}%` }} />
                   </div>
                   <p className="mt-3 text-xs text-on-surface-variant">
-                    Pre-match model. Live odds may differ during play.
+                    {t('preMatchModelNote')}
                   </p>
                 </GlassCard>
               </div>
@@ -228,6 +229,7 @@ function MatchPredictionLab({
   predictionMatchId: string | null
   kickoffUtc: string
 }) {
+  const t = useTranslations('matchesLiveLiveMatchClient')
   const { user, loading } = useAuth()
   const [state, setState] = useState<PredictionLabState>({ kind: 'idle' })
 
@@ -265,13 +267,13 @@ function MatchPredictionLab({
 
   if (state.kind === 'loading') {
     return (
-      <section data-testid="match-ai-lab" aria-label="AI prediction lab">
+      <section data-testid="match-ai-lab" aria-label={t('aiPredictionLabAria')}>
         <h2 className="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-3 px-1">
-          AI Prediction Lab
+          {t('aiPredictionLab')}
         </h2>
         <div
           role="status"
-          aria-label="Loading match AI prediction"
+          aria-label={t('loadingMatchAiPrediction')}
           className="h-24 rounded-2xl border border-white/[0.06] bg-white/[0.02] animate-pulse"
         />
       </section>
@@ -279,9 +281,9 @@ function MatchPredictionLab({
   }
 
   return (
-    <section data-testid="match-ai-lab" aria-label="AI prediction lab" className="space-y-4">
+    <section data-testid="match-ai-lab" aria-label={t('aiPredictionLabAria')} className="space-y-4">
       <h2 className="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant px-1">
-        AI Prediction Lab
+        {t('aiPredictionLab')}
       </h2>
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
         <RemixSliders

@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useRef, useCallback } from 'react'
+import { useTranslations } from 'next-intl'
 import { postRemix } from '@/lib/prediction-bridge'
 import type { FullPrediction } from '@/lib/prediction-bridge'
 import './remix-sliders.css'
@@ -51,10 +52,6 @@ interface SliderValues {
 // ---------------------------------------------------------------------------
 
 const OUTCOMES: Outcome[] = ['home_win', 'draw', 'away_win']
-
-function outcomeLabel(o: Outcome): string {
-  return o === 'home_win' ? 'Home Win' : o === 'draw' ? 'Draw' : 'Away Win'
-}
 
 function formatPct(n: number): string {
   return `${Math.round(n * 100)}%`
@@ -125,6 +122,7 @@ export function RemixSliders({
   className = '',
   debounceMs = 350,
 }: RemixSlidersProps): React.JSX.Element {
+  const t = useTranslations('predictRemixSliders')
   const polyEnabled = basePrediction.poly_probs !== null
 
   const defaultSliders = useCallback(
@@ -184,7 +182,7 @@ export function RemixSliders({
       })
       .catch((err: unknown) => {
         if (controller.signal.aborted) return
-        setError(err instanceof Error ? err.message : 'Remix failed. Please try again.')
+        setError(err instanceof Error ? err.message : t('remixFailed'))
       })
       .finally(() => {
         if (!controller.signal.aborted) setIsLoading(false)
@@ -232,19 +230,19 @@ export function RemixSliders({
     : null
 
   return (
-    <section className={`remix-sliders ${className}`} aria-label="Prediction remix panel">
+    <section className={`remix-sliders ${className}`} aria-label={t('panelLabel')}>
       {/* Header */}
       <div className="remix-sliders__header">
         <div className="remix-sliders__title-row">
-          <h3 className="remix-sliders__title">Remix Prediction</h3>
+          <h3 className="remix-sliders__title">{t('title')}</h3>
           {isLoading && (
-            <span className="remix-sliders__status" aria-live="polite" aria-label="Remixing in progress">
-              Remixing…
+            <span className="remix-sliders__status" aria-live="polite" aria-label={t('remixingLabel')}>
+              {t('remixing')}
             </span>
           )}
           {rebalanced && !isLoading && (
             <span className="remix-sliders__hint" aria-live="polite">
-              Auto-rebalanced
+              {t('autoRebalanced')}
             </span>
           )}
         </div>
@@ -252,9 +250,9 @@ export function RemixSliders({
           type="button"
           className="remix-sliders__reset"
           onClick={handleReset}
-          aria-label="Reset all sliders to defaults"
+          aria-label={t('resetLabel')}
         >
-          Reset
+          {t('reset')}
         </button>
       </div>
 
@@ -267,31 +265,31 @@ export function RemixSliders({
 
       {/* Weight sliders */}
       <fieldset className="remix-sliders__group">
-        <legend className="remix-sliders__group-label">Model Weights</legend>
+        <legend className="remix-sliders__group-label">{t('modelWeights')}</legend>
 
         <SliderRow
           id="ml_weight"
-          label="ML Weight"
+          label={t('mlWeight')}
           value={sliders.ml_weight}
           min={0}
           max={1}
           step={0.01}
           onChange={(v) => handleWeightChange('ml_weight', v)}
-          ariaValueText={`${Math.round(sliders.ml_weight * 100)} percent`}
+          ariaValueText={t('percentValue', { value: Math.round(sliders.ml_weight * 100) })}
         />
         <SliderRow
           id="sb_weight"
-          label="SB Weight"
+          label={t('sbWeight')}
           value={sliders.sb_weight}
           min={0}
           max={1}
           step={0.01}
           onChange={(v) => handleWeightChange('sb_weight', v)}
-          ariaValueText={`${Math.round(sliders.sb_weight * 100)} percent`}
+          ariaValueText={t('percentValue', { value: Math.round(sliders.sb_weight * 100) })}
         />
         <SliderRow
           id="poly_weight"
-          label="Poly Weight"
+          label={t('polyWeight')}
           value={sliders.poly_weight}
           min={0}
           max={1}
@@ -300,19 +298,19 @@ export function RemixSliders({
           onChange={(v) => handleWeightChange('poly_weight', v)}
           ariaValueText={
             !polyEnabled
-              ? 'Poly model unavailable'
-              : `${Math.round(sliders.poly_weight * 100)} percent`
+              ? t('polyUnavailable')
+              : t('percentValue', { value: Math.round(sliders.poly_weight * 100) })
           }
         />
       </fieldset>
 
       {/* Condition modifiers */}
       <fieldset className="remix-sliders__group">
-        <legend className="remix-sliders__group-label">Condition Modifiers</legend>
+        <legend className="remix-sliders__group-label">{t('conditionModifiers')}</legend>
 
         <SliderRow
           id="altitude_modifier"
-          label="Altitude"
+          label={t('altitude')}
           value={sliders.altitude_modifier}
           min={0.5}
           max={1.5}
@@ -322,7 +320,7 @@ export function RemixSliders({
         />
         <SliderRow
           id="heat_modifier"
-          label="Heat"
+          label={t('heat')}
           value={sliders.heat_modifier}
           min={0.5}
           max={1.5}
@@ -333,10 +331,10 @@ export function RemixSliders({
       </fieldset>
 
       {/* Probability comparison bars */}
-      <div className="remix-sliders__bars" aria-label="Probability comparison">
+      <div className="remix-sliders__bars" aria-label={t('probabilityComparison')}>
         <div className="remix-sliders__bars-legend">
-          <span className="remix-sliders__legend-base">Base</span>
-          <span className="remix-sliders__legend-remix">Remixed</span>
+          <span className="remix-sliders__legend-base">{t('legendBase')}</span>
+          <span className="remix-sliders__legend-remix">{t('legendRemixed')}</span>
         </div>
         {OUTCOMES.map((outcome) => {
           const baseVal = baseProbs[outcome]
@@ -384,11 +382,12 @@ function SliderRow({
   onChange,
   ariaValueText,
 }: SliderRowProps) {
+  const t = useTranslations('predictRemixSliders')
   return (
     <div className={`remix-sliders__row${disabled ? ' remix-sliders__row--disabled' : ''}`}>
       <label htmlFor={id} className="remix-sliders__label">
         {label}
-        {disabled && <span className="remix-sliders__unavailable"> (unavailable)</span>}
+        {disabled && <span className="remix-sliders__unavailable">{t('unavailableSuffix')}</span>}
       </label>
       <div className="remix-sliders__track-wrap">
         <input
@@ -420,7 +419,13 @@ interface OutcomeBarProps {
 }
 
 function OutcomeBar({ outcome, baseVal, remixVal, delta }: OutcomeBarProps) {
-  const label = outcomeLabel(outcome)
+  const t = useTranslations('predictRemixSliders')
+  const outcomeLabelKey: Record<Outcome, string> = {
+    home_win: 'outcomeHomeWin',
+    draw: 'outcomeDraw',
+    away_win: 'outcomeAwayWin',
+  }
+  const label = t(outcomeLabelKey[outcome])
   const deltaClass =
     delta === null
       ? ''
@@ -437,7 +442,7 @@ function OutcomeBar({ outcome, baseVal, remixVal, delta }: OutcomeBarProps) {
         {delta !== null && (
           <span
             className={`remix-sliders__delta ${deltaClass}`}
-            aria-label={`Delta from base: ${formatDelta(delta)}`}
+            aria-label={t('deltaFromBase', { delta: formatDelta(delta) })}
           >
             {formatDelta(delta)}
           </span>
@@ -449,7 +454,7 @@ function OutcomeBar({ outcome, baseVal, remixVal, delta }: OutcomeBarProps) {
         <div
           className="remix-sliders__bar remix-sliders__bar--base"
           role="img"
-          aria-label={`Base ${label}: ${formatPct(baseVal)}`}
+          aria-label={t('baseOutcome', { label, value: formatPct(baseVal) })}
         >
           <div
             className="remix-sliders__bar-fill"
@@ -463,7 +468,10 @@ function OutcomeBar({ outcome, baseVal, remixVal, delta }: OutcomeBarProps) {
         <div
           className="remix-sliders__bar remix-sliders__bar--remix"
           role="img"
-          aria-label={`Remixed ${label}: ${remixVal !== null ? formatPct(remixVal) : 'pending'}`}
+          aria-label={t('remixedOutcome', {
+            label,
+            value: remixVal !== null ? formatPct(remixVal) : t('pending'),
+          })}
         >
           <div
             className="remix-sliders__bar-fill"
