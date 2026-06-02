@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { buildAlternates } from '@/lib/seo/build-alternates'
 import { buildOGMeta } from '@/lib/og-utils'
 import { getAllTeams } from '@/lib/data-service'
@@ -8,26 +9,25 @@ type Props = { params: Promise<{ locale: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'fanCardPage' })
   const alternates = buildAlternates(locale, '/fan-card')
 
   return {
-    title: 'Fan Identity Card — Create & Share Your World Cup 2026 Card',
-    description:
-      'Build your personalized World Cup 2026 Fan Identity Card. Choose your team, earn badges, pick a card theme, and share on Twitter & WhatsApp.',
-    keywords:
-      'World Cup 2026 fan card, fan identity card, World Cup share card, World Cup 2026 badges, football fan profile',
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+    keywords: t('metaKeywords'),
     alternates,
     ...buildOGMeta({
-      title: 'Fan Identity Card — World Cup 2026',
-      description:
-        'Create your personalized Fan Identity Card and share it with friends. Choose your team, earn badges, and show your World Cup spirit.',
+      title: t('ogTitle'),
+      description: t('ogDescription'),
       url: alternates.canonical,
       locale,
     }),
   }
 }
 
-export default function FanCardPage() {
+export default async function FanCardPage() {
+  const t = await getTranslations('fanCardPage')
   const allTeams = getAllTeams()
     .map((t) => ({ slug: t.slug, name: t.name, flag: t.flag }))
     .sort((a, b) => a.name.localeCompare(b.name))
@@ -45,17 +45,16 @@ export default function FanCardPage() {
 
         <div className="relative z-10 max-w-[1440px] mx-auto text-center">
           <span className="inline-flex items-center gap-2 bg-primary/15 text-primary border border-primary/20 font-label font-semibold uppercase tracking-widest rounded-full px-4 py-1 text-xs mb-4">
-            Fan Identity
+            {t('heroEyebrow')}
           </span>
 
           <h1 className="font-headline text-[clamp(2.5rem,8vw,6rem)] leading-[0.9] tracking-wide uppercase mt-4 mb-4">
-            <span className="block text-on-surface">Your</span>
-            <span className="block gradient-text">Fan Card</span>
+            <span className="block text-on-surface">{t('heroTitleLine1')}</span>
+            <span className="block gradient-text">{t('heroTitleLine2')}</span>
           </h1>
 
           <p className="text-on-surface-variant text-lg max-w-xl mx-auto">
-            Build your personalized World Cup 2026 identity card. Pick your team, choose your
-            style, earn badges, and share with friends.
+            {t('heroSubtitle')}
           </p>
         </div>
       </section>

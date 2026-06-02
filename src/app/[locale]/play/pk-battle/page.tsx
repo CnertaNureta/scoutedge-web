@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { buildAlternates } from '@/lib/seo/build-alternates'
 import { Link } from '@/i18n/navigation'
 import { buildOGMeta, breadcrumbJsonLd } from '@/lib/og-utils'
@@ -8,30 +9,30 @@ type Props = { params: Promise<{ locale: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'playPkBattlePage' })
   const alternates = buildAlternates(locale, '/play/pk-battle')
 
   return {
-    title: 'PK Battle — Player vs Player Duel | World Cup 2026',
-    description:
-      'Pit any two World Cup 2026 players against each other. AI-powered comparison weighs rating, experience, fitness, morale, and positional matchup.',
-    keywords:
-      'World Cup 2026 player comparison, player vs player, PK battle, football duel, World Cup 2026 players',
+    title: t('metaTitle'),
+    description: t('metaDescription'),
+    keywords: t('metaKeywords'),
     alternates,
     ...buildOGMeta({
-      title: 'PK Battle — Player vs Player Duel | World Cup 2026',
-      description:
-        'Pit any two World Cup 2026 players against each other in an AI-powered head-to-head duel.',
+      title: t('metaTitle'),
+      description: t('ogDescription'),
       url: alternates.canonical,
       locale,
     }),
   }
 }
 
-export default function PKBattlePage() {
+export default async function PKBattlePage({ params }: Props) {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'playPkBattlePage' })
   const jsonLd = breadcrumbJsonLd([
-    { name: 'Home', url: 'https://kickoracle.com' },
-    { name: 'Fan Zone', url: 'https://kickoracle.com/play' },
-    { name: 'PK Battle', url: 'https://kickoracle.com/play/pk-battle' },
+    { name: t('breadcrumbHome'), url: 'https://kickoracle.com' },
+    { name: t('breadcrumbFanZone'), url: 'https://kickoracle.com/play' },
+    { name: t('breadcrumbPkBattle'), url: 'https://kickoracle.com/play/pk-battle' },
   ])
 
   return (
@@ -46,10 +47,10 @@ export default function PKBattlePage() {
             href="/play"
             className="hover:text-on-surface transition-colors"
           >
-            Fan Zone
+            {t('breadcrumbFanZone')}
           </Link>
           <span>/</span>
-          <span>PK Battle</span>
+          <span>{t('breadcrumbPkBattle')}</span>
         </div>
 
         <PKBattleApp />

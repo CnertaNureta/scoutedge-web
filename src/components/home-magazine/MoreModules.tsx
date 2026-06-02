@@ -109,7 +109,7 @@ export function DailyBriefingModule({
                   margin: '0 0 14px 0',
                 }}
               >
-                {deriveLeadDeck(lead.metrics.chemistry)}
+                {t(deriveLeadDeckKey(lead.metrics.chemistry))}
               </p>
             )}
             <p style={{ fontSize: 14, lineHeight: 1.6, margin: 0, opacity: 0.85 }}>
@@ -123,15 +123,15 @@ export function DailyBriefingModule({
             </div>
             {lead.metrics && (lead.metrics.familiarity != null || lead.metrics.stability != null || lead.metrics.morale != null) && (
               <div style={{ marginTop: 'auto', paddingTop: 28, borderTop: '1px dashed var(--line)' }}>
-                <div className="ko-eyebrow ko-gold" style={{ marginBottom: 14 }}>By the numbers</div>
+                <div className="ko-eyebrow ko-gold" style={{ marginBottom: 14 }}>{t('byTheNumbers')}</div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
-                  <BriefingMetricTile label="Familiarity" value={lead.metrics.familiarity} />
-                  <BriefingMetricTile label="Stability" value={lead.metrics.stability} />
-                  <BriefingMetricTile label="Morale" value={lead.metrics.morale} />
+                  <BriefingMetricTile label={t('metricFamiliarity')} value={lead.metrics.familiarity} />
+                  <BriefingMetricTile label={t('metricStability')} value={lead.metrics.stability} />
+                  <BriefingMetricTile label={t('metricMorale')} value={lead.metrics.morale} />
                 </div>
                 {lead.coachName && (
                   <div className="ko-mono ko-muted" style={{ fontSize: 10, letterSpacing: '0.18em', marginTop: 16, textTransform: 'uppercase' }}>
-                    System · Coach {lead.coachName}
+                    {t('coachSystemLabel', { coach: lead.coachName })}
                   </div>
                 )}
               </div>
@@ -244,12 +244,13 @@ function BriefingStat({ v, l }: { v: string; l: string }) {
 
 // One-line italic deck shown between the headline and body of the lead card.
 // Tier copy is intentionally team-agnostic so it works for any chemistry-driven
-// signal the daily-briefing pipeline elevates as the lead.
-function deriveLeadDeck(chemistry: number): string {
-  if (chemistry >= 90) return 'Numbers say tournament-ready — the system is set.'
-  if (chemistry >= 80) return 'Cohesion well above the field. Stable foundations to build on.'
-  if (chemistry >= 65) return 'Promising reads, but the bench depth still has questions to answer.'
-  return 'Below-cohort signal — manager has work to do before opening fixtures.'
+// signal the daily-briefing pipeline elevates as the lead. Returns a translation
+// key resolved by the caller (which holds the `magazine.briefing` namespace).
+function deriveLeadDeckKey(chemistry: number): string {
+  if (chemistry >= 90) return 'leadDeckTournamentReady'
+  if (chemistry >= 80) return 'leadDeckStableFoundations'
+  if (chemistry >= 65) return 'leadDeckPromising'
+  return 'leadDeckBelowCohort'
 }
 
 function BriefingMetricTile({ label, value }: { label: string; value?: number }) {

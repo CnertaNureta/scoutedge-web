@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { getAllPosts, getPostBySlug } from '@/lib/blog-service'
 import { articleJsonLd, buildOGMeta, canonicalForLocale, faqPageJsonLd, breadcrumbJsonLd } from '@/lib/og-utils'
@@ -14,8 +15,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { locale, slug } = await params
+  const t = await getTranslations({ locale, namespace: 'blogPostPage' })
   const post = getPostBySlug(slug)
-  if (!post) return { title: 'Article Not Found' }
+  if (!post) return { title: t('articleNotFound') }
 
   const url = canonicalForLocale(locale, `/blog/${slug}`)
 
@@ -36,6 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function BlogPostPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params
+  const t = await getTranslations('blogPostPage')
   const post = getPostBySlug(slug)
   if (!post) notFound()
 
@@ -62,8 +65,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
 
   // Breadcrumb schema (locale-aware)
   const breadcrumbSchema = breadcrumbJsonLd([
-    { name: 'Home', url: canonicalForLocale(locale, '/') },
-    { name: 'Blog', url: canonicalForLocale(locale, '/blog') },
+    { name: t('homeBreadcrumb'), url: canonicalForLocale(locale, '/') },
+    { name: t('blogBreadcrumb'), url: canonicalForLocale(locale, '/blog') },
     { name: post.title, url: canonicalUrl },
   ])
 
@@ -80,18 +83,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
 
         <div className="relative z-10 max-w-[800px] mx-auto">
           {/* Breadcrumb */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-on-surface-variant mb-8">
-            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+          <nav aria-label={t('breadcrumbAriaLabel')} className="flex items-center gap-2 text-sm text-on-surface-variant mb-8">
+            <Link href="/" className="hover:text-primary transition-colors">{t('homeBreadcrumb')}</Link>
             <span aria-hidden="true">/</span>
-            <Link href="/blog" className="hover:text-primary transition-colors">Blog</Link>
+            <Link href="/blog" className="hover:text-primary transition-colors">{t('blogBreadcrumb')}</Link>
             <span aria-hidden="true">/</span>
             <span className="text-on-surface truncate">{post.title}</span>
           </nav>
 
           <div className="flex items-center gap-3 mb-4">
             <Badge variant="primary" size="sm">{post.category}</Badge>
-            <span className="font-label text-xs text-on-surface-variant">{post.readingTime} min read</span>
-            <span className="font-label text-xs text-on-surface-variant">· {post.wordCount.toLocaleString()} words</span>
+            <span className="font-label text-xs text-on-surface-variant">{t('minRead', { time: post.readingTime })}</span>
+            <span className="font-label text-xs text-on-surface-variant">{t('wordCount', { count: post.wordCount.toLocaleString() })}</span>
           </div>
 
           <h1 className="font-headline text-3xl md:text-5xl tracking-wide uppercase mb-6 leading-tight">
@@ -101,16 +104,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
           <p className="text-on-surface-variant text-lg leading-relaxed mb-6 italic">{post.description}</p>
 
           <div className="flex flex-wrap items-center gap-4 text-sm text-on-surface-variant pb-6 border-b border-white/[0.08]">
-            <span>By <span className="text-on-surface font-semibold">{post.author}</span></span>
+            <span>{t('byPrefix')}<span className="text-on-surface font-semibold">{post.author}</span></span>
             <span>·</span>
             <time dateTime={post.date}>
-              Published {new Date(post.date).toLocaleDateString(locale, { month: 'long', day: 'numeric', year: 'numeric' })}
+              {t('publishedPrefix')}{new Date(post.date).toLocaleDateString(locale, { month: 'long', day: 'numeric', year: 'numeric' })}
             </time>
             {post.lastUpdated !== post.date && (
               <>
                 <span>·</span>
                 <time dateTime={post.lastUpdated}>
-                  Updated {new Date(post.lastUpdated).toLocaleDateString(locale, { month: 'long', day: 'numeric', year: 'numeric' })}
+                  {t('updatedPrefix')}{new Date(post.lastUpdated).toLocaleDateString(locale, { month: 'long', day: 'numeric', year: 'numeric' })}
                 </time>
               </>
             )}
@@ -122,8 +125,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
       <section className="max-w-[800px] mx-auto px-6 pb-16">
         {/* Table of Contents */}
         {post.toc.length > 2 && (
-          <nav aria-label="Table of Contents" className="glass-panel rounded-2xl border border-white/[0.08] p-6 mb-8">
-            <h2 className="font-headline text-sm uppercase tracking-widest text-primary mb-4">In This Article</h2>
+          <nav aria-label={t('tableOfContents')} className="glass-panel rounded-2xl border border-white/[0.08] p-6 mb-8">
+            <h2 className="font-headline text-sm uppercase tracking-widest text-primary mb-4">{t('inThisArticle')}</h2>
             <ol className="space-y-2">
               {post.toc.filter((item) => item.level === 2).map((item, i) => (
                 <li key={item.id}>
@@ -177,7 +180,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
       {/* Related posts */}
       {allPosts.length > 0 && (
         <section className="max-w-[800px] mx-auto px-6 pb-20">
-          <h2 className="font-headline text-2xl uppercase tracking-wide mb-6">Keep Reading</h2>
+          <h2 className="font-headline text-2xl uppercase tracking-wide mb-6">{t('keepReading')}</h2>
           <div className="space-y-4">
             {allPosts.map((p) => (
               <Link
@@ -187,7 +190,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
               >
                 <div className="flex items-center gap-3 mb-2">
                   <Badge variant="primary" size="sm">{p.category}</Badge>
-                  <span className="text-xs text-on-surface-variant">{p.readingTime} min</span>
+                  <span className="text-xs text-on-surface-variant">{t('minShort', { time: p.readingTime })}</span>
                 </div>
                 <h3 className="font-headline text-lg uppercase tracking-wide">{p.title}</h3>
                 <p className="text-on-surface-variant text-sm mt-1 line-clamp-2">{p.description}</p>
@@ -202,7 +205,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ local
           href="/blog"
           className="inline-block border border-white/20 text-on-surface px-8 py-3 rounded-2xl font-label font-semibold uppercase tracking-widest hover:bg-white/[0.06] transition-colors"
         >
-          All Articles
+          {t('allArticles')}
         </Link>
       </div>
 

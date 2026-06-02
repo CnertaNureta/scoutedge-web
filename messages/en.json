@@ -266,7 +266,9 @@
     "footballTerms": "Football Terms",
     "home": "Home",
     "predict": "Predict",
-    "cities": "Cities"
+    "cities": "Cities",
+    "mainNavigationLabel": "Main navigation",
+    "mobileNavigationLabel": "Mobile navigation"
   },
   "footer": {
     "tagline": "AI-powered prediction and intelligence platform for the 2026 World Cup. Independent analysis, squad chemistry, and predictive insights for all 48 nations.",
@@ -558,7 +560,10 @@
     "round": "Round {round}",
     "liveDataAttribution": "Real match data from {source} — updated {date}",
     "publishedAt": "Published {date}",
-    "anchoredFacts": "{count} anchored facts"
+    "anchoredFacts": "{count} anchored facts",
+    "briefingsArchive": "Briefings Archive",
+    "latest10": "Latest 10",
+    "featured": "Featured"
   },
   "blogPage": {
     "heading": "World Cup 2026 Blog",
@@ -602,7 +607,20 @@
     "introGuide2Term": "The favored side",
     "introGuide2Body": "The team with the highest probability is brighter and bolder. It is the model's pick, not a guarantee — upsets are priced in, not excluded.",
     "introGuide3Term": "Chemistry Index",
-    "introGuide3Body": "KickOracle's signature metric for squad cohesion. A settled, in-form camp can outrank a higher-seeded team carrying turmoil into the tournament."
+    "introGuide3Body": "KickOracle's signature metric for squad cohesion. A settled, in-form camp can outrank a higher-seeded team carrying turmoil into the tournament.",
+    "drawLabel": "Draw",
+    "matchCount": "{count, plural, one {# match} other {# matches}}",
+    "statKnockoutMatches": "Knockout Matches",
+    "statVenues": "Venues",
+    "statHostCities": "Host Cities",
+    "statTournamentDays": "Tournament Days",
+    "interactiveFork": "Interactive Fork",
+    "venueRoleFinalSemis": "Final & Semifinals",
+    "venueRoleSemisQuarters": "Semifinals & Quarterfinals",
+    "venueRoleQuarters": "Quarterfinals",
+    "venueRoleThirdQuarters": "Third Place & Quarterfinals",
+    "venueRoleRoundOf16": "Round of 16",
+    "venueRoleRoundOf16And32": "Round of 16 & 32"
   },
   "comparePage": {
     "heading": "Team Comparisons",
@@ -922,7 +940,41 @@
   },
   "termsPage": {
     "heading": "Terms of Service",
-    "lastUpdated": "Last updated: March 25, 2026"
+    "lastUpdated": "Last updated: March 25, 2026",
+    "metaDescription": "KickOracle terms of service. Rules and guidelines for using our World Cup 2026 AI intelligence platform.",
+    "section1Heading": "1. Agreement to Terms",
+    "agreementBody": "By accessing or using KickOracle (kickoracle.com), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our website.",
+    "section2Heading": "2. Description of Service",
+    "descriptionBody": "KickOracle is an AI-powered intelligence platform providing analysis, predictions, and data related to the 2026 FIFA World Cup. Our content includes team analysis, player profiles, match predictions, power rankings, and daily briefings.",
+    "section3Heading": "3. Use of Content",
+    "useContentIntro": "All content on KickOracle is for informational and entertainment purposes only.",
+    "useContentNotGuaranteed": "Predictions and analysis are generated using AI models and statistical methods and are not guaranteed to be accurate.",
+    "useContentNotSoleBasis": "Content should not be relied upon as the sole basis for financial or other high-stakes decisions.",
+    "useContentNoWarranty": "We make no representations or warranties regarding the accuracy, completeness, or reliability of any predictions.",
+    "section4Heading": "4. Intellectual Property",
+    "ipBody": "All content, features, and functionality on KickOracle — including text, graphics, logos, data, and software — are the exclusive property of KickOracle and are protected by international copyright, trademark, and other intellectual property laws.",
+    "ipProhibitedIntro": "You may not:",
+    "ipNoReproduce": "Reproduce, distribute, or republish any content without prior written consent",
+    "ipNoAutomated": "Use automated systems (bots, scrapers) to extract data from our website",
+    "ipNoDerivative": "Modify, adapt, or create derivative works from our content",
+    "section5Heading": "5. User Conduct",
+    "conductIntro": "When using our website, you agree not to:",
+    "conductNoUnlawful": "Use the website for any unlawful purpose",
+    "conductNoInterfere": "Interfere with or disrupt the website or its servers",
+    "conductNoUnauthorized": "Attempt to gain unauthorized access to any portion of the website",
+    "conductNoMalicious": "Use the website to transmit any malicious code or harmful content",
+    "section6Heading": "6. Disclaimer of Warranties",
+    "disclaimerBody": "The website and its content are provided on an “as is” and “as available” basis without warranties of any kind, either express or implied. We do not warrant that the website will be uninterrupted, error-free, or free of viruses or other harmful components.",
+    "section7Heading": "7. Limitation of Liability",
+    "liabilityBody": "In no event shall KickOracle, its owners, or contributors be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or related to your use of the website, including but not limited to financial losses from decisions based on our content.",
+    "section8Heading": "8. Third-Party Links",
+    "thirdPartyBody": "Our website may contain links to third-party websites. We are not responsible for the content or practices of any linked third-party sites and encourage you to review their terms and privacy policies.",
+    "section9Heading": "9. Changes to Terms",
+    "changesBody": "We reserve the right to modify these terms at any time. Changes will be effective immediately upon posting. Your continued use of the website after any changes constitutes acceptance of the new terms.",
+    "section10Heading": "10. Governing Law",
+    "governingLawBody": "These Terms shall be governed by and construed in accordance with applicable laws, without regard to conflict of law provisions.",
+    "section11Heading": "11. Contact",
+    "contactBody": "For questions about these Terms of Service, please contact us at legal@kickoracle.com."
   },
   "auth": {
     "signIn": "Sign In",
@@ -1152,7 +1204,17 @@
     "blogBreadcrumb": "Blog",
     "byAuthor": "By {author}",
     "tableOfContents": "Table of Contents",
-    "keepReading": "Keep Reading"
+    "keepReading": "Keep Reading",
+    "articleNotFound": "Article Not Found",
+    "breadcrumbAriaLabel": "Breadcrumb",
+    "minRead": "{time} min read",
+    "wordCount": "· {count} words",
+    "byPrefix": "By ",
+    "publishedPrefix": "Published ",
+    "updatedPrefix": "Updated ",
+    "inThisArticle": "In This Article",
+    "minShort": "{time} min",
+    "allArticles": "All Articles"
   },
   "playerPage": {
     "caps": "Caps",
@@ -1252,7 +1314,26 @@
     "budgetCol": "Budget",
     "midCol": "Mid",
     "luxuryCol": "Luxury",
-    "totalExcl": "Total (excl. flights & tickets)"
+    "totalExcl": "Total (excl. flights & tickets)",
+    "metaTitle": "{city} Trip Cost Guide — Hotels, Food & Budget",
+    "metaDescription": "7-night World Cup 2026 budget for {city}. Hotels from {budgetRange}, food, transport, and full cost tiers.",
+    "costsHeadline": "Costs",
+    "heroSubtitle": "7-night World Cup 2026 budget breakdown",
+    "hotelPerNight": "hotel/night",
+    "estimateTitle": "7-Night On-the-Ground Estimate",
+    "rowHotel": "🏨 Hotel ({count} nights)",
+    "rowFood": "🍽️ Food ({count} days)",
+    "rowTransport": "🚌 Transport ({count} days)",
+    "rowAirportTransfer": "✈️ Airport transfer (round trip)",
+    "cheaperAlternatives": "Cheaper Alternatives",
+    "avgPerNight": "${amount}/night avg",
+    "navCityOverview": "City Overview",
+    "navFood": "Food",
+    "navStadium": "Stadium",
+    "navTransport": "Transport",
+    "breadcrumbHome": "Home",
+    "breadcrumbCities": "Cities",
+    "breadcrumbTripCosts": "Trip Costs"
   },
   "cityTransportPage": {
     "badge": "Transport Guide",
@@ -2177,7 +2258,9 @@
     "modalPlaceholder": "Search teams by name, group, or confederation...",
     "noResultsFor": "No teams found for",
     "navigate": "navigate",
-    "select": "select"
+    "select": "select",
+    "dialogLabel": "Search teams",
+    "resultsLabel": "Search results"
   },
   "blogFilter": {
     "all": "All",
@@ -2632,7 +2715,16 @@
       "subscribeEmailPlaceholder": "you@inbox.com",
       "statEditions": "Editions",
       "statReaders": "Readers",
-      "statRating": "Rating"
+      "statRating": "Rating",
+      "byTheNumbers": "By the numbers",
+      "metricFamiliarity": "Familiarity",
+      "metricStability": "Stability",
+      "metricMorale": "Morale",
+      "coachSystemLabel": "System · Coach {coach}",
+      "leadDeckTournamentReady": "Numbers say tournament-ready — the system is set.",
+      "leadDeckStableFoundations": "Cohesion well above the field. Stable foundations to build on.",
+      "leadDeckPromising": "Promising reads, but the bench depth still has questions to answer.",
+      "leadDeckBelowCohort": "Below-cohort signal — manager has work to do before opening fixtures."
     },
     "contenders": {
       "sectionLabel": "SECTION 04 · POWER RANK",
@@ -3962,7 +4054,36 @@
       "retired": "retired"
     },
     "squadStatusLink": "Squad Status",
-    "teamDossierLink": "Team Dossier"
+    "teamDossierLink": "Team Dossier",
+    "detailStatusPlayoffEntry": "Playoff Entry",
+    "detailMetaTitle": "Is {team} Qualified for the 2026 World Cup? {status} | KickOracle",
+    "detailMetaDescription": "{team} 2026 World Cup qualification status: {status}. Group {group}, FIFA rank #{rank}. Full squad status, key players, and availability tracker.",
+    "detailMetaKeywords": "is {team} qualified world cup 2026, {team} 2026 world cup qualified, {team} world cup squad, {team} group {group}",
+    "breadcrumbHome": "Home",
+    "breadcrumbTeams": "Teams",
+    "breadcrumbTracker": "Qualification Tracker",
+    "faqQualifiedQuestion": "Is {team} qualified for the 2026 World Cup?",
+    "faqQualifiedAnswerPlayoff": "{team} booked their 2026 World Cup place via the inter-confederation or UEFA playoff pathway and will compete in Group {group}.",
+    "faqQualifiedAnswerConfirmed": "Yes, {team} is confirmed for the 2026 World Cup and has been drawn into Group {group}.",
+    "faqGroupQuestion": "Which group is {team} in at the 2026 World Cup?",
+    "faqGroupAnswer": "{team} is in Group {group} of the 2026 FIFA World Cup.",
+    "faqKeyPlayersQuestion": "Who are {team}'s key players to watch?",
+    "faqKeyPlayersAnswer": "Editorial-tracked names include {names}. Our scouting feed updates status for every player in the squad.",
+    "detailHeroHeading": "Is {team}<br></br>Qualified for 2026?",
+    "heroMeta": "{flag} {team} · Group {group} · FIFA Rank #{rank}",
+    "keyPlayersHeading": "Key Players — Availability",
+    "playerMeta": "{position} · {club} · Age {age}",
+    "sourceEditorial": "Editorial update",
+    "sourceDerived": "Derived from scouting feed",
+    "sourceMeta": "{source} · {updated}",
+    "fullSquadHeading": "Full Squad Tracker",
+    "tablePlayer": "Player",
+    "tablePosition": "Position",
+    "tableClub": "Club",
+    "tableStatus": "Status",
+    "fullProfileLink": "{flag} Full {team} Profile",
+    "groupLink": "Group {group}",
+    "powerRankingsLink": "Power Rankings"
   },
   "travelFromPage": {
     "metaTitle": "World Cup 2026 Trip from {name} — Budget, Visa, Flights",
@@ -4345,5 +4466,230 @@
     "tryAgain": "Try Again",
     "newCategory": "New Category",
     "shareText": "{stars} I scored {score}/{total} ({pct}%) on the World Cup 2026 {category} quiz!\nCan you beat me? 👇\nhttps://kickoracle.com/play/quiz"
+  },
+  "bracketBracketForkPanel": {
+    "eyebrow": "Bracket Fork",
+    "heading": "Build and share your knockout path",
+    "description": "Sign in to fork the model bracket, override winners round by round, and save a shareable path to the final.",
+    "signInToFork": "Sign in to fork"
+  },
+  "fanCardPage": {
+    "metaTitle": "Fan Identity Card — Create & Share Your World Cup 2026 Card",
+    "metaDescription": "Build your personalized World Cup 2026 Fan Identity Card. Choose your team, earn badges, pick a card theme, and share on Twitter & WhatsApp.",
+    "metaKeywords": "World Cup 2026 fan card, fan identity card, World Cup share card, World Cup 2026 badges, football fan profile",
+    "ogTitle": "Fan Identity Card — World Cup 2026",
+    "ogDescription": "Create your personalized Fan Identity Card and share it with friends. Choose your team, earn badges, and show your World Cup spirit.",
+    "heroEyebrow": "Fan Identity",
+    "heroTitleLine1": "Your",
+    "heroTitleLine2": "Fan Card",
+    "heroSubtitle": "Build your personalized World Cup 2026 identity card. Pick your team, choose your style, earn badges, and share with friends."
+  },
+  "gearBallHistoryPage": {
+    "metaTitle": "{name} — {year} World Cup Match Ball",
+    "metaDescription": "The {name}: official match ball of the {year} FIFA World Cup in {host}. {manufacturer}, {panels} panels. {summary}...",
+    "metaKeywords": "{name} ball, {year} World Cup ball, {manufacturer} {name}, World Cup match ball history",
+    "breadcrumbHome": "Home",
+    "breadcrumbGear": "Gear",
+    "breadcrumbMatchBalls": "Match Balls",
+    "breadcrumbBall": "{name} ({year})",
+    "specYear": "Year",
+    "specPanels": "Panels",
+    "specMaker": "Maker",
+    "specWinner": "Winner",
+    "aboutHeading": "About the {name}",
+    "detailMaterial": "Material",
+    "detailTechnology": "Technology",
+    "detailHostNation": "Host Nation",
+    "didYouKnowHeading": "Did You Know?",
+    "tournamentWinner": "Tournament Winner",
+    "ballTimeline": "Ball Timeline",
+    "allMatchBalls": "All Match Balls"
+  },
+  "lingoPlayersPage": {
+    "metaTitle": "How to Pronounce {name} — World Cup 2026",
+    "metaDescription": "How to say {name}: {phonetic} — {ipa}. From {country}. Common mistakes, language origin, and fun facts.",
+    "metaOgTitle": "How to Pronounce {name} | KickOracle Lingo",
+    "metaOgDescription": "{phonetic}. Learn the correct pronunciation of {name}.",
+    "breadcrumbLingo": "Lingo",
+    "breadcrumbPlayers": "Players",
+    "heading": "How to Pronounce {name}",
+    "phoneticBreakdownHeading": "Step-by-Step Phonetic Breakdown",
+    "commonMistakesHeading": "Common Pronunciation Mistakes",
+    "nameOriginHeading": "Name Origin & Meaning",
+    "ctaText": "Got the pronunciation down? Check squad status and match predictions for {name}.",
+    "viewTeamAnalysisLink": "View team analysis →",
+    "otherPlayersFrom": "Other Players from {name}"
+  },
+  "playPkBattlePage": {
+    "metaTitle": "PK Battle — Player vs Player Duel | World Cup 2026",
+    "metaDescription": "Pit any two World Cup 2026 players against each other. AI-powered comparison weighs rating, experience, fitness, morale, and positional matchup.",
+    "metaKeywords": "World Cup 2026 player comparison, player vs player, PK battle, football duel, World Cup 2026 players",
+    "ogDescription": "Pit any two World Cup 2026 players against each other in an AI-powered head-to-head duel.",
+    "breadcrumbHome": "Home",
+    "breadcrumbFanZone": "Fan Zone",
+    "breadcrumbPkBattle": "PK Battle"
+  },
+  "scheduleConverterConverterClient": {
+    "heroBadge": "Time Zone Converter",
+    "heroTitleLine1": "Match Schedule",
+    "heroTitleLine2": "Your Time",
+    "heroDescription": "All 72 group-stage matches converted to your local time zone. Never miss a kick-off.",
+    "timeZoneLabel": "Your Time Zone",
+    "detectedTimeZone": "{tz} (detected)",
+    "filterAll": "All",
+    "groupBadge": "Group {group}",
+    "versus": "VS",
+    "matchCount": "{count} match",
+    "matchCountPlural": "{count} matches"
+  },
+  "teamsPlayersPage": {
+    "playerNotFound": "Player Not Found",
+    "ogDescription": "AI-powered intelligence report for {name}. {team} · {position} · {club}.",
+    "breadcrumbHome": "Home",
+    "breadcrumbTeams": "Teams",
+    "morePlayers": "More {team} Players",
+    "backToTeam": "Back to {team}",
+    "samePositionAriaLabel": "Same position at other teams",
+    "otherTopPosition": "Other top {position}s",
+    "allTeams": "All Teams"
+  },
+  "liveMatchPredictionVoting": {
+    "statusResolved": "Resolved",
+    "statusClosed": "Closed",
+    "statusOpen": "Open",
+    "statusClosesAt": "Closes {time}",
+    "predictionCount": "{count, plural, one {# prediction} other {# predictions}}",
+    "emptyHeading": "Predictions open at kickoff",
+    "emptyBody": "Live prediction markets will appear here once the match starts. Compete for points on the leaderboard.",
+    "sectionActive": "Active predictions",
+    "sectionResolved": "Resolved",
+    "sectionClosed": "Closed"
+  },
+  "monetizationExitIntentPopup": {
+    "closeAriaLabel": "Close newsletter popup",
+    "title": "Newsletter signup"
+  },
+  "oddsOddsTracker": {
+    "title": "Live Odds",
+    "shiftCount": "{count, plural, one {# shift} other {# shifts}}",
+    "waitingForMovement": "Waiting for odds movement...",
+    "connectingToFeed": "Connecting to odds feed...",
+    "latestShift": "Latest Shift",
+    "sharpMoves": "Sharp Moves",
+    "sourceCount": "{count, plural, one {# source} other {# sources}}",
+    "justNow": "just now",
+    "minutesAgo": "{count}m ago",
+    "hoursAgo": "{count}h ago",
+    "daysAgo": "{count}d ago",
+    "updatedAt": "Updated {time}"
+  },
+  "playerPlayerArticle": {
+    "aiPoweredPlayerAnalysis": "AI-Powered Player Analysis",
+    "ariaPlayerQuickReference": "Player quick reference",
+    "playerProfile": "Player Profile",
+    "position": "Position",
+    "club": "Club",
+    "age": "Age",
+    "ratingOutOfTen": "{rating}/10",
+    "teamContext": "Group {group} · #{fifaRanking} FIFA · Chemistry {chemistry}"
+  },
+  "playerPlayerStats": {
+    "sectionTitle": "Player Statistics",
+    "age": "Age",
+    "hintCaps": "International appearances",
+    "hintGoals": "International goals scored",
+    "hintAssists": "Goal assists provided",
+    "hintRating": "KickOracle overall rating",
+    "hintAge": "Current age",
+    "derivedAttributesTitle": "AI-Derived Attributes",
+    "derivedAttributesDescription": "Think of these like FIFA video game stats — our AI calculates them from real performance data.<bold> PAC</bold> = speed & acceleration,<bold> SHO</bold> = finishing & shot power,<bold> PAS</bold> = vision & delivery,<bold> PHY</bold> = strength & stamina,<bold> DEF</bold> = tackling & positioning,<bold> OVR</bold> = overall ability.",
+    "performanceRadar": "Performance Radar"
+  },
+  "predictDuelPanel": {
+    "loadingAriaLabel": "Loading your duel record",
+    "summaryAriaLabel": "Your duel record vs the AI",
+    "yourDuelRecord": "Your Duel Record",
+    "score": "Score",
+    "duels": "Duels",
+    "wins": "Wins",
+    "losses": "Losses",
+    "winPct": "Win %"
+  },
+  "pwaPushOptInBanner": {
+    "dialogAriaLabel": "Enable kickoff notifications",
+    "title": "Match-day alerts",
+    "description": "Get a ping 1 hour before kickoff plus the daily AI briefing. No spam.",
+    "enabling": "Enabling…",
+    "enable": "Enable",
+    "notNow": "Not now",
+    "dismiss": "Dismiss"
+  },
+  "quizQuizWithGate": {
+    "title": "Unlock All Questions",
+    "description": "You're on a roll! Create a free account to finish the quiz, track your score history, and get daily AI World Cup predictions.",
+    "createAccount": "Create Free Account",
+    "continueWithout": "Continue without account",
+    "freeForever": "Free forever · No credit card needed"
+  },
+  "signalsSignalsFeed": {
+    "title": "Live Signals",
+    "unreadCount": "{count} new",
+    "emptyListening": "Listening for signals...",
+    "emptyConnecting": "Connecting to live feed...",
+    "recentUpgrades": "Recent Upgrades",
+    "signalUpgraded": "Signal upgraded: {previous} → {next} — {reason}",
+    "updatedAt": "Updated {time}",
+    "severityCritical": "CRITICAL",
+    "severityHigh": "HIGH",
+    "severityMedium": "MEDIUM",
+    "severityLow": "LOW",
+    "timeAgoJustNow": "just now",
+    "timeAgoMinutes": "{count}m ago",
+    "timeAgoHours": "{count}h ago",
+    "timeAgoDays": "{count}d ago"
+  },
+  "wallpapersWallpaperGenerator": {
+    "step1ChooseTeam": "1. Choose Team",
+    "step2DeviceSize": "2. Device Size",
+    "step3TemplateStyle": "3. Template Style",
+    "step4Customize": "4. Customize (Optional)",
+    "device": {
+      "phone": {
+        "label": "Phone"
+      },
+      "tablet": {
+        "label": "Tablet"
+      },
+      "desktop": {
+        "label": "Desktop"
+      }
+    },
+    "template": {
+      "classic": {
+        "label": "Classic",
+        "description": "Flag + team colors"
+      },
+      "gradient": {
+        "label": "Gradient",
+        "description": "Bold color sweep"
+      },
+      "minimal": {
+        "label": "Minimal",
+        "description": "Clean white canvas"
+      },
+      "bold": {
+        "label": "Bold",
+        "description": "Dark dramatic look"
+      }
+    },
+    "playerNameLabel": "Player Name",
+    "playerNamePlaceholder": "e.g. Mbappé, Messi, Vinicius Jr.",
+    "matchDateLabel": "Match Date",
+    "showWatermark": "Show KickOracle watermark",
+    "generating": "Generating…",
+    "downloadPng": "⬇ Download PNG",
+    "teamAnalysisTitle": "{flag} {name} — AI Analysis",
+    "teamAnalysisSubtitle": "Squad chemistry, player fitness, and win probability →",
+    "preview": "Preview"
   }
 }

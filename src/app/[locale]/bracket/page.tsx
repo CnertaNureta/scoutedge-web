@@ -14,6 +14,8 @@ import BracketForkPanel from './BracketForkPanel'
 
 export const revalidate = 3600
 
+type Translator = Awaited<ReturnType<typeof getTranslations>>
+
 type Props = { params: Promise<{ locale: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -76,7 +78,7 @@ function highestProb(fixture: MatchFixture): 'home' | 'draw' | 'away' {
 
 /* ───────── Match Card ───────── */
 
-function MatchCard({ fixture, compact, locale }: { fixture: MatchFixture; compact?: boolean; locale: string }) {
+function MatchCard({ fixture, compact, locale, t }: { fixture: MatchFixture; compact?: boolean; locale: string; t: Translator }) {
   const homeLabel = getKnockoutTeamLabel(fixture.homeTeamSlug)
   const awayLabel = getKnockoutTeamLabel(fixture.awayTeamSlug)
   const favored = highestProb(fixture)
@@ -109,7 +111,7 @@ function MatchCard({ fixture, compact, locale }: { fixture: MatchFixture; compac
         <div className="flex items-center gap-2">
           <div className="flex-1 h-px bg-white/[0.06]" />
           <span className="font-mono text-[9px] text-on-surface-variant/40 shrink-0">
-            Draw {(fixture.drawProb * 100).toFixed(0)}%
+            {t('drawLabel')} {(fixture.drawProb * 100).toFixed(0)}%
           </span>
           <div className="flex-1 h-px bg-white/[0.06]" />
         </div>
@@ -163,7 +165,7 @@ function BracketConnector({ matchCount }: { matchCount: number }) {
 
 /* ───────── Round Column ───────── */
 
-function RoundColumn({ round, fixtures, compact, locale }: { round: string; fixtures: MatchFixture[]; compact?: boolean; locale: string }) {
+function RoundColumn({ round, fixtures, compact, locale, t }: { round: string; fixtures: MatchFixture[]; compact?: boolean; locale: string; t: Translator }) {
   const meta = ROUND_META[round]
   const isFinalRounds = round === 'Third Place' || round === 'Final'
 
@@ -176,14 +178,14 @@ function RoundColumn({ round, fixtures, compact, locale }: { round: string; fixt
           {round}
         </span>
         <span className="font-mono text-[10px] text-on-surface-variant/40 ml-auto">
-          {fixtures.length} {fixtures.length === 1 ? 'match' : 'matches'}
+          {t('matchCount', { count: fixtures.length })}
         </span>
       </div>
 
       {/* Match cards in the column */}
       <div className={`flex flex-col justify-around flex-1 ${isFinalRounds ? 'gap-4' : 'gap-2'}`}>
         {fixtures.map((fixture, idx) => (
-          <MatchCard key={`${round}-${idx}`} fixture={fixture} compact={compact} locale={locale} />
+          <MatchCard key={`${round}-${idx}`} fixture={fixture} compact={compact} locale={locale} t={t} />
         ))}
       </div>
     </div>
@@ -192,7 +194,7 @@ function RoundColumn({ round, fixtures, compact, locale }: { round: string; fixt
 
 /* ───────── Desktop Bracket View (horizontal flow) ───────── */
 
-function DesktopBracket({ locale }: { locale: string }) {
+function DesktopBracket({ locale, t }: { locale: string; t: Translator }) {
   const r32 = getFixturesByRound('Round of 32')
   const r16 = getFixturesByRound('Round of 16')
   const qf = getFixturesByRound('Quarterfinal')
@@ -204,24 +206,24 @@ function DesktopBracket({ locale }: { locale: string }) {
     <div className="hidden xl:block">
       <div className="flex items-stretch gap-0 overflow-x-auto pb-4 scrollbar-thin">
         {/* Round of 32 */}
-        <RoundColumn round="Round of 32" fixtures={r32} compact locale={locale} />
+        <RoundColumn round="Round of 32" fixtures={r32} compact locale={locale} t={t} />
         <BracketConnector matchCount={r32.length} />
 
         {/* Round of 16 */}
-        <RoundColumn round="Round of 16" fixtures={r16} compact locale={locale} />
+        <RoundColumn round="Round of 16" fixtures={r16} compact locale={locale} t={t} />
         <BracketConnector matchCount={r16.length} />
 
         {/* Quarterfinals */}
-        <RoundColumn round="Quarterfinal" fixtures={qf} locale={locale} />
+        <RoundColumn round="Quarterfinal" fixtures={qf} locale={locale} t={t} />
         <BracketConnector matchCount={qf.length} />
 
         {/* Semifinals */}
-        <RoundColumn round="Semifinal" fixtures={sf} locale={locale} />
+        <RoundColumn round="Semifinal" fixtures={sf} locale={locale} t={t} />
 
         {/* Final rounds */}
         <div className="flex flex-col gap-6 ml-6 justify-center shrink-0">
-          <RoundColumn round="Final" fixtures={final_} locale={locale} />
-          <RoundColumn round="Third Place" fixtures={thirdPlace} locale={locale} />
+          <RoundColumn round="Final" fixtures={final_} locale={locale} t={t} />
+          <RoundColumn round="Third Place" fixtures={thirdPlace} locale={locale} t={t} />
         </div>
       </div>
     </div>
@@ -230,7 +232,7 @@ function DesktopBracket({ locale }: { locale: string }) {
 
 /* ───────── Mobile Bracket View (stacked rounds) ───────── */
 
-function MobileBracket({ locale }: { locale: string }) {
+function MobileBracket({ locale, t }: { locale: string; t: Translator }) {
   const rounds = KNOCKOUT_ROUNDS.filter((r) => r !== 'Third Place')
   const thirdPlace = getFixturesByRound('Third Place')
 
@@ -251,7 +253,7 @@ function MobileBracket({ locale }: { locale: string }) {
                   {round}
                 </h3>
                 <span className="font-mono text-[10px] text-on-surface-variant/50">
-                  {fixtures.length} {fixtures.length === 1 ? 'match' : 'matches'}
+                  {t('matchCount', { count: fixtures.length })}
                 </span>
               </div>
               <div className="flex-1 h-px bg-gradient-to-r from-white/10 to-transparent" />
@@ -260,7 +262,7 @@ function MobileBracket({ locale }: { locale: string }) {
             {/* Grid of match cards */}
             <div className={`grid gap-3 ${isEarlyRound ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-2'}`}>
               {fixtures.map((fixture, idx) => (
-                <MatchCard key={`mobile-${round}-${idx}`} fixture={fixture} locale={locale} />
+                <MatchCard key={`mobile-${round}-${idx}`} fixture={fixture} locale={locale} t={t} />
               ))}
             </div>
           </div>
@@ -273,15 +275,15 @@ function MobileBracket({ locale }: { locale: string }) {
           <Badge variant="outline" size="md">3RD</Badge>
           <div>
             <h3 className="font-headline text-xl uppercase tracking-wide text-on-surface-variant">
-              Third Place
+              {t('thirdPlace')}
             </h3>
-            <span className="font-mono text-[10px] text-on-surface-variant/50">1 match</span>
+            <span className="font-mono text-[10px] text-on-surface-variant/50">{t('matchCount', { count: 1 })}</span>
           </div>
           <div className="flex-1 h-px bg-gradient-to-r from-white/10 to-transparent" />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {thirdPlace.map((fixture, idx) => (
-            <MatchCard key={`mobile-3rd-${idx}`} fixture={fixture} locale={locale} />
+            <MatchCard key={`mobile-3rd-${idx}`} fixture={fixture} locale={locale} t={t} />
           ))}
         </div>
       </div>
@@ -291,7 +293,7 @@ function MobileBracket({ locale }: { locale: string }) {
 
 /* ───────── Stats summary ───────── */
 
-function BracketStats() {
+function BracketStats({ t }: { t: Translator }) {
   const totalMatches = KNOCKOUT_FIXTURES.length
   const venues = [...new Set(KNOCKOUT_FIXTURES.map((f) => f.venue))]
   const cities = [...new Set(KNOCKOUT_FIXTURES.map((f) => f.city))]
@@ -299,10 +301,10 @@ function BracketStats() {
   const lastDate = KNOCKOUT_FIXTURES.reduce((max, f) => f.kickoffUtc > max ? f.kickoffUtc : max, KNOCKOUT_FIXTURES[0].kickoffUtc)
 
   const stats = [
-    { label: 'Knockout Matches', value: totalMatches.toString(), accent: 'text-primary' },
-    { label: 'Venues', value: venues.length.toString(), accent: 'text-secondary' },
-    { label: 'Host Cities', value: cities.length.toString(), accent: 'text-tertiary' },
-    { label: 'Tournament Days', value: Math.ceil((new Date(lastDate).getTime() - new Date(firstDate).getTime()) / 86400000).toString(), accent: 'text-primary' },
+    { label: t('statKnockoutMatches'), value: totalMatches.toString(), accent: 'text-primary' },
+    { label: t('statVenues'), value: venues.length.toString(), accent: 'text-secondary' },
+    { label: t('statHostCities'), value: cities.length.toString(), accent: 'text-tertiary' },
+    { label: t('statTournamentDays'), value: Math.ceil((new Date(lastDate).getTime() - new Date(firstDate).getTime()) / 86400000).toString(), accent: 'text-primary' },
   ]
 
   return (
@@ -502,7 +504,7 @@ export default async function BracketPage({ params }: Props) {
 
       {/* ── Stats Bar ── */}
       <section className="max-w-[1440px] mx-auto px-6">
-        <BracketStats />
+        <BracketStats t={t} />
       </section>
 
       {/* ── Narrative Intro ── */}
@@ -511,7 +513,7 @@ export default async function BracketPage({ params }: Props) {
       {/* Interactive Bracket Fork */}
       <section className="max-w-[1440px] mx-auto px-6 pb-16">
         <SectionHeader className="mb-8" accentColor="#a0d494">
-          Interactive Fork
+          {t('interactiveFork')}
         </SectionHeader>
         <BracketForkPanel />
       </section>
@@ -523,10 +525,10 @@ export default async function BracketPage({ params }: Props) {
         </SectionHeader>
 
         {/* Desktop: horizontal bracket flow */}
-        <DesktopBracket locale={locale} />
+        <DesktopBracket locale={locale} t={t} />
 
         {/* Mobile/Tablet: stacked rounds */}
-        <MobileBracket locale={locale} />
+        <MobileBracket locale={locale} t={t} />
       </section>
 
       {/* ── Key Venues ── */}
@@ -537,12 +539,12 @@ export default async function BracketPage({ params }: Props) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
-            { venue: 'MetLife Stadium', city: 'East Rutherford', role: 'Final & Semifinals', capacity: '82,500', highlight: true },
-            { venue: 'AT&T Stadium', city: 'Arlington', role: 'Semifinals & Quarterfinals', capacity: '80,000', highlight: false },
-            { venue: 'SoFi Stadium', city: 'Inglewood', role: 'Quarterfinals', capacity: '70,240', highlight: false },
-            { venue: 'Hard Rock Stadium', city: 'Miami', role: 'Third Place & Quarterfinals', capacity: '64,767', highlight: false },
-            { venue: 'Estadio Azteca', city: 'Mexico City', role: 'Round of 16', capacity: '87,523', highlight: false },
-            { venue: 'Mercedes-Benz Stadium', city: 'Atlanta', role: 'Round of 16 & 32', capacity: '71,000', highlight: false },
+            { venue: 'MetLife Stadium', city: 'East Rutherford', roleKey: 'venueRoleFinalSemis', capacity: '82,500', highlight: true },
+            { venue: 'AT&T Stadium', city: 'Arlington', roleKey: 'venueRoleSemisQuarters', capacity: '80,000', highlight: false },
+            { venue: 'SoFi Stadium', city: 'Inglewood', roleKey: 'venueRoleQuarters', capacity: '70,240', highlight: false },
+            { venue: 'Hard Rock Stadium', city: 'Miami', roleKey: 'venueRoleThirdQuarters', capacity: '64,767', highlight: false },
+            { venue: 'Estadio Azteca', city: 'Mexico City', roleKey: 'venueRoleRoundOf16', capacity: '87,523', highlight: false },
+            { venue: 'Mercedes-Benz Stadium', city: 'Atlanta', roleKey: 'venueRoleRoundOf16And32', capacity: '71,000', highlight: false },
           ].map((v) => (
             <GlassCard key={v.venue} hover className={`p-5 ${v.highlight ? 'border-tertiary/30' : ''}`}>
               <div className="flex items-start justify-between mb-2">
@@ -552,10 +554,10 @@ export default async function BracketPage({ params }: Props) {
                   </h3>
                   <span className="font-label text-xs text-on-surface-variant">{v.city}</span>
                 </div>
-                {v.highlight && <Badge variant="tertiary">Final</Badge>}
+                {v.highlight && <Badge variant="tertiary">{t('final')}</Badge>}
               </div>
               <div className="flex items-center justify-between mt-3 pt-3 border-t border-white/[0.05]">
-                <span className="font-label text-[10px] text-on-surface-variant uppercase tracking-wider">{v.role}</span>
+                <span className="font-label text-[10px] text-on-surface-variant uppercase tracking-wider">{t(v.roleKey)}</span>
                 <span className="font-mono text-xs text-on-surface-variant/60">{v.capacity}</span>
               </div>
             </GlassCard>

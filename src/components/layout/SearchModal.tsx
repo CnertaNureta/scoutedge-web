@@ -73,7 +73,7 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Search teams"
+      aria-label={t('dialogLabel')}
     >
       {/* Backdrop */}
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
@@ -104,7 +104,7 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
         </div>
 
         {/* Results */}
-        <ul className="max-h-[50vh] overflow-y-auto py-2" role="listbox" aria-label="Search results">
+        <ul className="max-h-[50vh] overflow-y-auto py-2" role="listbox" aria-label={t('resultsLabel')}>
           {filtered.length === 0 ? (
             <li className="px-4 py-6 text-center text-on-surface-variant/60 text-sm font-body">
               {t('noResultsFor')} &ldquo;{query}&rdquo;

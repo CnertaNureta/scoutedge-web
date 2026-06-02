@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { getTeamBySlug, getPlayersByTeam, getPlayerBySlug, getAllPlayers, getAllTeams, getFixturesByTeam } from '@/lib/data-service'
 import { HOST_CITIES } from '@/data/cities-data'
@@ -36,9 +37,10 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug, playerSlug, locale } = await params
+  const t = await getTranslations({ locale, namespace: 'teamsPlayersPage' })
   const team = getTeamBySlug(slug)
   const player = getPlayerBySlug(slug, playerSlug)
-  if (!team || !player) return { title: 'Player Not Found' }
+  if (!team || !player) return { title: t('playerNotFound') }
 
   const playerPath = `/teams/${slug}/players/${player.slug}`
   const alternates = buildAlternates(locale, playerPath)
@@ -63,7 +65,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     alternates,
     ...buildOGMeta({
       title: brandedTitle,
-      description: `AI-powered intelligence report for ${player.name}. ${team.name} · ${player.position} · ${player.club}.`,
+      description: t('ogDescription', {
+        name: player.name,
+        team: team.name,
+        position: player.position,
+        club: player.club,
+      }),
       url,
       locale,
       type: 'profile',
@@ -74,6 +81,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function PlayerPage({ params }: PageProps) {
   const { locale, slug, playerSlug } = await params
+  const t = await getTranslations('teamsPlayersPage')
   const team = getTeamBySlug(slug)
   const player = getPlayerBySlug(slug, playerSlug)
   if (!team || !player) notFound()
@@ -125,8 +133,8 @@ export default async function PlayerPage({ params }: PageProps) {
       <PlayerHero player={player} team={team} derivedStats={derivedStats} />
       <Breadcrumbs
         items={[
-          { name: 'Home', href: '/' },
-          { name: 'Teams', href: '/teams' },
+          { name: t('breadcrumbHome'), href: '/' },
+          { name: t('breadcrumbTeams'), href: '/teams' },
           { name: team.name, href: `/teams/${slug}` },
           { name: player.name, href: playerPath },
         ]}
@@ -149,12 +157,12 @@ export default async function PlayerPage({ params }: PageProps) {
 
       <section className="page-container mb-20">
         <div className="flex items-center justify-between mb-6">
-          <SectionHeader>More {team.name} Players</SectionHeader>
+          <SectionHeader>{t('morePlayers', { team: team.name })}</SectionHeader>
           <Link
             href={`/teams/${slug}`}
             className="font-label text-sm font-semibold text-primary uppercase tracking-widest hover:underline"
           >
-            Back to {team.name}
+            {t('backToTeam', { team: team.name })}
           </Link>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -171,14 +179,14 @@ export default async function PlayerPage({ params }: PageProps) {
       </section>
 
       {samePositionElsewhere.length > 0 && (
-        <section className="page-container mb-20" aria-label="Same position at other teams">
+        <section className="page-container mb-20" aria-label={t('samePositionAriaLabel')}>
           <div className="flex items-center justify-between mb-6">
-            <SectionHeader>Other top {player.position}s</SectionHeader>
+            <SectionHeader>{t('otherTopPosition', { position: player.position })}</SectionHeader>
             <Link
               href={`/teams`}
               className="font-label text-sm font-semibold text-primary uppercase tracking-widest hover:underline"
             >
-              All Teams
+              {t('allTeams')}
             </Link>
           </div>
           <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 list-none p-0">

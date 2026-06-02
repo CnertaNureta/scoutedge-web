@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import NewsletterSignup from './NewsletterSignup'
 
 const STORAGE_KEY = 'exitIntentDismissedAt'
@@ -37,6 +38,7 @@ function isAlreadySubscribed(): boolean {
 }
 
 export default function ExitIntentPopup() {
+  const t = useTranslations('monetizationExitIntentPopup')
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [armed, setArmed] = useState(false)
@@ -146,13 +148,13 @@ export default function ExitIntentPopup() {
         <button
           type="button"
           onClick={dismiss}
-          aria-label="Close newsletter popup"
+          aria-label={t('closeAriaLabel')}
           className="absolute -top-3 -right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-surface-1 text-on-surface shadow-lg ring-1 ring-on-surface/15 hover:bg-surface-2 focus:outline-none focus:ring-2 focus:ring-primary"
         >
           <span aria-hidden="true" className="text-xl leading-none">×</span>
         </button>
         <div id="exit-intent-title" className="sr-only">
-          Newsletter signup
+          {t('title')}
         </div>
         <NewsletterSignup variant="inline" source="popup" />
       </div>

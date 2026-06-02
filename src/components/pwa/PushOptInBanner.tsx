@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import { usePushNotifications } from '@/hooks/usePushNotifications'
 
 const DISMISSED_KEY = 'push-optin-dismissed'
@@ -27,6 +28,7 @@ function wasDismissedRecently(): boolean {
 }
 
 export default function PushOptInBanner() {
+  const t = useTranslations('pwaPushOptInBanner')
   const pathname = usePathname()
   const { isSupported, permission, isSubscribed, subscribe, loading, error } =
     usePushNotifications()
@@ -68,7 +70,7 @@ export default function PushOptInBanner() {
   return (
     <div
       role="dialog"
-      aria-label="Enable kickoff notifications"
+      aria-label={t('dialogAriaLabel')}
       className="fixed bottom-4 left-4 right-4 z-[110] mx-auto max-w-md rounded-2xl bg-surface-1 p-4 shadow-2xl ring-1 ring-on-surface/15 md:bottom-6 md:left-auto md:right-6"
     >
       <div className="flex items-start gap-3">
@@ -77,10 +79,10 @@ export default function PushOptInBanner() {
         </div>
         <div className="min-w-0 flex-1">
           <p className="font-headline text-sm uppercase tracking-tight text-on-surface">
-            Match-day alerts
+            {t('title')}
           </p>
           <p className="mt-1 text-sm text-on-surface-variant">
-            Get a ping 1 hour before kickoff plus the daily AI briefing. No spam.
+            {t('description')}
           </p>
           {error ? (
             <p className="mt-2 text-xs text-red-400">{error}</p>
@@ -92,21 +94,21 @@ export default function PushOptInBanner() {
               disabled={loading}
               className="rounded-full bg-primary px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-on-primary shadow disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-primary"
             >
-              {loading ? 'Enabling…' : 'Enable'}
+              {loading ? t('enabling') : t('enable')}
             </button>
             <button
               type="button"
               onClick={dismiss}
               className="rounded-full px-3 py-1.5 text-xs font-medium uppercase tracking-widest text-on-surface-variant hover:text-on-surface focus:outline-none"
             >
-              Not now
+              {t('notNow')}
             </button>
           </div>
         </div>
         <button
           type="button"
           onClick={dismiss}
-          aria-label="Dismiss"
+          aria-label={t('dismiss')}
           className="ml-1 text-on-surface-variant hover:text-on-surface focus:outline-none"
         >
           <span aria-hidden="true" className="text-xl leading-none">×</span>

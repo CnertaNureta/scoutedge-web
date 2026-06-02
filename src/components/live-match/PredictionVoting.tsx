@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 import type { PredictionMarket, UserPrediction } from '@/hooks/usePredictions'
 import GlassCard from '@/components/ui/GlassCard'
 
@@ -44,6 +45,7 @@ function MarketCard({
   onVote: (marketId: string, optionId: string) => Promise<boolean>
   isSubmitting: boolean
 }) {
+  const t = useTranslations('liveMatchPredictionVoting')
   const [selectedOption, setSelectedOption] = useState<string | null>(
     userPrediction?.optionId ?? null,
   )
@@ -64,12 +66,12 @@ function MarketCard({
   }
 
   const statusBadge = market.status === 'resolved'
-    ? 'Resolved'
+    ? t('statusResolved')
     : market.status === 'closed'
-    ? 'Closed'
+    ? t('statusClosed')
     : market.closesAt
-    ? `Closes ${new Date(market.closesAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`
-    : 'Open'
+    ? t('statusClosesAt', { time: new Date(market.closesAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) })
+    : t('statusOpen')
 
   return (
     <GlassCard className="p-5">
@@ -135,7 +137,7 @@ function MarketCard({
 
       {market.totalVotes > 0 && (
         <div className="mt-3 font-label text-[10px] uppercase tracking-widest text-on-surface-variant text-center">
-          {market.totalVotes.toLocaleString()} prediction{market.totalVotes === 1 ? '' : 's'}
+          {t('predictionCount', { count: market.totalVotes })}
         </div>
       )}
     </GlassCard>
@@ -148,6 +150,7 @@ export default function PredictionVoting({
   onVote,
   isSubmitting,
 }: PredictionVotingProps) {
+  const t = useTranslations('liveMatchPredictionVoting')
   const openMarkets = markets.filter((m) => m.status === 'open')
   const resolvedMarkets = markets.filter((m) => m.status === 'resolved')
   const closedMarkets = markets.filter((m) => m.status === 'closed')
@@ -157,10 +160,10 @@ export default function PredictionVoting({
       <GlassCard className="p-8 text-center">
         <span className="text-4xl mb-4 block">🔮</span>
         <h3 className="font-headline text-xl uppercase tracking-wide text-on-surface mb-2">
-          Predictions open at kickoff
+          {t('emptyHeading')}
         </h3>
         <p className="text-sm text-on-surface-variant">
-          Live prediction markets will appear here once the match starts. Compete for points on the leaderboard.
+          {t('emptyBody')}
         </p>
       </GlassCard>
     )
@@ -171,7 +174,7 @@ export default function PredictionVoting({
       {openMarkets.length > 0 && (
         <div className="space-y-3">
           <h2 className="font-label text-xs font-bold uppercase tracking-widest text-primary">
-            Active predictions
+            {t('sectionActive')}
           </h2>
           {openMarkets.map((market) => (
             <MarketCard
@@ -188,7 +191,7 @@ export default function PredictionVoting({
       {resolvedMarkets.length > 0 && (
         <div className="space-y-3">
           <h2 className="font-label text-xs font-bold uppercase tracking-widest text-tertiary">
-            Resolved
+            {t('sectionResolved')}
           </h2>
           {resolvedMarkets.map((market) => (
             <MarketCard
@@ -205,7 +208,7 @@ export default function PredictionVoting({
       {closedMarkets.length > 0 && (
         <div className="space-y-3">
           <h2 className="font-label text-xs font-bold uppercase tracking-widest text-on-surface-variant">
-            Closed
+            {t('sectionClosed')}
           </h2>
           {closedMarkets.map((market) => (
             <MarketCard

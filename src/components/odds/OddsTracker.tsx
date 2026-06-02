@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useOddsLive } from '@/hooks/useOddsLive'
 import type { ConnectionStatus } from '@/hooks/useRealtimeChannel'
 import type { OddsShiftPayload, OddsSharpMovePayload } from '@/lib/realtime-channels'
@@ -19,14 +20,14 @@ function formatPct(n: number): string {
   return `${n >= 0 ? '+' : ''}${(n * 100).toFixed(1)}%`
 }
 
-function formatTimeAgo(iso: string): string {
+function formatTimeAgo(iso: string, t: ReturnType<typeof useTranslations>): string {
   const diff = Date.now() - new Date(iso).getTime()
   const mins = Math.floor(diff / 60_000)
-  if (mins < 1) return 'just now'
-  if (mins < 60) return `${mins}m ago`
+  if (mins < 1) return t('justNow')
+  if (mins < 60) return t('minutesAgo', { count: mins })
   const hrs = Math.floor(mins / 60)
-  if (hrs < 24) return `${hrs}h ago`
-  return `${Math.floor(hrs / 24)}d ago`
+  if (hrs < 24) return t('hoursAgo', { count: hrs })
+  return t('daysAgo', { count: Math.floor(hrs / 24) })
 }
 
 function ShiftRow({ shift }: { shift: OddsShiftPayload }) {
@@ -49,6 +50,7 @@ function ShiftRow({ shift }: { shift: OddsShiftPayload }) {
 }
 
 function SharpMoveRow({ move }: { move: OddsSharpMovePayload }) {
+  const t = useTranslations('oddsOddsTracker')
   const dirLabel = move.direction.charAt(0).toUpperCase() + move.direction.slice(1)
 
   return (
@@ -63,10 +65,10 @@ function SharpMoveRow({ move }: { move: OddsSharpMovePayload }) {
             {formatPct(move.magnitude)}
           </Badge>
           <span className="font-label text-[10px] tracking-wide text-on-surface-variant/60">
-            {move.source_count} source{move.source_count !== 1 ? 's' : ''}
+            {t('sourceCount', { count: move.source_count })}
           </span>
           <span className="font-label text-[10px] tracking-wide text-on-surface-variant/60">
-            {formatTimeAgo(move.timestamp)}
+            {formatTimeAgo(move.timestamp, t)}
           </span>
         </div>
       </div>
@@ -79,6 +81,7 @@ interface OddsTrackerProps {
 }
 
 export default function OddsTracker({ matchId }: OddsTrackerProps) {
+  const t = useTranslations('oddsOddsTracker')
   const { state, connectionStatus, lastUpdatedAt } = useOddsLive(matchId)
 
   const hasData = state.latestShift || state.sharpMoves.length > 0
@@ -89,13 +92,13 @@ export default function OddsTracker({ matchId }: OddsTrackerProps) {
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <h3 className="font-headline text-base uppercase tracking-wide text-on-surface">
-            Live Odds
+            {t('title')}
           </h3>
           <ConnectionDot status={connectionStatus} />
         </div>
         {state.shiftCount > 0 && (
           <span className="font-label text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">
-            {state.shiftCount} shift{state.shiftCount !== 1 ? 's' : ''}
+            {t('shiftCount', { count: state.shiftCount })}
           </span>
         )}
       </div>
@@ -103,15 +106,15 @@ export default function OddsTracker({ matchId }: OddsTrackerProps) {
       {!hasData ? (
         <p className="text-sm text-on-surface-variant py-4 text-center">
           {connectionStatus === 'connected'
-            ? 'Waiting for odds movement...'
-            : 'Connecting to odds feed...'}
+            ? t('waitingForMovement')
+            : t('connectingToFeed')}
         </p>
       ) : (
         <>
           {state.latestShift && (
             <div className="mb-3">
               <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-2">
-                Latest Shift
+                {t('latestShift')}
               </p>
               <ShiftRow shift={state.latestShift} />
             </div>
@@ -120,7 +123,7 @@ export default function OddsTracker({ matchId }: OddsTrackerProps) {
           {state.sharpMoves.length > 0 && (
             <div>
               <p className="font-label text-[10px] uppercase tracking-widest text-amber-400 mb-2">
-                Sharp Moves
+                {t('sharpMoves')}
               </p>
               {state.sharpMoves.slice(-5).reverse().map((move, i) => (
                 <SharpMoveRow key={`${move.market}-${move.timestamp}-${i}`} move={move} />
@@ -132,7 +135,7 @@ export default function OddsTracker({ matchId }: OddsTrackerProps) {
 
       {lastUpdatedAt && (
         <p data-testid="odds-last-updated" className="mt-3 font-label text-[10px] uppercase tracking-widest text-on-surface-variant/50 text-right">
-          Updated {lastUpdatedAt.toLocaleTimeString()}
+          {t('updatedAt', { time: lastUpdatedAt.toLocaleTimeString() })}
         </p>
       )}
     </GlassCard>

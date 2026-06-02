@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { notFound } from 'next/navigation'
 import {
@@ -21,12 +22,22 @@ export async function generateMetadata({ params }: PlayerPageProps): Promise<Met
   const player = getLingoPlayerBySlug(slug)
   if (!player) return {}
 
+  const t = await getTranslations({ locale, namespace: 'lingoPlayersPage' })
+
   return {
-    title: `How to Pronounce ${player.name} — World Cup 2026`,
-    description: `How to say ${player.name}: ${player.phonetic} — ${player.ipa}. From ${player.country.replace(/-/g, ' ')}. Common mistakes, language origin, and fun facts.`,
+    title: t('metaTitle', { name: player.name }),
+    description: t('metaDescription', {
+      name: player.name,
+      phonetic: player.phonetic,
+      ipa: player.ipa,
+      country: player.country.replace(/-/g, ' '),
+    }),
     openGraph: {
-      title: `How to Pronounce ${player.name} | KickOracle Lingo`,
-      description: `${player.phonetic}. Learn the correct pronunciation of ${player.name}.`,
+      title: t('metaOgTitle', { name: player.name }),
+      description: t('metaOgDescription', {
+        name: player.name,
+        phonetic: player.phonetic,
+      }),
       locale: OG_LOCALES[locale] ?? 'en_US',
     },
   }
@@ -37,6 +48,8 @@ export default async function LingoPlayerPage({ params }: PlayerPageProps) {
   const player = getLingoPlayerBySlug(slug)
   if (!player) notFound()
 
+  const t = await getTranslations('lingoPlayersPage')
+
   const country = getLingoCountryBySlug(player.country)
   const otherPlayers = getLingoPlayersByCountry(player.country)
     .filter((p) => p.id !== player.id)
@@ -46,11 +59,11 @@ export default async function LingoPlayerPage({ params }: PlayerPageProps) {
     <article className="mx-auto max-w-3xl px-6 py-12">
       <nav className="mb-8 text-sm text-lingo-text-muted" aria-label="Breadcrumb">
         <Link href="/lingo" className="hover:text-lingo-accent">
-          Lingo
+          {t('breadcrumbLingo')}
         </Link>
         <span className="mx-2">/</span>
         <Link href="/lingo/players" className="hover:text-lingo-accent">
-          Players
+          {t('breadcrumbPlayers')}
         </Link>
         <span className="mx-2">/</span>
         <span className="text-lingo-text">{player.name}</span>
@@ -73,7 +86,7 @@ export default async function LingoPlayerPage({ params }: PlayerPageProps) {
           )}
         </div>
         <h1 className="text-3xl font-bold text-lingo-text sm:text-4xl">
-          How to Pronounce {player.name}
+          {t('heading', { name: player.name })}
         </h1>
         <div className="mt-4">
           <PhoneticDisplay phonetic={player.phonetic} ipa={player.ipa} size="lg" />
@@ -85,7 +98,7 @@ export default async function LingoPlayerPage({ params }: PlayerPageProps) {
 
       <section className="mb-10">
         <h2 className="mb-4 text-xl font-semibold text-lingo-text">
-          Step-by-Step Phonetic Breakdown
+          {t('phoneticBreakdownHeading')}
         </h2>
         <SyllableBreakdown syllables={player.syllables} stressIndex={player.stressIndex} />
         <p className="mt-4 text-sm leading-relaxed text-lingo-text-muted">{player.audioHint}</p>
@@ -94,7 +107,7 @@ export default async function LingoPlayerPage({ params }: PlayerPageProps) {
       {player.commonMistakes.length > 0 && (
         <section className="mb-10">
           <h2 className="mb-4 text-xl font-semibold text-lingo-text">
-            Common Pronunciation Mistakes
+            {t('commonMistakesHeading')}
           </h2>
           <div className="flex flex-wrap gap-2">
             {player.commonMistakes.map((mistake) => (
@@ -111,20 +124,19 @@ export default async function LingoPlayerPage({ params }: PlayerPageProps) {
       )}
 
       <section className="mb-10 rounded-2xl border border-lingo-accent/20 bg-lingo-accent/5 p-6">
-        <h2 className="mb-2 text-lg font-semibold text-lingo-text">Name Origin &amp; Meaning</h2>
+        <h2 className="mb-2 text-lg font-semibold text-lingo-text">{t('nameOriginHeading')}</h2>
         <p className="text-sm leading-relaxed text-lingo-text-muted">{player.funFact}</p>
       </section>
 
       <section className="mb-10">
         <div className="rounded-2xl border border-lingo-border/50 bg-lingo-surface p-5">
           <p className="text-sm text-lingo-text-muted">
-            Got the pronunciation down? Check squad status and match predictions for{' '}
-            {country?.name ?? player.country.replace(/-/g, ' ')}.{' '}
+            {t('ctaText', { name: country?.name ?? player.country.replace(/-/g, ' ') })}{' '}
             <Link
               href={country ? `/teams/${country.id}` : '/teams'}
               className="font-semibold text-lingo-accent hover:underline"
             >
-              View team analysis →
+              {t('viewTeamAnalysisLink')}
             </Link>
           </p>
         </div>
@@ -133,8 +145,9 @@ export default async function LingoPlayerPage({ params }: PlayerPageProps) {
       {otherPlayers.length > 0 && (
         <section className="mb-10">
           <h2 className="mb-4 text-xl font-semibold text-lingo-text">
-            Other Players from{' '}
-            {country ? country.name : player.country.replace(/-/g, ' ')}
+            {t('otherPlayersFrom', {
+              name: country ? country.name : player.country.replace(/-/g, ' '),
+            })}
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {otherPlayers.map((p) => (

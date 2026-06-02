@@ -470,13 +470,13 @@ export default async function DailyBriefingPage({ params }: Props) {
       {recentBriefings.length > 0 && (
         <section className="max-w-[1440px] mx-auto px-6 mb-12" aria-labelledby="briefings-archive">
           <h2 id="briefings-archive" className="font-headline text-2xl md:text-3xl font-bold uppercase tracking-tight mb-6">
-            Briefings Archive
+            {t('briefingsArchive')}
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Latest 10 — sorted by publishedAt desc (already sliced 0..10 above) */}
             <div>
               <h3 className="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-3">
-                Latest 10
+                {t('latest10')}
               </h3>
               <ul className="space-y-2 list-none p-0">
                 {recentBriefings.map((post) => (
@@ -503,7 +503,7 @@ export default async function DailyBriefingPage({ params }: Props) {
                 view-count data; this is editorial weight, not popularity. */}
             <div>
               <h3 className="font-label text-xs uppercase tracking-widest text-on-surface-variant mb-3">
-                Featured
+                {t('featured')}
               </h3>
               <ul className="space-y-2 list-none p-0">
                 {[...recentBriefings]
@@ -519,7 +519,7 @@ export default async function DailyBriefingPage({ params }: Props) {
                           {post.title}
                         </span>
                         <span className="block font-mono text-[10px] uppercase tracking-wider text-on-surface-variant mt-1">
-                          {post.factCount ? `${post.factCount} anchored facts` : post.publishedAt ?? ''}
+                          {post.factCount ? t('anchoredFacts', { count: post.factCount }) : post.publishedAt ?? ''}
                         </span>
                       </Link>
                     </li>

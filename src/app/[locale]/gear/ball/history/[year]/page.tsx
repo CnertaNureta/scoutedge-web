@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { notFound } from 'next/navigation'
 import { buildOGMeta, breadcrumbJsonLd } from '@/lib/og-utils'
@@ -55,29 +56,40 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ball = BALL_MAP.get(year)
   if (!ball) return {}
 
-  const title = `${ball.name} — ${year} World Cup Match Ball`
-  const description = `The ${ball.name}: official match ball of the ${year} FIFA World Cup in ${ball.host}. ${ball.manufacturer}, ${ball.panels} panels. ${ball.description.slice(0, 100)}...`
+  const t = await getTranslations({ locale, namespace: 'gearBallHistoryPage' })
+
+  const title = t('metaTitle', { name: ball.name, year })
+  const description = t('metaDescription', {
+    name: ball.name,
+    year,
+    host: ball.host,
+    manufacturer: ball.manufacturer,
+    panels: ball.panels,
+    summary: ball.description.slice(0, 100),
+  })
   const alternates = buildAlternates(locale, `/gear/ball/history/${year}`)
 
   return {
     title,
     description,
-    keywords: `${ball.name} ball, ${year} World Cup ball, ${ball.manufacturer} ${ball.name}, World Cup match ball history`,
+    keywords: t('metaKeywords', { name: ball.name, year, manufacturer: ball.manufacturer }),
     alternates,
     ...buildOGMeta({ title, description, url: alternates.canonical, locale }),
   }
 }
 
 export default async function BallHistoryPage({ params }: Props) {
-  const { year } = await params
+  const { locale, year } = await params
   const ball = BALL_MAP.get(year)
   if (!ball) notFound()
 
+  const t = await getTranslations({ locale, namespace: 'gearBallHistoryPage' })
+
   const breadcrumbs = breadcrumbJsonLd([
-    { name: 'Home', url: 'https://kickoracle.com' },
-    { name: 'Gear', url: 'https://kickoracle.com/gear' },
-    { name: 'Match Balls', url: 'https://kickoracle.com/gear/ball' },
-    { name: `${ball.name} (${year})`, url: `https://kickoracle.com/gear/ball/history/${year}` },
+    { name: t('breadcrumbHome'), url: 'https://kickoracle.com' },
+    { name: t('breadcrumbGear'), url: 'https://kickoracle.com/gear' },
+    { name: t('breadcrumbMatchBalls'), url: 'https://kickoracle.com/gear/ball' },
+    { name: t('breadcrumbBall', { name: ball.name, year }), url: `https://kickoracle.com/gear/ball/history/${year}` },
   ])
 
   const idx = WORLD_CUP_BALLS.findIndex((b) => String(b.year) === year)
@@ -112,19 +124,19 @@ export default async function BallHistoryPage({ params }: Props) {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="glass-panel rounded-xl border border-white/[0.08] p-5 text-center">
             <p className="font-mono text-2xl text-primary">{ball.year}</p>
-            <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">Year</p>
+            <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">{t('specYear')}</p>
           </div>
           <div className="glass-panel rounded-xl border border-white/[0.08] p-5 text-center">
             <p className="font-mono text-2xl text-tertiary">{ball.panels > 0 ? ball.panels : '—'}</p>
-            <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">Panels</p>
+            <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">{t('specPanels')}</p>
           </div>
           <div className="glass-panel rounded-xl border border-white/[0.08] p-5 text-center">
             <p className="font-mono text-lg text-on-surface">{ball.manufacturer}</p>
-            <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">Maker</p>
+            <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">{t('specMaker')}</p>
           </div>
           <div className="glass-panel rounded-xl border border-white/[0.08] p-5 text-center">
             <p className="font-mono text-lg text-on-surface">{ball.winner}</p>
-            <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">Winner</p>
+            <p className="text-on-surface-variant text-xs font-label uppercase tracking-widest mt-1">{t('specWinner')}</p>
           </div>
         </div>
       </section>
@@ -133,20 +145,20 @@ export default async function BallHistoryPage({ params }: Props) {
       <section className="max-w-[1440px] mx-auto px-6 pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div>
-            <SectionHeader className="mb-6">About the {ball.name}</SectionHeader>
+            <SectionHeader className="mb-6">{t('aboutHeading', { name: ball.name })}</SectionHeader>
             <GlassCard className="p-6 md:p-8">
               <p className="text-on-surface leading-relaxed mb-6">{ball.description}</p>
               <div className="space-y-3">
                 <div className="flex justify-between items-baseline py-2 border-b border-white/[0.06]">
-                  <span className="text-on-surface-variant text-sm">Material</span>
+                  <span className="text-on-surface-variant text-sm">{t('detailMaterial')}</span>
                   <span className="text-on-surface font-label text-sm text-right max-w-[60%]">{ball.material}</span>
                 </div>
                 <div className="flex justify-between items-baseline py-2 border-b border-white/[0.06]">
-                  <span className="text-on-surface-variant text-sm">Technology</span>
+                  <span className="text-on-surface-variant text-sm">{t('detailTechnology')}</span>
                   <span className="text-on-surface font-label text-sm text-right max-w-[60%]">{ball.technology}</span>
                 </div>
                 <div className="flex justify-between items-baseline py-2 border-b border-white/[0.06]">
-                  <span className="text-on-surface-variant text-sm">Host Nation</span>
+                  <span className="text-on-surface-variant text-sm">{t('detailHostNation')}</span>
                   <span className="text-on-surface font-label text-sm">{ball.host}</span>
                 </div>
               </div>
@@ -154,7 +166,7 @@ export default async function BallHistoryPage({ params }: Props) {
           </div>
 
           <div>
-            <SectionHeader className="mb-6">Did You Know?</SectionHeader>
+            <SectionHeader className="mb-6">{t('didYouKnowHeading')}</SectionHeader>
             <GlassCard className="p-6 md:p-8">
               <div className="flex items-start gap-4">
                 <span className="text-3xl shrink-0" aria-hidden="true">&#9917;</span>
@@ -164,7 +176,7 @@ export default async function BallHistoryPage({ params }: Props) {
 
             {ball.year !== 2026 && (
               <GlassCard className="p-6 md:p-8 mt-6">
-                <p className="text-xs font-label uppercase tracking-widest text-primary mb-2">Tournament Winner</p>
+                <p className="text-xs font-label uppercase tracking-widest text-primary mb-2">{t('tournamentWinner')}</p>
                 <p className="font-headline text-3xl uppercase tracking-tight">{ball.winner}</p>
                 <p className="text-on-surface-variant text-sm mt-1">{ball.host} {ball.year}</p>
               </GlassCard>
@@ -175,7 +187,7 @@ export default async function BallHistoryPage({ params }: Props) {
 
       {/* Timeline nav */}
       <section className="max-w-[1440px] mx-auto px-6 pb-12">
-        <SectionHeader className="mb-6">Ball Timeline</SectionHeader>
+        <SectionHeader className="mb-6">{t('ballTimeline')}</SectionHeader>
         <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-thin">
           {WORLD_CUP_BALLS.map((b) => (
             <Link
@@ -208,7 +220,7 @@ export default async function BallHistoryPage({ params }: Props) {
             href="/gear/ball"
             className="bg-primary text-on-primary px-8 py-3 rounded-2xl font-label font-bold uppercase tracking-widest hover:scale-105 transition-transform"
           >
-            All Match Balls
+            {t('allMatchBalls')}
           </Link>
           {nextBall && (
             <Link

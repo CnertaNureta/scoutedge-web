@@ -1,16 +1,19 @@
 'use client'
 
-import { useSignalsLive, type SignalsLiveState } from '@/hooks/useSignalsLive'
+import { useTranslations } from 'next-intl'
+import { useSignalsLive } from '@/hooks/useSignalsLive'
 import type { ConnectionStatus } from '@/hooks/useRealtimeChannel'
 import type { SignalNewPayload } from '@/lib/realtime-channels'
 import GlassCard from '@/components/ui/GlassCard'
 import Badge from '@/components/ui/Badge'
 
+type SignalsFeedTranslator = ReturnType<typeof useTranslations<'signalsSignalsFeed'>>
+
 const SEVERITY_STYLES = {
-  critical: { badge: 'primary' as const, dot: 'bg-red-500', label: 'CRITICAL' },
-  high: { badge: 'secondary' as const, dot: 'bg-amber-500', label: 'HIGH' },
-  medium: { badge: 'tertiary' as const, dot: 'bg-blue-400', label: 'MEDIUM' },
-  low: { badge: 'outline' as const, dot: 'bg-white/30', label: 'LOW' },
+  critical: { badge: 'primary' as const, dot: 'bg-red-500', labelKey: 'severityCritical' as const },
+  high: { badge: 'secondary' as const, dot: 'bg-amber-500', labelKey: 'severityHigh' as const },
+  medium: { badge: 'tertiary' as const, dot: 'bg-blue-400', labelKey: 'severityMedium' as const },
+  low: { badge: 'outline' as const, dot: 'bg-white/30', labelKey: 'severityLow' as const },
 } as const
 
 function ConnectionDot({ status }: { status: ConnectionStatus }) {
@@ -23,8 +26,9 @@ function ConnectionDot({ status }: { status: ConnectionStatus }) {
 }
 
 function SignalRow({ signal }: { signal: SignalNewPayload }) {
+  const t = useTranslations('signalsSignalsFeed')
   const style = SEVERITY_STYLES[signal.severity] ?? SEVERITY_STYLES.low
-  const timeAgo = formatTimeAgo(signal.timestamp)
+  const timeAgo = formatTimeAgo(signal.timestamp, t)
 
   return (
     <div
@@ -35,7 +39,7 @@ function SignalRow({ signal }: { signal: SignalNewPayload }) {
       <div className="min-w-0 flex-1">
         <p className="text-sm leading-snug text-on-surface">{signal.headline}</p>
         <div className="mt-1 flex flex-wrap items-center gap-2">
-          <Badge variant={style.badge} size="sm">{style.label}</Badge>
+          <Badge variant={style.badge} size="sm">{t(style.labelKey)}</Badge>
           {signal.team_slug && (
             <span className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">
               {signal.team_slug}
@@ -50,14 +54,14 @@ function SignalRow({ signal }: { signal: SignalNewPayload }) {
   )
 }
 
-function formatTimeAgo(iso: string): string {
+function formatTimeAgo(iso: string, t: SignalsFeedTranslator): string {
   const diff = Date.now() - new Date(iso).getTime()
   const mins = Math.floor(diff / 60_000)
-  if (mins < 1) return 'just now'
-  if (mins < 60) return `${mins}m ago`
+  if (mins < 1) return t('timeAgoJustNow')
+  if (mins < 60) return t('timeAgoMinutes', { count: mins })
   const hrs = Math.floor(mins / 60)
-  if (hrs < 24) return `${hrs}h ago`
-  return `${Math.floor(hrs / 24)}d ago`
+  if (hrs < 24) return t('timeAgoHours', { count: hrs })
+  return t('timeAgoDays', { count: Math.floor(hrs / 24) })
 }
 
 interface SignalsFeedProps {
@@ -66,6 +70,7 @@ interface SignalsFeedProps {
 }
 
 export default function SignalsFeed({ teamSlug, maxVisible = 10 }: SignalsFeedProps) {
+  const t = useTranslations('signalsSignalsFeed')
   const { state, connectionStatus, lastUpdatedAt, markRead } = useSignalsLive(teamSlug)
   const visibleSignals = state.signals.slice(0, maxVisible)
 
@@ -74,7 +79,7 @@ export default function SignalsFeed({ teamSlug, maxVisible = 10 }: SignalsFeedPr
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <h3 className="font-headline text-base uppercase tracking-wide text-on-surface">
-            Live Signals
+            {t('title')}
           </h3>
           <ConnectionDot status={connectionStatus} />
         </div>
@@ -83,7 +88,7 @@ export default function SignalsFeed({ teamSlug, maxVisible = 10 }: SignalsFeedPr
             onClick={markRead}
             className="font-label text-[10px] font-semibold uppercase tracking-widest text-primary hover:text-primary/80 transition-colors"
           >
-            {state.unreadCount} new
+            {t('unreadCount', { count: state.unreadCount })}
           </button>
         )}
       </div>
@@ -91,8 +96,8 @@ export default function SignalsFeed({ teamSlug, maxVisible = 10 }: SignalsFeedPr
       {visibleSignals.length === 0 ? (
         <p className="text-sm text-on-surface-variant py-4 text-center">
           {connectionStatus === 'connected'
-            ? 'Listening for signals...'
-            : 'Connecting to live feed...'}
+            ? t('emptyListening')
+            : t('emptyConnecting')}
         </p>
       ) : (
         <div data-testid="signals-list" className="divide-y divide-white/[0.06]">
@@ -105,11 +110,11 @@ export default function SignalsFeed({ teamSlug, maxVisible = 10 }: SignalsFeedPr
       {state.upgrades.length > 0 && (
         <div className="mt-4 pt-3 border-t border-white/[0.08]">
           <p className="font-label text-[10px] uppercase tracking-widest text-amber-400 mb-2">
-            Recent Upgrades
+            {t('recentUpgrades')}
           </p>
           {state.upgrades.slice(0, 3).map((u) => (
             <p key={`${u.signal_id}-${u.timestamp}`} className="text-xs text-on-surface-variant leading-relaxed">
-              Signal upgraded: {u.previous_severity} → {u.new_severity} — {u.reason}
+              {t('signalUpgraded', { previous: u.previous_severity, next: u.new_severity, reason: u.reason })}
             </p>
           ))}
         </div>
@@ -117,7 +122,7 @@ export default function SignalsFeed({ teamSlug, maxVisible = 10 }: SignalsFeedPr
 
       {lastUpdatedAt && (
         <p className="mt-3 font-label text-[10px] uppercase tracking-widest text-on-surface-variant/50 text-right">
-          Updated {lastUpdatedAt.toLocaleTimeString()}
+          {t('updatedAt', { time: lastUpdatedAt.toLocaleTimeString() })}
         </p>
       )}
     </GlassCard>

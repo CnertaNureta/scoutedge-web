@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server'
 import type { Player, Team } from '@/lib/types'
 import { getTeamColors } from '@/lib/team-colors'
 import { getPositionColor } from '@/components/ui/PositionBadge'
@@ -18,7 +19,10 @@ interface PlayerArticleProps {
   autoLinkEntities?: ReadonlyArray<LinkEntity>
 }
 
-export default function PlayerArticle({ player, team, autoLinkEntities }: PlayerArticleProps) {
+export default async function PlayerArticle({ player, team, autoLinkEntities }: PlayerArticleProps) {
+  const t = await getTranslations('playerPlayerArticle')
+  const tPage = await getTranslations('playerPage')
+  const tIntel = await getTranslations('intelligenceReport')
   const colors = getTeamColors(team.slug)
   const posColor = getPositionColor(player.position)
   // Rewrite the bundled seoArticle: swap templated phrases with position-aware
@@ -35,9 +39,9 @@ export default function PlayerArticle({ player, team, autoLinkEntities }: Player
           style={{ backgroundColor: posColor }}
         />
         <div>
-          <SectionHeader className="!mb-0">Scouting Report</SectionHeader>
+          <SectionHeader className="!mb-0">{tPage('scoutingReport')}</SectionHeader>
           <p className="font-label text-xs text-on-surface-variant uppercase tracking-widest mt-1">
-            AI-Powered Player Analysis
+            {t('aiPoweredPlayerAnalysis')}
           </p>
         </div>
       </div>
@@ -57,7 +61,7 @@ export default function PlayerArticle({ player, team, autoLinkEntities }: Player
         />
 
         {/* Sidebar — player quick reference */}
-        <aside className="space-y-6" aria-label="Player quick reference">
+        <aside className="space-y-6" aria-label={t('ariaPlayerQuickReference')}>
           <div
             className="rounded-2xl p-6 border"
             style={{
@@ -69,36 +73,36 @@ export default function PlayerArticle({ player, team, autoLinkEntities }: Player
               className="font-label text-xs font-bold uppercase tracking-[0.15em] mb-4"
               style={{ color: colors.glow }}
             >
-              Player Profile
+              {t('playerProfile')}
             </h4>
             <dl className="space-y-3">
               <div className="flex justify-between items-baseline">
-                <dt className="font-label text-xs text-on-surface-variant uppercase tracking-widest">Position</dt>
+                <dt className="font-label text-xs text-on-surface-variant uppercase tracking-widest">{t('position')}</dt>
                 <dd className="font-headline text-lg" style={{ color: posColor }}>{player.position}</dd>
               </div>
               <div className="h-px bg-white/[0.06]" />
               <div className="flex justify-between items-baseline">
-                <dt className="font-label text-xs text-on-surface-variant uppercase tracking-widest">Club</dt>
+                <dt className="font-label text-xs text-on-surface-variant uppercase tracking-widest">{t('club')}</dt>
                 <dd className="font-body text-sm text-on-surface">{player.club}</dd>
               </div>
               <div className="h-px bg-white/[0.06]" />
               <div className="flex justify-between items-baseline">
-                <dt className="font-label text-xs text-on-surface-variant uppercase tracking-widest">Age</dt>
+                <dt className="font-label text-xs text-on-surface-variant uppercase tracking-widest">{t('age')}</dt>
                 <dd className="font-headline text-lg">{player.age}</dd>
               </div>
               <div className="h-px bg-white/[0.06]" />
               <div className="flex justify-between items-baseline">
-                <dt className="font-label text-xs text-on-surface-variant uppercase tracking-widest">Rating</dt>
-                <dd className="font-headline text-lg" style={{ color: colors.glow }}>{player.rating}/10</dd>
+                <dt className="font-label text-xs text-on-surface-variant uppercase tracking-widest">{tPage('rating')}</dt>
+                <dd className="font-headline text-lg" style={{ color: colors.glow }}>{t('ratingOutOfTen', { rating: player.rating })}</dd>
               </div>
               <div className="h-px bg-white/[0.06]" />
               <div className="flex justify-between items-baseline">
-                <dt className="font-label text-xs text-on-surface-variant uppercase tracking-widest">Caps</dt>
+                <dt className="font-label text-xs text-on-surface-variant uppercase tracking-widest">{tPage('caps')}</dt>
                 <dd className="font-headline text-lg">{player.caps}</dd>
               </div>
               <div className="h-px bg-white/[0.06]" />
               <div className="flex justify-between items-baseline">
-                <dt className="font-label text-xs text-on-surface-variant uppercase tracking-widest">Goals</dt>
+                <dt className="font-label text-xs text-on-surface-variant uppercase tracking-widest">{tPage('goals')}</dt>
                 <dd className="font-headline text-lg">{player.goals}</dd>
               </div>
             </dl>
@@ -125,14 +129,18 @@ export default function PlayerArticle({ player, team, autoLinkEntities }: Player
               {team.flag} {team.name}
             </h4>
             <p className="font-body text-sm text-on-surface-variant leading-relaxed">
-              Group {team.group} &middot; #{team.fifaRanking} FIFA &middot; Chemistry {team.chemistry}
+              {t('teamContext', {
+                group: team.group,
+                fifaRanking: team.fifaRanking,
+                chemistry: team.chemistry,
+              })}
             </p>
           </div>
 
           {/* Source attribution */}
           <div className="text-center py-4">
             <p className="font-label text-[10px] text-on-surface-variant/40 uppercase tracking-[0.2em]">
-              AI analysis based on 50,000+ data points
+              {tIntel('aiSourceAttribution')}
             </p>
           </div>
         </aside>

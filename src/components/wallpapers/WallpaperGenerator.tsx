@@ -2,7 +2,7 @@
 
 import { useRef, useEffect, useState, useCallback } from "react";
 import Link from "next/link";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { TEAMS, GROUPS, getTeamsByGroup } from "@/data/wallpaper-teams";
 import type { WallpaperTeam, GroupLetter } from "@/data/wallpaper-teams";
 
@@ -18,18 +18,13 @@ interface WallpaperConfig {
   showBranding: boolean;
 }
 
-const DEVICE_SIZES: Record<DeviceSize, { width: number; height: number; label: string; aspect: string }> = {
-  phone:   { width: 1080, height: 1920, label: "Phone",   aspect: "aspect-[9/16]" },
-  tablet:  { width: 1668, height: 2224, label: "Tablet",  aspect: "aspect-[3/4]" },
-  desktop: { width: 1920, height: 1080, label: "Desktop", aspect: "aspect-video" },
+const DEVICE_SIZES: Record<DeviceSize, { width: number; height: number; aspect: string }> = {
+  phone:   { width: 1080, height: 1920, aspect: "aspect-[9/16]" },
+  tablet:  { width: 1668, height: 2224, aspect: "aspect-[3/4]" },
+  desktop: { width: 1920, height: 1080, aspect: "aspect-video" },
 };
 
-const TEMPLATES: Record<WallpaperTemplate, { label: string; description: string }> = {
-  classic:  { label: "Classic",  description: "Flag + team colors" },
-  gradient: { label: "Gradient", description: "Bold color sweep" },
-  minimal:  { label: "Minimal",  description: "Clean white canvas" },
-  bold:     { label: "Bold",     description: "Dark dramatic look" },
-};
+const TEMPLATE_KEYS: WallpaperTemplate[] = ["classic", "gradient", "minimal", "bold"];
 
 function hexToRgb(hex: string): [number, number, number] {
   const r = parseInt(hex.slice(1, 3), 16);
@@ -176,6 +171,7 @@ function drawWallpaper(
 }
 
 export default function WallpaperGenerator() {
+  const t = useTranslations("wallpapersWallpaperGenerator");
   const locale = useLocale();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [config, setConfig] = useState<WallpaperConfig>({
@@ -227,7 +223,7 @@ export default function WallpaperGenerator() {
         <div className="space-y-6 order-2 lg:order-1">
           <section>
             <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[#64748b]">
-              1. Choose Team
+              {t("step1ChooseTeam")}
             </h2>
             <div className="mb-3 flex flex-wrap gap-1">
               {GROUPS.map((g) => (
@@ -264,7 +260,7 @@ export default function WallpaperGenerator() {
 
           <section>
             <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[#64748b]">
-              2. Device Size
+              {t("step2DeviceSize")}
             </h2>
             <div className="flex gap-2">
               {(Object.entries(DEVICE_SIZES) as [DeviceSize, (typeof DEVICE_SIZES)[DeviceSize]][]).map(([key, val]) => (
@@ -277,7 +273,7 @@ export default function WallpaperGenerator() {
                       : "border-[#1e293b] bg-[#111827] hover:border-[#e94560]/50 text-[#94a3b8]"
                   }`}
                 >
-                  {val.label}
+                  {t(`device.${key}.label`)}
                   <br />
                   <span className="text-xs opacity-70">{val.width}×{val.height}</span>
                 </button>
@@ -287,10 +283,10 @@ export default function WallpaperGenerator() {
 
           <section>
             <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[#64748b]">
-              3. Template Style
+              {t("step3TemplateStyle")}
             </h2>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {(Object.entries(TEMPLATES) as [WallpaperTemplate, (typeof TEMPLATES)[WallpaperTemplate]][]).map(([key, val]) => (
+              {TEMPLATE_KEYS.map((key) => (
                 <button
                   key={key}
                   onClick={() => patch({ template: key })}
@@ -300,8 +296,8 @@ export default function WallpaperGenerator() {
                       : "border-[#1e293b] bg-[#111827] hover:border-[#e94560]/50"
                   }`}
                 >
-                  <div className="font-semibold text-[#f1f5f9]">{val.label}</div>
-                  <div className="text-xs text-[#64748b]">{val.description}</div>
+                  <div className="font-semibold text-[#f1f5f9]">{t(`template.${key}.label`)}</div>
+                  <div className="text-xs text-[#64748b]">{t(`template.${key}.description`)}</div>
                 </button>
               ))}
             </div>
@@ -309,16 +305,16 @@ export default function WallpaperGenerator() {
 
           <section>
             <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[#64748b]">
-              4. Customize (Optional)
+              {t("step4Customize")}
             </h2>
             <div className="space-y-3">
               <div>
                 <label className="mb-1 block text-xs font-medium text-[#94a3b8]">
-                  Player Name
+                  {t("playerNameLabel")}
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. Mbappé, Messi, Vinicius Jr."
+                  placeholder={t("playerNamePlaceholder")}
                   value={config.playerName}
                   onChange={(e) => patch({ playerName: e.target.value })}
                   maxLength={32}
@@ -327,7 +323,7 @@ export default function WallpaperGenerator() {
               </div>
               <div>
                 <label className="mb-1 block text-xs font-medium text-[#94a3b8]">
-                  Match Date
+                  {t("matchDateLabel")}
                 </label>
                 <input
                   type="date"
@@ -345,7 +341,7 @@ export default function WallpaperGenerator() {
                   onChange={(e) => patch({ showBranding: e.target.checked })}
                   className="rounded border-[#1e293b] accent-[#e94560]"
                 />
-                Show KickOracle watermark
+                {t("showWatermark")}
               </label>
             </div>
           </section>
@@ -355,7 +351,7 @@ export default function WallpaperGenerator() {
             disabled={downloading}
             className="w-full rounded-md bg-[#e94560] py-3 text-base font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
           >
-            {downloading ? "Generating…" : "⬇ Download PNG"}
+            {downloading ? t("generating") : t("downloadPng")}
           </button>
 
           {config.team && (
@@ -364,10 +360,10 @@ export default function WallpaperGenerator() {
               className="block rounded-[0.75rem] border border-[#0f3460]/40 bg-gradient-to-r from-[#1a1a2e] to-[#16213e] p-5 text-white"
             >
               <p className="font-semibold">
-                {config.team.flag} {config.team.name} — AI Analysis
+                {t("teamAnalysisTitle", { flag: config.team.flag, name: config.team.name })}
               </p>
               <p className="mt-1 text-sm text-[#94a3b8]">
-                Squad chemistry, player fitness, and win probability →
+                {t("teamAnalysisSubtitle")}
               </p>
             </Link>
           )}
@@ -376,7 +372,7 @@ export default function WallpaperGenerator() {
         {/* Preview */}
         <div className="order-1 lg:order-2">
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-[#64748b]">
-            Preview
+            {t("preview")}
           </h2>
           <div className={`overflow-hidden rounded-[0.75rem] border border-[#1e293b] ${aspect} w-full bg-[#111827]`}>
             <canvas ref={canvasRef} className="h-full w-full object-contain" />

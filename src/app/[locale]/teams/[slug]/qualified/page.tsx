@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Link } from '@/i18n/navigation'
 import { notFound } from 'next/navigation'
+import { getTranslations } from 'next-intl/server'
 import { getPlayersByTeam, getTeamBySlug } from '@/lib/data-service'
 import { buildOGMeta, breadcrumbJsonLd } from '@/lib/og-utils'
 import { buildAlternates } from '@/lib/seo/build-alternates'
@@ -15,20 +16,28 @@ interface Props {
   params: Promise<{ locale: string; slug: string }>
 }
 
+type Translator = Awaited<ReturnType<typeof getTranslations>>
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params
   const team = getTeamBySlug(slug)
   if (!team) return {}
 
-  const qualLabel = team.isPlayoff ? 'Playoff Entry' : 'Qualified'
-  const title = `Is ${team.name} Qualified for the 2026 World Cup? ${qualLabel} | KickOracle`
-  const description = `${team.name} 2026 World Cup qualification status: ${qualLabel}. Group ${team.group}, FIFA rank #${team.fifaRanking}. Full squad status, key players, and availability tracker.`
+  const t = await getTranslations({ locale, namespace: 'teamsQualifiedPage' })
+  const qualLabel = team.isPlayoff ? t('detailStatusPlayoffEntry') : t('statusQualified')
+  const title = t('detailMetaTitle', { team: team.name, status: qualLabel })
+  const description = t('detailMetaDescription', {
+    team: team.name,
+    status: qualLabel,
+    group: team.group,
+    rank: team.fifaRanking,
+  })
   const alternates = buildAlternates(locale, `/teams/${slug}/qualified`)
 
   return {
     title,
     description,
-    keywords: `is ${team.name} qualified world cup 2026, ${team.name} 2026 world cup qualified, ${team.name} world cup squad, ${team.name} group ${team.group}`,
+    keywords: t('detailMetaKeywords', { team: team.name, group: team.group }),
     alternates,
     ...buildOGMeta({ title, description, url: alternates.canonical, locale }),
   }
@@ -42,10 +51,37 @@ const STATUS_PRIORITY: Record<PlayerStatus, number> = {
   confirmed: 4,
 }
 
+function buildFaq(
+  t: Translator,
+  teamName: string,
+  group: string,
+  isPlayoff: boolean | undefined,
+  keyPlayerNames: string,
+) {
+  return [
+    {
+      q: t('faqQualifiedQuestion', { team: teamName }),
+      a: isPlayoff
+        ? t('faqQualifiedAnswerPlayoff', { team: teamName, group })
+        : t('faqQualifiedAnswerConfirmed', { team: teamName, group }),
+    },
+    {
+      q: t('faqGroupQuestion', { team: teamName }),
+      a: t('faqGroupAnswer', { team: teamName, group }),
+    },
+    {
+      q: t('faqKeyPlayersQuestion', { team: teamName }),
+      a: t('faqKeyPlayersAnswer', { names: keyPlayerNames }),
+    },
+  ]
+}
+
 export default async function TeamQualifiedPage({ params }: Props) {
   const { slug } = await params
   const team = getTeamBySlug(slug)
   if (!team) notFound()
+
+  const t = await getTranslations('teamsQualifiedPage')
 
   const allPlayers = getPlayersByTeam(slug)
   const resolved = allPlayers
@@ -64,35 +100,22 @@ export default async function TeamQualifiedPage({ params }: Props) {
   )
 
   const url = `https://kickoracle.com/teams/${slug}/qualified`
-  const qualLabel = team.isPlayoff ? 'Playoff Entry' : 'Qualified'
+  const qualLabel = team.isPlayoff ? t('detailStatusPlayoffEntry') : t('statusQualified')
   const qualTone = team.isPlayoff ? 'ring-amber-500/40 bg-amber-500/10' : 'ring-green-500/40 bg-green-500/10'
 
   const breadcrumbs = breadcrumbJsonLd([
-    { name: 'Home', url: 'https://kickoracle.com' },
-    { name: 'Teams', url: 'https://kickoracle.com/teams' },
+    { name: t('breadcrumbHome'), url: 'https://kickoracle.com' },
+    { name: t('breadcrumbTeams'), url: 'https://kickoracle.com/teams' },
     { name: team.name, url: `https://kickoracle.com/teams/${slug}` },
-    { name: 'Qualification Tracker', url },
+    { name: t('breadcrumbTracker'), url },
   ])
 
-  const faq = [
-    {
-      q: `Is ${team.name} qualified for the 2026 World Cup?`,
-      a: team.isPlayoff
-        ? `${team.name} booked their 2026 World Cup place via the inter-confederation or UEFA playoff pathway and will compete in Group ${team.group}.`
-        : `Yes, ${team.name} is confirmed for the 2026 World Cup and has been drawn into Group ${team.group}.`,
-    },
-    {
-      q: `Which group is ${team.name} in at the 2026 World Cup?`,
-      a: `${team.name} is in Group ${team.group} of the 2026 FIFA World Cup.`,
-    },
-    {
-      q: `Who are ${team.name}'s key players to watch?`,
-      a: `Editorial-tracked names include ${keyPlayers
-        .slice(0, 3)
-        .map((k) => k.player.name)
-        .join(', ')}. Our scouting feed updates status for every player in the squad.`,
-    },
-  ]
+  const keyPlayerNames = keyPlayers
+    .slice(0, 3)
+    .map((k) => k.player.name)
+    .join(', ')
+
+  const faq = buildFaq(t, team.name, team.group, team.isPlayoff, keyPlayerNames)
 
   const faqJsonLd = {
     '@context': 'https://schema.org',
@@ -119,16 +142,16 @@ export default async function TeamQualifiedPage({ params }: Props) {
         <div className="absolute inset-0 mesh-gradient" />
         <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full bg-primary/8 blur-[180px]" />
         <div className="relative z-10 max-w-[1200px] mx-auto text-center">
-          <Badge variant="outline" size="md">Qualification Tracker</Badge>
+          <Badge variant="outline" size="md">{t('breadcrumbTracker')}</Badge>
           <h1 className="font-headline text-4xl md:text-7xl tracking-wide uppercase mt-4 mb-4">
-            Is {team.name}<br />Qualified for 2026?
+            {t.rich('detailHeroHeading', { team: team.name, br: () => <br /> })}
           </h1>
           <div className={`inline-flex items-center gap-3 px-6 py-3 rounded-full ring-1 ${qualTone} mt-4`}>
-            <span className="text-2xl" aria-hidden>{team.isPlayoff ? '\ud83d\udd04' : '\u2705'}</span>
+            <span className="text-2xl" aria-hidden>{team.isPlayoff ? '🔄' : '✅'}</span>
             <span className="font-headline text-xl uppercase tracking-wide">{qualLabel}</span>
           </div>
           <p className="text-on-surface-variant text-base mt-4">
-            {team.flag} {team.name} &middot; Group {team.group} &middot; FIFA Rank #{team.fifaRanking}
+            {t('heroMeta', { flag: team.flag, team: team.name, group: team.group, rank: team.fifaRanking })}
           </p>
         </div>
       </section>
@@ -149,7 +172,7 @@ export default async function TeamQualifiedPage({ params }: Props) {
       </section>
 
       <section className="max-w-[1100px] mx-auto px-6 pb-12">
-        <SectionHeader className="mb-6">Key Players &mdash; Availability</SectionHeader>
+        <SectionHeader className="mb-6">{t('keyPlayersHeading')}</SectionHeader>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {keyPlayers.map(({ player, status, reason, updated, source }) => {
             const cfg = STATUS_CONFIG[status]
@@ -164,14 +187,17 @@ export default async function TeamQualifiedPage({ params }: Props) {
                       {player.name}
                     </Link>
                     <p className="text-on-surface-variant text-sm mt-1">
-                      {player.position} &middot; {player.club} &middot; Age {player.age}
+                      {t('playerMeta', { position: player.position, club: player.club, age: player.age })}
                     </p>
                   </div>
                   <Badge variant={cfg.badge}>{cfg.emoji} {cfg.label}</Badge>
                 </div>
                 <p className="text-on-surface-variant text-sm leading-relaxed">{reason}</p>
                 <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-3">
-                  {source === 'editorial' ? 'Editorial update' : 'Derived from scouting feed'} &middot; {updated}
+                  {t('sourceMeta', {
+                    source: source === 'editorial' ? t('sourceEditorial') : t('sourceDerived'),
+                    updated,
+                  })}
                 </p>
               </GlassCard>
             )
@@ -180,16 +206,16 @@ export default async function TeamQualifiedPage({ params }: Props) {
       </section>
 
       <section className="max-w-[1100px] mx-auto px-6 pb-12">
-        <SectionHeader className="mb-6">Full Squad Tracker</SectionHeader>
+        <SectionHeader className="mb-6">{t('fullSquadHeading')}</SectionHeader>
         <GlassCard className="p-0 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead className="bg-surface-container-high">
                 <tr>
-                  <th className="px-4 py-3 font-label text-xs uppercase tracking-widest text-on-surface-variant">Player</th>
-                  <th className="px-4 py-3 font-label text-xs uppercase tracking-widest text-on-surface-variant hidden sm:table-cell">Position</th>
-                  <th className="px-4 py-3 font-label text-xs uppercase tracking-widest text-on-surface-variant hidden md:table-cell">Club</th>
-                  <th className="px-4 py-3 font-label text-xs uppercase tracking-widest text-on-surface-variant text-right">Status</th>
+                  <th className="px-4 py-3 font-label text-xs uppercase tracking-widest text-on-surface-variant">{t('tablePlayer')}</th>
+                  <th className="px-4 py-3 font-label text-xs uppercase tracking-widest text-on-surface-variant hidden sm:table-cell">{t('tablePosition')}</th>
+                  <th className="px-4 py-3 font-label text-xs uppercase tracking-widest text-on-surface-variant hidden md:table-cell">{t('tableClub')}</th>
+                  <th className="px-4 py-3 font-label text-xs uppercase tracking-widest text-on-surface-variant text-right">{t('tableStatus')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -222,19 +248,19 @@ export default async function TeamQualifiedPage({ params }: Props) {
             href={`/teams/${slug}`}
             className="bg-primary text-on-primary px-6 py-3 rounded-2xl font-label font-bold uppercase tracking-widest hover:scale-105 transition-transform"
           >
-            {team.flag} Full {team.name} Profile
+            {t('fullProfileLink', { flag: team.flag, team: team.name })}
           </Link>
           <Link
             href={`/groups/${team.group}`}
             className="border border-white/20 text-on-surface px-6 py-3 rounded-2xl font-label font-semibold uppercase tracking-widest hover:bg-white/[0.06] transition-colors"
           >
-            Group {team.group}
+            {t('groupLink', { group: team.group })}
           </Link>
           <Link
             href="/power-rankings"
             className="border border-white/20 text-on-surface px-6 py-3 rounded-2xl font-label font-semibold uppercase tracking-widest hover:bg-white/[0.06] transition-colors"
           >
-            Power Rankings
+            {t('powerRankingsLink')}
           </Link>
         </div>
       </section>

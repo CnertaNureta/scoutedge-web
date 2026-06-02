@@ -1,11 +1,13 @@
 'use client'
 
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 import { useAuth } from '@/contexts/AuthContext'
 import GlassCard from '@/components/ui/GlassCard'
 import { BracketFork } from '@/components/predict/BracketFork'
 
 export default function BracketForkPanel() {
+  const t = useTranslations('bracketBracketForkPanel')
   const { user, loading } = useAuth()
 
   if (loading) {
@@ -23,20 +25,20 @@ export default function BracketForkPanel() {
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl">
             <p className="font-label text-xs font-bold uppercase tracking-widest text-primary mb-2">
-              Bracket Fork
+              {t('eyebrow')}
             </p>
             <h2 className="font-headline text-2xl md:text-3xl uppercase tracking-wide text-on-surface mb-3">
-              Build and share your knockout path
+              {t('heading')}
             </h2>
             <p className="text-sm md:text-base text-on-surface-variant leading-relaxed">
-              Sign in to fork the model bracket, override winners round by round, and save a shareable path to the final.
+              {t('description')}
             </p>
           </div>
           <Link
             href="/auth/login"
             className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-primary px-7 py-3 font-label text-sm font-bold uppercase tracking-widest text-on-primary transition-opacity hover:opacity-90"
           >
-            Sign in to fork
+            {t('signInToFork')}
           </Link>
         </div>
       </GlassCard>

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useMemo } from 'react'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { MATCH_FIXTURES } from '@/data/match-fixtures'
 import { getAllGroups, getTeamBySlug, getTeamsByGroup } from '@/lib/data-service'
@@ -51,6 +51,7 @@ function formatInTz(utc: string, tz: string, locale: string): { date: string; ti
 }
 
 function MatchCard({ fixture, tz, locale }: { fixture: MatchFixture; tz: string; locale: string }) {
+  const t = useTranslations('scheduleConverterConverterClient')
   const home = getTeamBySlug(fixture.homeTeamSlug)
   const away = getTeamBySlug(fixture.awayTeamSlug)
   if (!home || !away) return null
@@ -65,14 +66,14 @@ function MatchCard({ fixture, tz, locale }: { fixture: MatchFixture; tz: string;
           <span className="text-outline-variant">·</span>
           <span className="font-label text-xs text-on-surface-variant font-bold">{time} {tzAbbr}</span>
         </div>
-        <Badge variant="outline" size="sm">Group {fixture.group}</Badge>
+        <Badge variant="outline" size="sm">{t('groupBadge', { group: fixture.group })}</Badge>
       </div>
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 mb-3">
         <Link href={`/teams/${home.slug}`} className="flex items-center gap-2 group min-w-0">
           <span className="text-2xl shrink-0">{home.flag}</span>
           <span className="font-headline text-sm uppercase tracking-tight group-hover:text-primary transition-colors truncate">{home.name}</span>
         </Link>
-        <span className="font-headline text-sm font-black text-on-surface-variant">VS</span>
+        <span className="font-headline text-sm font-black text-on-surface-variant">{t('versus')}</span>
         <Link href={`/teams/${away.slug}`} className="flex items-center gap-2 group min-w-0 flex-row-reverse">
           <span className="text-2xl shrink-0">{away.flag}</span>
           <span className="font-headline text-sm uppercase tracking-tight group-hover:text-primary transition-colors truncate text-right">{away.name}</span>
@@ -93,6 +94,7 @@ function MatchCard({ fixture, tz, locale }: { fixture: MatchFixture; tz: string;
 }
 
 export default function ConverterClient() {
+  const t = useTranslations('scheduleConverterConverterClient')
   const locale = useLocale()
   const [tz, setTz] = useState('America/New_York')
   const [filterGroup, setFilterGroup] = useState<string | null>(null)
@@ -131,14 +133,13 @@ export default function ConverterClient() {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl" />
         </div>
         <div className="max-w-[1440px] mx-auto text-center relative">
-          <Badge variant="primary" size="md">Time Zone Converter</Badge>
+          <Badge variant="primary" size="md">{t('heroBadge')}</Badge>
           <h1 className="font-headline text-5xl md:text-7xl tracking-wide uppercase mt-4 mb-6">
-            Match Schedule<br />
-            <span className="gradient-text">Your Time</span>
+            {t('heroTitleLine1')}<br />
+            <span className="gradient-text">{t('heroTitleLine2')}</span>
           </h1>
           <p className="text-on-surface-variant text-lg max-w-2xl mx-auto">
-            All 72 group-stage matches converted to your local time zone.
-            Never miss a kick-off.
+            {t('heroDescription')}
           </p>
         </div>
       </section>
@@ -150,14 +151,14 @@ export default function ConverterClient() {
             {/* Timezone selector */}
             <div className="flex-1">
               <label className="font-label text-xs text-on-surface-variant uppercase tracking-widest font-semibold mb-2 block">
-                Your Time Zone
+                {t('timeZoneLabel')}
               </label>
               <select
                 value={tz}
                 onChange={(e) => setTz(e.target.value)}
                 className="w-full bg-surface-container border border-outline-variant/20 text-on-surface rounded-xl px-4 py-3 font-body text-sm focus:outline-none focus:border-primary/50"
               >
-                {isCustomTz && <option value={tz}>{tz} (detected)</option>}
+                {isCustomTz && <option value={tz}>{t('detectedTimeZone', { tz })}</option>}
                 {COMMON_TIMEZONES.map((t) => (
                   <option key={t.value} value={t.value}>{t.label}</option>
                 ))}
@@ -173,7 +174,7 @@ export default function ConverterClient() {
                     : 'bg-surface-container hover:bg-surface-container-high text-on-surface-variant border border-outline-variant/10'
                 }`}
               >
-                All
+                {t('filterAll')}
               </button>
               {groups.map((g) => (
                 <button
@@ -200,7 +201,7 @@ export default function ConverterClient() {
             <div className="flex items-center gap-3 mb-4">
               <div className="w-1 h-6 rounded-full bg-primary shrink-0" />
               <h2 className="font-headline text-xl uppercase tracking-wide">{date}</h2>
-              <span className="font-label text-xs text-on-surface-variant">{fixtures.length} match{fixtures.length > 1 ? 'es' : ''}</span>
+              <span className="font-label text-xs text-on-surface-variant">{fixtures.length > 1 ? t('matchCountPlural', { count: fixtures.length }) : t('matchCount', { count: fixtures.length })}</span>
               <div className="flex-1 h-px bg-gradient-to-r from-white/10 to-transparent" />
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

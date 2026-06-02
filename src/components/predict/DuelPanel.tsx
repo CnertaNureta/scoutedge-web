@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import {
   BridgeError,
   getDuelScorecard,
@@ -26,6 +27,7 @@ type State =
 const SKELETON_HEIGHT = 96
 
 export default function DuelPanel({ userId, lazy = true }: DuelPanelProps) {
+  const t = useTranslations('predictDuelPanel')
   const [state, setState] = useState<State>(lazy ? { kind: 'idle' } : { kind: 'loading' })
   const rootRef = useRef<HTMLDivElement | null>(null)
   const fetchStartedRef = useRef(false)
@@ -96,7 +98,7 @@ export default function DuelPanel({ userId, lazy = true }: DuelPanelProps) {
       {state.kind === 'loading' && (
         <div
           role="status"
-          aria-label="Loading your duel record"
+          aria-label={t('loadingAriaLabel')}
           className="rounded-2xl border border-white/[0.06] bg-white/[0.02] animate-pulse"
           style={{ height: SKELETON_HEIGHT }}
         />
@@ -111,6 +113,7 @@ interface DuelScorecardSummaryProps {
 }
 
 function DuelScorecardSummary({ scorecard }: DuelScorecardSummaryProps) {
+  const t = useTranslations('predictDuelPanel')
   const winRate =
     scorecard.total_duels > 0
       ? Math.round((scorecard.wins / scorecard.total_duels) * 100)
@@ -119,37 +122,37 @@ function DuelScorecardSummary({ scorecard }: DuelScorecardSummaryProps) {
   return (
     <section
       data-testid="duel-scorecard-summary"
-      aria-label="Your duel record vs the AI"
+      aria-label={t('summaryAriaLabel')}
       className="glass-panel rounded-2xl border border-white/[0.08] shadow-2xl p-6"
     >
       <div className="flex items-center justify-between mb-4">
         <div>
           <p className="text-xs uppercase tracking-widest text-on-surface-variant">
-            Your Duel Record
+            {t('yourDuelRecord')}
           </p>
           <h2 className="font-display text-2xl text-primary mt-1">🤖 vs 👤</h2>
         </div>
         <div className="text-right">
-          <p className="text-xs uppercase tracking-widest text-on-surface-variant">Score</p>
+          <p className="text-xs uppercase tracking-widest text-on-surface-variant">{t('score')}</p>
           <p className="font-display text-3xl text-primary">{scorecard.score}</p>
         </div>
       </div>
 
       <dl className="grid grid-cols-4 gap-3 text-center">
         <div>
-          <dt className="text-xs text-on-surface-variant uppercase tracking-wider">Duels</dt>
+          <dt className="text-xs text-on-surface-variant uppercase tracking-wider">{t('duels')}</dt>
           <dd className="text-on-surface font-bold text-lg mt-1">{scorecard.total_duels}</dd>
         </div>
         <div>
-          <dt className="text-xs text-on-surface-variant uppercase tracking-wider">Wins</dt>
+          <dt className="text-xs text-on-surface-variant uppercase tracking-wider">{t('wins')}</dt>
           <dd className="text-emerald-400 font-bold text-lg mt-1">{scorecard.wins}</dd>
         </div>
         <div>
-          <dt className="text-xs text-on-surface-variant uppercase tracking-wider">Losses</dt>
+          <dt className="text-xs text-on-surface-variant uppercase tracking-wider">{t('losses')}</dt>
           <dd className="text-rose-400 font-bold text-lg mt-1">{scorecard.losses}</dd>
         </div>
         <div>
-          <dt className="text-xs text-on-surface-variant uppercase tracking-wider">Win %</dt>
+          <dt className="text-xs text-on-surface-variant uppercase tracking-wider">{t('winPct')}</dt>
           <dd className="text-on-surface font-bold text-lg mt-1">{winRate}%</dd>
         </div>
       </dl>
