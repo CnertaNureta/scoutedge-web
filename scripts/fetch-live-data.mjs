@@ -34,6 +34,19 @@ function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms))
 }
 
+// TheSportsDB sometimes returns stale venue names for 2026 host stadiums.
+// Normalize known cases to their current names (Houston's stadium was renamed
+// from "Reliant Stadium" to "NRG Stadium" in 2014). Keeps live-cache venues
+// consistent with the canonical list in src/data/match-fixtures.ts.
+const VENUE_NAME_FIXES = {
+  'Reliant Stadium': 'NRG Stadium',
+}
+
+function normalizeVenue(name) {
+  if (!name) return name
+  return VENUE_NAME_FIXES[name.trim()] ?? name
+}
+
 async function main() {
   console.log('[live-data] Fetching real World Cup data from TheSportsDB...\n')
   const cache = {
@@ -57,7 +70,7 @@ async function main() {
     awayTeam: e.strAwayTeam,
     date: e.dateEvent,
     time: e.strTime,
-    venue: e.strVenue,
+    venue: normalizeVenue(e.strVenue),
     round: e.intRound,
     homeScore: e.intHomeScore,
     awayScore: e.intAwayScore,
@@ -77,7 +90,7 @@ async function main() {
     homeTeam: e.strHomeTeam,
     awayTeam: e.strAwayTeam,
     date: e.dateEvent,
-    venue: e.strVenue,
+    venue: normalizeVenue(e.strVenue),
     round: e.intRound,
     homeScore: e.intHomeScore,
     awayScore: e.intAwayScore,
