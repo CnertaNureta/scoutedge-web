@@ -1,4 +1,5 @@
 import { Link } from '@/i18n/navigation'
+import { getTranslations } from 'next-intl/server'
 import { BRAND, SURFACE } from '@/lib/brand-tokens'
 
 interface KickOracleLogoProps {
@@ -68,10 +69,12 @@ function StackedWordmark() {
   )
 }
 
-export default function KickOracleLogo({
+export default async function KickOracleLogo({
   href = '/',
   variant = 'horizontal',
 }: KickOracleLogoProps) {
+  const t = await getTranslations('uiScoutEdgeLogo')
+
   if (variant === 'stacked') {
     const content = (
       <div className="flex flex-col items-center gap-1.5 opacity-60 hover:opacity-100 transition-opacity">
@@ -82,7 +85,7 @@ export default function KickOracleLogo({
 
     if (href) {
       return (
-        <Link href={href} className="group" aria-label="KickOracle home">
+        <Link href={href} className="group" aria-label={t('homeAriaLabel')}>
           {content}
         </Link>
       )
@@ -99,7 +102,7 @@ export default function KickOracleLogo({
 
   if (href) {
     return (
-      <Link href={href} className="group" aria-label="KickOracle home">
+      <Link href={href} className="group" aria-label={t('homeAriaLabel')}>
         {content}
       </Link>
     )

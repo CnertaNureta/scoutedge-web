@@ -93,6 +93,13 @@ export const CLIENT_NAMESPACES = [
   'signalsSignalsFeed',
   'simulatorSimulatorClient',
   'wallpapersWallpaperGenerator',
+  'liveMatchLiveMatchStats',
+  'liveMatchMatchPollWidget',
+  'liveMatchMatchTimeline',
+  'monetizationUpsellBanner',
+  'playerPlayerHero',
+  'predictMatchAiPanel',
+  'pwaNotificationPreferences',
 ] as const
 
 type AnyMessages = Record<string, unknown>

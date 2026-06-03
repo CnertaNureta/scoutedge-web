@@ -147,7 +147,12 @@ export function NextMatchModule({ fixture }: NextMatchModuleProps = {}) {
               noCaption
               className="no-caption"
               src="/images/kick-oracle/next-match-bra.jpg"
-              alt={`${m.homeName} — ${m.homeName} vs ${m.awayName}, ${m.round}`}
+              alt={t('photoAlt', {
+                subject: m.homeName,
+                home: m.homeName,
+                away: m.awayName,
+                round: m.round,
+              })}
               style={{ position: 'relative' }}
             >
               <div
@@ -164,7 +169,12 @@ export function NextMatchModule({ fixture }: NextMatchModuleProps = {}) {
               noCaption
               className="no-caption"
               src="/images/kick-oracle/next-match-arg.jpg"
-              alt={`${m.awayName} — ${m.homeName} vs ${m.awayName}, ${m.round}`}
+              alt={t('photoAlt', {
+                subject: m.awayName,
+                home: m.homeName,
+                away: m.awayName,
+                round: m.round,
+              })}
               style={{ position: 'relative' }}
             >
               <div
@@ -372,10 +382,10 @@ export function NextMatchModule({ fixture }: NextMatchModuleProps = {}) {
           <div className="ko-card" style={{ padding: 18, background: 'var(--surface)' }}>
             <div className="ko-eyebrow ko-muted" style={{ marginBottom: 10 }}>{t('modelDetails')}</div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-              <Bit label="Elo Δ" v="+47" pos />
-              <Bit label="xG home" v="1.94" />
-              <Bit label="xG away" v="1.12" />
-              <Bit label="Rest days" v="6 vs 4" />
+              <Bit label={t('bitEloDelta')} v="+47" pos />
+              <Bit label={t('bitXgHome')} v="1.94" />
+              <Bit label={t('bitXgAway')} v="1.12" />
+              <Bit label={t('bitRestDays')} v="6 vs 4" />
             </div>
           </div>
         </div>

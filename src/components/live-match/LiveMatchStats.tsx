@@ -1,5 +1,7 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
+
 import GlassCard from '@/components/ui/GlassCard'
 
 export interface MatchStat {
@@ -43,16 +45,18 @@ function StatBar({ home, away, label }: MatchStat & { homeTeamName?: string; awa
 }
 
 export default function LiveMatchStats({ stats, homeTeamName, awayTeamName }: LiveMatchStatsProps) {
+  const t = useTranslations('liveMatchLiveMatchStats')
+
   if (stats.length === 0) {
     return (
       <div data-testid="live-match-stats">
         <GlassCard className="p-6 text-center">
           <span className="text-3xl mb-3 block">📊</span>
           <h3 className="font-headline text-lg uppercase tracking-wide text-on-surface mb-1">
-            Live Stats
+            {t('emptyHeading')}
           </h3>
           <p className="text-sm text-on-surface-variant">
-            Real-time match statistics will update here during play.
+            {t('emptyBody')}
           </p>
         </GlassCard>
       </div>
@@ -67,7 +71,7 @@ export default function LiveMatchStats({ stats, homeTeamName, awayTeamName }: Li
           {homeTeamName}
         </span>
         <h2 className="font-headline text-base uppercase tracking-wide text-on-surface">
-          Stats
+          {t('heading')}
         </h2>
         <span className="font-label text-xs font-bold uppercase tracking-widest text-secondary">
           {awayTeamName}

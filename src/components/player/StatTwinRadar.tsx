@@ -9,6 +9,8 @@
  * visual attention.
  */
 
+import { getTranslations } from 'next-intl/server'
+
 import type { DerivedStats } from '@/lib/player-derived-stats'
 
 const LABELS = ['PAC', 'SHO', 'PAS', 'PHY', 'DEF', 'OVR'] as const
@@ -87,13 +89,14 @@ interface StatTwinRadarProps {
   idSuffix?: string
 }
 
-export default function StatTwinRadar({
+export default async function StatTwinRadar({
   stats,
   teamGlow,
   teamPrimary,
   overlays = [],
   idSuffix = 'stat-twin',
 }: StatTwinRadarProps) {
+  const t = await getTranslations('statTwin')
   const dataPath = buildPolygonPath(stats)
   const dataPoints = STAT_KEYS.map((key, i) => {
     const r = MAX_R * (stats[key] / 99)
@@ -108,7 +111,7 @@ export default function StatTwinRadar({
       viewBox="0 0 300 300"
       className="w-full max-w-[320px] mx-auto"
       role="img"
-      aria-label="Stat radar with historical comparables overlaid"
+      aria-label={t('radarAriaLabel')}
     >
       <defs>
         <radialGradient id={fillId} cx="50%" cy="50%" r="50%">

@@ -1,5 +1,7 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
+
 import type { MatchIncidentPayload } from '@/lib/realtime-channels'
 import GlassCard from '@/components/ui/GlassCard'
 
@@ -25,15 +27,17 @@ export default function MatchTimeline({
   homeTeamName,
   awayTeamName,
 }: MatchTimelineProps) {
+  const t = useTranslations('liveMatchMatchTimeline')
+
   if (incidents.length === 0) {
     return (
       <GlassCard className="p-6 text-center">
         <span className="text-3xl mb-3 block">📋</span>
         <h3 className="font-headline text-lg uppercase tracking-wide text-on-surface mb-1">
-          Match Timeline
+          {t('emptyHeading')}
         </h3>
         <p className="text-sm text-on-surface-variant">
-          Key events will appear here as the match unfolds.
+          {t('emptyBody')}
         </p>
       </GlassCard>
     )
@@ -44,7 +48,7 @@ export default function MatchTimeline({
   return (
     <GlassCard className="p-5">
       <h2 className="font-headline text-lg uppercase tracking-wide text-on-surface mb-4">
-        Timeline
+        {t('title')}
       </h2>
 
       <div className="relative space-y-1">

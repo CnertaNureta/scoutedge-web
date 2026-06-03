@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useCallback, useEffect, useRef } from 'react'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import type { Player, Team } from '@/lib/types'
 import type { DerivedStats } from '@/lib/player-derived-stats'
@@ -24,6 +25,7 @@ interface PlayerHeroProps {
 }
 
 export default function PlayerHero({ player, team, derivedStats }: PlayerHeroProps) {
+  const t = useTranslations('playerPlayerHero')
   const colors = getTeamColors(team.slug)
   const [cheers, setCheers] = useState(
     () => hashString(player.name) * 7 + player.caps * 3
@@ -130,7 +132,7 @@ export default function PlayerHero({ player, team, derivedStats }: PlayerHeroPro
               <div className="relative z-10">
                 <Image
                   src={playerPhoto}
-                  alt={`${player.name} cutout photo`}
+                  alt={t('playerCutoutPhotoAlt', { name: player.name })}
                   width={600}
                   height={600}
                   priority
@@ -221,7 +223,7 @@ export default function PlayerHero({ player, team, derivedStats }: PlayerHeroPro
                     style={{ background: colors.glow }}
                   />
                   <span className="font-label text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest">
-                    Performance Radar
+                    {t('performanceRadar')}
                   </span>
                 </div>
                 <StatRadar
@@ -234,9 +236,9 @@ export default function PlayerHero({ player, team, derivedStats }: PlayerHeroPro
               {/* Quick stats row */}
               <div className="grid grid-cols-3 gap-3">
                 {[
-                  { label: 'Caps', value: player.caps },
-                  { label: 'Goals', value: player.goals },
-                  { label: 'Assists', value: player.assists },
+                  { label: t('caps'), value: player.caps },
+                  { label: t('goals'), value: player.goals },
+                  { label: t('assists'), value: player.assists },
                 ].map((s) => (
                   <div
                     key={s.label}
@@ -304,7 +306,7 @@ export default function PlayerHero({ player, team, derivedStats }: PlayerHeroPro
               style={hasCheered ? { color: colors.glow } : undefined}
             />
             <span style={hasCheered ? { color: colors.glow } : undefined}>
-              {hasCheered ? 'Cheered!' : 'Cheer'}
+              {hasCheered ? t('cheered') : t('cheer')}
             </span>
             <span className="font-mono text-xs opacity-60">
               {cheers.toLocaleString()}

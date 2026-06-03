@@ -73,7 +73,7 @@ export default function ArticleSubscribeBar() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="your@email.com"
+                placeholder={t('emailPlaceholder')}
                 disabled={loading}
                 className="flex-1 min-w-0 bg-white/[0.06] border border-white/10 rounded-full px-4 py-2 text-xs text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:border-primary/50 transition-colors disabled:opacity-50"
               />
@@ -88,7 +88,7 @@ export default function ArticleSubscribeBar() {
             <button
               onClick={() => setDismissed(true)}
               className="text-on-surface-variant/60 hover:text-on-surface text-lg leading-none shrink-0"
-              aria-label="Close subscribe bar"
+              aria-label={t('closeAriaLabel')}
             >
               &times;
             </button>

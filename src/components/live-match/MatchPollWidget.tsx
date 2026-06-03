@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useCallback } from 'react'
+import { useTranslations } from 'next-intl'
 
 interface PollOption {
   id: string
@@ -33,6 +34,7 @@ export default function MatchPollWidget({
   accessToken,
   onVoteUpdate,
 }: MatchPollWidgetProps) {
+  const t = useTranslations('liveMatchMatchPollWidget')
   const [votedPolls, setVotedPolls] = useState<Set<string>>(new Set())
   const [voting, setVoting] = useState<string | null>(null)
 
@@ -61,7 +63,7 @@ export default function MatchPollWidget({
   if (polls.length === 0) {
     return (
       <div data-testid="match-poll-widget" className="flex items-center justify-center py-10">
-        <p className="text-sm text-on-surface-variant/50">No active polls</p>
+        <p className="text-sm text-on-surface-variant/50">{t('emptyState')}</p>
       </div>
     )
   }
@@ -128,11 +130,11 @@ export default function MatchPollWidget({
 
             <div className="mt-2 flex items-center justify-between">
               <span className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant/40">
-                {totalVotes} vote{totalVotes !== 1 ? 's' : ''}
+                {t('voteCount', { count: totalVotes })}
               </span>
               {poll.closes_at && (
                 <span className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant/40">
-                  Closes {new Date(poll.closes_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  {t('statusClosesAt', { time: new Date(poll.closes_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) })}
                 </span>
               )}
             </div>

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useTranslations } from 'next-intl'
 import { useAuth } from '@/contexts/AuthContext'
 import { useEntitlements } from '@/hooks/useEntitlements'
 import { getUpsellTriggers, PASS_PRICES, type EntitlementType, type EntitlementWithAmount, type UpgradeQuote } from '@/lib/entitlements'
@@ -8,6 +9,7 @@ import { getSupabase } from '@/lib/supabase'
 import { Link } from '@/i18n/navigation'
 
 export default function UpsellBanner() {
+  const t = useTranslations('monetizationUpsellBanner')
   const { user, session } = useAuth()
   const { entitlements, tier } = useEntitlements()
   const [fullEntitlements, setFullEntitlements] = useState<EntitlementWithAmount[]>([])
@@ -81,7 +83,10 @@ export default function UpsellBanner() {
 
             {quote && quote.creditCents > 0 && (
               <p className="text-tertiary text-xs mb-2">
-                You have ${(quote.creditCents / 100).toFixed(2)} in pass credits — pay only ${(quote.netPriceCents / 100).toFixed(2)}
+                {t('creditNote', {
+                  credit: (quote.creditCents / 100).toFixed(2),
+                  net: (quote.netPriceCents / 100).toFixed(2),
+                })}
               </p>
             )}
 
@@ -90,13 +95,15 @@ export default function UpsellBanner() {
                 onClick={handleUpgrade}
                 className="bg-tertiary text-on-tertiary font-label text-[10px] font-bold uppercase tracking-widest px-4 py-2 rounded-full hover:opacity-90 transition-opacity"
               >
-                Upgrade — ${((quote?.netPriceCents ?? pass.amount) / 100).toFixed(2)}
+                {t('upgradeCta', {
+                  price: ((quote?.netPriceCents ?? pass.amount) / 100).toFixed(2),
+                })}
               </button>
               <button
                 onClick={() => setDismissed(true)}
                 className="text-on-surface-variant/50 text-xs hover:text-on-surface transition-colors"
               >
-                Not now
+                {t('notNow')}
               </button>
             </div>
           </div>
@@ -104,7 +111,7 @@ export default function UpsellBanner() {
           <button
             onClick={() => setDismissed(true)}
             className="text-on-surface-variant/40 hover:text-on-surface text-lg leading-none shrink-0"
-            aria-label="Dismiss"
+            aria-label={t('dismiss')}
           >
             &times;
           </button>

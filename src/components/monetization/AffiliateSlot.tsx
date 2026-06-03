@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 
 export type AffiliateSlotId = 'hotel' | 'esim' | 'insurance' | 'tickets' | 'visa' | 'flights'
@@ -12,59 +13,42 @@ interface AffiliateSlotProps {
 
 interface SlotConfig {
   icon: string
-  title: string
-  pitch: string
-  cta: string
   href: string
 }
 
 const SLOT_CONFIG: Record<AffiliateSlotId, SlotConfig> = {
   hotel: {
     icon: '🏨',
-    title: 'Book Your Stay',
-    pitch: 'Hotels near World Cup venues fill up fast. Lock in rates before prices spike.',
-    cta: 'Search Hotels',
     href: '#affiliate-hotel',
   },
   esim: {
     icon: '📱',
-    title: 'Stay Connected',
-    pitch: 'One eSIM covers USA, Canada, and Mexico. Skip roaming charges.',
-    cta: 'Compare eSIM Deals',
     href: '#affiliate-esim',
   },
   insurance: {
     icon: '🛡️',
-    title: 'Travel Insurance',
-    pitch: 'Cover cancellations, medical, and lost baggage for the whole trip.',
-    cta: 'Get a Quote',
     href: '#affiliate-insurance',
   },
   tickets: {
     icon: '🎟️',
-    title: 'Match Tickets',
-    pitch: 'Verified resale and hospitality packages when FIFA ballots close.',
-    cta: 'Browse Tickets',
     href: '#affiliate-tickets',
   },
   visa: {
     icon: '🛂',
-    title: 'Visa & ESTA Service',
-    pitch: 'Expedited ESTA / eTA / visa applications handled by partner agencies.',
-    cta: 'Start Application',
     href: '#affiliate-visa',
   },
   flights: {
     icon: '✈️',
-    title: 'Find Flights',
-    pitch: 'Compare airline prices for every host-country gateway.',
-    cta: 'Search Flights',
     href: '#affiliate-flights',
   },
 }
 
-export default function AffiliateSlot({ id, placement, context, className = '', compact = false }: AffiliateSlotProps) {
+export default async function AffiliateSlot({ id, placement, context, className = '', compact = false }: AffiliateSlotProps) {
+  const t = await getTranslations('monetizationAffiliateSlot')
   const slot = SLOT_CONFIG[id]
+  const title = t(`${id}.title`)
+  const pitch = t(`${id}.pitch`)
+  const cta = t(`${id}.cta`)
 
   if (compact) {
     return (
@@ -76,7 +60,7 @@ export default function AffiliateSlot({ id, placement, context, className = '', 
         className={`inline-flex items-center gap-2 bg-primary/15 text-primary px-4 py-2 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-primary/25 transition-colors ${className}`}
       >
         <span>{slot.icon}</span>
-        <span>{slot.cta}</span>
+        <span>{cta}</span>
       </Link>
     )
   }
@@ -91,18 +75,18 @@ export default function AffiliateSlot({ id, placement, context, className = '', 
       <div className="flex items-start gap-3 mb-3">
         <span className="text-3xl">{slot.icon}</span>
         <div className="flex-1">
-          <h3 className="font-headline text-lg uppercase tracking-tight">{slot.title}</h3>
+          <h3 className="font-headline text-lg uppercase tracking-tight">{title}</h3>
           <p className="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">
-            Sponsored placement
+            {t('sponsoredPlacement')}
           </p>
         </div>
       </div>
-      <p className="text-on-surface-variant text-sm leading-relaxed mb-5">{slot.pitch}</p>
+      <p className="text-on-surface-variant text-sm leading-relaxed mb-5">{pitch}</p>
       <Link
         href={slot.href}
         className="inline-flex items-center gap-2 bg-primary/15 text-primary px-5 py-2.5 rounded-xl font-label text-xs font-semibold uppercase tracking-widest hover:bg-primary/25 transition-colors"
       >
-        {slot.cta} &rarr;
+        {cta} &rarr;
       </Link>
     </div>
   )

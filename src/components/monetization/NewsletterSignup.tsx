@@ -99,7 +99,7 @@ export default function NewsletterSignup({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder={t('placeholder')}
-            aria-label="Email address"
+            aria-label={t('emailAriaLabel')}
             className="flex-1 bg-white/[0.08] border border-white/15 rounded-full px-5 py-3 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary/60 focus:bg-white/[0.12] transition-colors backdrop-blur"
           />
           <button

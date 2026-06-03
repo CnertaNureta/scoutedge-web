@@ -226,7 +226,8 @@
     "errorEmail": "Please enter a valid email address.",
     "alreadySubscribed": "This email is already subscribed.",
     "errorGeneric": "Something went wrong. Please try again.",
-    "go": "Go"
+    "go": "Go",
+    "emailAriaLabel": "Email address"
   },
   "nav": {
     "predictions": "Predictions",
@@ -1622,7 +1623,9 @@
     "dismiss": "Dismiss",
     "errorEmail": "Please enter a valid email.",
     "alreadySubscribed": "Already subscribed!",
-    "networkError": "Network error. Please try again."
+    "networkError": "Network error. Please try again.",
+    "emailPlaceholder": "your@email.com",
+    "closeAriaLabel": "Close subscribe bar"
   },
   "share": {
     "share": "Share",
@@ -2724,7 +2727,12 @@
       "narrativeItem2Body": "Argentina's midfield averaged 23 km on Tuesday. Watch fatigue after 60'.",
       "narrativeItem2Tag": "Conditioning",
       "narrativeItem3Body": "Referee tonight has called 4.8 fouls/game in fixtures involving these two.",
-      "narrativeItem3Tag": "Officiating"
+      "narrativeItem3Tag": "Officiating",
+      "photoAlt": "{subject} — {home} vs {away}, {round}",
+      "bitEloDelta": "Elo Δ",
+      "bitXgHome": "xG home",
+      "bitXgAway": "xG away",
+      "bitRestDays": "Rest days"
     },
     "briefing": {
       "sectionLabel": "SECTION 03 · BRIEFING",
@@ -3367,7 +3375,8 @@
       "mainPlayerLabel": "{player} (current)",
       "comparableLabel": "{label} (historical)"
     },
-    "pendingState": "Comparables pending for {player}. Our historical-match desk hand-curates every twin; this player's dossier is on the next pass."
+    "pendingState": "Comparables pending for {player}. Our historical-match desk hand-curates every twin; this player's dossier is on the next pass.",
+    "radarAriaLabel": "Stat radar with historical comparables overlaid"
   },
   "careerArc": {
     "heading": "Career Arc",
@@ -4755,6 +4764,85 @@
     "switchLanguageAriaLabel": "Switch language"
   },
   "uiWorldCapIQLogo": {
+    "homeAriaLabel": "KickOracle home"
+  },
+  "liveMatchLiveMatchStats": {
+    "emptyHeading": "Live Stats",
+    "emptyBody": "Real-time match statistics will update here during play.",
+    "heading": "Stats"
+  },
+  "liveMatchMatchPollWidget": {
+    "emptyState": "No active polls",
+    "voteCount": "{count, plural, one {# vote} other {# votes}}",
+    "statusClosesAt": "Closes {time}"
+  },
+  "liveMatchMatchTimeline": {
+    "emptyHeading": "Match Timeline",
+    "emptyBody": "Key events will appear here as the match unfolds.",
+    "title": "Timeline"
+  },
+  "monetizationAffiliateSlot": {
+    "sponsoredPlacement": "Sponsored placement",
+    "hotel.title": "Book Your Stay",
+    "hotel.pitch": "Hotels near World Cup venues fill up fast. Lock in rates before prices spike.",
+    "hotel.cta": "Search Hotels",
+    "esim.title": "Stay Connected",
+    "esim.pitch": "One eSIM covers USA, Canada, and Mexico. Skip roaming charges.",
+    "esim.cta": "Compare eSIM Deals",
+    "insurance.title": "Travel Insurance",
+    "insurance.pitch": "Cover cancellations, medical, and lost baggage for the whole trip.",
+    "insurance.cta": "Get a Quote",
+    "tickets.title": "Match Tickets",
+    "tickets.pitch": "Verified resale and hospitality packages when FIFA ballots close.",
+    "tickets.cta": "Browse Tickets",
+    "visa.title": "Visa & ESTA Service",
+    "visa.pitch": "Expedited ESTA / eTA / visa applications handled by partner agencies.",
+    "visa.cta": "Start Application",
+    "flights.title": "Find Flights",
+    "flights.pitch": "Compare airline prices for every host-country gateway.",
+    "flights.cta": "Search Flights"
+  },
+  "monetizationUpsellBanner": {
+    "creditNote": "You have ${credit} in pass credits — pay only ${net}",
+    "upgradeCta": "Upgrade — ${price}",
+    "notNow": "Not now",
+    "dismiss": "Dismiss"
+  },
+  "playerPlayerHero": {
+    "playerCutoutPhotoAlt": "{name} cutout photo",
+    "performanceRadar": "Performance Radar",
+    "caps": "Caps",
+    "goals": "Goals",
+    "assists": "Assists",
+    "cheered": "Cheered!",
+    "cheer": "Cheer"
+  },
+  "predictMatchAiPanel": {
+    "loadingAriaLabel": "Loading AI prediction"
+  },
+  "pwaNotificationPreferences": {
+    "notSupported": "Push notifications are not supported in this browser.",
+    "blocked": "Notifications are blocked. Enable them in your browser settings to receive match alerts.",
+    "headerTitle": "Push Notifications",
+    "managingAlerts": "Managing your alerts",
+    "stayUpToDate": "Stay up to date with World Cup alerts",
+    "disablePushAria": "Disable push notifications",
+    "enablePushAria": "Enable push notifications",
+    "matchRemindersLabel": "Match Reminders",
+    "matchRemindersDescription": "30 minutes before kick-off",
+    "predictionUpdatesLabel": "Prediction Updates",
+    "predictionUpdatesDescription": "When win probabilities shift significantly",
+    "dailyBriefLabel": "Daily Brief",
+    "dailyBriefDescription": "Morning roundup of the day's matches",
+    "breakingNewsLabel": "Breaking News",
+    "breakingNewsDescription": "Injuries, lineup changes, and major news",
+    "disable": "Disable",
+    "enable": "Enable",
+    "toggleOptionAria": "{action} {label}",
+    "enabling": "Enabling…",
+    "enableNotifications": "Enable Notifications"
+  },
+  "uiScoutEdgeLogo": {
     "homeAriaLabel": "KickOracle home"
   }
 }

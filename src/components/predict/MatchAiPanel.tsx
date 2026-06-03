@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import {
   BridgeError,
   getMatchPrediction,
@@ -50,6 +51,7 @@ export default function MatchAiPanel({
   prediction,
   prefetchInFlight = false,
 }: MatchAiPanelProps) {
+  const t = useTranslations('predictMatchAiPanel')
   // Controlled-by-parent path: when the page-level batch prefetch is the
   // source of truth, skip every state machine + effect below. This is what
   // /predict uses to avoid 64 client→fly.io requests on first paint.
@@ -70,7 +72,7 @@ export default function MatchAiPanel({
       <div
         data-testid={`match-ai-panel-${matchId}`}
         role="status"
-        aria-label="Loading AI prediction"
+        aria-label={t('loadingAriaLabel')}
         className="rounded-xl border border-white/[0.06] bg-white/[0.02] animate-pulse"
         style={{ height: SKELETON_HEIGHT }}
       />
@@ -90,6 +92,7 @@ function SelfDrivenPanel({
   userId: string
   lazy: boolean
 }) {
+  const t = useTranslations('predictMatchAiPanel')
   const [state, setState] = useState<State>(lazy ? { kind: 'idle' } : { kind: 'loading' })
   const rootRef = useRef<HTMLDivElement | null>(null)
   const fetchStartedRef = useRef(false)
@@ -160,7 +163,7 @@ function SelfDrivenPanel({
       {state.kind === 'loading' && (
         <div
           role="status"
-          aria-label="Loading AI prediction"
+          aria-label={t('loadingAriaLabel')}
           className="rounded-xl border border-white/[0.06] bg-white/[0.02] animate-pulse"
           style={{ height: SKELETON_HEIGHT }}
         />
