@@ -101,7 +101,7 @@ describe('PlayerPortraitPlaceholder', () => {
     renderPlaceholder({
       player: makePlayer({ position: 'FWD' }),
       locale: 'zh',
-      messages: zhMessages as typeof enMessages,
+      messages: zhMessages as unknown as typeof enMessages,
     })
     expect(screen.getByText('等待头像')).toBeInTheDocument()
     expect(screen.getByText('前锋')).toBeInTheDocument()
