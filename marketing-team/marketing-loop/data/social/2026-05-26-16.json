@@ -1,0 +1,77 @@
+{
+  "captured_at": "2026-05-26T16:19:00Z",
+  "mentions": [
+    {
+      "source": "news",
+      "url": "https://kickoracle.com/en/teams/portugal/players/ruben-dias",
+      "snippet": "KickOracle player profile pages indexed (Portugal/Rúben Dias, South Korea/Lee Kang-in, Cenk Tosun) — confirms SEO surface live for squad-announcement traffic",
+      "sentiment": "neutral"
+    }
+  ],
+  "squad_news": [
+    {
+      "team": "Spain",
+      "url": "https://www.espn.in/football/story/_/id/48870392/spain-world-cup-2026-squad-confirmed-lamine-yamal-stars-no-real-madrid-players",
+      "summary": "Final squad confirmed (May 25): Lamine Yamal headlines, ZERO Real Madrid players selected by Luis de la Fuente — eight Barcelona stars in. Viral hot-take angle."
+    },
+    {
+      "team": "Germany",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "Final 26-man squad announced May 21."
+    },
+    {
+      "team": "England",
+      "url": "https://www.englandfootball.com/articles/2026/May/22/england-mens-world-cup-2026-squad-named-by-thomas-tuchel-20262205",
+      "summary": "Thomas Tuchel named final squad May 22."
+    },
+    {
+      "team": "USA",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "USA final squad announcement TODAY (May 26) — home-tournament host, peak attention window for US audience."
+    },
+    {
+      "team": "Morocco",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "Morocco final squad announcement TODAY (May 26) — dark-horse narrative carryover from 2022."
+    },
+    {
+      "team": "Netherlands",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "Netherlands final squad May 27 (tomorrow)."
+    },
+    {
+      "team": "South Africa",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "South Africa final squad May 27."
+    },
+    {
+      "team": "Canada",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "Canada 32-man prelim May 25; final May 29 — co-host attention spike."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta Analyst",
+      "url": "https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/the-10-biggest-favorites-to-win-the-2026-fifa-world-cup-according-to-opta-s-ai-2026-05-13",
+      "summary": "Opta supercomputer top 10 (May 13): Spain 16.08%, France 12.78%, England 11.01%, Germany 5.66%, Brazil 6.48%, NL 3.84%. Round-number win probabilities — overconfident vs market."
+    },
+    {
+      "competitor": "NerdyTips",
+      "url": "https://russpain.com/en/statistics/supercomputer-shocks-with-2026-world-cup-prediction-favorite-not-what-was-expected-425476/",
+      "summary": "Alt AI model — no team crosses 20% threshold; positions field as 'wide open'. More calibrated framing → directly competitive with KickOracle's edge story."
+    },
+    {
+      "competitor": "Squawka",
+      "url": "https://www.squawka.com/en/features/2026-world-cup-ai-simulation-knockout-stages/",
+      "summary": "AI simulation: Spain beats Argentina 2-1 in final. Generic 'simulation' framing, no calibration claims — easy to differentiate against."
+    }
+  ],
+  "trending_angles": [
+    "Spain's zero-Real-Madrid squad: contrarian roster pick — natural fit for an 'Edge' breakdown (what the model says vs Florentino bias narrative)",
+    "Opta's 16.08% Spain favoritism vs NerdyTips 'wide open' framing — KickOracle's calibrated middle ground (62% backtest, Brier 0.698) lands cleanly between them",
+    "USA squad drop TODAY → host-country traffic peak; squad-prediction page should ship before market close US time",
+    "Netherlands + South Africa double-drop May 27 → batch reactive content tonight, schedule for tomorrow AM",
+    "AI-supercomputer prediction content is saturating SERPs (Opta, Squawka, NerdyTips, generic 'AI predictor' tools) — differentiation must lean on calibration/Brier rather than 'we used AI'"
+  ]
+}

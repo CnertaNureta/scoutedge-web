@@ -1,0 +1,50 @@
+{
+  "captured_at": "2026-05-26T22:19:00Z",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "USA",
+      "url": "https://www.espn.com/soccer/story/_/id/48882849/usmnt-final-world-cup-roster-pochettino-taking-risks",
+      "summary": "USMNT 26-man roster officially revealed by Pochettino at Pier 17 (May 26). Gio Reyna IN, Diego Luna OUT (biggest snub — fan favorite featured in pre-WC marketing). Surprise pick: Alejandro Zendejas (Club América). Tanner Tessmann (Lyon) also out. 13 of 26 are 2022 returnees (Pulisic, McKennie, Adams)."
+    },
+    {
+      "team": "Morocco",
+      "url": "https://sundayguardianlive.com/sports/morocco-fifa-world-cup-2026-squad-announced-achraf-hakimi-nayef-aguerd-among-big-names-in-26-man-squad-full-list-here-197326/",
+      "summary": "Morocco 26-man squad announced May 26 by Mohamed Ouahbi (Regragui resigned March 5). Hakimi captain (95 caps), Brahim Díaz, Aguerd, Mazraoui, Amrabat included. New face Ayyoub Bouaddi switched allegiance from France youth setup. Group draw: Brazil (Jun 13), Scotland (Jun 19), Haiti (Jun 24)."
+    },
+    {
+      "team": "Netherlands",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "Netherlands final squad scheduled tomorrow May 27."
+    },
+    {
+      "team": "South Africa",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "South Africa final squad scheduled tomorrow May 27."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "ESPN (editorial)",
+      "url": "https://www.espn.com/soccer/story/_/id/48882849/usmnt-final-world-cup-roster-pochettino-taking-risks",
+      "summary": "Frame: 'Pochettino taking risks' — narrative angle that opens space for a calibrated counter-take ('which risks are model-backed, which are vibes')."
+    },
+    {
+      "competitor": "Bleacher Report",
+      "url": "https://bleacherreport.com/articles/25430890-winners-losers-and-snubs-final-2026-usmnt-world-cup-roster",
+      "summary": "Winners/Losers/Snubs format — same template as every roster cycle. KickOracle can differentiate with per-player Edge delta vs replacement-level call-up."
+    },
+    {
+      "competitor": "Opta Analyst",
+      "url": "https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/the-10-biggest-favorites-to-win-the-2026-fifa-world-cup-according-to-opta-s-ai-2026-05-13",
+      "summary": "Opta supercomputer still leading SERP for 'World Cup 2026 prediction' (Spain 15.83%, France 12.77%). No squad-update refresh yet — opportunity to publish a post-squad rerun first."
+    }
+  ],
+  "trending_angles": [
+    "Diego Luna snub is THE USMNT story — fan-favorite, featured in pre-WC marketing, now omitted. Natural reactive angle: 'what does the data say about Luna vs the chosen alternative?'",
+    "Pochettino 'taking risks' frame (Zendejas in, Tessmann/Luna out) — KickOracle can quantify which picks the model agrees vs disagrees with",
+    "Morocco's Bouaddi defection from France youth → narrative + Edge story (how much does it move Morocco's group-stage win probability)",
+    "Post-squad rerun opportunity: Opta hasn't updated since May 13, pre-squad-announcements — KickOracle can publish 'model rerun with final rosters' before the supercomputer cycle refreshes",
+    "Netherlands + South Africa drop tomorrow (May 27) — batch reactive content tonight, queue for AM dispatch"
+  ]
+}

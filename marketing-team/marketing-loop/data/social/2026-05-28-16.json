@@ -1,0 +1,29 @@
+{
+  "captured_at": "2026-05-28T16:19:00Z",
+  "window": "2026-05-28T10:19Z → 2026-05-28T16:19Z",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "Egypt",
+      "url": "https://www.olympics.com/en/news/fifa-world-cup-2026-mohamed-salah-and-egypt-chase-first-ever-quarter-final-berth-all-players-full-squad-list-key-stats-and-schedule",
+      "summary": "Mohamed Salah captains Egypt; Hossam Hassan named a 27-man preliminary roster (Salah + Omar Marmoush leading the attack; uncapped Barcelona U19 teenager Hamza Abdelkarim in, Nantes' Mostafa Mohamed out). TIME-SENSITIVE: one player gets cut to reach the FIFA-mandated 26 right after Egypt's final home friendly vs Russia in Cairo TODAY (May 28) — i.e. the 'final 26' moment is live now/imminent, not a fresh full-squad reveal. Narrative hook: Egypt chasing its first-ever WC quarter-final, opens vs Belgium Jun 15 (Group G, also NZ + Iran). Salah is a top-3 global star name = high reactive-content leverage."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Sofascore (ecosystem positioning at Opta Forum 2026)",
+      "url": "https://www.sofascore.com/news/sofascore-at-opta-forum-2026-building-for-the-biggest-world-cup-yet/",
+      "summary": "Sofascore Product Lead Tomislav Haramustek on the main-stage 'Activating World Cup 2026' panel at Opta Forum (British Museum, London). Net-new to our log vs prior captures (which tracked prediction OUTPUTS — Squawka AI Predictor, Opta supercomputer number): this is the data-platform layer positioning around WC2026 engagement, not a consumer prediction product. NOT date-stamped inside the 6h window — logged as standing competitive context. Opta supercomputer winner number (Spain 15.8% / France 12.8% / England / Argentina) still saturating syndication; already counter-drafted 05-28-04, not re-drafting."
+    }
+  ],
+  "trending_angles": [
+    "Squad-season peak (Salah/Egypt edition): the FIFA Jun 1 final-squad deadline is forcing a daily drumbeat of 'who's IN / who got snubbed' content, and Egypt's Salah-led final 26 (cut after today's Russia friendly) is the marquee one — a top-3 global star + a first-ever-quarterfinal underdog story. Every outlet covers the WHO. KickOracle counter-angle (distinct from the AI-predictor-proliferation draft on 05-28-10): a roster list isn't an edge — what matters is what the squad shifts in the model. Frame it as 'the squad is set; here's what it actually changes for Egypt's number vs Belgium' — i.e. ride the squad-day search wave but land on edge/calibration over a name-checking listicle."
+  ],
+  "notes": "No net-new KickOracle/scoutedge direct mentions this 6h window — generic 'WC2026 prediction' SERP still dominated by odds/market pages (Kalshi-Polymarket, Betfred, Covers, BetMGM, Paddy Power) and Opta-supercomputer syndication. CORRECTION to prior capture's next_squad_drops: Egypt's roster was named ~May 21 (preliminary 27), with the FINAL 26 cut happening after today's (May 28) Cairo friendly vs Russia — not a fresh 05-29 reveal. Brazil final squad already out (May 18, Ancelotti). Argentina submitted an extended 55-man panel May 11, final 26 still pending. France final squad still pending. FIFA hard deadline Jun 1, official announce window ~Jun 2. Reactive draft written for the Salah/Egypt squad-season angle.",
+  "next_squad_drops": [
+    { "team": "Egypt", "date": "2026-05-28", "note": "final 26 cut after today's Russia friendly (prelim 27 named May 21)" },
+    { "team": "Czech Republic", "date": "2026-05-31" },
+    { "team": "Argentina", "date": "2026-06-01", "note": "final 26 pending from 55-man panel" },
+    { "team": "France", "date": "2026-06-01", "note": "final squad pending" }
+  ]
+}

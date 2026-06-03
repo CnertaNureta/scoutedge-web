@@ -1,0 +1,53 @@
+{
+  "captured_at": "2026-05-26T10:19:00Z",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "USA",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "USMNT final squad reveal scheduled for today (May 26) — host-nation moment, high engagement window."
+    },
+    {
+      "team": "Morocco",
+      "url": "https://sports.yahoo.com/soccer/live/2026-world-cup-news-live-tracker-squad-announcements-injuries-key-storylines-and-latest-updates-200000056.html",
+      "summary": "Morocco final squad announces today (May 26). 2022 semi-finalists — strongest dark-horse story of the tournament, untapped angle."
+    },
+    {
+      "team": "South Africa",
+      "url": "https://sports.yahoo.com/soccer/live/2026-world-cup-news-live-tracker-squad-announcements-injuries-key-storylines-and-latest-updates-200000056.html",
+      "summary": "Final squad May 27 — set up reactive content tonight to ship at announcement."
+    },
+    {
+      "team": "Spain",
+      "url": "https://www.espn.in/football/story/_/id/48870392/spain-world-cup-2026-squad-confirmed-lamine-yamal-stars-no-real-madrid-players",
+      "summary": "Squad confirmed yesterday (May 25) — zero Real Madrid players, eight Barcelona stars. Story still hot in CN/ES feeds; already covered in 0519 draft."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "NerdyTips",
+      "url": "https://www.football-espana.net/2026/04/13/world-cup-2026-predictions-ai",
+      "summary": "AI model running 100,000 simulations — picks France. Single-pick framing, no calibration disclosure. Edge: KickOracle ships probability distributions, not a single 'winner'."
+    },
+    {
+      "competitor": "CupIndex",
+      "url": "https://cupindex.com/en/predictions",
+      "summary": "Claims 73% knockout-stage accuracy via Elo + form + squad strength. Strong claim, no methodology page found — credibility wedge."
+    },
+    {
+      "competitor": "WorldCupOracle (.org/.com/.io)",
+      "url": "https://worldcuporacle.org/",
+      "summary": "Three separate 'World Cup Oracle' domains live (ELO+Monte Carlo, community-aggregate predictor, arcade game). Brand-confusion risk for KickOracle SEO; consider defensive content + schema markup pinning kickoracle.com as the AI/edge brand."
+    },
+    {
+      "competitor": "Joachim Klement (economist)",
+      "url": "https://www.sbs.com.au/news/article/this-economist-predicted-three-world-cup-winners-hes-backed-an-underdog-for-2026/4t8h0snpt",
+      "summary": "100% track record (2018 France, 2022 Argentina) — picking Netherlands for 2026. Mainstream coverage on SBS; calibration narrative we should engage."
+    }
+  ],
+  "trending_angles": [
+    "Morocco squad day: 2022 semi-finalists, no major Western model treats them as a top-12 contender — KickOracle Edge says otherwise. Reactive content window opens at announcement.",
+    "Brand-confusion risk: three 'World Cup Oracle' domains live; KickOracle needs a defensive SEO/positioning post explaining what makes it the AI-prediction product (not the arcade game, not the community poll).",
+    "Calibration arms race: NerdyTips (France), Klement (Netherlands), CupIndex (claim 73% accuracy) — different methods, different winners. Frame KickOracle around honesty-of-uncertainty, not a single pick."
+  ]
+}

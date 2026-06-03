@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KickOracle — Homepage Mockup</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+  .bar-fill {
+    background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+    height: 8px;
+    border-radius: 4px;
+    transition: width 0.6s ease-out;
+  }
+  .glow {
+    box-shadow: 0 0 80px -20px rgba(16, 185, 129, 0.4);
+  }
+  .countdown-pulse {
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+</style>
+</head>
+<body class="bg-zinc-950 text-white">
+
+<!-- ================== NAV ================== -->
+<nav class="border-b border-zinc-800 sticky top-0 bg-zinc-950/90 backdrop-blur z-50">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-8">
+      <div class="text-xl font-black tracking-tight">
+        KICK<span class="text-emerald-400">ORACLE</span>
+      </div>
+      <div class="hidden md:flex gap-6 text-sm text-zinc-400">
+        <a href="#" class="hover:text-white">Matches</a>
+        <a href="#" class="hover:text-white">Teams</a>
+        <a href="#" class="hover:text-white">Travel</a>
+        <a href="#" class="hover:text-white">Methodology</a>
+      </div>
+    </div>
+    <a href="#pricing" class="text-sm border border-emerald-400/40 text-emerald-400 px-4 py-2 rounded-lg hover:bg-emerald-400/10">
+      Get Pass · $39.99
+    </a>
+  </div>
+</nav>
+
+<!-- ================== HERO ================== -->
+<section class="max-w-6xl mx-auto px-6 pt-12 pb-20">
+  <div class="text-center mb-10">
+    <div class="inline-flex items-center gap-2 text-amber-400 text-sm mb-6 countdown-pulse">
+      <span class="w-2 h-2 bg-amber-400 rounded-full"></span>
+      World Cup kicks off in <strong class="text-amber-300">17 days</strong>
+    </div>
+    <h1 class="text-5xl md:text-6xl font-black leading-tight tracking-tight">
+      This is what tomorrow's match<br>
+      looks like — <span class="text-emerald-400">in numbers.</span>
+    </h1>
+    <p class="text-zinc-400 text-lg mt-5 max-w-xl mx-auto">
+      Five signals. One probability you can argue with. <span class="text-emerald-400">No login required.</span>
+    </p>
+  </div>
+
+  <!-- LIVE PREDICTION CARD -->
+  <div class="max-w-2xl mx-auto bg-zinc-900 border border-zinc-800 rounded-2xl p-8 glow">
+
+    <!-- Match header -->
+    <div class="flex items-center justify-between text-xs text-zinc-500 mb-6 uppercase tracking-wider">
+      <span>Group A · Jun 11 · Estadio Azteca</span>
+      <span class="text-emerald-400">● Live Prediction</span>
+    </div>
+
+    <!-- Teams + Probabilities -->
+    <div class="flex items-center justify-between mb-8">
+      <div class="text-center flex-1">
+        <div class="text-5xl mb-2">🇲🇽</div>
+        <div class="font-bold">MEXICO</div>
+        <div class="text-4xl font-black text-emerald-400 mt-3">62%</div>
+        <div class="text-xs text-zinc-500 uppercase tracking-wider mt-1">Win</div>
+      </div>
+      <div class="text-center px-4">
+        <div class="text-zinc-600 text-sm">DRAW</div>
+        <div class="text-3xl font-bold text-zinc-400 mt-2">21%</div>
+      </div>
+      <div class="text-center flex-1">
+        <div class="text-5xl mb-2">🇿🇦</div>
+        <div class="font-bold">SOUTH AFRICA</div>
+        <div class="text-4xl font-black text-zinc-400 mt-3">17%</div>
+        <div class="text-xs text-zinc-500 uppercase tracking-wider mt-1">Win</div>
+      </div>
+    </div>
+
+    <!-- 5-Factor Breakdown -->
+    <div class="border-t border-zinc-800 pt-6">
+      <div class="text-xs text-zinc-500 uppercase tracking-wider mb-4">
+        5-Factor Breakdown <span class="text-emerald-400">↓ The "argue-able" part</span>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div>
+          <div class="flex justify-between mb-1">
+            <span class="text-zinc-300">ELO Rating</span>
+            <span class="text-emerald-400 font-mono">MEX +124</span>
+          </div>
+          <div class="bg-zinc-800 rounded-full overflow-hidden"><div class="bar-fill" style="width: 78%"></div></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between mb-1">
+            <span class="text-zinc-300">Squad Chemistry</span>
+            <span class="text-emerald-400 font-mono">MEX +18%</span>
+          </div>
+          <div class="bg-zinc-800 rounded-full overflow-hidden"><div class="bar-fill" style="width: 68%"></div></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between mb-1">
+            <span class="text-zinc-300">Morale</span>
+            <span class="text-zinc-500 font-mono">Even</span>
+          </div>
+          <div class="bg-zinc-800 rounded-full overflow-hidden"><div class="bar-fill" style="width: 50%"></div></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between mb-1">
+            <span class="text-zinc-300">Stability</span>
+            <span class="text-emerald-400 font-mono">MEX +9%</span>
+          </div>
+          <div class="bg-zinc-800 rounded-full overflow-hidden"><div class="bar-fill" style="width: 58%"></div></div>
+        </div>
+
+        <div>
+          <div class="flex justify-between mb-1">
+            <span class="text-zinc-300">Home Familiarity</span>
+            <span class="text-emerald-400 font-mono">MEX +41%</span>
+          </div>
+          <div class="bg-zinc-800 rounded-full overflow-hidden"><div class="bar-fill" style="width: 92%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Editor note -->
+    <div class="border-t border-zinc-800 mt-6 pt-5">
+      <div class="text-xs text-zinc-500 uppercase tracking-wider mb-2">💬 From the editors</div>
+      <p class="text-sm text-zinc-300 italic leading-relaxed">
+        "The press decides this one. Mexico's home noise is a +9% boost we've measured at Azteca since 2018."
+      </p>
+    </div>
+
+    <!-- CTAs -->
+    <div class="flex gap-3 mt-6">
+      <button class="flex-1 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold py-3 rounded-lg transition">
+        Read full breakdown →
+      </button>
+      <button class="px-4 py-3 border border-zinc-700 hover:border-zinc-500 rounded-lg text-zinc-300" title="Share">
+        ↗ Share
+      </button>
+    </div>
+  </div>
+
+  <div class="text-center mt-8">
+    <a href="#today" class="text-zinc-400 hover:text-white text-sm">
+      ↓ Browse all 72 matches
+    </a>
+  </div>
+</section>
+
+<!-- ================== PROOF STRIP ================== -->
+<section class="border-y border-zinc-800 bg-zinc-900/40 py-10">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center text-xs text-zinc-500 uppercase tracking-widest mb-6">
+      Backtested on 2022 + 2024 tournament data
+    </div>
+    <div class="grid grid-cols-3 gap-6 text-center">
+      <div>
+        <div class="text-3xl font-black text-emerald-400">67%</div>
+        <div class="text-sm text-zinc-400 mt-1">Match outcome accuracy</div>
+      </div>
+      <div>
+        <div class="text-3xl font-black text-emerald-400">41%</div>
+        <div class="text-sm text-zinc-400 mt-1">Exact score accuracy</div>
+      </div>
+      <div>
+        <div class="text-3xl font-black text-emerald-400">128</div>
+        <div class="text-sm text-zinc-400 mt-1">Historical matches tested</div>
+      </div>
+    </div>
+    <div class="text-center mt-6">
+      <a href="#" class="text-emerald-400 text-sm hover:underline">See full methodology →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================== 5 FACTORS EXPLAINED ================== -->
+<section class="max-w-6xl mx-auto px-6 py-20">
+  <h2 class="text-3xl md:text-4xl font-black text-center mb-4">
+    Why KickOracle isn't <span class="text-zinc-500 line-through">another prediction site</span>
+  </h2>
+  <p class="text-center text-zinc-400 mb-12">Five signals, blended into one win probability.</p>
+
+  <div class="grid md:grid-cols-5 gap-4">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+      <div class="text-xs text-emerald-400 font-mono mb-2">01 / ELO</div>
+      <div class="font-bold mb-2">Pure Strength</div>
+      <div class="text-xs text-zinc-400">FIFA ranking adjusted for recent form. Brazil ≠ Brazil from 6 months ago.</div>
+    </div>
+    <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+      <div class="text-xs text-emerald-400 font-mono mb-2">02 / XG</div>
+      <div class="font-bold mb-2">Expected Goals</div>
+      <div class="text-xs text-zinc-400">Not lucky goals — quality of chances created and conceded.</div>
+    </div>
+    <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+      <div class="text-xs text-emerald-400 font-mono mb-2">03 / CHEMISTRY</div>
+      <div class="font-bold mb-2">Squad Chemistry</div>
+      <div class="text-xs text-zinc-400">Same starting XI for 6 months? Plus. Three new coaches? Minus.</div>
+    </div>
+    <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+      <div class="text-xs text-emerald-400 font-mono mb-2">04 / MORALE</div>
+      <div class="font-bold mb-2">Morale & Momentum</div>
+      <div class="text-xs text-zinc-400">Win streaks, press sentiment, fan injury news.</div>
+    </div>
+    <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+      <div class="text-xs text-emerald-400 font-mono mb-2">05 / HOME</div>
+      <div class="font-bold mb-2">Familiarity</div>
+      <div class="text-xs text-zinc-400">Altitude, climate, crowd, time zone. Azteca = +9% home boost.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== TODAY'S MATCHES (FREE) ================== -->
+<section id="today" class="max-w-6xl mx-auto px-6 py-20 border-t border-zinc-800">
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h2 class="text-3xl font-black">Today's Matches</h2>
+      <p class="text-emerald-400 text-sm mt-1">● Free for everyone — no signup</p>
+    </div>
+    <div class="text-sm text-zinc-500">3 of 72 visible</div>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-4">
+    <!-- Match card -->
+    <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 hover:border-emerald-400/40 cursor-pointer transition">
+      <div class="text-xs text-zinc-500 mb-3">Group B · 20:00 UTC</div>
+      <div class="flex items-center justify-between mb-4">
+        <div>🇪🇸 Spain</div>
+        <div class="text-zinc-500 text-xs">vs</div>
+        <div>Argentina 🇦🇷</div>
+      </div>
+      <div class="bg-zinc-800 h-2 rounded-full overflow-hidden mb-2">
+        <div class="bg-emerald-400 h-full" style="width: 48%"></div>
+      </div>
+      <div class="flex justify-between text-xs text-zinc-400">
+        <span>48% ESP</span><span>26% DRAW</span><span>26% ARG</span>
+      </div>
+    </div>
+
+    <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 hover:border-emerald-400/40 cursor-pointer transition">
+      <div class="text-xs text-zinc-500 mb-3">Group C · 17:00 UTC</div>
+      <div class="flex items-center justify-between mb-4">
+        <div>🇩🇪 Germany</div>
+        <div class="text-zinc-500 text-xs">vs</div>
+        <div>Japan 🇯🇵</div>
+      </div>
+      <div class="bg-zinc-800 h-2 rounded-full overflow-hidden mb-2">
+        <div class="bg-emerald-400 h-full" style="width: 54%"></div>
+      </div>
+      <div class="flex justify-between text-xs text-zinc-400">
+        <span>54% GER</span><span>23% DRAW</span><span>23% JPN</span>
+      </div>
+    </div>
+
+    <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 hover:border-emerald-400/40 cursor-pointer transition">
+      <div class="text-xs text-zinc-500 mb-3">Group D · 14:00 UTC</div>
+      <div class="flex items-center justify-between mb-4">
+        <div>🇧🇷 Brazil</div>
+        <div class="text-zinc-500 text-xs">vs</div>
+        <div>Croatia 🇭🇷</div>
+      </div>
+      <div class="bg-zinc-800 h-2 rounded-full overflow-hidden mb-2">
+        <div class="bg-emerald-400 h-full" style="width: 67%"></div>
+      </div>
+      <div class="flex justify-between text-xs text-zinc-400">
+        <span>67% BRA</span><span>19% DRAW</span><span>14% CRO</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Locked indicator -->
+  <div class="mt-6 border border-dashed border-zinc-800 rounded-xl p-8 text-center bg-zinc-900/30">
+    <div class="text-zinc-500 text-sm mb-2">🔒 69 more matches locked</div>
+    <div class="text-zinc-400">Want all of them? <a href="#pricing" class="text-emerald-400 hover:underline">Get the Tournament Pass →</a></div>
+  </div>
+</section>
+
+<!-- ================== SHAREABILITY DEMO ================== -->
+<section class="max-w-6xl mx-auto px-6 py-20 border-t border-zinc-800">
+  <div class="grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <div class="text-emerald-400 text-sm font-mono mb-3">↗ SHARE</div>
+      <h2 class="text-3xl md:text-4xl font-black mb-4">
+        Drop this in your<br>group chat.
+      </h2>
+      <p class="text-zinc-400 mb-6 leading-relaxed">
+        Every prediction comes with a one-tap share card —
+        looks great on Twitter, iMessage, and WhatsApp.
+        Be the friend who shows up with data.
+      </p>
+      <a href="#" class="inline-block bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-6 py-3 rounded-lg">
+        Try it on tomorrow's match →
+      </a>
+    </div>
+    <!-- iMessage mockup -->
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+      <div class="text-xs text-zinc-500 text-center mb-4">iMessage</div>
+      <div class="space-y-3">
+        <div class="bg-zinc-800 rounded-2xl rounded-bl-none p-3 text-sm max-w-[80%]">
+          who's winning brazil croatia tmrw
+        </div>
+        <div class="bg-emerald-600 rounded-2xl rounded-br-none p-3 text-sm max-w-[80%] ml-auto">
+          brazil 67%, here's why ↓
+        </div>
+        <div class="bg-zinc-950 border border-zinc-700 rounded-xl p-4 text-xs max-w-[85%] ml-auto">
+          <div class="font-bold mb-2">🇧🇷 BRAZIL vs CROATIA 🇭🇷</div>
+          <div class="text-emerald-400 font-mono">67% · 19% · 14%</div>
+          <div class="text-zinc-500 mt-2">ELO +180 · Chemistry +24%</div>
+          <div class="text-zinc-600 mt-2 text-[10px]">kickoracle.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================== PRICING ================== -->
+<section id="pricing" class="max-w-4xl mx-auto px-6 py-20 border-t border-zinc-800">
+  <div class="text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-black mb-4">
+      You've seen 3 matches.
+    </h2>
+    <p class="text-xl text-zinc-400">There are 69 more.</p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-4">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-8">
+      <div class="text-zinc-400 text-sm uppercase tracking-wider mb-2">Free</div>
+      <div class="text-4xl font-black mb-6">$0</div>
+      <ul class="space-y-3 text-sm text-zinc-300">
+        <li>✓ 3 matches per week</li>
+        <li>✓ Basic 5-factor breakdown</li>
+        <li>✓ Daily editor notes</li>
+        <li>✗ Exact score predictions</li>
+        <li>✗ Leaderboard competition</li>
+        <li>✗ Travel guides</li>
+      </ul>
+    </div>
+
+    <div class="bg-gradient-to-br from-emerald-900/50 to-zinc-900 border-2 border-emerald-400 rounded-2xl p-8 relative">
+      <div class="absolute -top-3 right-6 bg-emerald-400 text-zinc-950 text-xs font-bold px-3 py-1 rounded-full">
+        17 DAYS LEFT
+      </div>
+      <div class="text-emerald-400 text-sm uppercase tracking-wider mb-2">Tournament Pass</div>
+      <div class="flex items-baseline gap-2 mb-1">
+        <span class="text-4xl font-black">$39.99</span>
+        <span class="text-zinc-500 line-through text-lg">$49</span>
+      </div>
+      <div class="text-xs text-amber-400 mb-6">Price rises in 7 days</div>
+      <ul class="space-y-3 text-sm text-zinc-200">
+        <li>✓ All 72 matches</li>
+        <li>✓ Full 5-factor breakdown + XG</li>
+        <li>✓ Daily intel briefings</li>
+        <li>✓ Exact score predictions</li>
+        <li>✓ Leaderboard competition</li>
+        <li>✓ Host city travel guides</li>
+      </ul>
+      <button class="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold py-3 rounded-lg mt-6">
+        Get the Pass →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================== FOOTER ================== -->
+<footer class="border-t border-zinc-800 mt-20">
+  <div class="max-w-6xl mx-auto px-6 py-10 text-sm text-zinc-500 flex flex-wrap justify-between gap-6">
+    <div>
+      <div class="font-bold text-white mb-2">KICK<span class="text-emerald-400">ORACLE</span></div>
+      <div>Probability you can argue with.</div>
+    </div>
+    <div class="flex gap-6">
+      <a href="#" class="hover:text-white">Methodology</a>
+      <a href="#" class="hover:text-white">About</a>
+      <a href="#" class="hover:text-white">Twitter</a>
+      <a href="#" class="hover:text-white">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

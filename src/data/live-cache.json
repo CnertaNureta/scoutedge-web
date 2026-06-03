@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-05-18T22:00:01.246Z",
+  "fetchedAt": "2026-06-02T22:00:01.729Z",
   "source": "TheSportsDB (thesportsdb.com)",
   "apiVersion": "v1/json/3",
   "wcFixtures2026": [
@@ -93,7 +93,7 @@
       "awayTeam": "Curaçao",
       "date": "2026-06-14",
       "time": "17:00:00",
-      "venue": "NRG Stadium",
+      "venue": "Reliant Stadium",
       "round": "1",
       "homeScore": null,
       "awayScore": null,
@@ -416,7 +416,7 @@
       "stadium": "Saitama Stadium 2002",
       "formedYear": "1917",
       "description": "The Japan national football team (Japanese: サッカー日本代表, Hepburn: Sakkā Nippon Daihyō), nicknamed the Samurai Blue (サムライ・ブルー), represents Japan in men's international football and it is controlled by the Japan Football Association (JFA), the governing body for football in Japan. The current head coach is Hajime Moriyasu, who is also the current coach of the Japan U-23 team.\r\n\r\nJapan was not a major football force until the end of the 1980s, with its team small and amateur, but since the 1990s, when",
-      "fanart": null
+      "fanart": "https://www.thesportsdb.com/images/media/team/fanart/oudj651779189350.jpg"
     },
     "South Korea": {
       "id": "134517",
@@ -425,7 +425,7 @@
       "stadium": "Seoul World Cup Stadium",
       "formedYear": "1948",
       "description": "The South Korea national football team (Korean: 대한민국 축구 국가대표팀; recognized as Korea Republic by FIFA) represents South Korea in men's international football and is governed by the Korea Football Association. Since the 1950s, South Korea has development and emerged as a major football power in Asia since the 80s and is historically the most successful Asian football team, having participated in nine consecutive and ten overall FIFA World Cup tournaments, the most for any Asian country. Despite ini",
-      "fanart": null
+      "fanart": "https://www.thesportsdb.com/images/media/team/fanart/ume21d1779189532.jpg"
     },
     "Netherlands": {
       "id": "133905",

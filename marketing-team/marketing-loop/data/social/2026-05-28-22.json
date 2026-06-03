@@ -1,0 +1,41 @@
+{
+  "captured_at": "2026-05-28T22:19:00Z",
+  "window": "2026-05-28T16:19Z → 2026-05-28T22:19Z",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "Canada",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "TIME-SENSITIVE: Canada's FINAL 26 drops MAY 29 (tomorrow), Jesse Marsch to confirm. Highest-leverage squad moment in our calendar so far because Canada is a CO-HOST — domestic search + media attention is outsized for the home nation. Narrative hook: MLS-based core vs Europe-based stars (Davies/David), and a co-host that has to justify its automatic berth. NET-NEW to our log — prior captures tracked Egypt/Salah, Netherlands, South Africa, USA, Morocco; Canada had not yet been logged as an imminent drop."
+    },
+    {
+      "team": "Egypt",
+      "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/egypt-squad-named",
+      "summary": "UPDATE / CONFIRM of prior window: Egypt's final 26 announcement is now confirmed for MAY 29 (Hossam Hassan), trimming the May 20 preliminary 27 (Salah-led). Last window logged it as 'cut after the May 28 Russia friendly' — the actual reveal lands May 29, same day as Canada. Salah = top-3 global star, first-ever-quarterfinal underdog story. Already counter-drafted 05-28-16 (egypt-salah-final-26), not re-drafting."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta supercomputer (number divergence across syndications)",
+      "url": "https://theanalyst.com/articles/world-cup-2026-predictions-opta-supercomputers-pre-draw-projections",
+      "summary": "Standing context, NOT a fresh in-window move: the Opta winner number continues to saturate WC2026 prediction SERP, but TWO slightly different sets are now circulating side by side — an older pre-draw set (Spain ~17% / France 14.1% / England 11.8% / Argentina 8.7% / Germany 7.1%) and a more recent set (Spain 16.08% / France 12.78% / England 11.01% / Brazil 6.48% / Germany 5.66%). The fact that the same 'supercomputer' shows two different numbers within weeks is itself a KickOracle calibration angle. Already counter-drafted 05-28-04 (opta-supercomputer-counter); not re-drafting."
+    },
+    {
+      "competitor": "Sofascore",
+      "url": "https://www.sofascore.com/news/2026-world-cup-groups-early-predictions-possible-group-scenarios",
+      "summary": "Continued group-scenario / early-prediction editorial content (12 groups, three co-hosts). Data-platform engagement layer, not a consumer prediction product launch. No net-new product move this window."
+    }
+  ],
+  "trending_angles": [
+    "SQUAD-DAY DOUBLE-HEADER (May 29): Canada (co-host) + Egypt (Salah) both reveal final 26s tomorrow. The Canada drop is the highest-leverage squad moment yet because it's the HOME nation — domestic search/media spikes for a co-host, and there's a built-in debate (MLS-based core vs Europe-based stars Davies/David; does an auto-qualified co-host deserve its place). KickOracle counter-angle, distinct from the Egypt/Salah edge draft already written: ride the Canada squad-day wave but reframe 'who made it' into 'what the final 26 actually changes for Canada's number as a co-host' — co-host home-advantage is exactly the kind of input a calibrated model prices that a name-checking listicle ignores.",
+    "OPTA SHOWS TWO DIFFERENT NUMBERS: the same supercomputer is being syndicated with materially different win probabilities (Spain 17% vs 16.08%, France 14.1% vs 12.78%) within weeks. Teaching moment for KickOracle's calibration positioning — a single point estimate that quietly moves isn't an edge; what matters is whether the probabilities are honest about their own uncertainty. (Lower priority than the Canada squad day; opta-counter angle already drafted 05-28-04 — fold this into evergreen calibration content rather than a same-day reactive.)"
+  ],
+  "notes": "No net-new third-party KickOracle/scoutedge mentions on X/Reddit/news this 6h window. The only kickoracle.com SERP presence was our OWN page (en/world-cup-2026/group-stage-tiebreakers) ranking for the brand+predictions query — useful as an SEO indexing signal, not an external mention, so not counted in mentions[]. Reddit site-filtered search returned nothing. Generic 'WC2026 prediction' SERP still dominated by Opta-supercomputer syndication + odds/market pages. Squad season is peaking: USA (May 26), Morocco (May 26), South Africa (May 27), Netherlands (May 27) finals already out; Canada + Egypt land May 29; FIFA hard deadline Jun 1. Reactive draft written for the NET-NEW Canada co-host squad-day angle (Egypt already drafted last window).",
+  "next_squad_drops": [
+    { "team": "Canada", "date": "2026-05-29", "note": "final 26, Jesse Marsch — CO-HOST, highest domestic leverage" },
+    { "team": "Egypt", "date": "2026-05-29", "note": "final 26, Hossam Hassan — trims May 20 prelim 27, Salah-led" },
+    { "team": "Czech Republic", "date": "2026-05-31" },
+    { "team": "Argentina", "date": "2026-06-01", "note": "final 26 pending from extended panel" },
+    { "team": "France", "date": "2026-06-01", "note": "final squad pending" }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "captured_at": "2026-05-27T10:19:10Z",
+  "window_hours": 6,
+  "notes": "WebSearch returned 'unavailable' for direct kickoracle/twitter/reddit queries — brand mention scan partial. Squad-news + AI-prediction angles returned cleanly.",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "Netherlands",
+      "url": "https://www.skysports.com/football/news/11095/13543070/world-cup-2026-squad-lists-england-scotland-brazil-usa-spain-france-germany-netherlands-argentina-portugal-and-more",
+      "summary": "Netherlands final 26-man squad announcement scheduled for May 27, 2026 (today). Reactive draft already produced this morning at marketing-loop/drafts/social/2026-05-27-04-reactive-netherlands-squad.md."
+    },
+    {
+      "team": "South Africa",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "32-man preliminary announced May 21; final 26-man squad scheduled for May 27 (today). Wildcard storyline — first AFCON debut nation in WC since 2010 hosts; underdog Edge angle."
+    },
+    {
+      "team": "Canada",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "32-man preliminary announced May 25; final squad May 29. Co-host narrative — high domestic attention, low betting-market expectations = textbook Edge gap."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta (via beIN Sports)",
+      "url": "https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/the-10-biggest-favorites-to-win-the-2026-fifa-world-cup-according-to-opta-s-ai-2026-05-13",
+      "summary": "Opta supercomputer top-10 favorites list published May 13 (outside 6h window but trending again ahead of squad reveals). France 12.78%, England 11.01%. Note: this is a static probability table — no calibration disclosure, no Brier — KickOracle differentiation angle is intact."
+    },
+    {
+      "competitor": "Squawka",
+      "url": "https://www.squawka.com/en/news/world-cup/squawkas-world-cup-ai-predictor/",
+      "summary": "Squawka pushed full AI score-prediction grid for every WC2026 match. Same pattern: point predictions, no calibration trail. Reinforces methodology-page positioning."
+    },
+    {
+      "competitor": "NerdyTips",
+      "url": "https://www.football-espana.net/2026/04/13/world-cup-2026-predictions-ai",
+      "summary": "100k Monte Carlo sim published April 13 — older but still cited; France-top variant of the AI-favorites meme."
+    }
+  ],
+  "trending_angles": [
+    "Squad reveal day — three nations dropping today/this week (NED, RSA, CAN). Frame each as 'what bookmakers don't see in the lineup yet'.",
+    "AI-predictor saturation — competitors keep publishing point-prediction tables without calibration. Counter-positioning angle: 'Anyone can guess. Ours shows its work.'",
+    "Co-host Edge gap — Canada market closing on tournament with low odds + high attention. Native asymmetry story."
+  ]
+}

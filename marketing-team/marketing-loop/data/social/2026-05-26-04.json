@@ -1,0 +1,53 @@
+{
+  "captured_at": "2026-05-26T04:19:09Z",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "USA (USMNT)",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "USMNT final 26-man squad reveal scheduled for today, May 26 in New York. Single biggest US storyline of the week — Pulisic/Reyna/Pepi inclusion debates already lighting up."
+    },
+    {
+      "team": "Morocco",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "Morocco final squad announcement May 26. Dark-horse story arc continues after 2022 semifinal run — strong angle for 'overlooked Edge' content."
+    },
+    {
+      "team": "Panama",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "Panama final squad announcement May 26 — co-host group context, smaller audience but a CONCACAF angle for the US market."
+    },
+    {
+      "team": "Spain",
+      "url": "https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/luis-de-la-fuente-s-official-spain-squad-for-the-2026-fifa-world-cup-2026-05-25",
+      "summary": "Spain official 26-man squad dropped May 25 (yesterday). Already covered in 2026-05-25-10 draft — keep monitoring reactions only."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta Analyst",
+      "url": "https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/the-10-biggest-favorites-to-win-the-2026-fifa-world-cup-according-to-opta-s-ai-2026-05-13",
+      "summary": "Opta Supercomputer published pre-tournament champion probabilities: Spain 15.83%, France 12.78%, England 11.01%, Argentina 10.02%. Very Eurocentric top of the table. Picked up by Goal, beIN, SI in past 10 days — this is the comparison set the public is anchoring on."
+    },
+    {
+      "competitor": "Squawka",
+      "url": "https://www.squawka.com/en/news/world-cup/squawkas-world-cup-ai-predictor/",
+      "summary": "Squawka launched a per-match AI predictor for every WC26 fixture. Their simulated final: Spain 2-1 Argentina. Free, public, content-marketing flavored — direct competitor for casual prediction-curious traffic."
+    },
+    {
+      "competitor": "Ladbrokes (AI content)",
+      "url": "https://www.ladbrokes.com/en/news/ai-predicts-the-2026-world-cup/",
+      "summary": "Bookmaker-branded 'AI predicts' piece picking Brazil as winner. Editorial play, not a model — but eats the same SEO surface."
+    },
+    {
+      "competitor": "NerdyTips",
+      "url": "https://www.football-espana.net/2026/04/13/world-cup-2026-predictions-ai",
+      "summary": "Different AI shop — picks France at 18.5%. Notable because their methodology page mentions '100k simulations per draw path' which is now the de-facto SEO methodology copy."
+    }
+  ],
+  "trending_angles": [
+    "USMNT reveal day live thread — covered in yesterday's draft already, do NOT duplicate",
+    "Competitor calibration: Opta says Spain 15.83%, Squawka says Spain final, Ladbrokes says Brazil. Three 'AI' predictions disagree by 10+ percentage points on the same team — perfect opening for a KickOracle 'whose model should you actually trust?' post anchored on Brier score / calibration, not vibes",
+    "Morocco squad reveal is the under-covered story of the day — pair with our backtest if Africa/CAF data is in the 50.6% sample"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "captured_at": "2026-05-31T18:00:00Z",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "Argentina",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "Final 26-man roster confirmed May 28; Messi set to lead defending champions."
+    },
+    {
+      "team": "USMNT",
+      "url": "https://www.ussoccer.com/stories/2026/05/usmnt/us-mens-national-team-head-coach-mauricio-pochettino-names-26-player-roster-for-fifa-world-cup-2026",
+      "summary": "Pochettino named final 26-player roster May 26 (host nation, high-attention moment)."
+    },
+    {
+      "team": "Canada",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "32-man preliminary squad May 25; final squad announced May 29 (co-host)."
+    },
+    {
+      "team": "Senegal",
+      "url": "https://www.aljazeera.com/sports/2026/5/30/senegals-world-cup-2026-team-preview-players-to-watch-group-squad-list",
+      "summary": "Al Jazeera squad preview published May 30 — players to watch, group, full list."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta (The Analyst)",
+      "url": "https://theanalyst.com/articles/world-cup-2026-predictions-opta-supercomputers-pre-draw-projections",
+      "summary": "Opta supercomputer pre-draw projections (10k sims): Spain 17%, France 14.1%, England 11.8%, Argentina 8.7%. Amplified by beIN Sports 'Opta AI favorites' piece (May 13)."
+    },
+    {
+      "competitor": "Sportsbook markets (FanDuel/CBS/FOX)",
+      "url": "https://www.cbssports.com/soccer/news/fifa-world-cup-2026-odds-favorites-futures-picks-predictions-soccer-best-bets/",
+      "summary": "Spain back to solo favorite +475 after Lamine Yamal hamstring injury briefly pushed Spain to co-fav with France +500 — live example of odds volatility on injury news."
+    }
+  ],
+  "trending_angles": [
+    "Final FIFA squad deadline is June 1 (tomorrow) — 'who got snubbed / who got in' is peak content this week",
+    "Lamine Yamal injury moved Spain's title odds (+450 -> +500 -> +475): a teachable moment on how a single input recalibrates a probability model — fits KickOracle's 'edge' positioning",
+    "Opta says Spain 17% favorite — opportunity to publish KickOracle's own model take and where it diverges from the consensus supercomputer"
+  ]
+}

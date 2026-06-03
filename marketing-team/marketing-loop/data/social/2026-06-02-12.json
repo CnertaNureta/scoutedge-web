@@ -1,0 +1,38 @@
+{
+  "captured_at": "2026-06-02T12:00:00Z",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "ALL 48 teams",
+      "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/all-world-cup-squad-announcements",
+      "summary": "TODAY (Jun 2) is FIFA's official squad-confirmation deadline. Final 26-man rosters submitted by Jun 1 are officially confirmed by FIFA on Jun 2, 10 days before the Jun 11 opener. This is the single biggest reactive-content moment of the pre-tournament window — every locale's audience is consuming roster news right now."
+    },
+    {
+      "team": "Argentina",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "Messi confirmed in Argentina's 26-man squad — high-engagement angle for share cards and signal-push teasers."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Goldman Sachs",
+      "url": "https://www.cnn.com/2026/06/01/business/betting-world-cup-goldman-sachs-prediction-markets",
+      "summary": "Jun 1: Goldman Sachs released a WC2026 model (Spain 26% to win) analyzing ~20,000 matches, covered by CNN Business framing it against prediction markets. A name-brand institutional model entering our space the day before squad-confirmation day."
+    },
+    {
+      "competitor": "Opta (The Analyst)",
+      "url": "https://theanalyst.com/articles/who-will-win-2026-fifa-world-cup-predictions-opta-supercomputer",
+      "summary": "Opta Supercomputer: 10,000 sims, Spain 16.1%, France 13.0%, England 11.2%, Argentina 10.4%. The reference incumbent."
+    },
+    {
+      "competitor": "Squawka / KickPredict / SmartAIforBiz",
+      "url": "https://www.squawka.com/en/news/world-cup/squawkas-world-cup-ai-predictor/",
+      "summary": "Wave of 'AI predictor' microsites live (Squawka, KickPredict ensemble of 5 sub-models, SmartAIforBiz daily picks). The 'AI World Cup predictor' SERP is crowding fast — differentiation must be calibration/edge-vs-bookmaker, not 'we have AI'."
+    }
+  ],
+  "trending_angles": [
+    "Squad-confirmation day (Jun 2): react to official 26-man rosters across locales — time-sensitive, peaks today.",
+    "Model disagreement hook: Goldman Sachs says Spain 26%, Opta says Spain 16.1% — same favorite, wildly different confidence. 'Why do the models disagree, and which is calibrated?' is a KickOracle-native angle (calibration > point picks).",
+    "Crowded-field differentiation: dozens of 'AI predicts the winner' posts exist; KickOracle's edge story is edge-vs-bookmaker-odds and calibration, not another trophy pick."
+  ]
+}

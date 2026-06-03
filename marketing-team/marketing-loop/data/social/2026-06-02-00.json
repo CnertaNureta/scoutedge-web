@@ -1,0 +1,45 @@
+{
+  "captured_at": "2026-06-02T00:19:29+08:00",
+  "mentions": [
+    {
+      "source": "news",
+      "url": "https://kickoracle.com/en/world-cup-2026/group-stage-tiebreakers",
+      "snippet": "KickOracle's own World Cup 2026 group-stage tiebreakers explainer surfaces in search for the 12-group format; no third-party social mentions of the brand found this cycle.",
+      "sentiment": "neutral"
+    }
+  ],
+  "squad_news": [
+    {
+      "team": "All 48 nations",
+      "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/all-world-cup-squad-announcements",
+      "summary": "Final 26-man squad deadline was Mon Jun 1; FIFA confirms all squads OFFICIAL on Jun 2 (today). Tournament kicks off Jun 11. This is the single biggest squad content moment of the cycle — every team's roster is now locked."
+    },
+    {
+      "team": "Argentina",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--including-the-official-usmnt-roster-170018019.html",
+      "summary": "Lionel Messi confirmed in Argentina's official squad — high-engagement storyline."
+    },
+    {
+      "team": "Iran / Mexico / Australia / Ecuador",
+      "url": "https://uk.sports.yahoo.com/news/final-world-cup-2026-squads-104953685.html",
+      "summary": "Scheduled their final squad announcements for Jun 1; now official as of Jun 2."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta (The Analyst)",
+      "url": "https://theanalyst.com/articles/who-will-win-2026-fifa-world-cup-predictions-opta-supercomputer",
+      "summary": "Opta supercomputer simulated the tournament 10,000 times: Spain most likely winner at 16.1%, with France, England and Argentina all above 10%. Most optimistic host = USA. Pre-tournament timing — direct counter-programming target for KickOracle's edge engine."
+    },
+    {
+      "competitor": "Sofascore",
+      "url": "https://www.sofascore.com/news/2026-world-cup-groups-early-predictions-possible-group-scenarios",
+      "summary": "Published 12-group early predictions / group scenarios content. No published win-probability model with percentages found."
+    }
+  ],
+  "trending_angles": [
+    "All 48 squads officially locked today (Jun 2) — react with an edge-engine read on the most over/underrated squads now that rosters are final",
+    "Opta says Spain (16.1%) — counter-programming hook: 'The supercomputer's favorite vs where the edge engine disagrees'",
+    "Messi in Argentina's official squad — high-engagement entry point for a squad-by-squad edge breakdown"
+  ]
+}

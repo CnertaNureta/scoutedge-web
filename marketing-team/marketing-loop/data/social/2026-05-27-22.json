@@ -1,0 +1,24 @@
+{
+  "captured_at": "2026-05-27T22:19:00Z",
+  "window": "2026-05-27T16:19Z → 2026-05-27T22:19Z",
+  "mentions": [],
+  "squad_news": [],
+  "competitor_moves": [
+    {
+      "competitor": "TikTok x FIFA",
+      "url": "https://newsroom.tiktok.com/tiktok-and-fifa-introduce-the-fifa-world-cup-2026-creator-correspondents",
+      "summary": "TikTok unveiled 30 'World Cup Creator Correspondents' from 11 countries / 22 cities to cover WC2026 on the platform — direct competition for organic attention in our most important window. Implication: paid sponsorship of creator content or partner-with-one-creator play is now table-stakes thinking. Also signals where the audience will be."
+    }
+  ],
+  "trending_angles": [
+    "TikTok 'fake World Cup squads' trend is going viral — fans drafting pop-culture icons, politicians, and inanimate objects as squads. Counter-angle for KickOracle: 'what the Edge engine would say if you fielded the Avengers vs Real Madrid' — same trend energy, leverages our AI-prediction brand promise instead of fighting it.",
+    "TikTok formally allocated 30 official Creator Correspondents — our distribution strategy needs an answer for organic TikTok before kickoff. Either (a) brief one creator from the cohort to demo Edge predictions, or (b) build our own creator-style format (founder-on-camera, single-take, calibration-as-content)."
+  ],
+  "notes": "No net-new team squad announcements in this 6h window (last drops were Netherlands + South Africa on 2026-05-27, captured in 2026-05-27-16.json). Next scheduled squad reveal: Egypt (May 29). Calendar continues Czech Republic (May 31), Australia + Ecuador (Jun 1), official FIFA deadline Jun 2.",
+  "next_squad_drops": [
+    { "team": "Egypt", "date": "2026-05-29" },
+    { "team": "Czech Republic", "date": "2026-05-31" },
+    { "team": "Australia", "date": "2026-06-01" },
+    { "team": "Ecuador", "date": "2026-06-01" }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "captured_at": "2026-05-27T16:19:00Z",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "Netherlands",
+      "url": "https://www.olympics.com/en/news/fifa-world-cup-2026-netherlands-players-squad-list-key-stats-schedule",
+      "summary": "Netherlands released final 26-man WC2026 squad on May 27 — Timber, De Jong, Depay all in; Frimpong omitted. Delayed announcement to give key players extra recovery."
+    },
+    {
+      "team": "South Africa",
+      "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/teams/south-africa/team-news",
+      "summary": "South Africa announced final WC2026 squad on May 27. First WC appearance since 2010 (host year) — strong narrative for African-football angle content."
+    },
+    {
+      "team": "Spain",
+      "url": "https://www.espn.in/football/story/_/id/48870392/spain-world-cup-2026-squad-confirmed-lamine-yamal-stars-no-real-madrid-players",
+      "summary": "Spain squad confirmed May 25 — Lamine Yamal headlines, ZERO Real Madrid players selected (huge talking point). 8 Barcelona players included."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta Analyst",
+      "url": "https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/the-10-biggest-favorites-to-win-the-2026-fifa-world-cup-according-to-opta-s-ai-2026-05-13",
+      "summary": "Opta supercomputer published WC2026 top-10 favorites on May 13: Spain 16.08%, France 12.78%, England 11.01%, Brazil 6.48%, Germany 5.66%, Netherlands 3.84%, Belgium 2.34%. Sets the public AI-prediction benchmark we need to compete against."
+    },
+    {
+      "competitor": "Opta Analyst",
+      "url": "https://theanalyst.com/articles/world-cup-2026-draw-easiest-toughest-groups",
+      "summary": "Opta released Power Rankings article on group difficulty (easiest to toughest). Group-strength framing is an angle KickOracle should match before kickoff."
+    }
+  ],
+  "trending_angles": [
+    "Squad-reveal Tuesday: Netherlands + South Africa both dropped final squads today — reactive 'what the Edge engine sees' carousel is the highest-leverage move right now",
+    "Spain zero-Real-Madrid story is dominating chatter — angle: how omitting Real Madrid stars shifts the AI win probability vs Opta's Spain-favorite call (16.08%)",
+    "Opta vs Edge engine head-to-head framing — Opta has set the benchmark numbers publicly; we can publish our own probabilities side-by-side with Opta's and let the calibration speak"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "captured_at": "2026-05-25T10:00:00Z",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "Spain",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "Spain announces final 26-man squad today (May 25). Currently Opta's #1 favorite at 16.02% — high-leverage reaction moment."
+    },
+    {
+      "team": "USA (USMNT)",
+      "url": "https://sports.yahoo.com/soccer/article/the-full-usmnt-world-cup-roster-has-been-leaked-heres-who-reportedly-made-the-squad-004710648.html",
+      "summary": "USMNT final squad leaked ahead of May 26 official announcement. Pochettino's selections under scrutiny."
+    },
+    {
+      "team": "Morocco",
+      "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/all-world-cup-squad-announcements",
+      "summary": "Morocco announces final squad tomorrow (May 26). 2022 semifinalist — narrative-rich roster decisions."
+    },
+    {
+      "team": "England",
+      "url": "https://www.espn.in/football/story/_/id/48823863/meet-england-2026-world-cup-squad-26-players-picked-thomas-tuchel-why",
+      "summary": "England's full 26-man squad confirmed under Tuchel; controversial omissions trending."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta Analyst",
+      "url": "https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/the-10-biggest-favorites-to-win-the-2026-fifa-world-cup-according-to-opta-s-ai-2026-05-13",
+      "summary": "Opta supercomputer published May 13: Spain 16.02%, France 12.54%, England 10.66%, Argentina 10.09%, Portugal 6.84%, Brazil 6.48%. This is the authority KickOracle's calibration story must position against."
+    },
+    {
+      "competitor": "Squawka",
+      "url": "https://www.squawka.com/en/news/world-cup/squawkas-world-cup-ai-predictor/",
+      "summary": "Squawka launched 'World Cup AI Predictor' with score predictions for every match. Direct competitor product in the AI-prediction-for-WC space."
+    },
+    {
+      "competitor": "BofA / Microsoft Copilot",
+      "url": "https://www.cnbc.com/2026/05/07/france-is-world-cup-favorite-but-ai-is-backing-another-winner.html",
+      "summary": "Bank of America AI prediction (via Copilot) picks Spain over fan-favorite France. Mainstream-finance angle generating discourse — 'AI vs fans' framing is the trending narrative."
+    },
+    {
+      "competitor": "Sofascore",
+      "url": "https://www.sofascore.com/news/predicting-the-uefa-world-cup-2026-playoff-winners",
+      "summary": "Sofascore publishing UEFA playoff predictions content — extending their existing match-prediction product into WC tournament coverage."
+    }
+  ],
+  "trending_angles": [
+    "Spain squad reveal TODAY paired with Opta's 16% favorite call — reactive 'Read the Spain roster' angle",
+    "AI-vs-fans framing (BofA Copilot picks Spain, fans pick France) — calibration positioning opportunity",
+    "Tournament is unusually open: no team above 20% — wedge for 'every match matters / Edge per match' messaging",
+    "Squawka and Opta have both shipped AI-prediction products this month — positioning gap is calibration transparency"
+  ]
+}

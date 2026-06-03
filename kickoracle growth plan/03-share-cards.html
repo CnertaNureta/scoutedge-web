@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KickOracle — Share Cards (4 Formats)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #18181b; }
+  .card-shadow { box-shadow: 0 25px 60px -10px rgba(0,0,0,0.6); }
+  .bar { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #10b981, #34d399); }
+  .label { background: #fef3c7; color: #92400e; font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 600; display: inline-block; }
+  .pitch-pattern {
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(255,255,255,0.03) 19px, rgba(255,255,255,0.03) 20px);
+  }
+</style>
+</head>
+<body class="text-white p-10">
+
+<div class="max-w-7xl mx-auto">
+
+<header class="mb-10">
+  <h1 class="text-3xl font-black">KickOracle Share Cards</h1>
+  <p class="text-zinc-400 mt-2">4 formats, same content. Designed to be the most screenshot-able prediction card in football Twitter.</p>
+  <div class="mt-4 text-xs text-zinc-500">
+    All cards use Mexico vs South Africa as the example. In production, og:image dynamically generates one per match.
+  </div>
+</header>
+
+<!-- ============================================== -->
+<!-- FORMAT 1: TWITTER CARD (1200x630, 1.91:1)     -->
+<!-- ============================================== -->
+<div class="mb-16">
+  <div class="label mb-3">FORMAT 1 — Twitter / X (1200×630)</div>
+  <p class="text-sm text-zinc-400 mb-4">Use for: og:image on match detail pages, Twitter share intent. Optimized for in-feed visibility.</p>
+
+  <div class="card-shadow rounded-2xl overflow-hidden" style="width: 1200px; height: 630px; transform: scale(0.6); transform-origin: top left; background: linear-gradient(135deg, #052e16 0%, #064e3b 50%, #022c22 100%);">
+    <div class="pitch-pattern w-full h-full p-16 flex flex-col justify-between relative">
+
+      <!-- Brand strip -->
+      <div class="flex items-center justify-between">
+        <div class="text-2xl font-black tracking-tight">KICK<span class="text-emerald-400">ORACLE</span></div>
+        <div class="text-xs text-emerald-300 font-mono uppercase tracking-widest">Group A · Jun 11 · Estadio Azteca</div>
+      </div>
+
+      <!-- Main content -->
+      <div class="flex items-center justify-between gap-12">
+        <!-- Left: teams + probs -->
+        <div class="flex-1">
+          <div class="flex items-center gap-8 mb-6">
+            <div class="text-center">
+              <div class="text-8xl mb-2">🇲🇽</div>
+              <div class="text-sm font-bold tracking-wider">MEXICO</div>
+            </div>
+            <div class="text-5xl font-thin text-emerald-400">vs</div>
+            <div class="text-center">
+              <div class="text-8xl mb-2">🇿🇦</div>
+              <div class="text-sm font-bold tracking-wider">SOUTH AFRICA</div>
+            </div>
+          </div>
+
+          <div class="flex items-baseline gap-3">
+            <div class="text-7xl font-black text-emerald-400">62%</div>
+            <div class="text-xl text-zinc-300">Mexico wins</div>
+          </div>
+          <div class="text-sm text-zinc-400 mt-2">Draw 21% · S.Africa 17%</div>
+        </div>
+
+        <!-- Right: 5-factor mini -->
+        <div class="w-72 bg-black/40 backdrop-blur rounded-xl p-5 border border-emerald-900/50">
+          <div class="text-[10px] text-emerald-400 uppercase tracking-widest mb-3">Why ↓</div>
+          <div class="space-y-2 text-xs">
+            <div>
+              <div class="flex justify-between text-zinc-300 mb-1"><span>ELO</span><span class="text-emerald-400">+124</span></div>
+              <div class="bg-zinc-800 rounded-full overflow-hidden"><div class="bar" style="width: 78%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-zinc-300 mb-1"><span>Chemistry</span><span class="text-emerald-400">+18%</span></div>
+              <div class="bg-zinc-800 rounded-full overflow-hidden"><div class="bar" style="width: 68%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-zinc-300 mb-1"><span>Morale</span><span class="text-zinc-500">Even</span></div>
+              <div class="bg-zinc-800 rounded-full overflow-hidden"><div class="bar" style="width: 50%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-zinc-300 mb-1"><span>Stability</span><span class="text-emerald-400">+9%</span></div>
+              <div class="bg-zinc-800 rounded-full overflow-hidden"><div class="bar" style="width: 58%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-zinc-300 mb-1"><span>Home</span><span class="text-emerald-400">+41%</span></div>
+              <div class="bg-zinc-800 rounded-full overflow-hidden"><div class="bar" style="width: 92%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="flex items-center justify-between text-xs text-zinc-500">
+        <div class="italic">"Probability you can argue with."</div>
+        <div class="font-mono">kickoracle.com/mex-vs-rsa</div>
+      </div>
+    </div>
+  </div>
+  <div style="height: calc(630px * 0.6 - 630px);"></div>
+</div>
+
+<!-- ============================================== -->
+<!-- FORMAT 2: INSTAGRAM SQUARE (1080x1080, 1:1)   -->
+<!-- ============================================== -->
+<div class="mb-16">
+  <div class="label mb-3">FORMAT 2 — Instagram / Feed (1080×1080)</div>
+  <p class="text-sm text-zinc-400 mb-4">Use for: IG feed, LinkedIn, Reddit thumbnails. Square is the universal "phone screenshot" format.</p>
+
+  <div class="card-shadow rounded-2xl overflow-hidden" style="width: 1080px; height: 1080px; transform: scale(0.5); transform-origin: top left; background: linear-gradient(180deg, #022c22 0%, #064e3b 100%);">
+    <div class="pitch-pattern w-full h-full p-20 flex flex-col">
+
+      <!-- Top -->
+      <div class="flex items-center justify-between mb-12">
+        <div class="text-3xl font-black tracking-tight">KICK<span class="text-emerald-400">ORACLE</span></div>
+        <div class="text-sm text-emerald-300 font-mono uppercase tracking-widest">Group A · Jun 11</div>
+      </div>
+
+      <!-- Teams -->
+      <div class="flex items-center justify-between mb-14">
+        <div class="text-center">
+          <div class="text-9xl mb-4">🇲🇽</div>
+          <div class="text-2xl font-bold">MEXICO</div>
+        </div>
+        <div class="text-5xl text-emerald-400 font-thin">vs</div>
+        <div class="text-center">
+          <div class="text-9xl mb-4">🇿🇦</div>
+          <div class="text-2xl font-bold">SOUTH AFRICA</div>
+        </div>
+      </div>
+
+      <!-- Big stat -->
+      <div class="text-center mb-12">
+        <div class="text-[10rem] font-black text-emerald-400 leading-none">62%</div>
+        <div class="text-2xl text-zinc-300 mt-2">Mexico wins</div>
+        <div class="text-base text-zinc-500 mt-1">Draw 21% · S.Africa 17%</div>
+      </div>
+
+      <!-- 5 factors -->
+      <div class="bg-black/40 rounded-2xl p-8 backdrop-blur border border-emerald-900/50">
+        <div class="text-xs text-emerald-400 uppercase tracking-widest mb-4">5-Factor Breakdown</div>
+        <div class="grid grid-cols-2 gap-4 text-base">
+          <div><div class="flex justify-between mb-1"><span>ELO</span><span class="text-emerald-400">+124</span></div><div class="bg-zinc-800 rounded-full overflow-hidden"><div class="bar" style="width: 78%"></div></div></div>
+          <div><div class="flex justify-between mb-1"><span>Chemistry</span><span class="text-emerald-400">+18%</span></div><div class="bg-zinc-800 rounded-full overflow-hidden"><div class="bar" style="width: 68%"></div></div></div>
+          <div><div class="flex justify-between mb-1"><span>Morale</span><span class="text-zinc-500">Even</span></div><div class="bg-zinc-800 rounded-full overflow-hidden"><div class="bar" style="width: 50%"></div></div></div>
+          <div><div class="flex justify-between mb-1"><span>Stability</span><span class="text-emerald-400">+9%</span></div><div class="bg-zinc-800 rounded-full overflow-hidden"><div class="bar" style="width: 58%"></div></div></div>
+          <div class="col-span-2"><div class="flex justify-between mb-1"><span>Home Familiarity</span><span class="text-emerald-400">+41%</span></div><div class="bg-zinc-800 rounded-full overflow-hidden"><div class="bar" style="width: 92%"></div></div></div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="mt-auto pt-10 text-center">
+        <div class="text-zinc-400 italic text-sm">"Probability you can argue with."</div>
+        <div class="text-emerald-400 font-mono text-sm mt-1">kickoracle.com</div>
+      </div>
+    </div>
+  </div>
+  <div style="height: calc(1080px * 0.5 - 1080px);"></div>
+</div>
+
+<!-- ============================================== -->
+<!-- FORMAT 3: INSTAGRAM STORY (1080x1920, 9:16)   -->
+<!-- ============================================== -->
+<div class="mb-16">
+  <div class="label mb-3">FORMAT 3 — IG Story / TikTok (1080×1920)</div>
+  <p class="text-sm text-zinc-400 mb-4">Use for: IG/FB Stories, TikTok, Snapchat. Vertical = mobile-native. Critical for younger demo.</p>
+
+  <div class="card-shadow rounded-3xl overflow-hidden" style="width: 1080px; height: 1920px; transform: scale(0.35); transform-origin: top left; background: linear-gradient(180deg, #064e3b 0%, #022c22 50%, #18181b 100%);">
+    <div class="pitch-pattern w-full h-full p-16 flex flex-col">
+
+      <!-- Top brand -->
+      <div class="text-center mb-12">
+        <div class="text-4xl font-black tracking-tight">KICK<span class="text-emerald-400">ORACLE</span></div>
+        <div class="text-base text-emerald-300 font-mono uppercase tracking-widest mt-3">Jun 11 · 17:00 UTC</div>
+      </div>
+
+      <!-- Teams stacked -->
+      <div class="text-center mb-12">
+        <div class="text-[200px] leading-none">🇲🇽</div>
+        <div class="text-3xl font-bold mt-4">MEXICO</div>
+      </div>
+
+      <div class="text-center text-2xl text-emerald-400 my-6">vs</div>
+
+      <div class="text-center mb-16">
+        <div class="text-[200px] leading-none">🇿🇦</div>
+        <div class="text-3xl font-bold mt-4">SOUTH AFRICA</div>
+      </div>
+
+      <!-- THE STAT -->
+      <div class="text-center my-12">
+        <div class="text-[14rem] font-black text-emerald-400 leading-none">62%</div>
+        <div class="text-4xl font-bold text-white mt-4">Mexico wins</div>
+      </div>
+
+      <!-- Bottom stat strip -->
+      <div class="mt-auto">
+        <div class="bg-black/50 rounded-2xl p-8 backdrop-blur border border-emerald-900/50 mb-8">
+          <div class="text-xs text-emerald-400 uppercase tracking-widest mb-4">Top reason</div>
+          <div class="text-xl">Home boost at Azteca: <span class="text-emerald-400 font-bold">+41%</span></div>
+          <div class="text-base text-zinc-400 mt-2">Measured across 47 home matches since 2018.</div>
+        </div>
+
+        <div class="text-center">
+          <div class="text-zinc-400 italic">"Probability you can argue with."</div>
+          <div class="text-emerald-400 font-mono mt-2">→ kickoracle.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="height: calc(1920px * 0.35 - 1920px);"></div>
+</div>
+
+<!-- ============================================== -->
+<!-- FORMAT 4: iMessage / WhatsApp Link Preview    -->
+<!-- ============================================== -->
+<div class="mb-16">
+  <div class="label mb-3">FORMAT 4 — Link Preview (1:1 compact, ~600×400 visible)</div>
+  <p class="text-sm text-zinc-400 mb-4">Use for: iMessage / WhatsApp / Telegram unfurl. Most-used share path — group chats.</p>
+
+  <div class="card-shadow rounded-2xl overflow-hidden" style="width: 600px; height: 400px; background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);">
+    <div class="pitch-pattern w-full h-full p-8 flex flex-col">
+      <div class="flex items-center justify-between mb-4">
+        <div class="text-lg font-black">KICK<span class="text-emerald-400">ORACLE</span></div>
+        <div class="text-[10px] text-emerald-300 font-mono uppercase tracking-widest">Jun 11 · Group A</div>
+      </div>
+
+      <div class="flex items-center justify-around mb-4">
+        <div class="text-center">
+          <div class="text-5xl mb-1">🇲🇽</div>
+          <div class="text-xs font-bold">MEX</div>
+        </div>
+        <div class="text-center">
+          <div class="text-5xl font-black text-emerald-400">62%</div>
+          <div class="text-[10px] text-zinc-400 uppercase tracking-wider">Mexico wins</div>
+          <div class="text-[10px] text-zinc-500">21% draw · 17% RSA</div>
+        </div>
+        <div class="text-center">
+          <div class="text-5xl mb-1">🇿🇦</div>
+          <div class="text-xs font-bold">RSA</div>
+        </div>
+      </div>
+
+      <div class="bg-black/40 rounded-lg p-3 backdrop-blur mt-auto">
+        <div class="text-[10px] text-emerald-400 uppercase tracking-wider mb-2">Why</div>
+        <div class="grid grid-cols-5 gap-2 text-[9px]">
+          <div class="text-center"><div class="text-zinc-400">ELO</div><div class="text-emerald-400 font-bold">+124</div></div>
+          <div class="text-center"><div class="text-zinc-400">Chem</div><div class="text-emerald-400 font-bold">+18%</div></div>
+          <div class="text-center"><div class="text-zinc-400">Mora</div><div class="text-zinc-500 font-bold">Even</div></div>
+          <div class="text-center"><div class="text-zinc-400">Stab</div><div class="text-emerald-400 font-bold">+9%</div></div>
+          <div class="text-center"><div class="text-zinc-400">Home</div><div class="text-emerald-400 font-bold">+41%</div></div>
+        </div>
+      </div>
+
+      <div class="text-[10px] text-zinc-500 text-center mt-2 font-mono">kickoracle.com/mex-vs-rsa</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================== -->
+<!-- DESIGN GUIDELINES -->
+<!-- ============================================== -->
+<section class="mt-20 border-t border-zinc-800 pt-10">
+  <h2 class="text-2xl font-black mb-6">Design Guidelines</h2>
+
+  <div class="grid md:grid-cols-2 gap-8 text-sm">
+    <div>
+      <h3 class="text-emerald-400 font-bold mb-3">✓ DO</h3>
+      <ul class="space-y-2 text-zinc-300">
+        <li>• Lead with ONE big number (the win %)</li>
+        <li>• Use country flags large — instantly readable at thumbnail size</li>
+        <li>• Show the 5-factor breakdown — this IS the differentiator</li>
+        <li>• Dark green palette = "football pitch at night" association</li>
+        <li>• Always include URL bottom-right — drives clickthroughs</li>
+        <li>• Bake "Probability you can argue with" into every card</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-red-400 font-bold mb-3">✗ DON'T</h3>
+      <ul class="space-y-2 text-zinc-300">
+        <li>• Don't use small text (won't survive screenshot compression)</li>
+        <li>• Don't put the CTA "Visit site" as a button (looks like ad)</li>
+        <li>• Don't include pricing — kills viral sharing</li>
+        <li>• Don't use photos of players (licensing nightmare + heavy)</li>
+        <li>• Don't crowd with editor commentary — keep it stat-focused</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mt-10 bg-zinc-900 border border-zinc-800 rounded-xl p-6">
+    <h3 class="font-bold mb-3">Implementation Recipe</h3>
+    <ol class="text-sm text-zinc-300 space-y-2 list-decimal pl-5">
+      <li>Build dynamic OG image generator (Next.js <code class="text-emerald-400">@vercel/og</code>, Cloudflare Workers, or Satori). Endpoint: <code class="text-emerald-400">/api/og/[matchId]</code> → returns 1200×630 PNG.</li>
+      <li>Add the meta tags on each match page: <code class="text-emerald-400">og:image</code>, <code class="text-emerald-400">twitter:card="summary_large_image"</code>.</li>
+      <li>Build a <code class="text-emerald-400">/share/[matchId]</code> page with all 4 formats + "Copy to clipboard" / "Download PNG" / "Tweet now" buttons.</li>
+      <li>Auto-tweet 1 card daily from <code class="text-emerald-400">@KickOracle</code> account during tournament (huge organic loop).</li>
+      <li>Track <code class="text-emerald-400">utm_source=share_card&utm_medium=[twitter|imessage|story]</code> on the URL to measure which format drives most signups.</li>
+    </ol>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

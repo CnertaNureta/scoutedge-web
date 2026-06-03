@@ -1,0 +1,78 @@
+{
+  "captured_at": "2026-05-25T06:00:00Z",
+  "window_hours": 6,
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "USA",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "USMNT final 26-man squad confirmed for announcement MAY 26 (tomorrow) — host-nation reveal, peak US-audience moment."
+    },
+    {
+      "team": "Morocco",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "Morocco final squad scheduled for May 26 — strong AFCON/global interest, paired-with-USA news-cycle day."
+    },
+    {
+      "team": "Netherlands",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "Netherlands final squad scheduled for May 27."
+    },
+    {
+      "team": "Canada",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "Canada (co-host) final squad scheduled for May 29."
+    },
+    {
+      "team": "Germany",
+      "url": "https://www.skysports.com/football/news/11095/13543070/world-cup-2026-squad-lists-england-scotland-brazil-usa-spain-france-germany-netherlands-argentina-portugal-and-more",
+      "summary": "Germany final 26-man squad announced May 21 (already covered last cycle as preliminary — now confirmed final)."
+    },
+    {
+      "team": "Scotland",
+      "url": "https://www.skysports.com/football/news/11095/13543070/world-cup-2026-squad-lists-england-scotland-brazil-usa-spain-france-germany-netherlands-argentina-portugal-and-more",
+      "summary": "Scotland final squad announced May 19."
+    },
+    {
+      "team": "South Korea",
+      "url": "https://www.skysports.com/football/news/11095/13543070/world-cup-2026-squad-lists-england-scotland-brazil-usa-spain-france-germany-netherlands-argentina-portugal-and-more",
+      "summary": "South Korea final squad announced May 16."
+    },
+    {
+      "team": "Curaçao",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "Curaçao final squad announced May 18 — debutant nation, content novelty angle."
+    },
+    {
+      "team": "Ivory Coast",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "Ivory Coast final squad announced May 15."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta",
+      "url": "https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/the-10-biggest-favorites-to-win-the-2026-fifa-world-cup-according-to-opta-s-ai-2026-05-13",
+      "summary": "Opta supercomputer May 13 prediction now widely syndicated (beIN, Goal, OneFootball, SI). Spain 16.02% / France 12.78% / England 11.01% / Argentina 10.02% / Portugal 6.84% / Brazil 6.48%. Static pre-draw model — does not re-update on squad announcements. Counter-position opportunity for KickOracle calibrated edge story."
+    },
+    {
+      "competitor": "Squawka",
+      "url": "https://www.squawka.com/en/news/world-cup/squawkas-world-cup-ai-predictor/",
+      "summary": "Squawka AI Predictor publishing per-game score predictions for all 104 matches — strong SEO presence on 'World Cup AI predictor' query."
+    },
+    {
+      "competitor": "FiveThirtyEight",
+      "url": "",
+      "summary": "No active May 2026 World Cup prediction content surfaced in this window. Likely dormant / not relaunched for WC2026."
+    }
+  ],
+  "trending_angles": [
+    "USMNT squad reveal May 26 — biggest single host-nation content moment of the week; opportunity for a same-day 'how the squad moves the Edge' post.",
+    "Opta's static Spain-favorite narrative is dominating headlines — counter-program with KickOracle's live, squad-reweighted edge view.",
+    "May 26 is a double-squad news day (USA + Morocco) — cluster post to ride two news cycles."
+  ],
+  "notes": [
+    "No direct kickoracle/scoutedge brand mentions surfaced in this window — brand-tracking signal is still cold (no API key access; WebSearch only).",
+    "Discrepancy flag: prior cycle's data showed USMNT 'confirmed' (Reyna in, Tessmann out) — that was a preliminary/leaked roster. Yahoo / FIFA confirm the OFFICIAL announcement is May 26."
+  ]
+}

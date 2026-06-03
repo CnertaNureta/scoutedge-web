@@ -1,0 +1,39 @@
+{
+  "captured_at": "2026-06-01T18:00:00Z",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "All 48 teams",
+      "url": "https://www.goal.com/en/lists/world-cup-2026-final-squads-rules-deadline-explained/blt90ccbb1d7731e97e",
+      "summary": "FIFA final 26-man squad deadline is June 1; official squad lists for all 48 nations published Tuesday June 2. Wave of announcements accelerating now — biggest squad-news moment of the cycle."
+    },
+    {
+      "team": "Argentina",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "Lionel Messi named in Argentina's squad — high-engagement storyline as defending champions chase first back-to-back title since 1962."
+    },
+    {
+      "team": "Brazil / USA / Germany",
+      "url": "https://www.si.com/soccer/2026-world-cup-rosters-full-list-all-official-squads",
+      "summary": "Already announced: Brazil (May 18), Germany (May 21), USA (May 26). Most nations now confirmed ahead of deadline."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta Analyst",
+      "url": "https://theanalyst.com/articles/world-cup-2026-predictions-opta-supercomputers-pre-draw-projections",
+      "summary": "Opta supercomputer (10,000 sims): Spain 17% favorite, France 14.1%, England 11.8%, Argentina 8.7%. Pushed hard on X (@OptaAnalyst). Pre-draw projections framing."
+    },
+    {
+      "competitor": "NerdyTips / various AI predictors",
+      "url": "https://smartaiforbiz.com/world-cup-2026-predictor/",
+      "summary": "AI prediction platforms (NerdyTips 100k sims, smartaiforbiz free per-match picks, CupIndex) flooding the 'AI predicts WC2026' space. Narrative: tournament 'wide open', no team above 20%."
+    }
+  ],
+  "trending_angles": [
+    "Final 26-man squad deadline (Jun 1) + FIFA publishing all 48 lists Jun 2 — react now with an Edge-angle take",
+    "Squad depth as a predictive signal: tie KickOracle's edge engine to who got left off / surprise call-ups",
+    "Counter-positioning vs Opta/AI-predictor 'who wins the trophy' takes — KickOracle reads the match, not the bracket",
+    "'Tournament is wide open / nobody above 20%' consensus = opening to argue match-level edge beats trophy-odds noise"
+  ]
+}

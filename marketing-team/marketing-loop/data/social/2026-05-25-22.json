@@ -1,0 +1,59 @@
+{
+  "captured_at": "2026-05-25T22:19:27Z",
+  "window_hours": 6,
+  "search_method": "WebSearch (no API keys yet — no native X/Reddit/TikTok scraping)",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "USA (USMNT)",
+      "url": "https://sports.yahoo.com/soccer/article/the-full-usmnt-world-cup-roster-has-been-leaked-heres-who-reportedly-made-the-squad-004710648.html",
+      "summary": "USMNT full 26-man WC2026 roster leaked overnight. Official Pochettino announcement scheduled for May 26 (today, US daytime). This is THE US-audience reactive moment of the week — host-nation squad reveal + leak controversy stacked on the same day."
+    },
+    {
+      "team": "Spain",
+      "url": "https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/luis-de-la-fuente-s-official-spain-squad-for-the-2026-fifa-world-cup-2026-05-25",
+      "summary": "Luis de la Fuente's official Spain 26-man squad confirmed May 25. Spain is Opta's #1 (16.02%) and KickOracle should have a head-to-head 'does the squad match the math' angle ready."
+    },
+    {
+      "team": "Canada",
+      "url": "https://sports.yahoo.com/soccer/live/2026-world-cup-news-live-tracker-squad-announcements-injuries-key-storylines-and-latest-updates-200000056.html",
+      "summary": "Canada announced 32-man preliminary squad May 25; final squad May 29. Co-host narrative — under-covered vs. US/Mexico, opening for a 'Canada's edge' piece."
+    },
+    {
+      "team": "Mexico",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "Mexico cut preliminary squad from 55 → 51 on May 23. Final squad imminent. Co-host #2 — Spanish-language opportunity for KickOracle's es/mx locales."
+    },
+    {
+      "team": "Czech Republic",
+      "url": "https://sports.yahoo.com/soccer/live/2026-world-cup-news-live-tracker-squad-announcements-injuries-key-storylines-and-latest-updates-200000056.html",
+      "summary": "Czech reduced 54 → 29 on May 21. Final squad May 31. Lower-tier reactive moment but useful for European-locale completeness."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta (the Analyst)",
+      "url": "https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/the-10-biggest-favorites-to-win-the-2026-fifa-world-cup-according-to-opta-s-ai-2026-05-13",
+      "summary": "beIN amplifying Opta's 'top 10 biggest favorites' list (Spain 16.02 / France 12.78 / England 11.01 / Argentina 10.02 / Portugal 6.84 / Brazil 6.48 / Germany 5.66 / Netherlands 3.84). This is the chart everyone will reference for the next 2 weeks. KickOracle needs its own published equivalent before kickoff, with confidence intervals Opta does not show."
+    },
+    {
+      "competitor": "BofA / Microsoft Copilot (CNBC)",
+      "url": "https://www.cnbc.com/2026/05/07/france-is-world-cup-favorite-but-aps-is-backing-another-winner.html",
+      "summary": "CNBC piece (May 7) framing France as fan favorite but AI backing Spain. Mainstream-finance lens on AI-WC-prediction story — surface KickOracle deserves a foothold in (BofA survey + Copilot = the consumer narrative)."
+    },
+    {
+      "competitor": "Squawka AI Predictor",
+      "url": "https://www.squawka.com/en/news/world-cup/squawkas-world-cup-ai-predictor/",
+      "summary": "Squawka launched per-game AI score predictor for every WC2026 match. Direct feature overlap with KickOracle's match-page predictions; their distribution > ours but their calibration claim is weaker. Differentiation: show our Brier score, they do not."
+    }
+  ],
+  "trending_angles": [
+    "USMNT roster reveal May 26 — host-nation reactive moment, en + es locales. Highest-leverage post of the week.",
+    "Leaked-then-confirmed squad — content angle: 'what the model would have picked vs what Pochettino picked'",
+    "Spain squad now confirmed vs Opta's #1 ranking — does the squad support the 16%?",
+    "Co-host trio (USA / Canada / Mexico) — only KickOracle is positioned to do a trilingual North-America angle",
+    "Squawka per-game predictor launch — direct competitor signal; methodology-comparison content needed soon"
+  ],
+  "kickoracle_mentions": "Zero direct mentions of kickoracle / @KickOracle / scoutedge in web-indexed results in the last 6 hours. Player pages (Lee Kang-in KR, Abdou Diallo SN) continue to rank organically — SEO foundation is working, earned-media still cold.",
+  "notes": "Search method limited to WebSearch (no X/Reddit/TikTok API keys yet). 'Mentions' empty does NOT mean zero conversation — recommend prioritizing X API or Brand24-style listening setup before the June 1 FIFA final-squad deadline when noise volume 10x's."
+}

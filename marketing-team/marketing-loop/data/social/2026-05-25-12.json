@@ -1,0 +1,92 @@
+{
+  "captured_at": "2026-05-25T04:19:31Z",
+  "window_hours": 6,
+  "mentions": [
+    {
+      "source": "news",
+      "url": "https://kickoracle.com/en/players/is-playing/cenk-tosun",
+      "snippet": "KickOracle's own player-status page for Cenk Tosun surfaced in search; not a third-party mention, indexing only.",
+      "sentiment": "neutral"
+    }
+  ],
+  "squad_news": [
+    {
+      "team": "USA",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "USA final squad announcement scheduled May 26 (tomorrow). Highest-leverage reactive moment for English-language audience."
+    },
+    {
+      "team": "Netherlands",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "Netherlands final squad scheduled May 27."
+    },
+    {
+      "team": "Germany",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "Germany announced final squad May 21."
+    },
+    {
+      "team": "Brazil",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "Brazil announced final squad May 18 (under new manager Carlo Ancelotti)."
+    },
+    {
+      "team": "Scotland",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "Scotland announced final squad May 19."
+    },
+    {
+      "team": "South Korea",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "South Korea announced final squad May 16."
+    },
+    {
+      "team": "Ivory Coast",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "Ivory Coast announced final squad May 15."
+    },
+    {
+      "team": "Curacao",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "Curacao announced final squad May 18."
+    },
+    {
+      "team": "England",
+      "url": "https://www.espn.com/soccer/story/_/id/48841808/england-2026-world-cup-squad-foden-palmer-toney-magure-madueke-watkins-kane-stones-alexander-arnold",
+      "summary": "England squad confirmed: Toney/Stones in, Foden/Palmer out. Controversial omissions = social-engagement bait."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta",
+      "url": "https://theanalyst.com/articles/world-cup-2026-predictions-opta-supercomputers-pre-draw-projections",
+      "summary": "Opta supercomputer pre-draw projections released: Spain 15.83%, France 12.77%, England >10%, Argentina >10%, Portugal 6.92%, Brazil 6.48%. Promoted on @OptaAnalyst X account."
+    },
+    {
+      "competitor": "Sofascore",
+      "url": "https://www.sofascore.com/news/predicting-the-uefa-world-cup-2026-playoff-winners",
+      "summary": "Sofascore focused on UEFA playoff predictions (Ukraine vs Poland final pick). Narrower scope than Opta."
+    },
+    {
+      "competitor": "Squawka",
+      "url": "https://www.squawka.com/en/news/world-cup/squawkas-world-cup-ai-predictor/",
+      "summary": "Squawka launched AI Predictor combining qualifying data, previous WCs, bookmaker odds."
+    },
+    {
+      "competitor": "NerdyTips",
+      "url": "https://www.football-espana.net/2026/04/13/world-cup-2026-predictions-ai",
+      "summary": "NerdyTips AI model ran 100,000 simulations: France 18.5% favored (highest), despite longer bookmaker odds than Spain."
+    },
+    {
+      "competitor": "Ladbrokes AI / SweepsPulse",
+      "url": "https://www.ladbrokes.com/en/news/ai-predicts-the-2026-world-cup/",
+      "summary": "Both pick Brazil to win. SweepsPulse cites youngest avg squad age (24.6) and qualifying dominance."
+    }
+  ],
+  "trending_angles": [
+    "USA squad reveal May 26 — react with KickOracle's Edge breakdown of USA's path to knockout, plus 1-2 surprise omissions/inclusions analyzed by Edge engine",
+    "AI predictor divergence — Spain (Opta), France (NerdyTips), Brazil (Ladbrokes/SweepsPulse) all top picks across different models. KickOracle's positioning: 'every AI gives you a different favorite — here is what bookmaker odds actually say, and where our Edge disagrees with the consensus'",
+    "England squad controversy — Foden & Palmer omitted. High social engagement. Edge angle: 'is the official England squad the optimal Edge lineup, or did Tuchel leave EV on the table?'",
+    "Carlo Ancelotti's Brazil — new manager, first WC. Tactical-profile angle: 'what changes when an Italian coaches Brazil — and what does the Edge engine think about it'"
+  ]
+}

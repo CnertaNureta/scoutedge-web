@@ -1,0 +1,47 @@
+{
+  "captured_at": "2026-05-29T04:20:00Z",
+  "window": "2026-05-28T22:19Z → 2026-05-29T04:20Z",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "Canada",
+      "url": "https://www.tsn.ca/soccer/fifa-world-cup/article/how-to-watch-canada-fifa-world-cup-2026-roster-announcement/",
+      "summary": "TIME CONFIRMED (was 'tomorrow' last window, now dated/timed): Canada's final 26 drops TODAY May 29 at 7:00 PM ET / 4:00 PM PT in a primetime TV special simultaneously on TSN, CTV, Crave and RDS. Mechanic: a 32-player Charlotte training camp (reporting May 25) must be cut to 26 — Marsch makes SIX cuts live. Net-new storyline detail: the announcement was deliberately DELAYED to May 29 to give Promise David maximum time to recover from hip surgery and prove fitness — i.e. there is a real, narratable selection-uncertainty hook (a roster spot hinging on a recovery timeline). Send-off matches vs Uzbekistan (Jun 1, Edmonton) and Ireland (Jun 5, Montréal) follow. Co-host = highest domestic search/media leverage of squad season. ALREADY counter-drafted 05-28-22 (canada-cohost-squad-day); not re-drafting — this is a confirm+enrich of that angle, fire the existing draft tonight around 7PM ET."
+    },
+    {
+      "team": "Egypt",
+      "url": "https://www.olympics.com/en/news/fifa-world-cup-2026-mohamed-salah-and-egypt-chase-first-ever-quarter-final-berth-all-players-full-squad-list-key-stats-and-schedule",
+      "summary": "CONFIRM of prior windows: Egypt named a 27-man PRELIMINARY squad May 21 (Salah captain + Marmoush, Mostafa Mohamed omitted). One player to be trimmed to reach the FIFA-mandated 26 AFTER the May 28 Russia friendly in Cairo — so the final cut lands ~now / May 29, same day as Canada. Group G (Belgium, New Zealand, Iran); chasing a first-ever knockout berth. Already counter-drafted 05-28-16 (egypt-salah-final-26); not re-drafting."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "AI/supercomputer field — cross-model DISAGREEMENT on the favorite (NET-NEW data point)",
+      "url": "https://www.football-espana.net/2026/04/13/world-cup-2026-predictions-ai",
+      "summary": "NET-NEW, sharper than prior 'Opta shows two numbers' (05-28-04) and 'predictor proliferation' (05-28-10) angles: the leading models now disagree on WHO the #1 favorite even is. Opta supercomputer = SPAIN top (~15.4–16.1% across syndications; France ~12.8–14.1%). NerdyTips AI (100k sims, weighting squad/form/path) = FRANCE top at 18.5%, with Spain not the pick. Squawka, SmartAiforBiz, 2026worldcupsim and DIY Medium 'build-your-own' models all circulating their own numbers. Universal hedge across all of them: NOT ONE nation crosses 20%. The story isn't 'a model picked X' — it's that calling something a 'supercomputer prediction' hides that two reputable models can't agree on the single most basic question. Direct KickOracle calibration positioning. DRAFTED this window (models-disagree-on-favorite)."
+    },
+    {
+      "competitor": "Sofascore",
+      "url": "https://www.sofascore.com/news/2026-world-cup-power-rankings",
+      "summary": "Continued group-preview + power-rankings editorial cadence (Group E/F/J previews, 48-team power rankings, group-win probabilities e.g. Spain 79% to top Group H). Data-platform engagement content, NOT a consumer prediction-product launch. No net-new product move this window — same standing posture as 05-28-22."
+    },
+    {
+      "competitor": "Rotowire",
+      "url": "https://www.rotowire.com/soccer/article/2026-world-cup-team-projections-goals-points-odds-for-all-48-teams-114402",
+      "summary": "All-48-team projection piece (goals/points/odds; Spain ~15 projected goals, Brazil >95% qualification). Editorial projection syndication for a fantasy/betting-data audience, not a product. Logged as landscape, not a fresh competitive threat."
+    }
+  ],
+  "trending_angles": [
+    "MODELS DISAGREE ON THE FAVORITE (primary, NET-NEW, drafted): Opta says Spain (~16%) is #1; NerdyTips' AI says France (18.5%) is #1; no model puts anyone over 20%. This is a cleaner calibration teaching moment than anything logged so far because it attacks the word 'supercomputer' itself — if two credible models can't agree on the single most-searched question ('who wins?'), then a confident point estimate is marketing, not an edge. KickOracle's honest answer to 'who wins the World Cup?' is a probability distribution that's upfront about its own uncertainty. Evergreen-leaning, but timely now as squad reveals push 'who will win 2026' search volume up. Reactive draft written.",
+    "CANADA CO-HOST SQUAD DAY — FIRE TONIGHT (secondary, already drafted 05-28-22): Canada's final 26 reveals 7PM ET tonight in a primetime TV special; 32→26 with six live cuts and a genuine fitness cliffhanger (Promise David / hip surgery). Highest domestic-leverage squad moment of the season because Canada is the home co-host. Do NOT write a new draft — fire the existing canada-cohost-squad-day draft around the 7PM ET reveal, optionally adding the Promise-David selection-uncertainty hook as a model-prices-uncertainty angle.",
+    "EGYPT FINAL CUT (tertiary, already drafted 05-28-16): the 27→26 trim lands ~today post the May 28 Russia friendly; Salah edge angle already drafted. Coordinate so Egypt and Canada don't cannibalize the same posting slot — lead with Canada (co-host, bigger domestic spike), trail Egypt."
+  ],
+  "notes": "No net-new third-party KickOracle/scoutedge mention on X/Reddit/news this 6h window. brand+predictions SERP still surfaces only our OWN page (en/world-cup-2026/group-stage-tiebreakers) — an indexing/SEO signal, not an external mention, so not counted in mentions[]. Reddit/X site-filtered queries returned no net-new brand chatter. Squad season at peak: USA, Morocco, South Africa, Netherlands, Spain finals already out; Canada (7PM ET tonight) + Egypt (post May 28 Russia friendly) land TODAY; FIFA hard deadline Jun 1. The marquee real-world moment today (Canada co-host reveal) and Egypt's cut were BOTH already counter-drafted in prior windows — this window's only genuinely net-new, undrafted item is the cross-model disagreement on the favorite, so the new reactive draft targets that.",
+  "next_squad_drops": [
+    { "team": "Canada", "date": "2026-05-29", "note": "FINAL 26 TONIGHT 7PM ET, Jesse Marsch — CO-HOST, 32→26 six live cuts, Promise David fitness watch" },
+    { "team": "Egypt", "date": "2026-05-29", "note": "27→26 final cut post May 28 Russia friendly, Hossam Hassan — Salah-led" },
+    { "team": "Czech Republic", "date": "2026-05-31" },
+    { "team": "Argentina", "date": "2026-06-01", "note": "final 26 pending" },
+    { "team": "France", "date": "2026-06-01", "note": "final squad pending — relevant to the France-as-favorite cross-model angle" }
+  ]
+}

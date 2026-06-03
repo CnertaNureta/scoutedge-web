@@ -1,0 +1,28 @@
+{
+  "captured_at": "2026-05-28T10:19:00Z",
+  "window": "2026-05-28T04:19Z → 2026-05-28T10:19Z",
+  "mentions": [],
+  "squad_news": [],
+  "competitor_moves": [
+    {
+      "competitor": "Squawka (AI score predictor)",
+      "url": "https://www.squawka.com/en/news/world-cup/squawkas-world-cup-ai-predictor/",
+      "summary": "Squawka is promoting a 'World Cup AI Predictor' that outputs an AI-generated correct-score for every 2026 match, blending qualifying data, past World Cups and bookmaker odds. Net-new vs prior captures: this is a per-MATCH black-box prediction tool (distinct from Opta's single tournament-winner number) — i.e. a closer functional analogue to a consumer prediction product. Relevant because it's the exact 'AI says it'll be 2-1' format KickOracle differentiates against on transparency/calibration."
+    },
+    {
+      "competitor": "Opta (The Analyst / Stats Perform)",
+      "url": "https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/the-10-biggest-favorites-to-win-the-2026-fifa-world-cup-according-to-opta-s-ai-2026-05-13",
+      "summary": "Opta supercomputer winner projection still saturating syndication (beIN, Goal, OneFootball, FotMob, SI, YEN). Current top: Spain ~15.8%, France ~12.8%, England & Argentina >10%, Portugal 6.92%. Already counter-drafted in 2026-05-28-04 window — not re-drafting. Context shift worth noting: Spain reportedly lost a friendly to Egypt and dropped the FIFA #1 ranking to France, which undercuts the 'supercomputer says Spain' headline mid-cycle."
+    }
+  ],
+  "trending_angles": [
+    "AI-predictor proliferation: alongside Opta's tournament number, per-match black-box 'AI says it'll be 2-1' tools are multiplying (Squawka's AI Predictor; DIY 'build your own World Cup AI predictor' explainers on Medium/SmartAI). The market is flooding with confident single-score outputs. KickOracle counter (distinct from yesterday's Opta angle): a predicted scoreline isn't an edge if you can't see the model's confidence or where it beats the market — calibration + transparency over another black box. Ride the 'AI predictor' search wave while landing the differentiator."
+  ],
+  "notes": "No net-new KickOracle/scoutedge direct mentions this 6h window (generic WC2026 prediction SERP dominated by Betfred/Covers/BetMGM/Kalshi-Polymarket odds pages). No squad announcement inside window — last drops (USA 05-26, Netherlands 05-27, South Africa 05-27) already captured. Next reveal: Egypt 2026-05-29 (tomorrow), then Czech Republic 05-31. FIFA final-squad deadline Jun 1, official announce Jun 2. Reactive draft written for the AI-predictor-proliferation angle.",
+  "next_squad_drops": [
+    { "team": "Egypt", "date": "2026-05-29" },
+    { "team": "Czech Republic", "date": "2026-05-31" },
+    { "team": "Australia", "date": "2026-06-01" },
+    { "team": "Ecuador", "date": "2026-06-01" }
+  ]
+}

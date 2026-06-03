@@ -1,0 +1,40 @@
+{
+  "captured_at": "2026-06-01T00:00:00Z",
+  "mentions": [
+    {
+      "source": "news",
+      "url": "https://kickoracle.com/en/world-cup-2026/group-stage-tiebreakers",
+      "snippet": "KickOracle's own World Cup 2026 group-stage tiebreaker explainer surfacing in search for the 12-group format. No third-party mentions of kickoracle/scoutedge found this window.",
+      "sentiment": "neutral"
+    }
+  ],
+  "squad_news": [
+    {
+      "team": "All 48 nations",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "TIME-SENSITIVE: Final 26-player squads due to FIFA by June 1; FIFA publishes all 48 confirmed squads Tue June 2. Today is the single biggest squad-content moment of the cycle."
+    },
+    {
+      "team": "Australia, Mexico, Ecuador, Iran, Uruguay",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "Named for June 1 reveals. Earlier: Brazil (May 18, Ancelotti era), USA (May 26), Netherlands (May 27). Argentina squad notable for Messi's return."
+    },
+    {
+      "team": "Senegal",
+      "url": "https://www.aljazeera.com/sports/2026/5/30/senegals-world-cup-2026-team-preview-players-to-watch-group-squad-list",
+      "summary": "Al Jazeera squad preview / players-to-watch piece published May 30 — dark-horse angle live in media cycle."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta (The Analyst)",
+      "url": "https://theanalyst.com/articles/world-cup-2026-predictions-opta-supercomputers-pre-draw-projections",
+      "summary": "Opta supercomputer now has Spain favorite (~17%), France (14.1%), England + Argentina both >10% (Argentina 4th, 10.02%), Portugal 6.84%, Brazil 6.48%. Amplified across beIN, Goal, OneFootball, polyinsights. This is the dominant 'who wins' narrative right now."
+    }
+  ],
+  "trending_angles": [
+    "Squad-reveal day (Jun 1) -> FIFA full publish Jun 2: react with a KickOracle 'what the final 26 changes about our group reads' angle",
+    "Opta says Spain #1, Argentina only 4th, Messi returns: contrast piece — does the Edge agree, and where do we diverge from the consensus supercomputer?",
+    "Senegal/dark-horse previews trending: position KickOracle as the place to find value beyond the top-5 favorites"
+  ]
+}

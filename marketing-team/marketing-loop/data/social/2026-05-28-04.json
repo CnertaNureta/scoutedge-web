@@ -1,0 +1,23 @@
+{
+  "captured_at": "2026-05-28T04:19:00Z",
+  "window": "2026-05-27T22:19Z → 2026-05-28T04:19Z",
+  "mentions": [],
+  "squad_news": [],
+  "competitor_moves": [
+    {
+      "competitor": "Opta (The Analyst / Stats Perform)",
+      "url": "https://theanalyst.com/articles/world-cup-2026-predictions-opta-supercomputers-pre-draw-projections",
+      "summary": "Opta Supercomputer's refreshed WC2026 winner projection is the dominant prediction-content moment right now and is being syndicated everywhere (SI, Goal, FotMob, Tuko, YouTube Shorts). Output: Spain 17%, France 14.1%, England 11.8%, Argentina 8.7%, Portugal 6.92%, Brazil 5.6% — 10,000-sim methodology. This is the single-number 'supercomputer says X' framing KickOracle's Edge/calibration positioning is built to counter. High-relevance: Opta is a named tracking target and this is peak share-of-voice for it."
+    }
+  ],
+  "trending_angles": [
+    "The 'supercomputer says Spain 17%' narrative is saturating feeds (Opta). KickOracle counter-angle: a single win-% isn't an edge — it's a headline. Show what the bookmaker odds already price in vs. the Opta number, and define where the actual Edge sits (mispriced gap, not the favorite). Rides the trend's reach while landing the brand's differentiator (calibration > vibes)."
+  ],
+  "notes": "No net-new KickOracle/scoutedge direct mentions in this 6h window. No net-new national-team squad announcements in window — last drops (Netherlands, South Africa) were 2026-05-27, already captured in 2026-05-27-16.json. Next scheduled squad reveal: Egypt (2026-05-29). Reddit/forum chatter on WC2026 predictions remains generic (Spain/France/Argentina/England/Brazil tier), no brand-relevant threads surfaced. FIFA final-squad deadline Jun 1, official announce Jun 2.",
+  "next_squad_drops": [
+    { "team": "Egypt", "date": "2026-05-29" },
+    { "team": "Czech Republic", "date": "2026-05-31" },
+    { "team": "Australia", "date": "2026-06-01" },
+    { "team": "Ecuador", "date": "2026-06-01" }
+  ]
+}

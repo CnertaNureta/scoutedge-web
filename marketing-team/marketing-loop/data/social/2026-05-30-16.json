@@ -1,0 +1,45 @@
+{
+  "captured_at": "2026-05-30T16:19:33Z",
+  "mentions": [
+    {
+      "source": "news",
+      "url": "https://kickoracle.com/en/world-cup-2026/group-stage-tiebreakers",
+      "snippet": "KickOracle's own WC2026 tiebreaker-rules page surfaced in search; no third-party social mentions of kickoracle/scoutedge found this window.",
+      "sentiment": "neutral"
+    }
+  ],
+  "squad_news": [
+    {
+      "team": "Netherlands",
+      "url": "https://www.espn.com/soccer/story/_/id/48890354/netherlands-confirm-world-cup-2026-squad-jeremie-frimpong-crysencio-summerville-picked",
+      "summary": "Final 26-man squad confirmed (May 27). Jeremie Frimpong snubbed, Crysencio Summerville picked — a 'head-turning snub' storyline getting traction."
+    },
+    {
+      "team": "USMNT",
+      "url": "https://www.ussoccer.com/stories/2026/05/usmnt/us-mens-national-team-head-coach-mauricio-pochettino-names-26-player-roster-for-fifa-world-cup-2026",
+      "summary": "Pochettino named his 26-player host-nation roster (May 26). High US-audience relevance."
+    },
+    {
+      "team": "Senegal",
+      "url": "https://www.aljazeera.com/sports/2026/5/30/senegals-world-cup-2026-team-preview-players-to-watch-group-squad-list",
+      "summary": "Al Jazeera squad/preview published May 30 — preview-format content moment."
+    },
+    {
+      "team": "Multiple (deadline)",
+      "url": "https://www.goal.com/en-gb/lists/when-are-the-final-world-cup-2026-squads-announced-key-fifa-rules-dates-and-limits-explained/blt90ccbb1d7731e97e",
+      "summary": "FIFA final-squad deadline is June 1. A wave of 26-man squad reveals is landing this week (Brazil May 18, Germany May 21, USMNT May 26, Netherlands May 27) — peak squad-reaction window."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta (The Analyst)",
+      "url": "https://theanalyst.com/articles/world-cup-2026-predictions-opta-supercomputers-pre-draw-projections",
+      "summary": "Opta supercomputer pushing 2026 winner odds across syndication (beIN, Goal, OneFootball): Spain 15.83% favorite, France 12.77%, England & Argentina >10%, Portugal 6.92%, Brazil 6.48%. Heavy AI-prediction PR cycle."
+    }
+  ],
+  "trending_angles": [
+    "June 1 final-squad deadline: ride the squad-reveal wave with per-team 'edge engine read' reaction content",
+    "Counter-position vs Opta's Spain-favorite supercomputer call — show where KickOracle's edge engine disagrees and why",
+    "Netherlands' Frimpong snub as a tactical-impact talking point (does the model rate the XI differently without him?)"
+  ]
+}

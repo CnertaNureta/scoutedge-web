@@ -1,0 +1,69 @@
+{
+  "captured_at": "2026-05-24T16:19:31Z",
+  "window_hours": 6,
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "Senegal",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "28-man preliminary squad announced May 21; final squad due by June 1."
+    },
+    {
+      "team": "Saudi Arabia",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "30-man preliminary squad announced May 23."
+    },
+    {
+      "team": "Egypt",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "27-man preliminary squad announced May 20; final squad due May 29."
+    },
+    {
+      "team": "Iraq",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "34-man preliminary squad announced May 19; final squad due June 1."
+    },
+    {
+      "team": "Brazil",
+      "url": "https://www.skysports.com/football/news/11095/13543070/world-cup-2026-squad-lists-england-scotland-brazil-usa-spain-france-germany-netherlands-argentina-portugal-and-more",
+      "summary": "Final 26-man squad announced May 18 (after 55-man preliminary on May 12)."
+    },
+    {
+      "team": "USA",
+      "url": "https://www.espn.com/soccer/story/_/id/48854192/usa-2026-world-cup-roster-gio-reyna-diego-luna-zendejas",
+      "summary": "USMNT World Cup roster confirmed: Reyna in, Tessmann out."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta",
+      "url": "https://theanalyst.com/articles/world-cup-2026-predictions-opta-supercomputers-pre-draw-projections",
+      "summary": "Opta supercomputer pre-draw predictions: Spain 15.83% · France 12.77% · England 11.01% · Argentina 10.02% · Portugal 6.84% · Brazil 6.48%. Picked up by beIN Sports, Goal, OneFootball, SI."
+    },
+    {
+      "competitor": "Sofascore",
+      "url": "https://www.sofascore.com/news/predicting-the-uefa-world-cup-2026-playoff-winners",
+      "summary": "Sofascore predicting UEFA playoff winners — Wales upset call, Ukraine/Poland final tip."
+    },
+    {
+      "competitor": "Squawka",
+      "url": "https://www.squawka.com/en/news/world-cup/squawkas-world-cup-ai-predictor/",
+      "summary": "Squawka AI Predictor publishing score predictions for every game at WC2026."
+    },
+    {
+      "competitor": "Brand-confusion cluster (World Cup Oracle sites)",
+      "url": "https://worldcuporacle.org/",
+      "summary": "Multiple 'World Cup Oracle' domains active (worldcuporacle.com, worldcuporacle.org, worldcuporacle26.io). High brand-collision risk for KickOracle — SEO + paid search should defend the term."
+    }
+  ],
+  "trending_angles": [
+    "Squad announcement wave (Senegal, Saudi Arabia, Iraq, Egypt dropped this week; final squads due June 1) — reactive content moment is NOW",
+    "Opta supercomputer numbers are everywhere — opportunity to contrast KickOracle's calibrated, bookmaker-odds-aware edge model vs Opta's flat probabilities",
+    "Brand-confusion: 'World Cup Oracle' search results dominated by 3+ unrelated sites. SEO/SEM defense for 'kickoracle' is undefended"
+  ],
+  "notes": [
+    "No direct 'kickoracle' / 'scoutedge' mentions surfaced via WebSearch (no X/Reddit API yet — coverage is news-site biased).",
+    "FiveThirtyEight returned no WC2026 prediction signal in this window.",
+    "Suggest wiring up X API + Reddit API in next loop iteration to catch first-party social mentions."
+  ]
+}

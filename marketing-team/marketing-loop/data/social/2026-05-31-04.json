@@ -1,0 +1,51 @@
+{
+  "captured_at": "2026-05-31T04:19:34Z",
+  "mentions": [
+    {
+      "source": "news",
+      "url": "https://kickoracle.com/en/world-cup-2026/group-stage-tiebreakers",
+      "snippet": "KickOracle's own World Cup 2026 group-stage tiebreakers page is the only branded surface indexed this window — no third-party UGC mentions of kickoracle/scoutedge found on X or Reddit in the last 6h.",
+      "sentiment": "neutral"
+    }
+  ],
+  "squad_news": [
+    {
+      "team": "Canada",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "Canada announced its final squad on May 29. Argentina confirmed its 26-man roster May 28 (Messi included); USA named its squad May 26; Germany May 21; Brazil final May 18."
+    },
+    {
+      "team": "Multiple (final-squad deadline)",
+      "url": "https://www.goal.com/en-gb/lists/when-are-the-final-world-cup-2026-squads-announced-key-fifa-rules-dates-and-limits-explained/blt90ccbb1d7731e97e",
+      "summary": "TIME-SENSITIVE: final 26-man squads must reach FIFA by June 1 and are officially announced June 2. Several teams expected to drop final lists May 31 and June 1 — peak squad-reaction content window is right now."
+    },
+    {
+      "team": "Senegal",
+      "url": "https://www.aljazeera.com/sports/2026/5/30/senegals-world-cup-2026-team-preview-players-to-watch-group-squad-list",
+      "summary": "Al Jazeera published a Senegal squad/preview piece May 30 — AFCON-nations previews are publishing now, a niche KickOracle can ride with squad-depth ranking content."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta (The Analyst)",
+      "url": "https://theanalyst.com/articles/world-cup-2026-predictions-opta-supercomputers-pre-draw-projections",
+      "summary": "Opta supercomputer has Spain top at ~15.8%, then France ~12.8%, England and Argentina both >10%. beIN ran a 'top 10 favorites per Opta AI' explainer May 13. Opta is the dominant AI-prediction voice this cycle."
+    },
+    {
+      "competitor": "Squawka",
+      "url": "https://www.squawka.com/en/news/world-cup/squawkas-world-cup-ai-predictor/",
+      "summary": "Squawka shipped an AI score-predictor for all 104 matches, blending qualifying data, past World Cups and bookmaker odds — direct format competitor to a per-match KickOracle predictor."
+    },
+    {
+      "competitor": "EA Sports (simulation)",
+      "url": "https://sports.yahoo.com/articles/why-ea-sports-world-cup-152000694.html",
+      "summary": "EA Sports' simulation reportedly names Portugal as 2026 winner and is going viral again on the strength of its correct 2022 Argentina call — strong contrarian/disagreement hook."
+    }
+  ],
+  "trending_angles": [
+    "Final 26-man squads land May 31–June 2 — squad-reaction + squad-depth-ranking content has a 72h peak window starting today",
+    "Model disagreement: Opta says Spain (~16%), betting markets agree on Spain, but EA Sports' viral sim says Portugal — a natural 'whose edge do you trust?' framing for KickOracle",
+    "Lamine Yamal hamstring injury swung Spain from solo-favorite to co-favorite and back — live example of how injury news moves the edge vs static bookmaker odds",
+    "'Wide-open tournament' narrative (10 teams with a real shout, slim gaps) — positions KickOracle's probabilistic read against binary hot-takes"
+  ]
+}

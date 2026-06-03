@@ -1,0 +1,65 @@
+{
+  "captured_at": "2026-05-27T04:20:00Z",
+  "window_hours": 6,
+  "mentions": [
+    {
+      "source": "web",
+      "url": "https://kickoracle.com/en/compare/south-korea-vs-switzerland",
+      "snippet": "KickOracle's AI model weighs form, squad quality, and team cohesion — surfaced organically in a 'World Cup 2026 predictions' search. Switzerland 42%/draw 19% vs South Korea.",
+      "sentiment": "neutral"
+    }
+  ],
+  "squad_news": [
+    {
+      "team": "Netherlands",
+      "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/teams/netherlands/team-news",
+      "summary": "Ronald Koeman announces final 26-man Netherlands squad TODAY (2026-05-27). Time-sensitive reactive moment — Group window when KO can publish Netherlands model card."
+    },
+    {
+      "team": "USA (USMNT)",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "USMNT officially revealed squad May 26 in New York — 24h-old news, still live conversation in US sports media."
+    },
+    {
+      "team": "Spain",
+      "url": "https://www.espn.in/football/story/_/id/48870392/spain-world-cup-2026-squad-confirmed-lamine-yamal-stars-no-real-madrid-players",
+      "summary": "Spain squad (2026-05-25): 8 Barcelona players, 0 Real Madrid players. Lamine Yamal headlines. Strong narrative hook — squad chemistry / club-bloc storyline aligns with KO's cohesion model."
+    },
+    {
+      "team": "Germany / Brazil / Switzerland / Scotland",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "All four announced May 18–21. Provisional 35–55 lists were due May 11; final 23–26 due Jun 1."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta (theanalyst.com / beIN Sports)",
+      "url": "https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/the-10-biggest-favorites-to-win-the-2026-fifa-world-cup-according-to-opta-s-ai-2026-05-13",
+      "summary": "Opta supercomputer top-10 (2026-05-13): Spain 15.83%, France 12.77%, England 11.01%, Argentina 10.02%. Heavily syndicated; sets the public 'consensus' KO can react against."
+    },
+    {
+      "competitor": "Squawka",
+      "url": "https://www.squawka.com/en/news/world-cup/squawkas-world-cup-ai-predictor/",
+      "summary": "Squawka launched 'World Cup AI Predictor' — score predictions every game, combines qualifying + historical + bookmaker data. Direct UX competitor to KO's match-level predictions."
+    },
+    {
+      "competitor": "NerdyTips",
+      "url": "https://russpain.com/en/statistics/supercomputer-shocks-with-2026-world-cup-prediction-favorite-not-what-was-expected-425476/",
+      "summary": "100k-simulation AI model with squad quality + tactical profile + draw paths reweighted. Picked up by Russpain. Methodology messaging overlaps KO's positioning."
+    },
+    {
+      "competitor": "FiveThirtyEight",
+      "url": null,
+      "summary": "No new WC26 model output detected in window — 538 has been quiet post-ABC sunset."
+    }
+  ],
+  "trending_angles": [
+    "Netherlands squad reveal — react TODAY with KO's NED model card (cohesion + Koeman tactical profile)",
+    "Spain squad: 8 Barcelona / 0 Real Madrid — chemistry-as-a-feature story that maps directly to KO's cohesion variable; counter-narrative to Opta's 15.83%",
+    "Opta vs KickOracle face-off carousel — same 10 favorites, how do KO's edge numbers diverge? (highest-leverage owned-research piece this week)"
+  ],
+  "notes": [
+    "No direct social mentions of 'kickoracle' / 'scoutedge' / '@KickOracle' found in window — brand search surface is still cold; need owned-media reactive posts on squad-announcement days to seed mentions.",
+    "Squad reveal cadence (May 18 → Jun 1) is the highest-density content window of the campaign. Recommend Heartbeat surfaces this daily until Jun 11 kickoff."
+  ]
+}

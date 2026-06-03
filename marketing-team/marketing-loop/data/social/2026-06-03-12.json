@@ -1,0 +1,48 @@
+{
+  "captured_at": "2026-06-03T12:00:00Z",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "Mexico",
+      "url": "https://sports.yahoo.com/articles/official-mexico-unveil-javier-aguirres-020500253.html",
+      "summary": "Mexico (co-host) revealed Javier Aguirre's official 26-man World Cup squad — high-interest moment for the US/Mexico audience."
+    },
+    {
+      "team": "Ecuador",
+      "url": "https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/sebasti%C3%A1n-beccacece-s-official-ecuador-squad-for-the-2026-fifa-world-cup-2026-06-01",
+      "summary": "Sebastián Beccacece named Ecuador's official squad (Jun 1)."
+    },
+    {
+      "team": "Algeria",
+      "url": "https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/vladimir-petkovi-s-official-algeria-squad-for-the-2026-fifa-world-cup-2026-05-31",
+      "summary": "Algeria announced their squad led by Riyad Mahrez and Luca Zidane (May 31)."
+    },
+    {
+      "team": "Turkey / Qatar / Paraguay",
+      "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/all-world-cup-squad-announcements",
+      "summary": "Final 26-man squads were due to FIFA by Jun 1 and officially announced Jun 2 — Turkey (Jun 2), Qatar (Jun 1), Paraguay (Jun 1) among the latest. Squad-announcement window is peaking now, 8 days before the Jun 11 kickoff."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta (The Analyst)",
+      "url": "https://theanalyst.com/articles/who-will-win-2026-fifa-world-cup-predictions-opta-supercomputer",
+      "summary": "Opta supercomputer ran 10,000 pre-tournament simulations (published ~Jun 1): Spain 16.1% favorite, France 13.0%, England 11.2%, Argentina 10.4%; co-host USA 1.2%. Model blends betting-market odds + Opta Power Rankings. This is the headline competitor forecast drop of the week."
+    },
+    {
+      "competitor": "Sofascore",
+      "url": "https://www.sofascore.com/news/2026-world-cup-groups-early-predictions-possible-group-scenarios",
+      "summary": "Sofascore published early group-stage predictions and possible group scenarios — lighter, group-by-group angle."
+    },
+    {
+      "competitor": "ESPN",
+      "url": "https://www.espn.com/soccer/story/_/id/48945570/2026-fifa-world-cup-predictions-simulator",
+      "summary": "ESPN shipped a free interactive 'simulate your road to the final' bracket predictor — direct consumer-tool competitor to a KickOracle predictor surface."
+    }
+  ],
+  "trending_angles": [
+    "Final 26-man squad-announcement window is peaking (Jun 1-2, 8 days to kickoff) — react with squad-strength read-throughs per team",
+    "Opta's 10,000-sim supercomputer favorites (Spain/France/England/Argentina) are the week's reference forecast — KickOracle can contrast its edge-engine read vs. the consensus supercomputer",
+    "ESPN + Betfred + ProFootballNetwork all shipped free bracket simulators — crowded consumer-predictor space; differentiate on calibration/EV, not on 'who wins'"
+  ]
+}

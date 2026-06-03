@@ -1,0 +1,33 @@
+{
+  "captured_at": "2026-05-31T22:19:28Z",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "All 48 nations",
+      "url": "https://www.goal.com/en/lists/world-cup-2026-final-squads-rules-deadline-explained/blt90ccbb1d7731e97e",
+      "summary": "FIFA final 26-man squad deadline is Monday June 1; FIFA publishes confirmed lists for all 48 nations Tuesday June 2. Australia, Ecuador, Iran, Mexico announce June 1. Peak squad-content window opens now."
+    },
+    {
+      "team": "Argentina",
+      "url": "https://kz.kursiv.media/en/2026-05-29/engk-nknk-lionel-messi-is-in-argentinas-2026-world-cup-squad/",
+      "summary": "Lionel Messi confirmed in Argentina's 2026 World Cup squad — high-emotion, high-traffic moment."
+    },
+    {
+      "team": "Egypt",
+      "url": "https://en.africatopsports.com/egypt-name-final-26-man-squad-for-2026-fifa-world-cup/",
+      "summary": "Egypt named final 26-man squad ahead of the deadline."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta (The Analyst)",
+      "url": "https://www.beinsports.com/en-us/soccer/fifa-world-cup-2026/articles/the-10-biggest-favorites-to-win-the-2026-fifa-world-cup-according-to-opta-s-ai-2026-05-13",
+      "summary": "Opta supercomputer top favorites: Spain 17%, France 14.1%, England 11.8% (10k simulations). Actively publishing AI-favorite content across syndicated sports outlets — strong SOV on 'supercomputer predicts' queries."
+    }
+  ],
+  "trending_angles": [
+    "June 1 final-squad deadline / June 2 FIFA reveal — all 48 squads locked, peak content window",
+    "Messi in Argentina's squad — emotional reaction hook",
+    "Opta says Spain 17% — KickOracle Edge contrast angle (what the favorite probabilities miss)"
+  ]
+}

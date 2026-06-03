@@ -1,0 +1,52 @@
+{
+  "captured_at": "2026-06-01T12:00:00Z",
+  "window_hours": 6,
+  "method": "WebSearch (no official social API keys yet); brand-mention coverage limited to indexed/public web results",
+  "mentions": [
+    {
+      "source": "news",
+      "url": "https://kickoracle.com/en/world-cup-2026/group-stage-tiebreakers",
+      "snippet": "KickOracle's own indexed page on WC2026 12-group tiebreaker rules surfaces for brand queries; no third-party social mention of 'kickoracle' / '@KickOracle' / 'scoutedge' found in the last 6h.",
+      "sentiment": "neutral"
+    }
+  ],
+  "squad_news": [
+    {
+      "team": "All 48 nations",
+      "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/all-world-cup-squad-announcements",
+      "summary": "JUNE 1 is the FIFA final-squad submission deadline (23-26 players, 10 days before the Jun 11 opener). Official squad reveals land Jun 2 — a high-velocity, time-sensitive content moment TODAY/TOMORROW."
+    },
+    {
+      "team": "Netherlands",
+      "url": "https://www.espn.com/soccer/story/_/id/48890354/netherlands-confirm-world-cup-2026-squad-jeremie-frimpong-crysencio-summerville-picked",
+      "summary": "Netherlands confirmed: Frimpong out, Summerville in — a snub/surprise hook."
+    },
+    {
+      "team": "Argentina",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--and-when-teams-will-reveal-their-rosters-170018776.html",
+      "summary": "Messi's return headlines Argentina's squad; USA (May 26), Brazil (May 18), Australia (Jun 1) also locked."
+    },
+    {
+      "team": "Senegal",
+      "url": "https://www.aljazeera.com/sports/2026/5/30/senegals-world-cup-2026-team-preview-players-to-watch-group-squad-list",
+      "summary": "Squad preview / players-to-watch content live — fuel for group-stage edge breakdowns."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta (The Analyst)",
+      "url": "https://theanalyst.com/articles/world-cup-2026-predictions-opta-supercomputers-pre-draw-projections",
+      "summary": "Opta supercomputer: Spain 17% (top), France 14.1%, England 11.8%, Argentina 8.7%, Germany 7.1%. 10,000 sims. Heavily shared on X (@OptaAnalyst)."
+    },
+    {
+      "competitor": "NerdyTips / generic AI predictors",
+      "url": "https://www.football-espana.net/2026/04/13/world-cup-2026-predictions-ai",
+      "summary": "Saturated field of 'AI picks the winner' tools (smartaiforbiz, predictwc.com, 2026worldcupsim). Brazil ~19.4% / France ~18.5% in some models. Narrative: NO team above 20% — 'wide open' framing dominates."
+    }
+  ],
+  "trending_angles": [
+    "Squad-deadline day (Jun 1 submit -> Jun 2 reveal): react to each marquee squad with a one-line tactical Edge read while the news is hot.",
+    "Model-disagreement hook: Opta says Spain 17%, other AI models say Brazil/France ~18-19% — KickOracle can own the 'why the models disagree, and which edge is real' angle instead of yet another winner pick.",
+    "'Wide open' fatigue: every outlet says 'no team above 20%' — differentiate on calibration/CLV, not on naming a favorite."
+  ]
+}

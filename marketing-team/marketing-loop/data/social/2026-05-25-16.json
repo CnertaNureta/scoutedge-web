@@ -1,0 +1,42 @@
+{
+  "captured_at": "2026-05-25T16:19:04Z",
+  "window_hours": 6,
+  "search_method": "WebSearch (no API keys yet — no native X/Reddit/TikTok scraping)",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "England",
+      "url": "https://www.sportsmole.co.uk/football/england/world-cup/feature/england-world-cup-squad-full-list-predicted-lineup-depth-chart-latest-news_597350.html",
+      "summary": "England announced 26-man WC2026 squad on May 22. Notable omissions: Maguire, Luke Shaw, Phil Foden, Cole Palmer, Morgan Gibbs-White. Fan backlash ongoing — squad-vs-talent-pool debate is the hottest English-language football conversation this week."
+    },
+    {
+      "team": "Colombia",
+      "url": "https://onefootball.com/en/news/2026-world-cup-draw-ai-predicts-the-groups-42051080",
+      "summary": "Colombia released a 55-player provisional squad (cut to 26 by FIFA deadline)."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta",
+      "url": "https://theanalyst.com/articles/world-cup-2026-predictions-opta-supercomputers-pre-draw-projections",
+      "summary": "Opta supercomputer pre-draw predictions published: Spain 17% (top), France 14.1%, England 11.8%, Argentina 8.7%. Amplified by OneFootball, beIN Sports, SI. Posted to @OptaAnalyst on X — this is the dominant 'authoritative model' narrative right now."
+    },
+    {
+      "competitor": "OneFootball",
+      "url": "https://onefootball.com/en/news/who-will-win-the-2026-world-cup-according-to-opta-42055824",
+      "summary": "Re-published Opta numbers as an AI-predicts-the-groups piece — they have the distribution KickOracle wants."
+    },
+    {
+      "competitor": "AI-predictor SaaS apps (smartaiforbiz, 2026worldcupsim, Google Play 'AI Predictor')",
+      "url": "https://smartaiforbiz.com/ai-world-cup-2026-predictor/",
+      "summary": "Low-quality AI-predictor consumer apps proliferating. Differentiation angle for KickOracle: calibration + bookmaker-grounded methodology vs. their black-box vibes."
+    }
+  ],
+  "trending_angles": [
+    "England squad omissions (Foden/Palmer/Shaw) — model-driven 'how much did this cost England' angle",
+    "Opta says Spain 17% vs. KickOracle's own number — direct comparison content writes itself",
+    "'No team crosses 20%' framing dominating English-language coverage — KickOracle can lean into the uncertainty/edge story",
+    "Colombia 55-player provisional list = perfect entry point for a 'who survives the cut' model piece"
+  ],
+  "kickoracle_mentions": "Zero direct mentions found in web-indexed results in the last 6 hours. Top organic result for 'kickoracle' is the South Korea / Lee Kang-in player page — SEO is working but earned media is still cold."
+}

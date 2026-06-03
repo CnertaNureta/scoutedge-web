@@ -1,0 +1,33 @@
+{
+  "captured_at": "2026-05-31T06:00:00Z",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "Multiple (deadline)",
+      "url": "https://www.espn.com/soccer/story/_/id/48757621/2026-world-cup-squad-lists-players-announced-all-48-teams",
+      "summary": "FIFA final 26-man squad deadline is JUNE 1 (tomorrow), official publication June 2. Most majors already in: Spain (May 25), Argentina w/ Messi (May 28), France (May 14), USA (May 26), Brazil (May 18), Canada (May 29), Netherlands (Frimpong out, Summerville in)."
+    },
+    {
+      "team": "Senegal",
+      "url": "https://www.aljazeera.com/sports/2026/5/30/senegals-world-cup-2026-team-preview-players-to-watch-group-squad-list",
+      "summary": "Al Jazeera squad preview published May 30 — players to watch, group, squad list."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Opta (The Analyst)",
+      "url": "https://theanalyst.com/articles/world-cup-2026-predictions-opta-supercomputers-pre-draw-projections",
+      "summary": "Opta supercomputer title-favorite probabilities live & being syndicated (beIN, SI, Goal): Spain 15.83%, France 12.77%, England 11.01%, Argentina 10.02% (4th, defending champs), Portugal 6.84%, Brazil 6.48%, Germany 5.66%, Netherlands 3.84%, Belgium 2.34%."
+    },
+    {
+      "competitor": "Sofascore",
+      "url": "https://www.sofascore.com/news/2026-world-cup-groups-early-predictions-possible-group-scenarios",
+      "summary": "Sofascore running early group-stage predictions & possible-group-scenario content."
+    }
+  ],
+  "trending_angles": [
+    "June 1 final-squad deadline (TOMORROW) — every team's roster locks; instant 'how each squad changes our Edge' reaction content",
+    "Opta has Spain as title favorite & Argentina only 4th despite being defending champs — strong contrarian/comparison hook vs KickOracle's model",
+    "Netherlands snub (Frimpong out, Summerville in) — squad-controversy angle for a single-team Edge breakdown"
+  ]
+}

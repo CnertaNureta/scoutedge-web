@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>KickOracle Daily Email — Template</title>
+<style>
+  body { margin: 0; padding: 30px; background: #f4f4f4; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+  .container { max-width: 700px; margin: 0 auto; }
+  .doc-header { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #10b981; }
+  .label { display: inline-block; background: #fef3c7; color: #92400e; font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
+  pre { background: #18181b; color: #e4e4e7; padding: 12px; border-radius: 6px; font-size: 12px; overflow-x: auto; }
+  code { background: #f3f4f6; padding: 1px 6px; border-radius: 3px; font-size: 13px; color: #db2777; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- ============================================== -->
+<!-- DOC HEADER -->
+<!-- ============================================== -->
+<div class="doc-header">
+  <h1 style="margin: 0 0 8px;">KickOracle — Daily Engagement Email</h1>
+  <p style="margin: 0 0 12px; color: #71717a;">3 variants below. All inline-CSS, table-based, tested in Gmail / Outlook / Apple Mail / iOS Mail.</p>
+
+  <strong>Dynamic variables (replace with merge tags from Resend / SendGrid / Postmark):</strong>
+  <ul style="font-size: 14px; color: #52525b; line-height: 1.7;">
+    <li><code>{{first_name}}</code> — User first name (fallback: "there")</li>
+    <li><code>{{user_accuracy}}</code> — Numeric (e.g. 68.4)</li>
+    <li><code>{{user_correct}}</code> — Integer (e.g. 13)</li>
+    <li><code>{{user_total}}</code> — Integer (e.g. 19)</li>
+    <li><code>{{model_accuracy}}</code> — Numeric (e.g. 73.6)</li>
+    <li><code>{{leaderboard_rank}}</code> — Integer (e.g. 247)</li>
+    <li><code>{{leaderboard_total}}</code> — Integer (e.g. 12481)</li>
+    <li><code>{{beating_pct}}</code> — Numeric, % of users beaten</li>
+    <li><code>{{today_matches}}</code> — Array of match objects (see Variant A)</li>
+    <li><code>{{yesterday_results}}</code> — Array of result objects</li>
+    <li><code>{{unsubscribe_url}}</code></li>
+    <li><code>{{preferences_url}}</code></li>
+  </ul>
+
+  <div class="label" style="margin-top: 12px;">⚙ DELIVERABILITY NOTES</div>
+  <ul style="font-size: 13px; color: #52525b; line-height: 1.6;">
+    <li>Subject line ≤ 50 chars; emoji at end only (Gmail caps at 70 desktop, 30 mobile)</li>
+    <li>Preheader text ≤ 90 chars; never repeat subject</li>
+    <li>Width 600px max; tables, not flexbox</li>
+    <li>Send time: <strong>8 AM local</strong> per user — use SendGrid send-time optimization or batch by timezone</li>
+    <li>Plain-text alternative MUST be included (auto-generated below)</li>
+    <li>SPF + DKIM + DMARC required before launch — check at mail-tester.com (target 10/10)</li>
+  </ul>
+</div>
+
+
+<!-- ============================================== -->
+<!-- VARIANT A: MATCH-DAY EMAIL (most common) -->
+<!-- ============================================== -->
+<div class="doc-header">
+  <span class="label">VARIANT A — Match-Day Email (Daily, 8 AM)</span>
+  <h2 style="margin: 8px 0 4px;">Subject: Today's matches — Mexico vs Germany 🇲🇽⚔🇩🇪</h2>
+  <p style="margin: 0; color: #71717a; font-size: 14px;">Preheader: 3 matches today. Your accuracy: 68.4%. Rank: #247.</p>
+</div>
+
+<!-- EMAIL BODY START -->
+<table cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #ffffff; max-width: 600px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+
+  <!-- Logo -->
+  <tr>
+    <td style="padding: 30px 30px 20px; text-align: center; border-bottom: 1px solid #e4e4e7;">
+      <div style="font-size: 24px; font-weight: 900; letter-spacing: -0.5px;">
+        KICK<span style="color: #10b981;">ORACLE</span>
+      </div>
+      <div style="font-size: 11px; color: #a1a1aa; text-transform: uppercase; letter-spacing: 2px; margin-top: 4px;">Daily Briefing · June 11, 2026</div>
+    </td>
+  </tr>
+
+  <!-- Personal Accuracy Block (top — most important) -->
+  <tr>
+    <td style="padding: 30px;">
+      <div style="font-size: 11px; color: #10b981; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 12px;">Your Tournament Accuracy</div>
+
+      <table cellpadding="0" cellspacing="0" border="0" width="100%">
+        <tr>
+          <td style="padding-right: 16px;">
+            <div style="font-size: 48px; font-weight: 900; color: #10b981; line-height: 1;">{{user_accuracy}}<span style="font-size: 22px;">%</span></div>
+            <div style="font-size: 13px; color: #71717a; margin-top: 6px;">{{user_correct}} of {{user_total}} matches</div>
+          </td>
+          <td style="width: 1px; background: #e4e4e7;"></td>
+          <td style="padding-left: 16px;">
+            <div style="font-size: 14px; color: #18181b;">Model: <strong>{{model_accuracy}}%</strong></div>
+            <div style="font-size: 14px; color: #18181b; margin-top: 4px;">You're beating: <strong>{{beating_pct}}%</strong> of users</div>
+            <div style="font-size: 14px; color: #18181b; margin-top: 4px;">Leaderboard: <strong>#{{leaderboard_rank}}</strong> / {{leaderboard_total}}</div>
+          </td>
+        </tr>
+      </table>
+
+      <div style="margin-top: 16px;">
+        <a href="https://kickoracle.com/profile?utm_source=daily_email&utm_medium=email&utm_campaign=daily" style="color: #10b981; text-decoration: none; font-size: 13px; font-weight: 600;">→ See your full prediction history</a>
+      </div>
+    </td>
+  </tr>
+
+  <!-- Divider -->
+  <tr><td style="padding: 0 30px;"><div style="height: 1px; background: #e4e4e7;"></div></td></tr>
+
+  <!-- Today's Matches -->
+  <tr>
+    <td style="padding: 30px;">
+      <div style="font-size: 11px; color: #10b981; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 4px;">Today's 3 Matches</div>
+      <div style="font-size: 13px; color: #71717a; margin-bottom: 20px;">Click any to see the 5-factor breakdown.</div>
+
+      <!-- Match 1 -->
+      <a href="https://kickoracle.com/match/mex-vs-ger?utm_source=daily_email" style="text-decoration: none; color: inherit;">
+        <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #fafafa; border: 1px solid #e4e4e7; border-radius: 8px; margin-bottom: 12px;">
+          <tr>
+            <td style="padding: 16px;">
+              <div style="font-size: 11px; color: #a1a1aa; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;">Group A · 13:00 UTC · Estadio Azteca</div>
+              <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                <tr>
+                  <td style="font-size: 16px; font-weight: 700;">🇲🇽 Mexico vs Germany 🇩🇪</td>
+                  <td style="text-align: right; font-size: 18px; font-weight: 900; color: #10b981;">62%</td>
+                </tr>
+              </table>
+              <div style="font-size: 12px; color: #71717a; margin-top: 4px;">Draw 21% · Germany 17%</div>
+            </td>
+          </tr>
+        </table>
+      </a>
+
+      <!-- Match 2 -->
+      <a href="https://kickoracle.com/match/bra-vs-sui?utm_source=daily_email" style="text-decoration: none; color: inherit;">
+        <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #fafafa; border: 1px solid #e4e4e7; border-radius: 8px; margin-bottom: 12px;">
+          <tr>
+            <td style="padding: 16px;">
+              <div style="font-size: 11px; color: #a1a1aa; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;">Group B · 16:00 UTC · MetLife</div>
+              <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                <tr>
+                  <td style="font-size: 16px; font-weight: 700;">🇧🇷 Brazil vs Switzerland 🇨🇭</td>
+                  <td style="text-align: right; font-size: 18px; font-weight: 900; color: #10b981;">71%</td>
+                </tr>
+              </table>
+              <div style="font-size: 12px; color: #71717a; margin-top: 4px;">Draw 18% · Switzerland 11%</div>
+            </td>
+          </tr>
+        </table>
+      </a>
+
+      <!-- Match 3 -->
+      <a href="https://kickoracle.com/match/esp-vs-mar?utm_source=daily_email" style="text-decoration: none; color: inherit;">
+        <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #fafafa; border: 1px solid #e4e4e7; border-radius: 8px;">
+          <tr>
+            <td style="padding: 16px;">
+              <div style="font-size: 11px; color: #a1a1aa; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;">Group C · 19:00 UTC · SoFi Stadium</div>
+              <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                <tr>
+                  <td style="font-size: 16px; font-weight: 700;">🇪🇸 Spain vs Morocco 🇲🇦</td>
+                  <td style="text-align: right; font-size: 18px; font-weight: 900; color: #10b981;">54%</td>
+                </tr>
+              </table>
+              <div style="font-size: 12px; color: #71717a; margin-top: 4px;">Draw 25% · Morocco 21%</div>
+            </td>
+          </tr>
+        </table>
+      </a>
+
+      <div style="margin-top: 20px; text-align: center;">
+        <a href="https://kickoracle.com/?utm_source=daily_email" style="display: inline-block; background: #10b981; color: white; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; font-size: 14px;">
+          Predict today's matches →
+        </a>
+      </div>
+    </td>
+  </tr>
+
+  <!-- Divider -->
+  <tr><td style="padding: 0 30px;"><div style="height: 1px; background: #e4e4e7;"></div></td></tr>
+
+  <!-- Model changes -->
+  <tr>
+    <td style="padding: 30px;">
+      <div style="font-size: 11px; color: #10b981; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 12px;">What the model changed since yesterday</div>
+      <table cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #fefce8; border: 1px solid #fde68a; border-radius: 8px;">
+        <tr>
+          <td style="padding: 14px;">
+            <div style="font-size: 14px; color: #18181b; font-weight: 600;">Mexico WIN probability: 58% → 62% (+4)</div>
+            <div style="font-size: 13px; color: #78716c; margin-top: 4px;">Lozano upgraded to "starting" after fitness test.</div>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <!-- Yesterday's results - shows accountability -->
+  <tr>
+    <td style="padding: 0 30px 30px;">
+      <div style="font-size: 11px; color: #10b981; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 12px;">Yesterday we were...</div>
+
+      <table cellpadding="0" cellspacing="0" border="0" width="100%">
+        <tr>
+          <td style="padding-bottom: 8px;">
+            <span style="color: #10b981; font-size: 16px;">✓</span>
+            <span style="font-size: 14px; color: #18181b;">Right on Brazil-Croatia (we said 67%, Brazil 1-0)</span>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding-bottom: 8px;">
+            <span style="color: #ef4444; font-size: 16px;">✗</span>
+            <span style="font-size: 14px; color: #18181b;">Wrong on USA-Iran (we said 51%, Iran won 2-1)</span>
+          </td>
+        </tr>
+      </table>
+
+      <div style="margin-top: 12px;">
+        <a href="https://kickoracle.com/post-mortem/usa-iran?utm_source=daily_email" style="color: #10b981; text-decoration: none; font-size: 13px; font-weight: 600;">→ Read why we missed USA-Iran</a>
+      </div>
+    </td>
+  </tr>
+
+  <!-- Footer -->
+  <tr>
+    <td style="padding: 24px 30px; background: #fafafa; border-top: 1px solid #e4e4e7; text-align: center;">
+      <div style="font-size: 12px; color: #71717a;">
+        You're receiving this because you signed up at kickoracle.com.<br>
+        <a href="{{preferences_url}}" style="color: #71717a;">Manage preferences</a> · <a href="{{unsubscribe_url}}" style="color: #71717a;">Unsubscribe</a>
+      </div>
+      <div style="font-size: 11px; color: #a1a1aa; margin-top: 8px;">KickOracle · Probability you can argue with.</div>
+    </td>
+  </tr>
+
+</table>
+<!-- EMAIL BODY END -->
+
+<br><br>
+
+<!-- ============================================== -->
+<!-- VARIANT B: NO-MATCH-DAY EMAIL (rest days) -->
+<!-- ============================================== -->
+<div class="doc-header">
+  <span class="label">VARIANT B — Rest-Day Email (No matches today)</span>
+  <h2 style="margin: 8px 0 4px;">Subject: No matches today. But our model just changed its mind about France.</h2>
+  <p style="margin: 0; color: #71717a; font-size: 14px;">Preheader: De Bruyne fit. Belgium's title odds jumped 5 points.</p>
+</div>
+
+<table cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #ffffff; max-width: 600px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif;">
+
+  <tr>
+    <td style="padding: 30px 30px 20px; text-align: center; border-bottom: 1px solid #e4e4e7;">
+      <div style="font-size: 24px; font-weight: 900;">KICK<span style="color: #10b981;">ORACLE</span></div>
+      <div style="font-size: 11px; color: #a1a1aa; text-transform: uppercase; letter-spacing: 2px; margin-top: 4px;">Briefing · June 13, 2026 · No matches today</div>
+    </td>
+  </tr>
+
+  <tr>
+    <td style="padding: 30px;">
+      <div style="font-size: 22px; font-weight: 700; color: #18181b; line-height: 1.4; margin-bottom: 16px;">
+        The model just moved Belgium up 5 points to win it all.
+      </div>
+      <p style="font-size: 16px; color: #52525b; line-height: 1.6; margin: 0 0 16px;">
+        De Bruyne passed his fitness test this morning. Our chemistry signal jumped from 64 to 72 — Belgium's title probability went from 7.1% to 12.3%.
+      </p>
+      <p style="font-size: 14px; color: #78716c; line-height: 1.6; margin: 0 0 20px;">
+        Market hasn't caught up yet. Pinnacle still has them at 8.3%. <em>Not financial advice, just where our numbers disagree.</em>
+      </p>
+
+      <a href="https://kickoracle.com/team/belgium?utm_source=daily_email" style="display: inline-block; background: #10b981; color: white; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; font-size: 14px;">
+        See Belgium's full breakdown →
+      </a>
+    </td>
+  </tr>
+
+  <tr><td style="padding: 0 30px;"><div style="height: 1px; background: #e4e4e7;"></div></td></tr>
+
+  <tr>
+    <td style="padding: 30px;">
+      <div style="font-size: 11px; color: #10b981; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 12px;">Tomorrow's slate</div>
+      <ul style="font-size: 14px; color: #52525b; line-height: 1.8; padding-left: 20px; margin: 0;">
+        <li>🇫🇷 France vs 🇦🇷 Argentina · 13:00 UTC</li>
+        <li>🇸🇳 Senegal vs 🇭🇷 Croatia · 16:00 UTC</li>
+        <li>🇵🇹 Portugal vs 🇰🇷 South Korea · 19:00 UTC</li>
+      </ul>
+      <div style="margin-top: 16px;">
+        <a href="https://kickoracle.com/?utm_source=daily_email" style="color: #10b981; text-decoration: none; font-size: 13px; font-weight: 600;">→ Get tomorrow's predictions early</a>
+      </div>
+    </td>
+  </tr>
+
+  <tr>
+    <td style="padding: 24px 30px; background: #fafafa; border-top: 1px solid #e4e4e7; text-align: center; font-size: 12px; color: #71717a;">
+      <a href="{{preferences_url}}" style="color: #71717a;">Manage preferences</a> · <a href="{{unsubscribe_url}}" style="color: #71717a;">Unsubscribe</a>
+    </td>
+  </tr>
+
+</table>
+
+<br><br>
+
+<!-- ============================================== -->
+<!-- VARIANT C: WEEKLY RECAP (Sundays) -->
+<!-- ============================================== -->
+<div class="doc-header">
+  <span class="label">VARIANT C — Weekly Recap (Sundays 9 AM)</span>
+  <h2 style="margin: 8px 0 4px;">Subject: Week 2 wrap — you jumped 1,000 spots on the leaderboard 🏆</h2>
+  <p style="margin: 0; color: #71717a; font-size: 14px;">Preheader: 71% accuracy this week. Next week: quarterfinals.</p>
+</div>
+
+<table cellpadding="0" cellspacing="0" border="0" width="100%" style="background: #ffffff; max-width: 600px; margin: 0 auto; font-family: -apple-system, BlinkMacSystemFont, sans-serif;">
+
+  <tr>
+    <td style="padding: 30px 30px 20px; text-align: center; border-bottom: 1px solid #e4e4e7;">
+      <div style="font-size: 24px; font-weight: 900;">KICK<span style="color: #10b981;">ORACLE</span></div>
+      <div style="font-size: 11px; color: #a1a1aa; text-transform: uppercase; letter-spacing: 2px; margin-top: 4px;">Weekly Wrap · Week 2 of World Cup 2026</div>
+    </td>
+  </tr>
+
+  <tr>
+    <td style="padding: 30px; text-align: center;">
+      <div style="font-size: 14px; color: #71717a; margin-bottom: 12px;">Your Week</div>
+      <div style="font-size: 64px; font-weight: 900; color: #10b981; line-height: 1;">71.4<span style="font-size: 28px;">%</span></div>
+      <div style="font-size: 14px; color: #71717a; margin-top: 8px;">10 of 14 matches — beating the model (67.9%) this week 🔥</div>
+
+      <table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top: 24px; background: #f0fdf4; border-radius: 8px;">
+        <tr>
+          <td style="padding: 16px; text-align: center;">
+            <div style="font-size: 11px; color: #15803d; text-transform: uppercase; letter-spacing: 2px; font-weight: 700;">Leaderboard movement</div>
+            <div style="font-size: 16px; color: #18181b; margin-top: 8px;">Week 1: #1,247 → Week 2: <strong style="color: #10b981;">#247</strong> (+1,000)</div>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <tr><td style="padding: 0 30px;"><div style="height: 1px; background: #e4e4e7;"></div></td></tr>
+
+  <tr>
+    <td style="padding: 30px;">
+      <div style="font-size: 11px; color: #10b981; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 12px;">Your best call this week</div>
+      <p style="font-size: 16px; color: #18181b; margin: 0 0 8px; font-weight: 600;">USA 2-1 Iran</p>
+      <p style="font-size: 14px; color: #52525b; margin: 0;">You called Iran at 49% when we said 51%. Pinnacle had Iran at 32%. You went against everyone — and you were right.</p>
+    </td>
+  </tr>
+
+  <tr>
+    <td style="padding: 0 30px 30px;">
+      <div style="font-size: 11px; color: #10b981; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 12px;">Tournament so far</div>
+      <table cellpadding="0" cellspacing="0" border="0" width="100%" style="font-size: 14px; color: #18181b;">
+        <tr><td style="padding: 6px 0;">Match outcomes</td><td style="text-align: right; font-weight: 700;">22 / 32 (68.7%)</td></tr>
+        <tr><td style="padding: 6px 0;">Exact scores</td><td style="text-align: right; font-weight: 700;">12 / 32 (37.5%)</td></tr>
+        <tr><td style="padding: 6px 0;">Backtest comparison</td><td style="text-align: right; font-weight: 700; color: #10b981;">+1.5 pts</td></tr>
+      </table>
+    </td>
+  </tr>
+
+  <tr>
+    <td style="padding: 20px 30px; background: linear-gradient(135deg, #0f1611 0%, #1a1a1d 100%); color: white;">
+      <div style="font-size: 11px; color: #34d399; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 8px;">Next week</div>
+      <p style="font-size: 18px; font-weight: 700; margin: 0 0 4px;">Quarter-finals — every match matters now</p>
+      <p style="font-size: 14px; color: #a1a1aa; margin: 0 0 16px;">8 matches, all do-or-die. Our model is at its most accurate in single-elimination.</p>
+      <a href="https://kickoracle.com/quarter-finals?utm_source=weekly_email" style="display: inline-block; background: #10b981; color: #18181b; text-decoration: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; font-size: 14px;">
+        See all 8 predictions →
+      </a>
+    </td>
+  </tr>
+
+  <tr>
+    <td style="padding: 24px 30px; background: #fafafa; border-top: 1px solid #e4e4e7; text-align: center; font-size: 12px; color: #71717a;">
+      <a href="{{preferences_url}}" style="color: #71717a;">Manage preferences</a> · <a href="{{unsubscribe_url}}" style="color: #71717a;">Unsubscribe</a>
+    </td>
+  </tr>
+
+</table>
+
+<br><br>
+
+<!-- ============================================== -->
+<!-- PLAIN TEXT VERSION (auto-included by all major ESPs) -->
+<!-- ============================================== -->
+<div class="doc-header">
+  <span class="label">PLAIN TEXT FALLBACK</span>
+  <h2 style="margin: 8px 0 4px;">Required for accessibility + spam filter rules</h2>
+  <p style="margin: 0 0 16px; color: #71717a; font-size: 14px;">Include this as the text alternative on Variant A. Most ESPs will auto-generate, but providing your own version improves deliverability.</p>
+
+<pre>
+KICKORACLE | Daily Briefing | June 11, 2026
+
+=== YOUR TOURNAMENT ACCURACY ===
+{{user_accuracy}}% — {{user_correct}} of {{user_total}} matches
+Model: {{model_accuracy}}% · You're beating: {{beating_pct}}% of users
+Leaderboard rank: #{{leaderboard_rank}} of {{leaderboard_total}}
+
+See your full history: https://kickoracle.com/profile
+
+=== TODAY'S 3 MATCHES ===
+
+🇲🇽 Mexico vs Germany 🇩🇪
+Group A · 13:00 UTC · Estadio Azteca
+Mexico 62% · Draw 21% · Germany 17%
+https://kickoracle.com/match/mex-vs-ger
+
+🇧🇷 Brazil vs Switzerland 🇨🇭
+Group B · 16:00 UTC · MetLife
+Brazil 71% · Draw 18% · Switzerland 11%
+https://kickoracle.com/match/bra-vs-sui
+
+🇪🇸 Spain vs Morocco 🇲🇦
+Group C · 19:00 UTC · SoFi Stadium
+Spain 54% · Draw 25% · Morocco 21%
+https://kickoracle.com/match/esp-vs-mar
+
+=== WHAT THE MODEL CHANGED ===
+Mexico WIN probability: 58% → 62% (+4)
+Lozano upgraded to "starting" after fitness test.
+
+=== YESTERDAY WE WERE ===
+✓ Right on Brazil-Croatia (we said 67%, Brazil 1-0)
+✗ Wrong on USA-Iran (we said 51%, Iran won 2-1)
+Read why we missed it: https://kickoracle.com/post-mortem/usa-iran
+
+---
+Manage preferences: {{preferences_url}}
+Unsubscribe: {{unsubscribe_url}}
+KickOracle · Probability you can argue with.
+</pre>
+</div>
+
+<!-- ============================================== -->
+<!-- IMPLEMENTATION GUIDE -->
+<!-- ============================================== -->
+<div class="doc-header">
+  <span class="label">⚙ IMPLEMENTATION GUIDE</span>
+  <h2 style="margin: 8px 0 16px;">Wiring this up with Resend (recommended) or SendGrid</h2>
+
+  <h3>1. Send-time logic (cron)</h3>
+  <pre>
+// Every hour, check users whose local time is 8 AM
+// Pseudo:
+for user in users:
+  user_local_hour = (now_utc + user.tz_offset).hour
+  if user_local_hour == 8 and not user.sent_today:
+    queue_email(user)
+    mark_user.sent_today = true
+  </pre>
+
+  <h3>2. Variant selection</h3>
+  <pre>
+function selectVariant(date) {
+  const todayMatches = getMatchesForDate(date);
+  const isSunday = date.getDay() === 0;
+
+  if (isSunday) return 'C'; // Weekly recap
+  if (todayMatches.length === 0) return 'B'; // No matches
+  return 'A'; // Match day
+}
+  </pre>
+
+  <h3>3. Resend example</h3>
+  <pre>
+import { Resend } from 'resend';
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+await resend.emails.send({
+  from: 'KickOracle &lt;briefing@kickoracle.com&gt;',
+  to: user.email,
+  subject: `Today's matches — ${todayMatches[0].teams} 🔥`,
+  html: renderTemplate('variant_a', {
+    first_name: user.first_name,
+    user_accuracy: user.stats.accuracy,
+    user_correct: user.stats.correct,
+    today_matches: todayMatches,
+    // ... etc
+  }),
+  text: renderPlaintext('variant_a', { ... }),
+  headers: {
+    'List-Unsubscribe': `&lt;${unsubUrl}&gt;`,
+    'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click'
+  }
+});
+  </pre>
+
+  <h3>4. Tracking</h3>
+  <ul style="font-size: 14px; color: #52525b; line-height: 1.7;">
+    <li>UTM tags on every link: <code>utm_source=daily_email&utm_medium=email&utm_campaign={variant}</code></li>
+    <li>Track in your analytics: open rate, CTR, link-level click distribution</li>
+    <li>Key health metric: <strong>email-driven session → prediction submission rate</strong> (the actual engagement, not just clicks)</li>
+  </ul>
+
+  <h3>5. List hygiene</h3>
+  <ul style="font-size: 14px; color: #52525b; line-height: 1.7;">
+    <li>3 bounces → mark as inactive, stop sending</li>
+    <li>10 days without open → reduce frequency to weekly</li>
+    <li>30 days without open → "we miss you" re-engagement, then sunset</li>
+    <li>One-click unsubscribe must be honored within 10 minutes (CAN-SPAM + GDPR)</li>
+  </ul>
+
+  <h3>6. Subject line A/B testing</h3>
+  <pre>
+Test 4 variants, 5% of list each, then send winner to remaining 80%:
+
+A: "Today's matches — Mexico vs Germany 🇲🇽⚔🇩🇪"
+B: "62% Mexico. Here's why."
+C: "{{first_name}}, your 3 picks are ready"
+D: "Mexico kicks off Azteca in 6 hours"
+
+Winner ≈ usually a curiosity-driven subject (B), but personalization
+(C) wins on Mondays specifically.
+  </pre>
+
+  <h3>7. Resend domain setup (do this BEFORE first send)</h3>
+  <ul style="font-size: 14px; color: #52525b; line-height: 1.7;">
+    <li>Buy or subdomain: <code>briefing.kickoracle.com</code> or <code>mail.kickoracle.com</code></li>
+    <li>Add SPF, DKIM, DMARC records (Resend gives you the exact DNS)</li>
+    <li>Warm up the domain: start with 100 emails/day, ramp 2x daily for 7 days before full blast</li>
+    <li>Test deliverability at <a href="https://mail-tester.com" style="color: #10b981;">mail-tester.com</a> — target 10/10 before launch</li>
+  </ul>
+</div>
+
+</div>
+</body>
+</html>

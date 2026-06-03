@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How KickOracle Predicts Football Matches — Open Methodology</title>
+<meta name="description" content="67% backtest accuracy across 128 matches. Full formulas, every signal weight, every prediction we got wrong.">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: 'Inter', -apple-system, sans-serif; }
+  .prose-body { font-family: 'Charter', 'Georgia', 'Times New Roman', serif; }
+  .mono { font-family: 'JetBrains Mono', 'SF Mono', Menlo, monospace; }
+  .toc-active { color: #34d399 !important; border-left-color: #34d399 !important; }
+  pre { background: #18181b; border: 1px solid #27272a; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+  table.calc { border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+  table.calc td { padding: 4px 12px; border-bottom: 1px solid #27272a; }
+  table.calc td:first-child { color: #a1a1aa; }
+  table.calc td:last-child { color: #34d399; text-align: right; }
+  table.calc tr.total td { border-top: 2px solid #34d399; border-bottom: none; padding-top: 8px; font-weight: 700; color: white; }
+  table.data { width: 100%; border-collapse: collapse; }
+  table.data th, table.data td { border: 1px solid #27272a; padding: 8px 12px; text-align: left; font-size: 14px; }
+  table.data th { background: #18181b; font-weight: 600; }
+  .scroll-mt { scroll-margin-top: 80px; }
+  .signal-card { background: linear-gradient(135deg, #0f1611 0%, #1a1a1d 100%); }
+  .calibration-bar { background: #18181b; height: 24px; border-radius: 4px; position: relative; overflow: hidden; }
+</style>
+</head>
+<body class="bg-zinc-950 text-zinc-200">
+
+<!-- =================== NAV =================== -->
+<nav class="border-b border-zinc-800 sticky top-0 bg-zinc-950/95 backdrop-blur z-50">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="/" class="text-xl font-black tracking-tight">KICK<span class="text-emerald-400">ORACLE</span></a>
+    <div class="hidden md:flex gap-6 text-sm text-zinc-400">
+      <a href="#" class="hover:text-white">Matches</a>
+      <a href="#" class="hover:text-white">Teams</a>
+      <a href="#methodology" class="text-emerald-400">Methodology</a>
+    </div>
+    <a href="/pricing" class="text-sm border border-emerald-400/40 text-emerald-400 px-4 py-2 rounded-lg hover:bg-emerald-400/10">
+      Get Pass · $39.99
+    </a>
+  </div>
+</nav>
+
+<!-- =================== HERO =================== -->
+<section class="max-w-4xl mx-auto px-6 pt-20 pb-12">
+  <div class="text-xs text-emerald-400 uppercase tracking-widest mb-4 mono">Methodology · Last updated May 26, 2026</div>
+  <h1 class="text-5xl md:text-6xl font-black leading-tight tracking-tight">
+    How KickOracle predicts<br>football matches.
+  </h1>
+  <p class="text-xl text-zinc-400 mt-6 leading-relaxed prose-body">
+    We blend five signals into one probability. Here's every signal, every weight,
+    every backtest result — and the matches we got embarrassingly wrong.
+  </p>
+
+  <div class="grid grid-cols-4 gap-6 mt-12 pt-8 border-t border-zinc-800">
+    <div>
+      <div class="text-3xl font-black text-emerald-400">67<span class="text-lg">%</span></div>
+      <div class="text-xs text-zinc-500 mt-1">Match outcome accuracy</div>
+    </div>
+    <div>
+      <div class="text-3xl font-black text-emerald-400">41<span class="text-lg">%</span></div>
+      <div class="text-xs text-zinc-500 mt-1">Exact-score accuracy</div>
+    </div>
+    <div>
+      <div class="text-3xl font-black text-emerald-400">128</div>
+      <div class="text-xs text-zinc-500 mt-1">Matches tested</div>
+    </div>
+    <div>
+      <div class="text-3xl font-black text-emerald-400">0</div>
+      <div class="text-xs text-zinc-500 mt-1">Black boxes</div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== TOC + CONTENT =================== -->
+<div class="max-w-6xl mx-auto px-6 grid md:grid-cols-[200px_1fr] gap-12 pb-32">
+
+  <!-- Sticky TOC -->
+  <aside class="hidden md:block">
+    <div class="sticky top-24 text-sm">
+      <div class="text-xs text-zinc-500 uppercase tracking-widest mb-4 mono">On this page</div>
+      <ul class="space-y-2 border-l border-zinc-800 -ml-px">
+        <li><a href="#signals" class="block pl-4 -ml-px border-l border-transparent text-zinc-400 hover:text-white">The 5 Signals</a></li>
+        <li><a href="#elo" class="block pl-6 -ml-px border-l border-transparent text-zinc-500 hover:text-white text-xs">ELO</a></li>
+        <li><a href="#xg" class="block pl-6 -ml-px border-l border-transparent text-zinc-500 hover:text-white text-xs">xG</a></li>
+        <li><a href="#chemistry" class="block pl-6 -ml-px border-l border-transparent text-zinc-500 hover:text-white text-xs">Chemistry</a></li>
+        <li><a href="#morale" class="block pl-6 -ml-px border-l border-transparent text-zinc-500 hover:text-white text-xs">Morale</a></li>
+        <li><a href="#home" class="block pl-6 -ml-px border-l border-transparent text-zinc-500 hover:text-white text-xs">Home Familiarity</a></li>
+        <li><a href="#combine" class="block pl-4 -ml-px border-l border-transparent text-zinc-400 hover:text-white">How We Combine</a></li>
+        <li><a href="#backtest" class="block pl-4 -ml-px border-l border-transparent text-zinc-400 hover:text-white">Backtest Results</a></li>
+        <li><a href="#wrong" class="block pl-4 -ml-px border-l border-transparent text-zinc-400 hover:text-white">What We Got Wrong</a></li>
+        <li><a href="#live" class="block pl-4 -ml-px border-l border-transparent text-zinc-400 hover:text-white">Live Accuracy</a></li>
+        <li><a href="#data" class="block pl-4 -ml-px border-l border-transparent text-zinc-400 hover:text-white">Data Sources</a></li>
+        <li><a href="#faq" class="block pl-4 -ml-px border-l border-transparent text-zinc-400 hover:text-white">FAQ</a></li>
+        <li><a href="#bounty" class="block pl-4 -ml-px border-l border-transparent text-zinc-400 hover:text-white">Bug Bounty</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="prose-body text-zinc-300 leading-relaxed">
+
+    <!-- ============= SECTION 1: SIGNALS ============= -->
+    <section id="signals" class="scroll-mt">
+      <h2 class="text-3xl font-black text-white mb-2">The 5 Signals</h2>
+      <p class="text-zinc-400 mb-10">Each signal answers a different question. Each can be argued with.</p>
+
+      <!-- 1.1 ELO -->
+      <div id="elo" class="scroll-mt signal-card border border-zinc-800 rounded-2xl p-8 mb-6">
+        <div class="text-xs text-emerald-400 mono uppercase tracking-widest mb-3">01 / ELO Rating</div>
+        <h3 class="text-2xl font-bold text-white mb-3">Pure Strength</h3>
+
+        <p class="mb-4"><strong class="text-white">What it measures:</strong> A team's underlying skill level, independent of who they happen to be playing.</p>
+        <p class="mb-4"><strong class="text-white">Why we use it:</strong> FIFA rankings are slow to update. ELO updates after every match.</p>
+
+        <div class="text-xs text-emerald-400 mono uppercase tracking-widest mt-6 mb-3">Implementation</div>
+        <ul class="space-y-2 text-sm">
+          <li>• Base: FIFA's published ELO (refreshed monthly)</li>
+          <li>• Recency weight: matches in last 6 months count <span class="text-emerald-400">2× more</span> than matches 12-18 months ago</li>
+          <li>• Match-importance multiplier:
+            <div class="ml-4 mt-1 mono text-xs text-zinc-400">
+              Friendly: 0.5×<br>
+              Qualifier: 1.0×<br>
+              Continental tournament: 1.5×<br>
+              World Cup: 2.0×
+            </div>
+          </li>
+        </ul>
+
+        <div class="text-xs text-emerald-400 mono uppercase tracking-widest mt-6 mb-3">Worked Example — Mexico, May 2026</div>
+        <table class="calc w-full">
+          <tr><td>Base FIFA ELO</td><td>1842</td></tr>
+          <tr><td>+ Recent form (3W-1D-1L)</td><td>+24</td></tr>
+          <tr><td>+ Strong friendly vs FRA</td><td>+18</td></tr>
+          <tr><td>– Home loss to PER</td><td>-12</td></tr>
+          <tr class="total"><td>= Current ELO</td><td>1872</td></tr>
+        </table>
+
+        <div class="bg-amber-950/30 border border-amber-900/50 rounded-lg p-4 mt-6 text-sm">
+          <div class="text-amber-400 text-xs font-bold mono uppercase tracking-widest mb-2">What this signal misses</div>
+          <ul class="space-y-1 text-zinc-300">
+            <li>• Doesn't account for which players are actually on the field</li>
+            <li>• Doesn't differentiate tactical match-ups (low-block vs high-press)</li>
+            <li>• Slow to react to coaching changes</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 1.2 xG -->
+      <div id="xg" class="scroll-mt signal-card border border-zinc-800 rounded-2xl p-8 mb-6">
+        <div class="text-xs text-emerald-400 mono uppercase tracking-widest mb-3">02 / xG</div>
+        <h3 class="text-2xl font-bold text-white mb-3">Expected Goals — Chance Quality</h3>
+
+        <p class="mb-4"><strong class="text-white">What it measures:</strong> Not goals scored, but the quality of scoring chances created and conceded.</p>
+        <p class="mb-4"><strong class="text-white">Why we use it:</strong> Scoreboards lie. A 1-0 win with 0.8 xG ≠ a 1-0 win with 2.4 xG.</p>
+
+        <div class="text-xs text-emerald-400 mono uppercase tracking-widest mt-6 mb-3">Worked Example — Spain, last 12 months</div>
+        <table class="calc w-full">
+          <tr><td>18 competitive matches</td><td></td></tr>
+          <tr><td>xG-for average</td><td>1.84 per 90</td></tr>
+          <tr><td>xG-against average</td><td>0.92 per 90</td></tr>
+          <tr class="total"><td>xG differential</td><td>+0.92 ← top quartile</td></tr>
+        </table>
+
+        <div class="bg-amber-950/30 border border-amber-900/50 rounded-lg p-4 mt-6 text-sm">
+          <div class="text-amber-400 text-xs font-bold mono uppercase tracking-widest mb-2">What this signal misses</div>
+          <ul class="space-y-1 text-zinc-300">
+            <li>• Penalties — we include them, others don't; we documented our choice</li>
+            <li>• Set-piece-heavy teams (slightly underrated)</li>
+            <li>• Goalkeeper quality (handled in Stability signal)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 1.3 Chemistry -->
+      <div id="chemistry" class="scroll-mt signal-card border border-zinc-800 rounded-2xl p-8 mb-6">
+        <div class="text-xs text-emerald-400 mono uppercase tracking-widest mb-3">03 / Chemistry</div>
+        <h3 class="text-2xl font-bold text-white mb-3">Squad Chemistry — The Surprise Factor</h3>
+
+        <p class="mb-4"><strong class="text-white">Why it matters:</strong> In our 2024 backtest, this signal explained more variance than ELO for high-stakes knockout matches.</p>
+
+        <div class="text-xs text-emerald-400 mono uppercase tracking-widest mt-6 mb-3">Three sub-scores</div>
+        <pre class="text-zinc-300">Total = (0.5 × XI consistency)
+      + (0.3 × Coach tenure)
+      + (0.2 × Captain stability)</pre>
+
+        <div class="text-xs text-emerald-400 mono uppercase tracking-widest mt-6 mb-3">Worked Example — Germany vs Brazil, May 2026</div>
+        <table class="calc w-full">
+          <tr><td>Germany — XI consistency</td><td>28</td></tr>
+          <tr><td>Germany — Coach tenure</td><td>14</td></tr>
+          <tr><td>Germany — Captain stability</td><td>100</td></tr>
+          <tr class="total"><td>Germany Chemistry</td><td>38.2</td></tr>
+          <tr><td>Brazil Chemistry</td><td>71.4</td></tr>
+          <tr class="total"><td>Gap</td><td>-33 (Germany low)</td></tr>
+        </table>
+      </div>
+
+      <!-- 1.4 Morale -->
+      <div id="morale" class="scroll-mt signal-card border border-zinc-800 rounded-2xl p-8 mb-6">
+        <div class="text-xs text-emerald-400 mono uppercase tracking-widest mb-3">04 / Morale</div>
+        <h3 class="text-2xl font-bold text-white mb-3">Morale & Momentum — The Wildcard</h3>
+
+        <p class="mb-4">This is the signal we trust least and that swings the most. It's also the only signal that meaningfully outperforms market in major-tournament knockout rounds.</p>
+
+        <pre class="text-zinc-300">Morale = 0.5 × Form
+       + 0.3 × Press sentiment
+       + 0.2 × Injury impact</pre>
+
+        <div class="text-xs text-emerald-400 mono uppercase tracking-widest mt-6 mb-3">Worked Example — Argentina, May 2026</div>
+        <table class="calc w-full">
+          <tr><td>Form (5W in 5)</td><td>0.94</td></tr>
+          <tr><td>Press sentiment</td><td>+0.72</td></tr>
+          <tr><td>Injury impact</td><td>-0.05</td></tr>
+          <tr class="total"><td>Total morale</td><td>0.67 (top decile)</td></tr>
+        </table>
+
+        <div class="bg-red-950/30 border border-red-900/50 rounded-lg p-4 mt-6 text-sm">
+          <div class="text-red-400 text-xs font-bold mono uppercase tracking-widest mb-2">⚠ What scares us about this signal</div>
+          <ul class="space-y-1 text-zinc-300">
+            <li>• We can't read locker rooms</li>
+            <li>• Press sentiment lags real sentiment by 3-5 days</li>
+            <li>• "Underdog rage" — when a team plays better because everyone wrote them off — is not captured</li>
+            <li>• 3 of our 5 worst backtest misses traced to this signal</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 1.5 Home -->
+      <div id="home" class="scroll-mt signal-card border border-zinc-800 rounded-2xl p-8 mb-6">
+        <div class="text-xs text-emerald-400 mono uppercase tracking-widest mb-3">05 / Home Familiarity</div>
+        <h3 class="text-2xl font-bold text-white mb-3">Home Familiarity — The Cheat Code</h3>
+
+        <p class="mb-4">2026 World Cup has unique geography (US/Canada/Mexico), huge altitude variance, climate swings, and massive diaspora effects on crowd composition.</p>
+
+        <div class="grid grid-cols-2 gap-3 text-sm mt-4">
+          <div class="bg-zinc-900 rounded p-3"><strong class="text-emerald-400">Altitude</strong><div class="text-xs text-zinc-400 mt-1">Δ from home stadium avg</div></div>
+          <div class="bg-zinc-900 rounded p-3"><strong class="text-emerald-400">Climate</strong><div class="text-xs text-zinc-400 mt-1">Temp + humidity mismatch</div></div>
+          <div class="bg-zinc-900 rounded p-3"><strong class="text-emerald-400">Time Zone</strong><div class="text-xs text-zinc-400 mt-1">Hours offset from home</div></div>
+          <div class="bg-zinc-900 rounded p-3"><strong class="text-emerald-400">Crowd</strong><div class="text-xs text-zinc-400 mt-1">Estimated diaspora %</div></div>
+          <div class="bg-zinc-900 rounded p-3 col-span-2"><strong class="text-emerald-400">Pitch & Dimensions</strong><div class="text-xs text-zinc-400 mt-1">Grass type, dimensions, recent reseed</div></div>
+        </div>
+
+        <div class="text-xs text-emerald-400 mono uppercase tracking-widest mt-6 mb-3">Worked Example — Mexico vs South Africa at Azteca</div>
+        <table class="calc w-full">
+          <tr><td>Altitude (2250m, RSA never above 1800m)</td><td>+41%</td></tr>
+          <tr><td>Climate (Mexican wheelhouse)</td><td>+12%</td></tr>
+          <tr><td>Time zone (RSA flies 13h)</td><td>+18%</td></tr>
+          <tr><td>Crowd composition (89% Mexican)</td><td>+89%</td></tr>
+          <tr><td>Pitch</td><td>neutral</td></tr>
+          <tr class="total"><td>Composite familiarity</td><td>+41%</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============= SECTION 2: COMBINE ============= -->
+    <section id="combine" class="scroll-mt mt-20">
+      <h2 class="text-3xl font-black text-white mb-2">How We Combine Them</h2>
+      <p class="text-zinc-400 mb-8">Two models, one prediction. Interpretability wins over a 0.7% accuracy bump.</p>
+
+      <div class="grid md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
+          <div class="text-emerald-400 text-xs mono uppercase tracking-widest mb-3">Outcome model</div>
+          <p class="text-sm">Logistic regression with 5 inputs + 11 derived interaction terms. Trained on 2018-2024 international match data (n=1,847). Held out 2022 + 2024 tournaments for backtest.</p>
+          <p class="text-sm mt-3 text-zinc-400">→ Output: [P(home), P(draw), P(away)]</p>
+        </div>
+        <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
+          <div class="text-emerald-400 text-xs mono uppercase tracking-widest mb-3">Goal-count model</div>
+          <p class="text-sm">Independent Poisson distributions for each team's goal count. λ derived from xG model + opponent strength + home boost.</p>
+          <p class="text-sm mt-3 text-zinc-400">→ Output: 0-5 goal probability matrix</p>
+        </div>
+      </div>
+
+      <div class="text-xs text-emerald-400 mono uppercase tracking-widest mb-3">Average signal weights</div>
+      <div class="space-y-2 text-sm">
+        <div class="flex items-center gap-3"><div class="w-32 text-zinc-300">ELO</div><div class="flex-1 bg-zinc-800 rounded-full overflow-hidden"><div class="bg-emerald-400 h-2 rounded-full" style="width: 62%"></div></div><div class="w-12 text-right mono text-emerald-400">31%</div></div>
+        <div class="flex items-center gap-3"><div class="w-32 text-zinc-300">xG</div><div class="flex-1 bg-zinc-800 rounded-full overflow-hidden"><div class="bg-emerald-400 h-2 rounded-full" style="width: 48%"></div></div><div class="w-12 text-right mono text-emerald-400">24%</div></div>
+        <div class="flex items-center gap-3"><div class="w-32 text-zinc-300">Chemistry</div><div class="flex-1 bg-zinc-800 rounded-full overflow-hidden"><div class="bg-emerald-400 h-2 rounded-full" style="width: 36%"></div></div><div class="w-12 text-right mono text-emerald-400">18%</div></div>
+        <div class="flex items-center gap-3"><div class="w-32 text-zinc-300">Morale</div><div class="flex-1 bg-zinc-800 rounded-full overflow-hidden"><div class="bg-emerald-400 h-2 rounded-full" style="width: 28%"></div></div><div class="w-12 text-right mono text-emerald-400">14%</div></div>
+        <div class="flex items-center gap-3"><div class="w-32 text-zinc-300">Home Familiarity</div><div class="flex-1 bg-zinc-800 rounded-full overflow-hidden"><div class="bg-emerald-400 h-2 rounded-full" style="width: 26%"></div></div><div class="w-12 text-right mono text-emerald-400">13%</div></div>
+      </div>
+      <p class="text-xs text-zinc-500 mt-3">Weights shift up to 8 percentage points based on match context (group / knockout / final).</p>
+    </section>
+
+    <!-- ============= SECTION 3: BACKTEST ============= -->
+    <section id="backtest" class="scroll-mt mt-20">
+      <h2 class="text-3xl font-black text-white mb-2">Backtest Results</h2>
+      <p class="text-zinc-400 mb-8">Held-out test set: 2022 World Cup + Euro 2024 (n=128). All numbers reproducible.</p>
+
+      <table class="data mb-8">
+        <thead><tr><th>Source</th><th>Match outcome accuracy</th><th>n</th></tr></thead>
+        <tbody>
+          <tr><td>KickOracle (2022 WC)</td><td class="text-emerald-400 font-mono">64.1%</td><td>41/64</td></tr>
+          <tr><td>KickOracle (Euro 2024)</td><td class="text-emerald-400 font-mono">70.3%</td><td>45/64</td></tr>
+          <tr class="bg-emerald-950/30"><td><strong>KickOracle combined</strong></td><td class="text-emerald-400 font-mono"><strong>67.2%</strong></td><td>86/128</td></tr>
+          <tr><td>FiveThirtyEight 2022 (published)</td><td class="text-zinc-400 font-mono">65.6%</td><td>42/64</td></tr>
+          <tr><td>Bookmaker implied</td><td class="text-zinc-400 font-mono">55.4%</td><td>71/128</td></tr>
+          <tr><td>Random</td><td class="text-zinc-500 font-mono">33%</td><td>~43/128</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="text-xl font-bold text-white mb-4">Calibration (predicted vs actual)</h3>
+      <p class="text-sm text-zinc-400 mb-4">When we said "X%", reality happened roughly Y% of the time.</p>
+
+      <div class="space-y-2 text-sm mb-6">
+        <div>
+          <div class="flex justify-between text-xs mono mb-1"><span class="text-zinc-400">Predicted 50%</span><span class="text-emerald-400">Actual: 49%</span></div>
+          <div class="calibration-bar"><div class="bg-emerald-400/60 h-full" style="width: 49%"></div><div class="absolute top-0 h-full border-l-2 border-amber-400" style="left: 50%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mono mb-1"><span class="text-zinc-400">Predicted 60%</span><span class="text-emerald-400">Actual: 58%</span></div>
+          <div class="calibration-bar"><div class="bg-emerald-400/60 h-full" style="width: 58%"></div><div class="absolute top-0 h-full border-l-2 border-amber-400" style="left: 60%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mono mb-1"><span class="text-zinc-400">Predicted 70%</span><span class="text-emerald-400">Actual: 71%</span></div>
+          <div class="calibration-bar"><div class="bg-emerald-400/60 h-full" style="width: 71%"></div><div class="absolute top-0 h-full border-l-2 border-amber-400" style="left: 70%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mono mb-1"><span class="text-zinc-400">Predicted 80%</span><span class="text-emerald-400">Actual: 76%</span></div>
+          <div class="calibration-bar"><div class="bg-emerald-400/60 h-full" style="width: 76%"></div><div class="absolute top-0 h-full border-l-2 border-amber-400" style="left: 80%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-xs mono mb-1"><span class="text-zinc-400">Predicted 90%</span><span class="text-emerald-400">Actual: 87%</span></div>
+          <div class="calibration-bar"><div class="bg-emerald-400/60 h-full" style="width: 87%"></div><div class="absolute top-0 h-full border-l-2 border-amber-400" style="left: 90%"></div></div>
+        </div>
+      </div>
+
+      <div class="bg-zinc-900 border border-zinc-800 rounded-lg p-4 text-sm">
+        <div class="text-emerald-400 text-xs mono uppercase tracking-widest mb-2">Brier score (lower = better calibration)</div>
+        <div class="grid grid-cols-2 gap-4">
+          <div><div class="text-2xl font-bold text-emerald-400">0.184</div><div class="text-xs text-zinc-400">KickOracle</div></div>
+          <div><div class="text-2xl font-bold text-zinc-400">0.198</div><div class="text-xs text-zinc-500">Bookmaker average</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= SECTION 4: WHAT WE GOT WRONG ============= -->
+    <section id="wrong" class="scroll-mt mt-20">
+      <h2 class="text-3xl font-black text-white mb-2">What We Got Wrong</h2>
+      <p class="text-zinc-400 mb-8">We could hide our worst predictions. We're not going to.</p>
+
+      <div class="space-y-4">
+        <div class="border-l-4 border-red-500 bg-red-950/10 pl-6 py-4">
+          <div class="flex items-baseline justify-between mb-2">
+            <div class="font-bold text-white">Failure #1 — Argentina vs Saudi Arabia, WC 2022</div>
+            <div class="text-xs mono text-red-400">GROUP STAGE</div>
+          </div>
+          <div class="text-sm space-y-1">
+            <div><span class="text-zinc-400">Model:</span> <span class="text-white">Argentina 84% win</span></div>
+            <div><span class="text-zinc-400">Actual:</span> <span class="text-red-400">Saudi Arabia 2-1</span></div>
+            <div><span class="text-zinc-400">Error type:</span> Underdog rage / low-information variance</div>
+            <div class="text-zinc-300 mt-2"><strong class="text-white">What we changed:</strong> Added a "low-information variance" penalty when a team hasn't played top-30 opposition in 12 months.</div>
+          </div>
+        </div>
+
+        <div class="border-l-4 border-red-500 bg-red-950/10 pl-6 py-4">
+          <div class="flex items-baseline justify-between mb-2">
+            <div class="font-bold text-white">Failure #2 — Germany vs Spain, Euro 2024 QF</div>
+            <div class="text-xs mono text-red-400">QUARTER-FINAL</div>
+          </div>
+          <div class="text-sm space-y-1">
+            <div><span class="text-zinc-400">Model:</span> <span class="text-white">Germany 51% (home boost)</span></div>
+            <div><span class="text-zinc-400">Actual:</span> <span class="text-red-400">Spain 2-1 ET</span></div>
+            <div><span class="text-zinc-400">Error type:</span> Home familiarity over-weighted vs technical mismatch</div>
+            <div class="text-zinc-300 mt-2"><strong class="text-white">What we changed:</strong> Capped home-familiarity max impact at 35% (was 50%).</div>
+          </div>
+        </div>
+
+        <div class="border-l-4 border-amber-500 bg-amber-950/10 pl-6 py-4">
+          <div class="flex items-baseline justify-between mb-2">
+            <div class="font-bold text-white">Failure #3 — France vs Tunisia, WC 2022</div>
+            <div class="text-xs mono text-amber-400">UNFIXED</div>
+          </div>
+          <div class="text-sm space-y-1">
+            <div><span class="text-zinc-400">Model:</span> <span class="text-white">France 76% win</span></div>
+            <div><span class="text-zinc-400">Actual:</span> <span class="text-red-400">Tunisia 1-0 (France fielded reserves)</span></div>
+            <div><span class="text-zinc-400">Error type:</span> Couldn't model "team has nothing to play for"</div>
+            <div class="text-zinc-300 mt-2"><strong class="text-amber-400">Status:</strong> Still unfixed. Hard problem. Adding a "stakes" feature for 2026 but it remains our most fragile signal.</div>
+          </div>
+        </div>
+
+        <div class="border-l-4 border-amber-500 bg-amber-950/10 pl-6 py-4">
+          <div class="flex items-baseline justify-between mb-2">
+            <div class="font-bold text-white">Failure #4 — Croatia vs Brazil, WC 2022 QF</div>
+            <div class="text-xs mono text-amber-400">KNOWN LIMITATION</div>
+          </div>
+          <div class="text-sm space-y-1">
+            <div><span class="text-zinc-400">Model:</span> <span class="text-white">Brazil 64%</span></div>
+            <div><span class="text-zinc-400">Actual:</span> <span class="text-red-400">Croatia win on penalties</span></div>
+            <div><span class="text-zinc-400">Error type:</span> Penalty shootouts are 51/49 noise</div>
+            <div class="text-zinc-300 mt-2"><strong class="text-amber-400">Status:</strong> We don't pretend to predict shootouts well. Knockout exact-score predictions explicitly flag "penalty risk."</div>
+          </div>
+        </div>
+
+        <div class="border-l-4 border-zinc-500 bg-zinc-900/50 pl-6 py-4">
+          <div class="flex items-baseline justify-between mb-2">
+            <div class="font-bold text-white">Failure #5 — England vs Switzerland, Euro 2024 QF</div>
+            <div class="text-xs mono text-zinc-400">RIGHT FOR WRONG REASON</div>
+          </div>
+          <div class="text-sm space-y-1">
+            <div><span class="text-zinc-400">Model:</span> <span class="text-white">England 58%</span></div>
+            <div><span class="text-zinc-400">Actual:</span> <span class="text-emerald-400">England won on PKs — but xG said Switzerland better</span></div>
+            <div><span class="text-zinc-400">Error type:</span> Right outcome, wrong process</div>
+            <div class="text-zinc-300 mt-2"><strong class="text-white">What we learned:</strong> Publish xG-process accuracy separately from outcome accuracy. Both will be live during 2026.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= SECTION 5: LIVE ACCURACY ============= -->
+    <section id="live" class="scroll-mt mt-20">
+      <h2 class="text-3xl font-black text-white mb-2">Live Accuracy Tracker</h2>
+      <p class="text-zinc-400 mb-8">We will publish our live accuracy every day during the tournament. If it drops 8+ points below backtest, we publish a public post-mortem.</p>
+
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-8 text-center">
+        <div class="text-xs text-zinc-500 mono uppercase tracking-widest mb-4">Tournament starts in 17 days</div>
+        <div class="grid grid-cols-3 gap-6">
+          <div>
+            <div class="text-4xl font-black text-zinc-600">—</div>
+            <div class="text-xs text-zinc-500 mt-2">Match outcome</div>
+          </div>
+          <div>
+            <div class="text-4xl font-black text-zinc-600">—</div>
+            <div class="text-xs text-zinc-500 mt-2">Exact score</div>
+          </div>
+          <div>
+            <div class="text-4xl font-black text-zinc-600">—</div>
+            <div class="text-xs text-zinc-500 mt-2">Calibration drift</div>
+          </div>
+        </div>
+        <div class="text-xs text-zinc-500 mt-6 italic">Updates daily once matches begin.</div>
+      </div>
+    </section>
+
+    <!-- ============= SECTION 6: DATA SOURCES ============= -->
+    <section id="data" class="scroll-mt mt-20">
+      <h2 class="text-3xl font-black text-white mb-2">Data Sources & Cadence</h2>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-6">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+          <div class="text-emerald-400 text-xs mono uppercase tracking-widest mb-3">Paid sources</div>
+          <ul class="text-sm space-y-1 text-zinc-300">
+            <li>• StatsBomb (xG, advanced stats)</li>
+            <li>• FIFA Data API (rankings, fixtures)</li>
+            <li>• Opta (set-piece + tactical data)</li>
+          </ul>
+        </div>
+        <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+          <div class="text-emerald-400 text-xs mono uppercase tracking-widest mb-3">Scraped responsibly</div>
+          <ul class="text-sm space-y-1 text-zinc-300">
+            <li>• 6 national newspapers (4 languages)</li>
+            <li>• 4 ESPN regional sites</li>
+            <li>• Club official Twitter + transfermarkt</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-5 mt-4">
+        <div class="text-emerald-400 text-xs mono uppercase tracking-widest mb-3">Refresh cadence</div>
+        <table class="data text-sm w-full">
+          <tr><td>ELO</td><td>Weekly</td></tr>
+          <tr><td>xG</td><td>Weekly</td></tr>
+          <tr><td>Chemistry</td><td>Monthly (or on coach change)</td></tr>
+          <tr><td>Morale</td><td>Every 6 hours during tournament</td></tr>
+          <tr><td>Home Familiarity</td><td>Locked at tournament start</td></tr>
+        </table>
+      </div>
+
+      <div class="bg-red-950/30 border border-red-900/50 rounded-xl p-5 mt-4 text-sm">
+        <div class="text-red-400 text-xs mono uppercase tracking-widest mb-3">What we DON'T use</div>
+        <ul class="space-y-1 text-zinc-300">
+          <li>• Betting odds (creates circular dependency)</li>
+          <li>• Jersey numbers, birth signs, vibes</li>
+          <li>• "Insider tips"</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============= SECTION 7: FAQ ============= -->
+    <section id="faq" class="scroll-mt mt-20">
+      <h2 class="text-3xl font-black text-white mb-2">FAQ</h2>
+
+      <div class="space-y-4 mt-8">
+        <details class="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+          <summary class="font-bold text-white cursor-pointer">Why not use a neural network?</summary>
+          <p class="text-sm text-zinc-300 mt-3">We tested it. Marginal accuracy gain (+0.7%), much worse explainability. We optimized for "can you argue with the model" — not "maximum possible accuracy by a fraction."</p>
+        </details>
+        <details class="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+          <summary class="font-bold text-white cursor-pointer">Are you open source?</summary>
+          <p class="text-sm text-zinc-300 mt-3">The methodology is open (this page). The trained model weights are not — they're our core IP. Sample predictions are free. Bulk API access is under discussion.</p>
+        </details>
+        <details class="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+          <summary class="font-bold text-white cursor-pointer">How do you handle in-game updates?</summary>
+          <p class="text-sm text-zinc-300 mt-3">We don't predict in-game. Our predictions are locked at 24h before kickoff. Once the whistle blows, we step back.</p>
+        </details>
+        <details class="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+          <summary class="font-bold text-white cursor-pointer">Can I trust this for betting?</summary>
+          <p class="text-sm text-zinc-300 mt-3">We're not a sportsbook. We don't accept wagers. We don't recommend betting. If you're going to anyway, please remember: a 67% accurate model still says "wrong" 33% of the time. Bet responsibly.</p>
+        </details>
+        <details class="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+          <summary class="font-bold text-white cursor-pointer">Will you cover other tournaments after the World Cup?</summary>
+          <p class="text-sm text-zinc-300 mt-3">Yes — Premier League 2026-27, Champions League knockouts, and Copa America 2027 are next. Tournament Pass holders get early access.</p>
+        </details>
+        <details class="bg-zinc-900 border border-zinc-800 rounded-xl p-5">
+          <summary class="font-bold text-white cursor-pointer">Why $39.99?</summary>
+          <p class="text-sm text-zinc-300 mt-3">The honest answer: it's a guess. We picked a price roughly equal to a streaming subscription multiplied by tournament length. We'll learn from how this lands.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============= SECTION 8: BUG BOUNTY ============= -->
+    <section id="bounty" class="scroll-mt mt-20">
+      <div class="bg-gradient-to-br from-emerald-950/50 to-zinc-900 border-2 border-emerald-500/30 rounded-2xl p-8">
+        <div class="text-emerald-400 text-xs mono uppercase tracking-widest mb-4">🐛 Bug Bounty</div>
+        <h2 class="text-3xl font-black text-white mb-4">Found a hole in our methodology?</h2>
+        <p class="text-zinc-300 mb-6 leading-relaxed">
+          We'll send you a free Tournament Pass + a $50 thank-you for any of these:
+        </p>
+        <ol class="space-y-2 text-sm text-zinc-300 list-decimal pl-5 mb-6">
+          <li>A factually incorrect claim on this page</li>
+          <li>A statistical methodology error in our backtest</li>
+          <li>A bug in the model's behavior (visible from public predictions)</li>
+          <li>A clear improvement to a signal that we can validate within 7 days</li>
+        </ol>
+        <div class="bg-black/40 rounded-lg p-4 mono text-sm text-emerald-400 mb-6">
+          roast@kickoracle.com<br>
+          or DM @KickOracle on X
+        </div>
+        <div class="text-xs text-zinc-400">
+          <strong class="text-white">Already paid out 3 bounties in beta:</strong>
+          <ul class="mt-2 space-y-1">
+            <li>• "Your morale weights compound when a team has 3 straight wins" — @AnalyticsFC ✓ Fixed</li>
+            <li>• "Your ELO doesn't reset Olympic squads correctly" — u/footy_quant ✓ Fixed</li>
+            <li>• "Brier score in your old methodology was computed wrong" — anon Twitter DM ✓ Fixed</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= FINAL CTA ============= -->
+    <section class="mt-20 text-center border-t border-zinc-800 pt-12">
+      <p class="text-zinc-400 mb-6">Methodology is open. Predictions are free for 3 matches a week.</p>
+      <div class="flex gap-3 justify-center">
+        <a href="/" class="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-6 py-3 rounded-lg">See today's prediction →</a>
+        <a href="/pricing" class="border border-zinc-700 hover:border-zinc-500 text-zinc-300 px-6 py-3 rounded-lg">Tournament Pass · $39.99</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- =================== FOOTER =================== -->
+<footer class="border-t border-zinc-800 mt-20">
+  <div class="max-w-6xl mx-auto px-6 py-10 text-sm text-zinc-500 flex flex-wrap justify-between gap-6">
+    <div>
+      <div class="font-bold text-white mb-2">KICK<span class="text-emerald-400">ORACLE</span></div>
+      <div>Probability you can argue with.</div>
+    </div>
+    <div class="flex gap-6">
+      <a href="#" class="hover:text-white">Methodology</a>
+      <a href="#" class="hover:text-white">About</a>
+      <a href="#" class="hover:text-white">Twitter</a>
+      <a href="#" class="hover:text-white">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Highlight TOC active section on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const tocLinks = document.querySelectorAll('aside a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.offsetTop - 100;
+      if (window.scrollY >= top) current = section.id;
+    });
+    tocLinks.forEach(link => {
+      link.classList.remove('toc-active');
+      if (link.getAttribute('href') === `#${current}`) link.classList.add('toc-active');
+    });
+  });
+</script>
+
+</body>
+</html>

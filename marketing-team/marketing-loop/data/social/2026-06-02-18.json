@@ -1,0 +1,64 @@
+{
+  "captured_at": "2026-06-02T10:19:46Z",
+  "mentions": [],
+  "squad_news": [
+    {
+      "team": "Multiple (official deadline)",
+      "url": "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/all-world-cup-squad-announcements",
+      "summary": "June 1 was the FIFA 26-man squad submission deadline; June 2 is official announcement day. The full wave of final squads is dropping today — peak time-sensitive content moment (9 days to kickoff Jun 11)."
+    },
+    {
+      "team": "Argentina",
+      "url": "https://sports.yahoo.com/soccer/article/every-2026-world-cup-squad-announced-so-far--including-the-official-usmnt-roster-170018019.html",
+      "summary": "Argentina squad confirmed, headlined by Lionel Messi for a record sixth World Cup."
+    },
+    {
+      "team": "USMNT",
+      "url": "https://www.espn.com/soccer/story/_/id/48757621/2026-world-cup-squad-lists-players-announced-all-48-teams",
+      "summary": "Pochettino announced the official 26-man USMNT roster (May 26)."
+    },
+    {
+      "team": "Netherlands",
+      "url": "https://www.espn.com/soccer/story/_/id/48890354/netherlands-confirm-world-cup-2026-squad-jeremie-frimpong-crysencio-summerville-picked",
+      "summary": "Netherlands confirm squad: Frimpong out, Summerville in — a snub story with debate hooks."
+    },
+    {
+      "team": "Paraguay / Qatar / Iran",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_squads",
+      "summary": "Announced final squads on June 1 alongside the deadline rush."
+    }
+  ],
+  "competitor_moves": [
+    {
+      "competitor": "Goldman Sachs",
+      "url": "https://www.cnn.com/2026/06/01/business/betting-world-cup-goldman-sachs-prediction-markets",
+      "summary": "NEW (Jun 1): Goldman Sachs released a WC2026 model — Spain 26% to win, built on ~20,000 matches with momentum/history factors. Note the gap vs Opta's 16.1% for the same team — a perfect calibration/edge angle for KickOracle."
+    },
+    {
+      "competitor": "Opta (The Analyst)",
+      "url": "https://theanalyst.com/articles/who-will-win-2026-fifa-world-cup-predictions-opta-supercomputer",
+      "summary": "Opta supercomputer: 10,000 sims — Spain 16.1%, France 13.0%, England 11.2%, Argentina 10.4%. The reference 'supercomputer' story everyone cites."
+    },
+    {
+      "competitor": "Squawka",
+      "url": "https://www.squawka.com/en/news/world-cup/squawkas-world-cup-ai-predictor/",
+      "summary": "Squawka AI Predictor: per-game AI score predictions for every WC2026 match — direct consumer-facing predictions competitor."
+    },
+    {
+      "competitor": "Sofascore",
+      "url": "https://www.sofascore.com/news/2026-world-cup-power-rankings",
+      "summary": "Sofascore pushing WC2026 power rankings + group predictions content."
+    },
+    {
+      "competitor": "Kickgeist",
+      "url": "https://kickgeist.com/en/",
+      "summary": "Prediction game (predict-with-friends) competing for the same casual WC2026 audience."
+    }
+  ],
+  "trending_angles": [
+    "Squad-announcement day (Jun 2): final 26-man rosters dropping league-wide — reactive 'what the squad tells us about each team's edge' content.",
+    "Goldman Sachs (26%) vs Opta (16.1%) both have Spain #1 but disagree by 10pp — a calibration/'whose model do you trust?' story KickOracle is uniquely positioned to own.",
+    "Goldman Sachs entering prediction markets validates the AI-prediction category right as we launch — 'Wall Street is now doing what we do' positioning.",
+    "Netherlands Frimpong snub = debate-bait reactive post tied to squad day."
+  ]
+}
