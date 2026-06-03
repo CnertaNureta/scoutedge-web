@@ -1,4 +1,18 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render as rtlRender, screen } from '@testing-library/react'
+import { NextIntlClientProvider } from 'next-intl'
+import enMessages from '../../../../messages/en.json'
+
+function render(ui: Parameters<typeof rtlRender>[0], options?: Parameters<typeof rtlRender>[1]) {
+  const wrap = (u: Parameters<typeof rtlRender>[0]) => (
+    <NextIntlClientProvider locale="en" messages={enMessages}>
+      {u}
+    </NextIntlClientProvider>
+  )
+  const result = rtlRender(wrap(ui), options)
+  const origRerender = result.rerender
+  return { ...result, rerender: (u: Parameters<typeof rtlRender>[0]) => origRerender(wrap(u)) }
+}
+
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import PushOptInBanner from '../PushOptInBanner'
 
