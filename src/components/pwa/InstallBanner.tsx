@@ -122,7 +122,7 @@ export default function InstallBanner() {
             )}
             <button
               onClick={dismiss}
-              aria-label="Dismiss install banner"
+              aria-label={t('dismissAria')}
               className="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

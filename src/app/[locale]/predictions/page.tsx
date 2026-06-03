@@ -220,7 +220,7 @@ export default async function PredictionsPage({ params }: Props) {
       {/* Browse by Group — internal-link block for SEO + UX */}
       <section className="max-w-[1440px] mx-auto px-6 pb-12" aria-labelledby="browse-by-group">
         <h2 id="browse-by-group" className="font-headline text-3xl uppercase tracking-wide text-on-surface mb-8">
-          Browse by Group
+          {t('browseByGroup')}
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {getAllGroups().map((group) => {
@@ -232,13 +232,13 @@ export default async function PredictionsPage({ params }: Props) {
                     href={`/groups/${group.toLowerCase()}`}
                     className="font-headline text-xl uppercase tracking-wide text-on-surface hover:text-primary transition-colors"
                   >
-                    Group {group}
+                    {t('groupLabel', { group })}
                   </Link>
                   <Link
                     href={`/groups/${group.toLowerCase()}`}
                     className="font-label text-[10px] uppercase tracking-widest text-primary hover:underline"
                   >
-                    View →
+                    {t('view')}
                   </Link>
                 </div>
                 <ul className="grid grid-cols-2 gap-2 list-none p-0">
@@ -303,7 +303,7 @@ export default async function PredictionsPage({ params }: Props) {
         </GlassCard>
       </section>
 
-      <FaqSection items={predictionsFaqs} heading="Prediction Model — FAQ" />
+      <FaqSection items={predictionsFaqs} heading={t('faqHeading')} />
 
       {/* Methodology */}
       <section className="max-w-[1440px] mx-auto px-6 pb-20">

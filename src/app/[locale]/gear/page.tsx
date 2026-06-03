@@ -14,8 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: t('heading'),
     description: t('description'),
-    keywords:
-      'World Cup 2026 jerseys, World Cup 2026 gear, World Cup 2026 merchandise, World Cup 2026 ball',
+    keywords: t('metaKeywords'),
     alternates: buildAlternates(locale, '/gear'),
   }
 }

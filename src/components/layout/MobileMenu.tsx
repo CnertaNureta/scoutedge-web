@@ -75,7 +75,7 @@ export default function MobileMenu() {
       <button
         onClick={() => setOpen((v) => !v)}
         className="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform"
-        aria-label="More navigation"
+        aria-label={t('moreNavigation')}
         aria-expanded={open}
       >
         {open ? (

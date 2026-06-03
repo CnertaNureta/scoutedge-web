@@ -1,13 +1,14 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { usePathname } from '@/i18n/navigation'
 import { Link } from '@/i18n/navigation'
 import { LOCALE_CONFIGS, SUPPORTED_LOCALES } from '@/i18n/locales'
 import type { Locale } from '@/i18n/locales'
 
 export default function LanguageSwitcher() {
+  const t = useTranslations('layoutLanguageSwitcher')
   const locale = useLocale() as Locale
   const pathname = usePathname()
   const current = LOCALE_CONFIGS[locale]
@@ -40,7 +41,7 @@ export default function LanguageSwitcher() {
         className="flex items-center gap-1.5 font-label text-xs text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest min-h-[40px] px-2"
         aria-haspopup="true"
         aria-expanded={open}
-        aria-label="Switch language"
+        aria-label={t('switchLanguageAriaLabel')}
       >
         <span className="text-base">{current.flag}</span>
         <span className="hidden sm:inline">{current.code.toUpperCase()}</span>

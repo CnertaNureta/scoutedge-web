@@ -29,7 +29,7 @@ export default function BlogFilter({ posts }: BlogFilterProps) {
   return (
     <>
       {/* Category filter pills */}
-      <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter by category">
+      <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label={t('filterByCategory')}>
         <button
           onClick={() => selectCategory(null)}
           className={`px-4 py-2 rounded-full text-sm font-label uppercase tracking-widest transition-colors border ${

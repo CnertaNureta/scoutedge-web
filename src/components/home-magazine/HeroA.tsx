@@ -7,13 +7,13 @@ import { HeroLiveCard } from './HeroLiveCard'
 import { HeroLiveTicker } from './HeroLiveTicker'
 import NextLink from 'next/link'
 
-const MASTHEAD_NAV: Array<{ label: string; href: string }> = [
-  { label: 'Predict', href: '/predictions' },
-  { label: 'Schedule', href: '/schedule' },
-  { label: 'Teams', href: '/teams' },
-  { label: 'Rankings', href: '/power-rankings' },
-  { label: 'Briefing', href: '/daily-briefing' },
-  { label: 'Compare', href: '/compare' },
+const MASTHEAD_NAV: Array<{ labelKey: string; href: string }> = [
+  { labelKey: 'navPredict', href: '/predictions' },
+  { labelKey: 'navSchedule', href: '/schedule' },
+  { labelKey: 'navTeams', href: '/teams' },
+  { labelKey: 'navRankings', href: '/power-rankings' },
+  { labelKey: 'navBriefing', href: '/daily-briefing' },
+  { labelKey: 'navCompare', href: '/compare' },
 ]
 
 interface HeroNextFixtureLite {
@@ -90,7 +90,10 @@ export function HeroA({
   // Alt text derives from the actual fixture being previewed so it always
   // matches the teams the hero/live-card renders (the background photo is the
   // visual anchor for that fixture). Falls back to the seeded fixture above.
-  const heroImageAlt = `${initialCardFixture.homeName} vs ${initialCardFixture.awayName} — World Cup 2026 match preview`
+  const heroImageAlt = t('heroImageAlt', {
+    home: initialCardFixture.homeName,
+    away: initialCardFixture.awayName,
+  })
   return (
     <div
       data-testid="hero-a"
@@ -182,13 +185,13 @@ export function HeroA({
               className="ko-mono"
               style={{ fontSize: 10, letterSpacing: '0.24em', color: 'rgba(245,239,228,0.55)' }}
             >
-              VOL. 02 · ISSUE 14 · 12 MAY 2026
+              {t('issueLine')}
             </span>
           </div>
           <nav style={{ display: 'flex', gap: 26 }}>
             {MASTHEAD_NAV.map((item, i) => (
               <Link
-                key={item.label}
+                key={item.href}
                 href={item.href}
                 className="ko-label"
                 style={{
@@ -200,7 +203,7 @@ export function HeroA({
                   textDecoration: 'none',
                 }}
               >
-                {item.label}
+                {t(item.labelKey)}
                 {i === 0 && (
                   <span
                     style={{
@@ -222,14 +225,14 @@ export function HeroA({
               className="ko-mono"
               style={{ fontSize: 10, letterSpacing: '0.2em', color: 'rgba(245,239,228,0.6)' }}
             >
-              EN · ZH
+              {t('localeToggle')}
             </span>
             <NextLink
               href="/auth/login"
               className="ko-btn ko-btn-primary"
               style={{ padding: '8px 16px', fontSize: 10 }}
             >
-              Sign In
+              {t('signIn')}
             </NextLink>
           </div>
         </header>

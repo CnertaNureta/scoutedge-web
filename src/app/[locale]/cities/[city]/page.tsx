@@ -33,7 +33,8 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
   const city = getCityBySlug(slug)
   if (!city) return {}
 
-  const title = `${city.name} — World Cup 2026 Host City Guide`
+  const t = await getTranslations({ locale, namespace: 'cityDetailPage' })
+  const title = t('hostCityGuideTitle', { city: city.name })
   const cityFixtures = MATCH_FIXTURES.filter((f) => f.city === city.name)
   const venueNames = city.venueIds
     .map((id) => getAllVenues().find((v) => v.id === id)?.name)
@@ -338,8 +339,8 @@ export default async function CityPage({ params }: CityPageProps) {
       />
       <Breadcrumbs
         items={[
-          { name: 'Home', href: '/' },
-          { name: 'Host Cities', href: '/cities' },
+          { name: t('breadcrumbHome'), href: '/' },
+          { name: t('breadcrumbHostCities'), href: '/cities' },
           { name: city.name, href: cityPath },
         ]}
       />
@@ -591,16 +592,16 @@ export default async function CityPage({ params }: CityPageProps) {
       {/* Teams playing at this city — cross-link to team pages */}
       {teamsAtCity.length > 0 && (
         <section className="max-w-[1440px] mx-auto px-6 mb-16">
-          <SectionHeader className="mb-6">Teams playing in {fixtureCityLabel}</SectionHeader>
+          <SectionHeader className="mb-6">{t('teamsPlayingIn', { city: fixtureCityLabel })}</SectionHeader>
           <div className="flex flex-wrap gap-3">
-            {teamsAtCity.map((t) => (
+            {teamsAtCity.map((team) => (
               <Link
-                key={t.slug}
-                href={`/teams/${t.slug}`}
+                key={team.slug}
+                href={`/teams/${team.slug}`}
                 className="bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] hover:border-primary/30 px-5 py-2.5 rounded-full font-body text-sm transition-all hover:text-primary inline-flex items-center gap-2"
               >
-                <span className="text-base" aria-hidden="true">{t.flag}</span>
-                <span>{t.name} squad &amp; predictions</span>
+                <span className="text-base" aria-hidden="true">{team.flag}</span>
+                <span>{t('teamSquadPredictions', { team: team.name })}</span>
               </Link>
             ))}
           </div>
@@ -610,7 +611,7 @@ export default async function CityPage({ params }: CityPageProps) {
       {/* Other host cities — cross-link to /cities/[city] siblings */}
       {otherCities.length > 0 && (
         <section className="max-w-[1440px] mx-auto px-6 mb-16">
-          <SectionHeader className="mb-6">Other World Cup 2026 host cities</SectionHeader>
+          <SectionHeader className="mb-6">{t('otherHostCitiesHeading')}</SectionHeader>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {otherCities.map((c) => (
               <Link
@@ -657,7 +658,7 @@ export default async function CityPage({ params }: CityPageProps) {
       {/* Other Host Cities — internal-link cross-nav strip for SEO + UX */}
       <section className="max-w-[1440px] mx-auto px-6 pb-20" aria-labelledby="other-host-cities">
         <h2 id="other-host-cities" className="font-headline text-3xl uppercase tracking-wide text-on-surface mb-6">
-          Other Host Cities
+          {t('otherHostCities')}
         </h2>
         <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 list-none p-0">
           {getAllCities()

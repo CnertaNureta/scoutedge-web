@@ -268,7 +268,8 @@
     "predict": "Predict",
     "cities": "Cities",
     "mainNavigationLabel": "Main navigation",
-    "mobileNavigationLabel": "Mobile navigation"
+    "mobileNavigationLabel": "Mobile navigation",
+    "moreNavigation": "More navigation"
   },
   "footer": {
     "tagline": "AI-powered prediction and intelligence platform for the 2026 World Cup. Independent analysis, squad chemistry, and predictive insights for all 48 nations.",
@@ -490,7 +491,11 @@
     "methodMorale": "Morale Score (15%)",
     "methodMoraleDesc": "Recent results, momentum, and locker-room signals. Captures hot streaks the FIFA ranking smooths out — and cold ones the market takes too long to price.",
     "methodStability": "Stability & Familiarity (20%)",
-    "methodStabilityDesc": "Coaching tenure and squad continuity. Tournament football punishes new managers and rebuilt rosters; this weighting catches the contenders quietly already in trouble."
+    "methodStabilityDesc": "Coaching tenure and squad continuity. Tournament football punishes new managers and rebuilt rosters; this weighting catches the contenders quietly already in trouble.",
+    "browseByGroup": "Browse by Group",
+    "groupLabel": "Group {group}",
+    "view": "View →",
+    "faqHeading": "Prediction Model — FAQ"
   },
   "predictPage": {
     "heading": "Match Predictions",
@@ -812,7 +817,8 @@
     "jerseys": "Jerseys",
     "jerseysDesc": "Home, away, and third kits for all 48 teams.",
     "matchBall": "Match Ball",
-    "matchBallDesc": "Official match ball encyclopedia and history."
+    "matchBallDesc": "Official match ball encyclopedia and history.",
+    "metaKeywords": "World Cup 2026 jerseys, World Cup 2026 gear, World Cup 2026 merchandise, World Cup 2026 ball"
   },
   "lingoPage": {
     "header": "FIFA World Cup 2026 · KickOracle Lingo",
@@ -979,7 +985,9 @@
   "auth": {
     "signIn": "Sign In",
     "signUp": "Create Free Account",
-    "signOut": "Sign Out"
+    "signOut": "Sign Out",
+    "user": "User",
+    "userMenu": "User menu"
   },
   "paywall": {
     "premiumBadge": "Premium",
@@ -1186,7 +1194,10 @@
   "jerseyListPage": {
     "gearBadge": "Gear",
     "heading": "Team Jerseys",
-    "allTeams": "All Teams"
+    "allTeams": "All Teams",
+    "metaTitle": "World Cup 2026 Jerseys — All 48 Team Kits",
+    "metaDescription": "Browse jerseys for all 48 World Cup 2026 teams. Home, away, and third kits with links to buy from official retailers.",
+    "heroDescription": "All 48 team kits for the 2026 World Cup."
   },
   "groupPage": {
     "badge": "World Cup 2026",
@@ -1591,7 +1602,8 @@
     "addToHomeScreen": "Add to Home Screen",
     "iosStep1": "Tap the Share button in Safari",
     "iosStep2": "Scroll down and tap \"Add to Home Screen\"",
-    "iosStep3": "Tap \"Add\" to confirm"
+    "iosStep3": "Tap \"Add\" to confirm",
+    "dismissAria": "Dismiss install banner"
   },
   "chat": {
     "title": "KickOracle AI",
@@ -2265,7 +2277,8 @@
   "blogFilter": {
     "all": "All",
     "noArticles": "No articles in this category yet.",
-    "loadMore": "Load More"
+    "loadMore": "Load More",
+    "filterByCategory": "Filter by category"
   },
   "compareSelector": {
     "teamA": "Team A",
@@ -2564,7 +2577,14 @@
     "safetyModerate": "moderate",
     "safetyCaution": "caution",
     "metaTitle": "{city} World Cup 2026 — Host City Travel Guide",
-    "metaDescription": "Guide to {city}, World Cup 2026 host city in {country}. Stadiums, transport, hotels, safety, and match schedule."
+    "metaDescription": "Guide to {city}, World Cup 2026 host city in {country}. Stadiums, transport, hotels, safety, and match schedule.",
+    "hostCityGuideTitle": "{city} — World Cup 2026 Host City Guide",
+    "breadcrumbHome": "Home",
+    "breadcrumbHostCities": "Host Cities",
+    "teamsPlayingIn": "Teams playing in {city}",
+    "teamSquadPredictions": "{team} squad & predictions",
+    "otherHostCitiesHeading": "Other World Cup 2026 host cities",
+    "otherHostCities": "Other Host Cities"
   },
   "travelPage": {
     "heroBadge": "Fan Guide",
@@ -2652,7 +2672,17 @@
       "statHitRate": "Hit rate · 30d",
       "statPredictions": "Predictions cast",
       "scroll": "SCROLL ↓",
-      "section02Label": "SECTION 02 · TONIGHT'S MATCH"
+      "section02Label": "SECTION 02 · TONIGHT'S MATCH",
+      "navPredict": "Predict",
+      "navSchedule": "Schedule",
+      "navTeams": "Teams",
+      "navRankings": "Rankings",
+      "navBriefing": "Briefing",
+      "navCompare": "Compare",
+      "issueLine": "VOL. 02 · ISSUE 14 · 12 MAY 2026",
+      "localeToggle": "EN · ZH",
+      "signIn": "Sign In",
+      "heroImageAlt": "{home} vs {away} — World Cup 2026 match preview"
     },
     "nextMatch": {
       "sectionLabel": "SECTION 02 · NEXT MATCH",
@@ -4691,5 +4721,40 @@
     "teamAnalysisTitle": "{flag} {name} — AI Analysis",
     "teamAnalysisSubtitle": "Squad chemistry, player fitness, and win probability →",
     "preview": "Preview"
+  },
+  "gearBallPage": {
+    "metaTitle": "World Cup 2026 Official Match Ball — History & Encyclopedia",
+    "metaDescription": "The official match ball of the 2026 World Cup. Design, technology, and the complete history of World Cup match balls from 1930 to 2026.",
+    "badge": "Encyclopedia",
+    "headingPrefix": "Match",
+    "headingHighlight": "Ball",
+    "intro": "The story of the 2026 World Cup official match ball and the complete history of World Cup match balls.",
+    "viewBallHistory": "View Ball History",
+    "comingSoon": "Match ball encyclopedia content coming soon."
+  },
+  "gearWallpapersPage": {
+    "metaTitle": "World Cup 2026 HD Wallpapers by Team - Free Download",
+    "metaDescription": "Create and download custom World Cup 2026 wallpapers for all 48 teams. Choose your team, device size, and template. Free PNG download.",
+    "metaKeywords": "World Cup 2026 wallpapers, FIFA World Cup wallpaper download, football team wallpapers 2026, soccer phone wallpaper",
+    "breadcrumbGear": "Gear",
+    "breadcrumbWallpapers": "Wallpapers",
+    "badge": "FIFA World Cup 2026 — 48 Teams",
+    "headingLine1": "World Cup 2026",
+    "headingLine2": "Wallpaper Generator",
+    "subtitle": "Custom wallpapers for all 48 nations. Choose your team, pick a template, and download a full-resolution PNG for phone, tablet, or desktop."
+  },
+  "playQuizPage": {
+    "metaTitle": "2026 World Cup Quiz — Test Your Football Knowledge",
+    "metaDescription": "How well do you know the 2026 FIFA World Cup? Test your knowledge of history, players, host cities, and rules. Casual and timed modes available.",
+    "metaKeywords": "World Cup 2026 quiz, football knowledge quiz, FIFA World Cup trivia, soccer quiz 2026",
+    "ogDescription": "How well do you know the 2026 FIFA World Cup? Casual and timed modes. 4 categories.",
+    "breadcrumbFanZone": "Fan Zone",
+    "breadcrumbQuiz": "Quiz"
+  },
+  "layoutLanguageSwitcher": {
+    "switchLanguageAriaLabel": "Switch language"
+  },
+  "uiWorldCapIQLogo": {
+    "homeAriaLabel": "KickOracle home"
   }
 }

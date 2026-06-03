@@ -36,7 +36,7 @@ export default function AuthButton() {
     )
   }
 
-  const displayName = user.user_metadata?.display_name || user.email?.split('@')[0] || 'User'
+  const displayName = user.user_metadata?.display_name || user.email?.split('@')[0] || t('user')
   const initials = displayName.charAt(0).toUpperCase()
 
   return (
@@ -44,7 +44,7 @@ export default function AuthButton() {
       <button
         onClick={() => setMenuOpen(!menuOpen)}
         className="w-9 h-9 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-bold text-sm hover:bg-primary/30 transition-colors"
-        aria-label="User menu"
+        aria-label={t('userMenu')}
       >
         {initials}
       </button>
