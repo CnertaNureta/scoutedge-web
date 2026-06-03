@@ -1,8 +1,18 @@
+import { NextIntlClientProvider } from 'next-intl'
 import { Providers } from '../providers'
+import enMessages from '../../../messages/en.json'
+import { pickClientMessages } from '@/i18n/client-namespaces'
+
+// Auth pages live outside the [locale] segment, so they have no
+// NextIntlClientProvider from the localized layout. They are English-only by
+// routing; provide the en client messages here so their useTranslations() calls
+// resolve at build/runtime (otherwise prerender throws).
+const authClientMessages = pickClientMessages(enMessages as unknown as Record<string, unknown>)
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <Providers>
+    <NextIntlClientProvider locale="en" messages={authClientMessages}>
     <div className="relative min-h-[calc(100vh-72px)] w-full overflow-hidden">
       {/* Deep background matching site theme */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#040812] via-background to-[#060a18]" />
@@ -27,6 +37,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       {/* Content */}
       <div className="relative z-10">{children}</div>
     </div>
+    </NextIntlClientProvider>
     </Providers>
   )
 }
